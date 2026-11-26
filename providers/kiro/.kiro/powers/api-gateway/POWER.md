@@ -934,6 +934,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Firecrawl](references/firecrawl/README.md) - Web scraping, crawling, site mapping, web search
 - [Firebase](references/firebase/README.md) - Projects, web apps, Android apps, iOS apps, configurations
 - [Fireflies](references/fireflies/README.md) - Meeting transcripts, summaries, AskFred AI, channels
+- [Follow Up Boss](references/follow-up-boss/README.md) - People (leads), events, deals, pipelines, tasks, notes, calls, text messages, appointments
 - [Front](references/front/README.md) - Conversations, messages, contacts, tags, inboxes, teammates
 - [GetResponse](references/getresponse/README.md) - Campaigns, contacts, newsletters, autoresponders, tags, segments
 - [Grafana](references/grafana/README.md) - Dashboards, data sources, folders, annotations, alerts, teams
@@ -970,6 +971,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Jobber](references/jobber/README.md) - Clients, jobs, invoices, quotes (GraphQL)
 - [JotForm](references/jotform/README.md) - Forms, submissions, webhooks
 - [Kaggle](references/kaggle/README.md) - Datasets, models, competitions, kernels
+- [Kalshi](references/kalshi/README.md) - Portfolio, orders, fills, markets, events, series, order books
 - [Keap](references/keap/README.md) - Contacts, companies, tags, tasks, opportunities, campaigns
 - [Kibana](references/kibana/README.md) - Saved objects, dashboards, data views, spaces, alerts, fleet
 - [Kit](references/kit/README.md) - Subscribers, tags, forms, sequences
@@ -999,6 +1001,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [PDF.co](references/pdf-co/README.md) - PDF conversion, merge, split, edit, text extraction, barcodes
 - [Pipedrive](references/pipedrive/README.md) - Deals, persons, organizations, activities
 - [Podio](references/podio/README.md) - Organizations, workspaces, apps, items, tasks, comments
+- [Polymarket](references/polymarket/README.md) - Polymarket US portfolio, orders, markets, events, order books, search
 - [PostHog](references/posthog/README.md) - Product analytics, feature flags, session recordings, experiments, HogQL queries
 - [QuickBooks](references/quickbooks/README.md) - Customers, invoices, reports
 - [Quo](references/quo/README.md) - Calls, messages, contacts, conversations, webhooks
@@ -1031,6 +1034,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Vercel](references/vercel/README.md) - Projects, deployments, domains, environment variables
 - [Vercel AI Gateway](references/vercel-ai-gateway/README.md) - Model catalog, provider endpoints, credits, generation usage, OpenAI-compatible inference
 - [Vimeo](references/vimeo/README.md) - Videos, folders, albums, comments, likes
+- [VirusTotal](references/virustotal/README.md) - File, URL, domain, and IP reports, relationships, comments, file and URL submissions
 - [WATI](references/wati/README.md) - WhatsApp messages, contacts, templates, interactive messages
 - [WhatsApp Business](references/whatsapp-business/README.md) - Messages, templates, media
 - [WooCommerce](references/woocommerce/README.md) - Products, orders, customers, coupons
