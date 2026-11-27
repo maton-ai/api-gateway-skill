@@ -4,7 +4,7 @@ An access policy limits which endpoints Kibana connections may call through Mato
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Kibana: its 264 read-only endpoints, plus deny rules for the 2 write endpoints a read rule would otherwise match. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Kibana: its 264 read-only endpoints, plus deny rules for the 2 write endpoints a read rule would otherwise match. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create kibana --access-policy-file policy.json

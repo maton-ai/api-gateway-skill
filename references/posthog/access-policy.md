@@ -4,7 +4,7 @@ An access policy limits which endpoints PostHog connections may call through Mat
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for PostHog: its 451 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for PostHog: its 450 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create posthog --access-policy-file policy.json
@@ -82,7 +82,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "api/projects/{id}/data_warehouse/check-schema-name"},
     {"method": "GET", "path": "api/projects/{id}/data_warehouse/completed_activity"},
     {"method": "GET", "path": "api/projects/{id}/data_warehouse/data_health_issues"},
-    {"method": "GET", "path": "api/projects/{id}/data_warehouse/data_ops_dashboard"},
     {"method": "GET", "path": "api/projects/{id}/data_warehouse/data_quality_gate"},
     {"method": "GET", "path": "api/projects/{id}/data_warehouse/job_stats"},
     {"method": "GET", "path": "api/projects/{id}/data_warehouse/managed-warehouse-data-status"},
@@ -648,7 +647,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/projects/{id}/data_warehouse/check-schema-name` | read | data_warehouse | Check if a schema name is free within the organization's managed warehouse. |
 | GET | `api/projects/{id}/data_warehouse/completed_activity` | read | data_warehouse | Returns completed/non-running activities (jobs with status 'Completed'). |
 | GET | `api/projects/{id}/data_warehouse/data_health_issues` | read | data_warehouse | Returns failed/disabled data pipeline items for the Pipeline status side panel. |
-| GET | `api/projects/{id}/data_warehouse/data_ops_dashboard` | read | data_warehouse | Returns the data ops overview dashboard ID for this team, creating it if it doesn't exist yet. |
+| GET | `api/projects/{id}/data_warehouse/data_ops_dashboard` | write | data_warehouse | Returns the data ops overview dashboard ID for this team, creating it if it doesn't exist yet. Kept out of read: it creates the dashboard if it doesn't exist. |
 | GET | `api/projects/{id}/data_warehouse/data_quality_gate` | read | data_warehouse | Read or update the team's data quality gate: whether a materialization whose error-severity checks fail is published. |
 | PATCH | `api/projects/{id}/data_warehouse/data_quality_gate` | write | data_warehouse | Read or update the team's data quality gate: whether a materialization whose error-severity checks fail is published. |
 | DELETE | `api/projects/{id}/data_warehouse/delete-org` | write | data_warehouse | Remove the organization's provisioning record after teardown, freeing its warehouse name. |

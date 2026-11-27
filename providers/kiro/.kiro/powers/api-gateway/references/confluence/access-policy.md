@@ -4,7 +4,7 @@ An access policy limits which endpoints Confluence connections may call through 
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Confluence: its 217 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Confluence: its 215 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create confluence --access-policy-file policy.json
@@ -67,9 +67,7 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/content/search"},
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/content/{id}/child/attachment/{id}/download"},
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/bulk/tasks"},
-    {"method": "POST", "path": "ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/bulk/tasks"},
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/{id}"},
-    {"method": "POST", "path": "ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/{id}"},
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/content/{id}/descendant"},
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/content/{id}/descendant/{id}"},
     {"method": "GET", "path": "ex/confluence/{id}/wiki/rest/api/content/{id}/history/{id}/macro/id/{id}"},
@@ -329,9 +327,9 @@ The Confluence endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `ex/confluence/{id}/wiki/rest/api/content/{id}/child/attachment/{id}/data` | write | content-attachments | Update attachment data. |
 | GET | `ex/confluence/{id}/wiki/rest/api/content/{id}/child/attachment/{id}/download` | read | content-attachments | Get URI to download attachment. |
 | GET | `ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/bulk/tasks` | read | content-body | Get asynchronous content body conversion task result in bulk. |
-| POST | `ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/bulk/tasks` | read | content-body | Create asynchronous content body conversion tasks in bulk. |
+| POST | `ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/bulk/tasks` | write | content-body | Create asynchronous content body conversion tasks in bulk. Kept out of read: it starts conversion tasks. |
 | GET | `ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/{id}` | read | content-body | Get asynchronously converted content body from the id or the current status of the task. |
-| POST | `ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/{id}` | read | content-body | Asynchronously convert content body. |
+| POST | `ex/confluence/{id}/wiki/rest/api/contentbody/convert/async/{id}` | write | content-body | Asynchronously convert content body. Kept out of read: it starts a conversion task. |
 | POST | `ex/confluence/{id}/wiki/rest/api/content/{id}/copy` | write | content-children-and-descendants | Copy single page. |
 | GET | `ex/confluence/{id}/wiki/rest/api/content/{id}/descendant` | read | content-children-and-descendants | Get content descendants. |
 | GET | `ex/confluence/{id}/wiki/rest/api/content/{id}/descendant/{id}` | read | content-children-and-descendants | Get content descendants by type. |

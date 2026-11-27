@@ -4,7 +4,7 @@ An access policy limits which endpoints Google Tag Manager connections may call 
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Google Tag Manager: its 38 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Google Tag Manager: its 36 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create google-tag-manager --access-policy-file policy.json
@@ -21,8 +21,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}"},
     {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/destinations"},
     {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/destinations/{id}"},
-    {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/environments"},
-    {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}"},
     {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/version_headers"},
     {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/version_headers:latest"},
     {"method": "GET", "path": "tagmanager/v2/accounts/{id}/containers/{id}/versions/{id}"},
@@ -75,9 +73,9 @@ The Google Tag Manager endpoints Maton has reviewed, each marked read or write, 
 | GET | `tagmanager/v2/accounts/{id}/containers/{id}/destinations` | read | containers | Lists all Destinations linked to a GTM Container. |
 | GET | `tagmanager/v2/accounts/{id}/containers/{id}/destinations/{id}` | read | containers | Gets a Destination. |
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}/destinations:link` | write | containers | Adds a Destination to this Container and removes it from the Container to which it is currently linked. |
-| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments` | read | containers | Lists all GTM Environments of a GTM Container. |
+| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments` | write | containers | Lists all GTM Environments of a GTM Container. Kept out of read: returns each environment's authorization code. |
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}/environments` | write | containers | Creates a GTM Environment. |
-| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | read | containers | Gets a GTM Environment. |
+| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Gets a GTM Environment. Kept out of read: returns the environment's authorization code. |
 | PUT | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Updates a GTM Environment. |
 | DELETE | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Deletes a GTM Environment. |
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}:reauthorize` | write | containers | Re-generates the authorization code for a GTM Environment. |

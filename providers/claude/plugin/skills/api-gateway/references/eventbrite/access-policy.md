@@ -4,7 +4,7 @@ An access policy limits which endpoints Eventbrite connections may call through 
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Eventbrite: its 66 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Eventbrite: its 65 read-only endpoints, plus deny rules for the 1 write endpoint a read rule would otherwise match. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create eventbrite --access-policy-file policy.json
@@ -33,7 +33,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "v3/formats/{id}/"},
     {"method": "GET", "path": "v3/events/{id}/inventory_tiers/"},
     {"method": "GET", "path": "v3/events/{id}/inventory_tiers/{id}/"},
-    {"method": "GET", "path": "v3/media/upload/"},
     {"method": "GET", "path": "v3/media/{id}/"},
     {"method": "GET", "path": "v3/organizations/{id}/members/"},
     {"method": "GET", "path": "v3/events/{id}/orders/"},
@@ -81,7 +80,9 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "v3/organizations/{id}/webhooks/"},
     {"method": "GET", "path": "v3/webhooks/"}
   ],
-  "deny": []
+  "deny": [
+    {"method": "GET", "path": "v3/media/upload/"}
+  ]
 }
 ```
 
@@ -127,7 +128,7 @@ The Eventbrite endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v3/events/{id}/inventory_tiers/{id}/` | read | inventory_tiers | Retrieve an Inventory Tier by ID for an Event. |
 | POST | `v3/events/{id}/inventory_tiers/{id}/` | write | inventory_tiers | Update an existing Inventory Tier by ID for an Event. |
 | DELETE | `v3/events/{id}/inventory_tiers/{id}/` | write | inventory_tiers | Mark an existing Inventory Tier as deleted. |
-| GET | `v3/media/upload/` | read | media | Retrieve information on a Media image upload. |
+| GET | `v3/media/upload/` | write | media | Retrieve information on a Media image upload. Kept out of read: it returns an upload token and signed upload instructions. |
 | POST | `v3/media/upload/` | write | media | Upload a Media image file. |
 | GET | `v3/media/{id}/` | read | media | Retrieve Media by Media ID. |
 | GET | `v3/organizations/{id}/members/` | read | members | List an Organization's Members by Organization ID. |

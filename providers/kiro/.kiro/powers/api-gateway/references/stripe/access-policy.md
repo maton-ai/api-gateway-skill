@@ -4,7 +4,7 @@ An access policy limits which endpoints Stripe connections may call through Mato
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Stripe: its 267 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Stripe: its 267 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create stripe --access-policy-file policy.json
@@ -518,9 +518,9 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/forwarding/requests/{id}` | read | forwarding | Retrieve a ForwardingRequest. |
 | GET | `v1/identity/verification_reports` | read | identity | List VerificationReports. |
 | GET | `v1/identity/verification_reports/{id}` | read | identity | Retrieve a VerificationReport. |
-| GET | `v1/identity/verification_sessions` | read | identity | List VerificationSessions. |
+| GET | `v1/identity/verification_sessions` | read | identity | List VerificationSessions. The response can include each session's client_secret. |
 | POST | `v1/identity/verification_sessions` | write | identity | Create a VerificationSession. |
-| GET | `v1/identity/verification_sessions/{id}` | read | identity | Retrieve a VerificationSession. |
+| GET | `v1/identity/verification_sessions/{id}` | read | identity | Retrieve a VerificationSession. The response can include the client_secret. |
 | POST | `v1/identity/verification_sessions/{id}` | write | identity | Update a VerificationSession. |
 | POST | `v1/identity/verification_sessions/{id}/cancel` | write | identity | Cancel a VerificationSession. |
 | POST | `v1/identity/verification_sessions/{id}/redact` | write | identity | Redact a VerificationSession. |
@@ -595,10 +595,10 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/mandates/{id}` | read | mandates | Retrieve a Mandate. |
 | GET | `v1/payment_attempt_records` | read | payment_attempt_records | List Payment Attempt Records. |
 | GET | `v1/payment_attempt_records/{id}` | read | payment_attempt_records | Retrieve a Payment Attempt Record. |
-| GET | `v1/payment_intents` | read | payment_intents | List all PaymentIntents. |
+| GET | `v1/payment_intents` | read | payment_intents | List all PaymentIntents. The response can include each PaymentIntent's client_secret. |
 | POST | `v1/payment_intents` | write | payment_intents | Create a PaymentIntent. |
-| GET | `v1/payment_intents/search` | read | payment_intents | Search PaymentIntents. |
-| GET | `v1/payment_intents/{id}` | read | payment_intents | Retrieve a PaymentIntent. |
+| GET | `v1/payment_intents/search` | read | payment_intents | Search PaymentIntents. The response can include each PaymentIntent's client_secret. |
+| GET | `v1/payment_intents/{id}` | read | payment_intents | Retrieve a PaymentIntent. The response can include the client_secret. |
 | POST | `v1/payment_intents/{id}` | write | payment_intents | Update a PaymentIntent. |
 | GET | `v1/payment_intents/{id}/amount_details_line_items` | read | payment_intents | List all PaymentIntent LineItems. |
 | POST | `v1/payment_intents/{id}/apply_customer_balance` | write | payment_intents | Reconcile a customer_balance PaymentIntent. |

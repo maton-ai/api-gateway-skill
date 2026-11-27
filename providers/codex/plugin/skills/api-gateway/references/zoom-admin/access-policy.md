@@ -4,7 +4,7 @@ An access policy limits which endpoints Zoom Admin connections may call through 
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Zoom Admin: its 309 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Zoom Admin: its 305 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create zoom-admin --access-policy-file policy.json
@@ -33,7 +33,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "v2/accounts/{id}/meetings/meeting_summaries"},
     {"method": "GET", "path": "v2/accounts/{id}/meetings/{id}"},
     {"method": "GET", "path": "v2/accounts/{id}/meetings/{id}/invitation"},
-    {"method": "GET", "path": "v2/accounts/{id}/meetings/{id}/livestream"},
     {"method": "GET", "path": "v2/accounts/{id}/meetings/{id}/meeting_summary"},
     {"method": "GET", "path": "v2/accounts/{id}/meetings/{id}/polls"},
     {"method": "GET", "path": "v2/accounts/{id}/meetings/{id}/polls/{id}"},
@@ -136,7 +135,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "v2/accounts/{id}/users/{id}/webinars"},
     {"method": "GET", "path": "v2/accounts/{id}/webinars/{id}"},
     {"method": "GET", "path": "v2/accounts/{id}/webinars/{id}/branding"},
-    {"method": "GET", "path": "v2/accounts/{id}/webinars/{id}/livestream"},
     {"method": "GET", "path": "v2/accounts/{id}/webinars/{id}/panelists"},
     {"method": "GET", "path": "v2/accounts/{id}/webinars/{id}/polls"},
     {"method": "GET", "path": "v2/accounts/{id}/webinars/{id}/polls/{id}"},
@@ -177,7 +175,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "v2/meetings/meeting_summaries"},
     {"method": "GET", "path": "v2/meetings/{id}"},
     {"method": "GET", "path": "v2/meetings/{id}/invitation"},
-    {"method": "GET", "path": "v2/meetings/{id}/livestream"},
     {"method": "GET", "path": "v2/meetings/{id}/meeting_summary"},
     {"method": "GET", "path": "v2/meetings/{id}/polls"},
     {"method": "GET", "path": "v2/meetings/{id}/polls/{id}"},
@@ -314,7 +311,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "v2/past_webinars/{id}/qa"},
     {"method": "GET", "path": "v2/webinars/{id}"},
     {"method": "GET", "path": "v2/webinars/{id}/branding"},
-    {"method": "GET", "path": "v2/webinars/{id}/livestream"},
     {"method": "GET", "path": "v2/webinars/{id}/panelists"},
     {"method": "GET", "path": "v2/webinars/{id}/polls"},
     {"method": "GET", "path": "v2/webinars/{id}/polls/{id}"},
@@ -382,7 +378,7 @@ The Zoom Admin endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v2/accounts/{id}/meetings/{id}/batch_registrants` | write | accounts | Register up to 30 registrants at once for a meeting that requires registration. |
 | GET | `v2/accounts/{id}/meetings/{id}/invitation` | read | accounts | Retrieve the meeting invitation note for a specific meeting. |
 | POST | `v2/accounts/{id}/meetings/{id}/invite_links` | write | accounts | Create a batch of invitation links for a meeting. |
-| GET | `v2/accounts/{id}/meetings/{id}/livestream` | read | accounts | Zoom allows users to livestream a meeting to a custom platform. |
+| GET | `v2/accounts/{id}/meetings/{id}/livestream` | write | accounts | Zoom allows users to livestream a meeting to a custom platform. Kept out of read: it returns the stream URL and stream key. |
 | PATCH | `v2/accounts/{id}/meetings/{id}/livestream` | write | accounts | Update a meeting's livestream information. |
 | PATCH | `v2/accounts/{id}/meetings/{id}/livestream/status` | write | accounts | Zoom allows users to livestream a meeting to a custom platform. |
 | GET | `v2/accounts/{id}/meetings/{id}/meeting_summary` | read | accounts | Retrieve the summary of a meeting or webinar. |
@@ -570,7 +566,7 @@ The Zoom Admin endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v2/accounts/{id}/webinars/{id}/branding/wallpaper` | write | accounts | Upload a webinar's session branding wallpaper file. |
 | DELETE | `v2/accounts/{id}/webinars/{id}/branding/wallpaper` | write | accounts | Delete a webinar's session branding wallpaper file. |
 | POST | `v2/accounts/{id}/webinars/{id}/invite_links` | write | accounts | Create a batch of invitation links for a webinar. |
-| GET | `v2/accounts/{id}/webinars/{id}/livestream` | read | accounts | Get a webinar's live stream configuration details, such as Stream URL, Stream Key and Page URL. |
+| GET | `v2/accounts/{id}/webinars/{id}/livestream` | write | accounts | Get a webinar's live stream configuration details, such as Stream URL, Stream Key and Page URL. Kept out of read: it returns the stream URL and stream key. |
 | PATCH | `v2/accounts/{id}/webinars/{id}/livestream` | write | accounts | Update a webinar's live stream information. |
 | PATCH | `v2/accounts/{id}/webinars/{id}/livestream/status` | write | accounts | Lets users live stream a webinar to a custom platform. |
 | GET | `v2/accounts/{id}/webinars/{id}/panelists` | read | accounts | List all of a webinar's panelists. |
@@ -684,7 +680,7 @@ The Zoom Admin endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v2/meetings/{id}/jointoken/live_streaming` | write | meetings | Get a meeting's join token to allow live streaming. Kept out of read: it returns a token. |
 | GET | `v2/meetings/{id}/jointoken/local_archiving` | write | meetings | Get a meeting's archive token to allow local archiving. Kept out of read: it returns a token. |
 | GET | `v2/meetings/{id}/jointoken/local_recording` | write | meetings | Get a meeting's join token to allow for local recording. Kept out of read: it returns a token. |
-| GET | `v2/meetings/{id}/livestream` | read | meetings | Zoom allows users to livestream a meeting to a custom platform. |
+| GET | `v2/meetings/{id}/livestream` | write | meetings | Zoom allows users to livestream a meeting to a custom platform. Kept out of read: it returns the stream URL and stream key. |
 | PATCH | `v2/meetings/{id}/livestream` | write | meetings | Update a meeting's livestream information. |
 | PATCH | `v2/meetings/{id}/livestream/status` | write | meetings | Zoom allows users to livestream a meeting to a custom platform. |
 | GET | `v2/meetings/{id}/meeting_summary` | read | meetings | Retrieve the summary of a meeting or webinar. |
@@ -922,7 +918,7 @@ The Zoom Admin endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v2/webinars/{id}/jointoken/live_streaming` | write | webinars | Retrieve a webinar's archive token to allow live streaming. Kept out of read: it returns a token. |
 | GET | `v2/webinars/{id}/jointoken/local_archiving` | write | webinars | Use this API to get a webinar's archive token to allow local archiving. Kept out of read: it returns a token. |
 | GET | `v2/webinars/{id}/jointoken/local_recording` | write | webinars | Retrieve a webinar's join token to allow for local recording. Kept out of read: it returns a token. |
-| GET | `v2/webinars/{id}/livestream` | read | webinars | Get a webinar's live stream configuration details, such as Stream URL, Stream Key and Page URL. |
+| GET | `v2/webinars/{id}/livestream` | write | webinars | Get a webinar's live stream configuration details, such as Stream URL, Stream Key and Page URL. Kept out of read: it returns the stream URL and stream key. |
 | PATCH | `v2/webinars/{id}/livestream` | write | webinars | Update a webinar's live stream information. |
 | PATCH | `v2/webinars/{id}/livestream/status` | write | webinars | Lets users live stream a webinar to a custom platform. |
 | GET | `v2/webinars/{id}/panelists` | read | webinars | List all of a webinar's panelists. |

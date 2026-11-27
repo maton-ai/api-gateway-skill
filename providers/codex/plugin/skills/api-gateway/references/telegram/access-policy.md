@@ -4,7 +4,7 @@ An access policy limits which endpoints Telegram connections may call through Ma
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Telegram: its 66 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Telegram: its 66 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create telegram --access-policy-file policy.json
@@ -449,8 +449,8 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/uploadStickerFile` | write | stickers | Upload a file with a sticker for later use in the createNewStickerSet, addStickerToSet, or replaceStickerInSet methods (the file can be used. |
 | GET | `:token/deleteWebhook` | write | updates | Remove webhook integration if you decide to switch back to getUpdates. |
 | POST | `:token/deleteWebhook` | write | updates | Remove webhook integration if you decide to switch back to getUpdates. |
-| GET | `:token/getUpdates` | read | updates | Receive incoming updates using long polling. |
-| POST | `:token/getUpdates` | read | updates | Receive incoming updates using long polling. |
+| GET | `:token/getUpdates` | read | updates | Receive incoming updates using long polling. Called with an offset, it confirms and discards the earlier updates. |
+| POST | `:token/getUpdates` | read | updates | Receive incoming updates using long polling. Called with an offset, it confirms and discards the earlier updates. |
 | GET | `:token/getWebhookInfo` | read | updates | Get current webhook status. |
 | POST | `:token/getWebhookInfo` | read | updates | Get current webhook status. |
 | GET | `:token/setWebhook` | write | updates | Specify a URL and receive incoming updates via an outgoing webhook. |

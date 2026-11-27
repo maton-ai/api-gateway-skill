@@ -4,7 +4,7 @@ An access policy limits which endpoints Square connections may call through Mato
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Square: its 154 read-only endpoints, plus deny rules for the 1 write endpoint a read rule would otherwise match. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Square: its 153 read-only endpoints, plus deny rules for the 1 write endpoint a read rule would otherwise match. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create squareup --access-policy-file policy.json
@@ -166,8 +166,7 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "POST", "path": "v2/vendors/search"},
     {"method": "GET", "path": "v2/vendors/{id}"},
     {"method": "GET", "path": "v2/webhooks/event-types"},
-    {"method": "GET", "path": "v2/webhooks/subscriptions"},
-    {"method": "GET", "path": "v2/webhooks/subscriptions/{id}"}
+    {"method": "GET", "path": "v2/webhooks/subscriptions"}
   ],
   "deny": [
     {"method": "GET", "path": "v2/devices/codes"}
@@ -508,7 +507,7 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v2/webhooks/event-types` | read | webhooksubscriptions | Lists all webhook event types that can be subscribed to. |
 | GET | `v2/webhooks/subscriptions` | read | webhooksubscriptions | Lists all webhook subscriptions owned by your application. |
 | POST | `v2/webhooks/subscriptions` | write | webhooksubscriptions | Creates a webhook subscription. |
-| GET | `v2/webhooks/subscriptions/{id}` | read | webhooksubscriptions | Retrieves a webhook subscription identified by its ID. |
+| GET | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Retrieves a webhook subscription identified by its ID. Kept out of read: it returns the subscription's signature key. |
 | PUT | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Updates a webhook subscription. |
 | DELETE | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Deletes a webhook subscription. |
 | POST | `v2/webhooks/subscriptions/{id}/signature-key` | write | webhooksubscriptions | Updates a webhook subscription by replacing the existing signature key with a new one. |

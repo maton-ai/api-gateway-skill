@@ -4,7 +4,7 @@ An access policy limits which endpoints Baserow connections may call through Mat
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for Baserow: its 165 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for Baserow: its 164 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create baserow --access-policy-file policy.json
@@ -169,7 +169,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "api/database/views/{id}/sortings"},
     {"method": "GET", "path": "api/database/webhooks/table/{id}"},
     {"method": "GET", "path": "api/database/webhooks/{id}"},
-    {"method": "GET", "path": "api/webhooks/{id}"},
     {"method": "GET", "path": "api/workspaces"},
     {"method": "GET", "path": "api/workspaces/invitation-links/slug/{id}"},
     {"method": "GET", "path": "api/workspaces/invitation-links/workspace/{id}"},
@@ -640,7 +639,7 @@ The Baserow endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/database/webhooks/{id}` | read | webhooks | Returns the existing webhook if the authorized user has access to the related database workspace. |
 | PATCH | `api/database/webhooks/{id}` | write | webhooks | Updates the existing view if the authorized user has access to the related database workspace. |
 | DELETE | `api/database/webhooks/{id}` | write | webhooks | Deletes the existing webhook if the authorized user has access to the related database's workspace. |
-| GET | `api/webhooks/{id}` | read | webhooks | Receives and handles a webhook request. |
+| GET | `api/webhooks/{id}` | write | webhooks | Receives and handles a webhook request. Kept out of read: it handles an incoming webhook, which can start an automation. |
 | POST | `api/webhooks/{id}` | write | webhooks | Receives and handles a webhook request. |
 | PUT | `api/webhooks/{id}` | write | webhooks | Receives and handles a webhook request. |
 | PATCH | `api/webhooks/{id}` | write | webhooks | Receives and handles a webhook request. |

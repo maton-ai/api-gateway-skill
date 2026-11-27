@@ -4,7 +4,7 @@ An access policy limits which endpoints YouTube connections may call through Mat
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for YouTube: its 29 read-only endpoints. Endpoints that return credentials, start jobs, or spend credits are left out. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for YouTube: its 28 read-only endpoints. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create youtube --access-policy-file policy.json
@@ -26,7 +26,6 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "youtube/v3/liveBroadcasts"},
     {"method": "GET", "path": "youtube/v3/liveChat/messages"},
     {"method": "GET", "path": "youtube/v3/liveChat/moderators"},
-    {"method": "GET", "path": "youtube/v3/liveStreams"},
     {"method": "GET", "path": "youtube/v3/members"},
     {"method": "GET", "path": "youtube/v3/membershipsLevels"},
     {"method": "GET", "path": "youtube/v3/playlistImages"},
@@ -97,7 +96,7 @@ The YouTube endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `youtube/v3/liveChat/moderators` | read | liveChatModerators | Retrieves a list of resources, possibly filtered. |
 | POST | `youtube/v3/liveChat/moderators` | write | liveChatModerators | Inserts a new resource into this collection. |
 | DELETE | `youtube/v3/liveChat/moderators` | write | liveChatModerators | Deletes a chat moderator. |
-| GET | `youtube/v3/liveStreams` | read | liveStreams | Retrieve the list of streams associated with the given channel. |
+| GET | `youtube/v3/liveStreams` | write | liveStreams | Retrieve the list of streams associated with the given channel. Kept out of read: with part=cdn it returns the stream key. |
 | POST | `youtube/v3/liveStreams` | write | liveStreams | Inserts a new stream for the authenticated user. |
 | PUT | `youtube/v3/liveStreams` | write | liveStreams | Updates an existing stream for the authenticated user. |
 | DELETE | `youtube/v3/liveStreams` | write | liveStreams | Deletes an existing stream for the authenticated user. |
