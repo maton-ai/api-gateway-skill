@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.zohoapis.com/crm/v8/Leads/7243485000000597000`
-- Gateway: `https://api.maton.ai/zoho-crm/crm/v8/Leads/7243485000000597000`
+- Upstream: `www.zohoapis.com/crm/v8/Leads/7243485000000597000`
+- Gateway: `api.maton.ai/zoho-crm/crm/v8/Leads/7243485000000597000`
 
 ### Records API
 
@@ -20,7 +20,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 maton api '/zoho-crm/crm/v8/{module_api_name}?fields={field1},{field2}'
 ```
 
-**Note:** `{module_api_name}`, `{field1}` and `{field2}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}`, `{field1}` and `{field2}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -89,7 +89,7 @@ maton api '/zoho-crm/crm/v8/Deals?fields=Deal_Name,Stage,Amount'
 maton api '/zoho-crm/crm/v8/{module_api_name}/{record_id}'
 ```
 
-**Note:** `{module_api_name}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -111,7 +111,7 @@ maton api -X POST '/zoho-crm/crm/v8/{module_api_name}' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Mandatory Fields by Module:**
 
@@ -217,7 +217,7 @@ maton api -X PUT '/zoho-crm/crm/v8/{module_api_name}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -267,7 +267,7 @@ JSON
 maton api '/zoho-crm/crm/v8/{module_api_name}?ids={record_id1},{record_id2}' -X DELETE
 ```
 
-**Note:** `{module_api_name}`, `{record_id1}` and `{record_id2}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}`, `{record_id1}` and `{record_id2}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -361,7 +361,7 @@ maton api '/zoho-crm/crm/v8/users?type=AllUsers'
 maton api '/zoho-crm/crm/v8/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Search API
 
@@ -371,7 +371,7 @@ maton api '/zoho-crm/crm/v8/users/{user_id}'
 maton api '/zoho-crm/crm/v8/{module_api_name}/search'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Query parameters (one required):**
 
@@ -410,7 +410,7 @@ maton api '/zoho-crm/crm/v8/{module_api_name}/search?phone=555-1234'
 maton api '/zoho-crm/crm/v8/{module_api_name}/search?word=searchterm'
 ```
 
-**Note:** `{module_api_name}` and `{criteria}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}` and `{criteria}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -520,7 +520,7 @@ Retrieve field metadata for a specific module.
 maton api '/zoho-crm/crm/v8/settings/fields?module={module_api_name}'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -562,7 +562,7 @@ Retrieve layout metadata for a specific module.
 maton api '/zoho-crm/crm/v8/settings/layouts?module={module_api_name}'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -642,7 +642,7 @@ maton api '/zoho-crm/crm/v8/settings/roles'
 maton api '/zoho-crm/crm/v8/settings/roles/{role_id}'
 ```
 
-**Note:** `{role_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{role_id}` stands for a real value; fill it in before sending the request.
 
 #### List Profiles
 
@@ -682,7 +682,7 @@ maton api '/zoho-crm/crm/v8/settings/profiles'
 maton api '/zoho-crm/crm/v8/settings/profiles/{profile_id}'
 ```
 
-**Note:** `{profile_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{profile_id}` stands for a real value; fill it in before sending the request.
 
 ### Available Modules
 
@@ -722,7 +722,7 @@ Zoho CRM uses page-based pagination with optional page tokens for large datasets
 maton api '/zoho-crm/crm/v8/{module_api_name}?fields=First_Name,Last_Name&page=1&per_page=50'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 Response includes pagination info:
 
@@ -755,7 +755,7 @@ Response includes pagination info:
 - Maximum 2,000 records without `page_token`; up to 100,000 with `page_token`
 - Use `page_token` for >2,000 records (expires after 24 hours)
 - Use field API names (not display names) in requests
-- If you receive a scope error, contact Maton support at support@maton.ai with the specific operations/APIs you need and your use-case
+- If you receive a scope error, the connection wasn't granted that scope: tell the user, who can add it by reauthorizing the connection with `--scopes` (see Reauthorize Connection). If the app doesn't offer the scope, contact Maton support at support@maton.ai with the operations you need
 - Empty datasets return HTTP 204 (No Content) with empty body
 
 ### Resources

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.getjobber.com/api//graphql`
-- Gateway: `https://api.maton.ai/jobber/graphql`
+- Upstream: `api.getjobber.com/api//graphql`
+- Gateway: `api.maton.ai/jobber/graphql`
 
 **Important:** Jobber uses a GraphQL API exclusively. All requests are POST requests to the `/graphql` endpoint. The gateway also injects the `X-JOBBER-GRAPHQL-VERSION` header (currently `2026-05-12`).
 

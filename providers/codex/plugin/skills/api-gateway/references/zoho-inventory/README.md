@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.zohoapis.com/inventory/v1/items`
-- Gateway: `https://api.maton.ai/zoho-inventory/inventory/v1/items`
+- Upstream: `www.zohoapis.com/inventory/v1/items`
+- Gateway: `api.maton.ai/zoho-inventory/inventory/v1/items`
 
 | Module | Endpoint | Description |
 |--------|----------|-------------|
@@ -67,7 +67,7 @@ maton api '/zoho-inventory/inventory/v1/items'
 maton api '/zoho-inventory/inventory/v1/items/{item_id}'
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Item
 
@@ -143,7 +143,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/items/{item_id}' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Item
 
@@ -151,7 +151,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/items/{item_id}' -X DELETE
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 #### Item Status Actions
 
@@ -163,7 +163,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/items/{item_id}/active'
 maton api -X POST '/zoho-inventory/inventory/v1/items/{item_id}/inactive'
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 ### Contacts API
 
@@ -191,7 +191,7 @@ maton api '/zoho-inventory/inventory/v1/contacts'
 maton api '/zoho-inventory/inventory/v1/contacts/{contact_id}'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -230,7 +230,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/contacts/{contact_id}' -H 'Conten
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -238,7 +238,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/contacts/{contact_id}' -X DELETE
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Contact Status Actions
 
@@ -250,7 +250,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/contacts/{contact_id}/active'
 maton api -X POST '/zoho-inventory/inventory/v1/contacts/{contact_id}/inactive'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 ### Sales Orders API
 
@@ -272,7 +272,7 @@ maton api '/zoho-inventory/inventory/v1/salesorders'
 maton api '/zoho-inventory/inventory/v1/salesorders/{salesorder_id}'
 ```
 
-**Note:** `{salesorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{salesorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Sales Order
 
@@ -318,7 +318,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/salesorders/{salesorder_id}' -H '
 JSON
 ```
 
-**Note:** `{salesorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{salesorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Sales Order
 
@@ -326,7 +326,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/salesorders/{salesorder_id}' -X DELETE
 ```
 
-**Note:** `{salesorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{salesorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Sales Order Status Actions
 
@@ -338,7 +338,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/salesorders/{salesorder_id}/stat
 maton api -X POST '/zoho-inventory/inventory/v1/salesorders/{salesorder_id}/status/void'
 ```
 
-**Note:** `{salesorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{salesorder_id}` stands for a real value; fill it in before sending the request.
 
 ### Invoices API
 
@@ -360,7 +360,7 @@ maton api '/zoho-inventory/inventory/v1/invoices'
 maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Invoice
 
@@ -404,7 +404,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/invoices/{invoice_id}' -H 'Conten
 JSON
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Invoice
 
@@ -412,7 +412,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}' -X DELETE
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Invoice Status Actions
 
@@ -427,7 +427,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/invoices/{invoice_id}/status/dra
 maton api -X POST '/zoho-inventory/inventory/v1/invoices/{invoice_id}/status/void'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Invoice Email
 
@@ -441,7 +441,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}/email'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Invoice Payments
 
@@ -453,7 +453,7 @@ maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}/payments'
 maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}/payments/{invoice_payment_id}' -X DELETE
 ```
 
-**Note:** `{invoice_id}` and `{invoice_payment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{invoice_id}` and `{invoice_payment_id}` stand for real values; fill each of them in before sending the request.
 
 #### Invoice Credits
 
@@ -470,7 +470,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}/creditsapplied/{creditnotes_invoice_id}' -X DELETE
 ```
 
-**Note:** `{invoice_id}`, `{creditnote_id}` and `{creditnotes_invoice_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{invoice_id}`, `{creditnote_id}` and `{creditnotes_invoice_id}` stand for real values; fill each of them in before sending the request.
 
 #### Invoice Comments
 
@@ -492,7 +492,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/invoices/{invoice_id}/comments/{comment_id}' -X DELETE
 ```
 
-**Note:** `{invoice_id}` and `{comment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{invoice_id}` and `{comment_id}` stand for real values; fill each of them in before sending the request.
 
 ### Purchase Orders API
 
@@ -514,7 +514,7 @@ maton api '/zoho-inventory/inventory/v1/purchaseorders'
 maton api '/zoho-inventory/inventory/v1/purchaseorders/{purchaseorder_id}'
 ```
 
-**Note:** `{purchaseorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{purchaseorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Purchase Order
 
@@ -557,7 +557,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/purchaseorders/{purchaseorder_id}
 JSON
 ```
 
-**Note:** `{purchaseorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{purchaseorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Purchase Order
 
@@ -565,7 +565,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/purchaseorders/{purchaseorder_id}' -X DELETE
 ```
 
-**Note:** `{purchaseorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{purchaseorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Purchase Order Status Actions
 
@@ -577,7 +577,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/purchaseorders/{purchaseorder_id
 maton api -X POST '/zoho-inventory/inventory/v1/purchaseorders/{purchaseorder_id}/status/cancelled'
 ```
 
-**Note:** `{purchaseorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{purchaseorder_id}` stands for a real value; fill it in before sending the request.
 
 ### Bills API
 
@@ -599,7 +599,7 @@ maton api '/zoho-inventory/inventory/v1/bills'
 maton api '/zoho-inventory/inventory/v1/bills/{bill_id}'
 ```
 
-**Note:** `{bill_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bill_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Bill
 
@@ -648,7 +648,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/bills/{bill_id}' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{bill_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bill_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Bill
 
@@ -656,7 +656,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/bills/{bill_id}' -X DELETE
 ```
 
-**Note:** `{bill_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bill_id}` stands for a real value; fill it in before sending the request.
 
 #### Bill Status Actions
 
@@ -668,7 +668,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/bills/{bill_id}/status/open'
 maton api -X POST '/zoho-inventory/inventory/v1/bills/{bill_id}/status/void'
 ```
 
-**Note:** `{bill_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bill_id}` stands for a real value; fill it in before sending the request.
 
 ### Shipment Orders API
 
@@ -700,7 +700,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/shipmentorders/{shipmentorder_id}'
 ```
 
-**Note:** `{shipmentorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shipmentorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Shipment Order
 
@@ -715,7 +715,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/shipmentorders/{shipmentorder_id}
 JSON
 ```
 
-**Note:** `{shipmentorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shipmentorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Shipment Order
 
@@ -723,7 +723,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/shipmentorders/{shipmentorder_id}' -X DELETE
 ```
 
-**Note:** `{shipmentorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shipmentorder_id}` stands for a real value; fill it in before sending the request.
 
 #### Mark as Delivered
 
@@ -731,7 +731,7 @@ maton api '/zoho-inventory/inventory/v1/shipmentorders/{shipmentorder_id}' -X DE
 maton api -X POST '/zoho-inventory/inventory/v1/shipmentorders/{shipmentorder_id}/status/delivered'
 ```
 
-**Note:** `{shipmentorder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shipmentorder_id}` stands for a real value; fill it in before sending the request.
 
 ### Item Groups API
 
@@ -747,7 +747,7 @@ maton api '/zoho-inventory/inventory/v1/itemgroups'
 maton api '/zoho-inventory/inventory/v1/itemgroups/{itemgroup_id}'
 ```
 
-**Note:** `{itemgroup_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemgroup_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Item Group
 
@@ -789,7 +789,7 @@ maton api -X PUT '/zoho-inventory/inventory/v1/itemgroups/{itemgroup_id}' -H 'Co
 JSON
 ```
 
-**Note:** `{itemgroup_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemgroup_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Item Group
 
@@ -797,7 +797,7 @@ JSON
 maton api '/zoho-inventory/inventory/v1/itemgroups/{itemgroup_id}' -X DELETE
 ```
 
-**Note:** `{itemgroup_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemgroup_id}` stands for a real value; fill it in before sending the request.
 
 #### Item Group Status Actions
 
@@ -809,7 +809,7 @@ maton api -X POST '/zoho-inventory/inventory/v1/itemgroups/{itemgroup_id}/active
 maton api -X POST '/zoho-inventory/inventory/v1/itemgroups/{itemgroup_id}/inactive'
 ```
 
-**Note:** `{itemgroup_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemgroup_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

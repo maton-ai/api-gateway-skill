@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.kaggle.com/v1/datasets.DatasetApiService/ListDatasets`
-- Gateway: `https://api.maton.ai/kaggle/v1/datasets.DatasetApiService/ListDatasets`
+- Upstream: `api.kaggle.com/v1/datasets.DatasetApiService/ListDatasets`
+- Gateway: `api.maton.ai/kaggle/v1/datasets.DatasetApiService/ListDatasets`
 
 **Important:** Kaggle uses an RPC-style API: every call is a `POST` to `/kaggle/v1/{ServiceName}/{MethodName}` with a JSON body.
 

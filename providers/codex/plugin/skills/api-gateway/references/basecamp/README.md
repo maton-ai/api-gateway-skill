@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://3.basecampapi.com/{account_id}/my/profile.json`
-- Gateway: `https://api.maton.ai/basecamp/my/profile.json`
+- Upstream: `3.basecampapi.com/{account_id}/my/profile.json`
+- Gateway: `api.maton.ai/basecamp/my/profile.json`
 
 **Important:** All paths must end with `.json`.
 
@@ -94,7 +94,7 @@ maton api '/basecamp/people.json'
 maton api '/basecamp/people/{person_id}.json'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request.
 
 #### List Project Members
 
@@ -102,7 +102,7 @@ maton api '/basecamp/people/{person_id}.json'
 maton api '/basecamp/projects/{project_id}/people.json'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Project API
 
@@ -133,7 +133,7 @@ maton api '/basecamp/projects.json'
 maton api '/basecamp/projects/{project_id}.json'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 Returns project with `dock` array containing tool IDs.
 
@@ -165,7 +165,7 @@ maton api -X PUT '/basecamp/projects/{project_id}.json' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete (Trash) Project
 
@@ -173,7 +173,7 @@ JSON
 maton api '/basecamp/projects/{project_id}.json' -X DELETE
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### To-Do API
 
@@ -185,7 +185,7 @@ First, get the todoset ID from the project's dock:
 maton api '/basecamp/buckets/{project_id}/todosets/{todoset_id}.json'
 ```
 
-**Note:** `{project_id}` and `{todoset_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todoset_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Todolists
 
@@ -193,7 +193,7 @@ maton api '/basecamp/buckets/{project_id}/todosets/{todoset_id}.json'
 maton api '/basecamp/buckets/{project_id}/todosets/{todoset_id}/todolists.json'
 ```
 
-**Note:** `{project_id}` and `{todoset_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todoset_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -220,7 +220,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/todosets/{todoset_id}/todolist
 JSON
 ```
 
-**Note:** `{project_id}` and `{todoset_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todoset_id}` stand for real values; fill each of them in before sending the request.
 
 #### Get Todolist
 
@@ -228,7 +228,7 @@ JSON
 maton api '/basecamp/buckets/{project_id}/todolists/{todolist_id}.json'
 ```
 
-**Note:** `{project_id}` and `{todolist_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todolist_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Todos
 
@@ -236,7 +236,7 @@ maton api '/basecamp/buckets/{project_id}/todolists/{todolist_id}.json'
 maton api '/basecamp/buckets/{project_id}/todolists/{todolist_id}/todos.json'
 ```
 
-**Note:** `{project_id}` and `{todolist_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todolist_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -265,7 +265,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/todolists/{todolist_id}/todos.
 JSON
 ```
 
-**Note:** `{project_id}` and `{todolist_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todolist_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -287,7 +287,7 @@ maton api -X PUT '/basecamp/buckets/{project_id}/todos/{todo_id}.json' -H 'Conte
 JSON
 ```
 
-**Note:** `{project_id}` and `{todo_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todo_id}` stand for real values; fill each of them in before sending the request.
 
 #### Complete Todo
 
@@ -295,7 +295,7 @@ JSON
 maton api -X POST '/basecamp/buckets/{project_id}/todos/{todo_id}/completion.json'
 ```
 
-**Note:** `{project_id}` and `{todo_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todo_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 on success.
 
@@ -305,7 +305,7 @@ Returns 204 on success.
 maton api '/basecamp/buckets/{project_id}/todos/{todo_id}/completion.json' -X DELETE
 ```
 
-**Note:** `{project_id}` and `{todo_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{todo_id}` stand for real values; fill each of them in before sending the request.
 
 ### Message Board API
 
@@ -315,7 +315,7 @@ maton api '/basecamp/buckets/{project_id}/todos/{todo_id}/completion.json' -X DE
 maton api '/basecamp/buckets/{project_id}/message_boards/{message_board_id}.json'
 ```
 
-**Note:** `{project_id}` and `{message_board_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{message_board_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Messages
 
@@ -323,7 +323,7 @@ maton api '/basecamp/buckets/{project_id}/message_boards/{message_board_id}.json
 maton api '/basecamp/buckets/{project_id}/message_boards/{message_board_id}/messages.json'
 ```
 
-**Note:** `{project_id}` and `{message_board_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{message_board_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Message
 
@@ -337,7 +337,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/message_boards/{message_board_
 JSON
 ```
 
-**Note:** `{project_id}` and `{message_board_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{message_board_id}` stand for real values; fill each of them in before sending the request.
 
 #### Get Message
 
@@ -345,7 +345,7 @@ JSON
 maton api '/basecamp/buckets/{project_id}/messages/{message_id}.json'
 ```
 
-**Note:** `{project_id}` and `{message_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{message_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update Message
 
@@ -358,7 +358,7 @@ maton api -X PUT '/basecamp/buckets/{project_id}/messages/{message_id}.json' -H 
 JSON
 ```
 
-**Note:** `{project_id}` and `{message_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{message_id}` stand for real values; fill each of them in before sending the request.
 
 ### Schedule API
 
@@ -368,7 +368,7 @@ JSON
 maton api '/basecamp/buckets/{project_id}/schedules/{schedule_id}.json'
 ```
 
-**Note:** `{project_id}` and `{schedule_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{schedule_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Schedule Entries
 
@@ -376,7 +376,7 @@ maton api '/basecamp/buckets/{project_id}/schedules/{schedule_id}.json'
 maton api '/basecamp/buckets/{project_id}/schedules/{schedule_id}/entries.json'
 ```
 
-**Note:** `{project_id}` and `{schedule_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{schedule_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Schedule Entry
 
@@ -393,7 +393,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/schedules/{schedule_id}/entrie
 JSON
 ```
 
-**Note:** `{project_id}` and `{schedule_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{schedule_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update Schedule Entry
 
@@ -407,7 +407,7 @@ maton api -X PUT '/basecamp/buckets/{project_id}/schedule_entries/{entry_id}.jso
 JSON
 ```
 
-**Note:** `{project_id}` and `{entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{entry_id}` stand for real values; fill each of them in before sending the request.
 
 ### Vault API
 
@@ -417,7 +417,7 @@ JSON
 maton api '/basecamp/buckets/{project_id}/vaults/{vault_id}.json'
 ```
 
-**Note:** `{project_id}` and `{vault_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{vault_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Documents in Vault
 
@@ -425,7 +425,7 @@ maton api '/basecamp/buckets/{project_id}/vaults/{vault_id}.json'
 maton api '/basecamp/buckets/{project_id}/vaults/{vault_id}/documents.json'
 ```
 
-**Note:** `{project_id}` and `{vault_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{vault_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Document
 
@@ -438,7 +438,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/vaults/{vault_id}/documents.js
 JSON
 ```
 
-**Note:** `{project_id}` and `{vault_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{vault_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Uploads in Vault
 
@@ -446,7 +446,7 @@ JSON
 maton api '/basecamp/buckets/{project_id}/vaults/{vault_id}/uploads.json'
 ```
 
-**Note:** `{project_id}` and `{vault_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{vault_id}` stand for real values; fill each of them in before sending the request.
 
 ### Campfire API
 
@@ -462,7 +462,7 @@ maton api '/basecamp/chats.json'
 maton api '/basecamp/buckets/{project_id}/chats/{chat_id}.json'
 ```
 
-**Note:** `{project_id}` and `{chat_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{chat_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Campfire Lines (Messages)
 
@@ -470,7 +470,7 @@ maton api '/basecamp/buckets/{project_id}/chats/{chat_id}.json'
 maton api '/basecamp/buckets/{project_id}/chats/{chat_id}/lines.json'
 ```
 
-**Note:** `{project_id}` and `{chat_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{chat_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Campfire Line
 
@@ -482,7 +482,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/chats/{chat_id}/lines.json' -H
 JSON
 ```
 
-**Note:** `{project_id}` and `{chat_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{chat_id}` stand for real values; fill each of them in before sending the request.
 
 ### Comments API
 
@@ -492,7 +492,7 @@ JSON
 maton api '/basecamp/buckets/{project_id}/recordings/{recording_id}/comments.json'
 ```
 
-**Note:** `{project_id}` and `{recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{recording_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Comment
 
@@ -504,7 +504,7 @@ maton api -X POST '/basecamp/buckets/{project_id}/recordings/{recording_id}/comm
 JSON
 ```
 
-**Note:** `{project_id}` and `{recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{recording_id}` stand for real values; fill each of them in before sending the request.
 
 ### Recording Status API
 
@@ -514,7 +514,7 @@ JSON
 maton api -X PUT '/basecamp/buckets/{project_id}/recordings/{recording_id}/status/trashed.json'
 ```
 
-**Note:** `{project_id}` and `{recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{recording_id}` stand for real values; fill each of them in before sending the request.
 
 #### Archive Recording
 
@@ -522,7 +522,7 @@ maton api -X PUT '/basecamp/buckets/{project_id}/recordings/{recording_id}/statu
 maton api -X PUT '/basecamp/buckets/{project_id}/recordings/{recording_id}/status/archived.json'
 ```
 
-**Note:** `{project_id}` and `{recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{recording_id}` stand for real values; fill each of them in before sending the request.
 
 #### Unarchive Recording
 
@@ -530,7 +530,7 @@ maton api -X PUT '/basecamp/buckets/{project_id}/recordings/{recording_id}/statu
 maton api -X PUT '/basecamp/buckets/{project_id}/recordings/{recording_id}/status/active.json'
 ```
 
-**Note:** `{project_id}` and `{recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{recording_id}` stand for real values; fill each of them in before sending the request.
 
 ### Templates API
 
@@ -551,7 +551,7 @@ maton api -X POST '/basecamp/templates/{template_id}/project_constructions.json'
 JSON
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

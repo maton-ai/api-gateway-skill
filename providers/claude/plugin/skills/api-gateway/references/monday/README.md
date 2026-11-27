@@ -9,10 +9,10 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.monday.com/v2`
-- Gateway: `https://api.maton.ai/monday/v2`
+- Upstream: `api.monday.com/v2`
+- Gateway: `api.maton.ai/monday/v2`
 
-**Important:** Monday.com uses a GraphQL API. All requests are POST requests to the `/v2` endpoint with a JSON body containing the `query` field.
+**Important:** Monday.com uses a GraphQL API. All requests are POST requests to the `/v2` endpoint with a JSON body containing the `query` field — reads included, so the HTTP method does not tell you whether a call is a read or a write. What separates them is the GraphQL operation in the body: a `query` reads, a `mutation` writes and needs user confirmation.
 
 ### GraphQL API
 
@@ -281,7 +281,7 @@ Response includes `cursor` when more items exist (null when no more pages):
 - Column IDs are alphanumeric strings (e.g., `color_mm09e48w`)
 - Group IDs are alphanumeric strings (e.g., `group_mm0939df`, `topics`)
 - Column values must be passed as JSON strings when creating/updating items
-- The `account` query may require additional OAuth scopes. If you receive a scope error, contact Maton support at support@maton.ai with the specific operations/APIs you need and your use-case
+- The `account` query may require additional OAuth scopes. If you receive a scope error, the connection wasn't granted that scope: tell the user, who can add it by reauthorizing the connection with `--scopes` (see Reauthorize Connection). If the app doesn't offer the scope, contact Maton support at support@maton.ai with the operations you need
 - Board kinds: `public`, `private`, `share`
 - Board states: `active`, `archived`, `deleted`, `all`
 - Each cursor is valid for 60 minutes after the initial request

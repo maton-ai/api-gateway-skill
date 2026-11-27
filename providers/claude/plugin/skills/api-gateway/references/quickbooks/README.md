@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://quickbooks.api.intuit.com/v3/company/:realmId/companyinfo/:realmId`
-- Gateway: `https://api.maton.ai/quickbooks/v3/company/:realmId/companyinfo/:realmId`
+- Upstream: `quickbooks.api.intuit.com/v3/company/:realmId/companyinfo/:realmId`
+- Gateway: `api.maton.ai/quickbooks/v3/company/:realmId/companyinfo/:realmId`
 
 ### Company Info API
 
@@ -45,11 +45,11 @@ maton api '/quickbooks/v3/company/:realmId/query?query=SELECT%20*%20FROM%20Custo
 maton api '/quickbooks/v3/company/:realmId/customer/{customerId}'
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 #### Create Customer
 
-A create carries no `Id` or `SyncToken` - those identify an existing record and belong to the update and deactivate calls below. `DisplayName` must be unique in the company file.
+A create carries no `Id` or `SyncToken` — those identify an existing record and belong to the update and deactivate calls below. `DisplayName` must be unique in the company file.
 
 ```bash
 maton api -X POST '/quickbooks/v3/company/:realmId/customer' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -105,7 +105,7 @@ maton api '/quickbooks/v3/company/:realmId/query?query=SELECT%20*%20FROM%20Vendo
 maton api '/quickbooks/v3/company/:realmId/vendor/{vendorId}'
 ```
 
-**Note:** `{vendorId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{vendorId}` stands for a real value; fill it in before sending the request.
 
 #### Create Vendor
 
@@ -134,7 +134,7 @@ maton api '/quickbooks/v3/company/:realmId/query?query=SELECT%20*%20FROM%20Item%
 maton api '/quickbooks/v3/company/:realmId/item/{itemId}'
 ```
 
-**Note:** `{itemId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemId}` stands for a real value; fill it in before sending the request.
 
 #### Create Item
 
@@ -292,7 +292,7 @@ JSON
 maton api '/quickbooks/v3/company/:realmId/invoice/{invoiceId}'
 ```
 
-**Note:** `{invoiceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoiceId}` stands for a real value; fill it in before sending the request.
 
 ### Reports API
 
@@ -351,7 +351,7 @@ EOF
 
 ### Special Handling
 
-Use `:realmId` in the path and it will be automatically replaced with the connected company's realm ID.
+Use `:realmId` in the path and it will be automatically replaced with the connected company’s realm ID.
 
 ### Query Language
 
@@ -368,7 +368,7 @@ All update operations require the current `SyncToken` from the entity. The SyncT
 
 1. GET the entity to retrieve current `SyncToken`
 2. Include `Id` and `SyncToken` in the POST body
-3. If the SyncToken doesn't match, the update fails (optimistic locking)
+3. If the SyncToken doesn’t match, the update fails (optimistic locking)
 
 ### Void vs Delete
 

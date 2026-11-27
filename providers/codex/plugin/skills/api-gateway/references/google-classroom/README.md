@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://classroom.googleapis.com/v1/userProfiles/me`
-- Gateway: `https://api.maton.ai/google-classroom/v1/userProfiles/me`
+- Upstream: `classroom.googleapis.com/v1/userProfiles/me`
+- Gateway: `api.maton.ai/google-classroom/v1/userProfiles/me`
 
 ### User Profiles API
 
@@ -45,7 +45,7 @@ maton api '/google-classroom/v1/userProfiles/me'
 maton api '/google-classroom/v1/userProfiles/{userId}'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 ### Courses API
 
@@ -99,7 +99,7 @@ maton api '/google-classroom/v1/courses?pageSize=10'
 maton api '/google-classroom/v1/courses/{courseId}'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Create Course
 
@@ -138,7 +138,7 @@ maton api -X PATCH '/google-classroom/v1/courses/{courseId}?updateMask=name,desc
 JSON
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Use `updateMask` query parameter to specify which fields to update.
 
@@ -148,7 +148,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}' -X DELETE
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Courses must be archived before deletion. To archive, update the course with `courseState: "ARCHIVED"`.
 
@@ -158,7 +158,7 @@ maton api '/google-classroom/v1/courses/{courseId}' -X DELETE
 maton api '/google-classroom/v1/courses/{courseId}/courseWorkMaterials'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Get Course Work Material
 
@@ -166,7 +166,7 @@ maton api '/google-classroom/v1/courses/{courseId}/courseWorkMaterials'
 maton api '/google-classroom/v1/courses/{courseId}/courseWorkMaterials/{courseWorkMaterialId}'
 ```
 
-**Note:** `{courseId}` and `{courseWorkMaterialId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{courseWorkMaterialId}` stand for real values; fill each of them in before sending the request.
 
 #### List Course Aliases
 
@@ -174,7 +174,7 @@ maton api '/google-classroom/v1/courses/{courseId}/courseWorkMaterials/{courseWo
 maton api '/google-classroom/v1/courses/{courseId}/aliases'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 ### Course Work API
 
@@ -188,7 +188,7 @@ maton api '/google-classroom/v1/courses/{courseId}/courseWork?courseWorkStates=P
 maton api '/google-classroom/v1/courses/{courseId}/courseWork?orderBy=dueDate'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `courseWorkStates` - Filter by state: `PUBLISHED`, `DRAFT`, `DELETED`
@@ -202,7 +202,7 @@ maton api '/google-classroom/v1/courses/{courseId}/courseWork?orderBy=dueDate'
 maton api '/google-classroom/v1/courses/{courseId}/courseWork/{courseWorkId}'
 ```
 
-**Note:** `{courseId}` and `{courseWorkId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{courseWorkId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Course Work
 
@@ -227,7 +227,7 @@ maton api -X POST '/google-classroom/v1/courses/{courseId}/courseWork' -H 'Conte
 JSON
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **Work Types:**
 - `ASSIGNMENT` - Regular assignment
@@ -249,7 +249,7 @@ maton api -X PATCH '/google-classroom/v1/courses/{courseId}/courseWork/{courseWo
 JSON
 ```
 
-**Note:** `{courseId}` and `{courseWorkId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{courseWorkId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Course Work
 
@@ -257,7 +257,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}/courseWork/{courseWorkId}' -X DELETE
 ```
 
-**Note:** `{courseId}` and `{courseWorkId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{courseWorkId}` stand for real values; fill each of them in before sending the request.
 
 ### Submissions API
 
@@ -269,7 +269,7 @@ maton api '/google-classroom/v1/courses/{courseId}/courseWork/{courseWorkId}/stu
 maton api '/google-classroom/v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions?states=TURNED_IN'
 ```
 
-**Note:** `{courseId}` and `{courseWorkId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{courseWorkId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `states` - Filter by state: `NEW`, `CREATED`, `TURNED_IN`, `RETURNED`, `RECLAIMED_BY_STUDENT`
@@ -302,7 +302,7 @@ maton api '/google-classroom/v1/courses/{courseId}/courseWork/{courseWorkId}/stu
 maton api '/google-classroom/v1/courses/{courseId}/courseWork/{courseWorkId}/studentSubmissions/{submissionId}'
 ```
 
-**Note:** `{courseId}`, `{courseWorkId}` and `{submissionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}`, `{courseWorkId}` and `{submissionId}` stand for real values; fill each of them in before sending the request.
 
 #### Grade Submission
 
@@ -315,7 +315,7 @@ maton api -X PATCH '/google-classroom/v1/courses/{courseId}/courseWork/{courseWo
 JSON
 ```
 
-**Note:** `{courseId}`, `{courseWorkId}` and `{submissionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}`, `{courseWorkId}` and `{submissionId}` stand for real values; fill each of them in before sending the request.
 
 #### Return Submission
 
@@ -325,7 +325,7 @@ maton api -X POST '/google-classroom/v1/courses/{courseId}/courseWork/{courseWor
 JSON
 ```
 
-**Note:** `{courseId}`, `{courseWorkId}` and `{submissionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}`, `{courseWorkId}` and `{submissionId}` stand for real values; fill each of them in before sending the request.
 
 ### Teachers API
 
@@ -335,7 +335,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}/teachers'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -364,7 +364,7 @@ maton api '/google-classroom/v1/courses/{courseId}/teachers'
 maton api '/google-classroom/v1/courses/{courseId}/teachers/{userId}'
 ```
 
-**Note:** `{courseId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 #### Add Teacher
 
@@ -376,7 +376,7 @@ maton api -X POST '/google-classroom/v1/courses/{courseId}/teachers' -H 'Content
 JSON
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Remove Teacher
 
@@ -384,7 +384,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}/teachers/{userId}' -X DELETE
 ```
 
-**Note:** `{courseId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 ### Students API
 
@@ -394,7 +394,7 @@ maton api '/google-classroom/v1/courses/{courseId}/teachers/{userId}' -X DELETE
 maton api '/google-classroom/v1/courses/{courseId}/students'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Get Student
 
@@ -402,7 +402,7 @@ maton api '/google-classroom/v1/courses/{courseId}/students'
 maton api '/google-classroom/v1/courses/{courseId}/students/{userId}'
 ```
 
-**Note:** `{courseId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 #### Add Student
 
@@ -414,7 +414,7 @@ maton api -X POST '/google-classroom/v1/courses/{courseId}/students' -H 'Content
 JSON
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Remove Student
 
@@ -422,7 +422,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}/students/{userId}' -X DELETE
 ```
 
-**Note:** `{courseId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 ### Announcements API
 
@@ -432,7 +432,7 @@ maton api '/google-classroom/v1/courses/{courseId}/students/{userId}' -X DELETE
 maton api '/google-classroom/v1/courses/{courseId}/announcements'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Get Announcement
 
@@ -440,7 +440,7 @@ maton api '/google-classroom/v1/courses/{courseId}/announcements'
 maton api '/google-classroom/v1/courses/{courseId}/announcements/{announcementId}'
 ```
 
-**Note:** `{courseId}` and `{announcementId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{announcementId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Announcement
 
@@ -453,7 +453,7 @@ maton api -X POST '/google-classroom/v1/courses/{courseId}/announcements' -H 'Co
 JSON
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **States:**
 - `DRAFT` - Not visible to students
@@ -469,7 +469,7 @@ maton api -X PATCH '/google-classroom/v1/courses/{courseId}/announcements/{annou
 JSON
 ```
 
-**Note:** `{courseId}` and `{announcementId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{announcementId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Announcement
 
@@ -477,7 +477,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}/announcements/{announcementId}' -X DELETE
 ```
 
-**Note:** `{courseId}` and `{announcementId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{announcementId}` stand for real values; fill each of them in before sending the request.
 
 ### Topics API
 
@@ -487,7 +487,7 @@ maton api '/google-classroom/v1/courses/{courseId}/announcements/{announcementId
 maton api '/google-classroom/v1/courses/{courseId}/topics'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Get Topic
 
@@ -495,7 +495,7 @@ maton api '/google-classroom/v1/courses/{courseId}/topics'
 maton api '/google-classroom/v1/courses/{courseId}/topics/{topicId}'
 ```
 
-**Note:** `{courseId}` and `{topicId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{topicId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Topic
 
@@ -507,7 +507,7 @@ maton api -X POST '/google-classroom/v1/courses/{courseId}/topics' -H 'Content-T
 JSON
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 #### Update Topic
 
@@ -519,7 +519,7 @@ maton api -X PATCH '/google-classroom/v1/courses/{courseId}/topics/{topicId}?upd
 JSON
 ```
 
-**Note:** `{courseId}` and `{topicId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{topicId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Topic
 
@@ -527,7 +527,7 @@ JSON
 maton api '/google-classroom/v1/courses/{courseId}/topics/{topicId}' -X DELETE
 ```
 
-**Note:** `{courseId}` and `{topicId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{courseId}` and `{topicId}` stand for real values; fill each of them in before sending the request.
 
 ### Invitations API
 
@@ -539,7 +539,7 @@ maton api '/google-classroom/v1/invitations?courseId={courseId}'
 maton api '/google-classroom/v1/invitations?userId=me'
 ```
 
-**Note:** `{courseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{courseId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Either `courseId` or `userId` is required.
 
@@ -566,7 +566,7 @@ JSON
 maton api -X POST '/google-classroom/v1/invitations/{invitationId}:accept'
 ```
 
-**Note:** `{invitationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invitationId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Invitation
 
@@ -574,7 +574,7 @@ maton api -X POST '/google-classroom/v1/invitations/{invitationId}:accept'
 maton api '/google-classroom/v1/invitations/{invitationId}' -X DELETE
 ```
 
-**Note:** `{invitationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invitationId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

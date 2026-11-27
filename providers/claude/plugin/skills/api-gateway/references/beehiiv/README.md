@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.beehiiv.com/v2/publications`
-- Gateway: `https://api.maton.ai/beehiiv/v2/publications`
+- Upstream: `api.beehiiv.com/v2/publications`
+- Gateway: `api.maton.ai/beehiiv/v2/publications`
 
 ### Publications API
 
@@ -55,17 +55,19 @@ maton api '/beehiiv/v2/publications'
 maton api '/beehiiv/v2/publications/{publication_id}'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 ### Subscriptions API
 
 #### List Subscriptions
 
+> **Personal data.** Subscription records carry subscriber email addresses, status, tier, referral and custom-field data, and the `email` filter looks a person up directly. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
+
 ```bash
 maton api '/beehiiv/v2/publications/{publication_id}/subscriptions'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -113,7 +115,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/subscriptions'
 maton api '/beehiiv/v2/publications/{publication_id}/subscriptions/{subscription_id}'
 ```
 
-**Note:** `{publication_id}` and `{subscription_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{subscription_id}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -127,7 +129,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/subscriptions/{subscription
 maton api '/beehiiv/v2/publications/{publication_id}/subscriptions/by_email/{email}'
 ```
 
-**Note:** `{publication_id}` and `{email}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{email}` stand for real values; fill each of them in before sending the request.
 
 #### Create Subscription
 
@@ -142,7 +144,7 @@ maton api -X POST '/beehiiv/v2/publications/{publication_id}/subscriptions' -H '
 JSON
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 
@@ -172,7 +174,7 @@ maton api -X PATCH '/beehiiv/v2/publications/{publication_id}/subscriptions/{sub
 JSON
 ```
 
-**Note:** `{publication_id}` and `{subscription_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{subscription_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Subscription
 
@@ -180,7 +182,7 @@ JSON
 maton api '/beehiiv/v2/publications/{publication_id}/subscriptions/{subscription_id}' -X DELETE
 ```
 
-**Note:** `{publication_id}` and `{subscription_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{subscription_id}` stand for real values; fill each of them in before sending the request.
 
 ### Posts API
 
@@ -190,7 +192,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/subscriptions/{subscription
 maton api '/beehiiv/v2/publications/{publication_id}/posts'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -218,7 +220,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/posts'
 maton api '/beehiiv/v2/publications/{publication_id}/posts/{post_id}'
 ```
 
-**Note:** `{publication_id}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Post
 
@@ -226,7 +228,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/posts/{post_id}'
 maton api '/beehiiv/v2/publications/{publication_id}/posts/{post_id}' -X DELETE
 ```
 
-**Note:** `{publication_id}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 ### Custom Fields API
 
@@ -236,7 +238,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/posts/{post_id}' -X DELETE
 maton api '/beehiiv/v2/publications/{publication_id}/custom_fields'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -275,7 +277,7 @@ maton api -X POST '/beehiiv/v2/publications/{publication_id}/custom_fields' -H '
 JSON
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Custom Field
 
@@ -287,7 +289,7 @@ maton api -X PATCH '/beehiiv/v2/publications/{publication_id}/custom_fields/{cus
 JSON
 ```
 
-**Note:** `{publication_id}` and `{custom_field_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{custom_field_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Custom Field
 
@@ -295,7 +297,7 @@ JSON
 maton api '/beehiiv/v2/publications/{publication_id}/custom_fields/{custom_field_id}' -X DELETE
 ```
 
-**Note:** `{publication_id}` and `{custom_field_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{custom_field_id}` stand for real values; fill each of them in before sending the request.
 
 ### Segments API
 
@@ -305,7 +307,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/custom_fields/{custom_field
 maton api '/beehiiv/v2/publications/{publication_id}/segments'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -324,7 +326,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/segments'
 maton api '/beehiiv/v2/publications/{publication_id}/segments/{segment_id}'
 ```
 
-**Note:** `{publication_id}` and `{segment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{segment_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Segment
 
@@ -332,7 +334,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/segments/{segment_id}'
 maton api '/beehiiv/v2/publications/{publication_id}/segments/{segment_id}' -X DELETE
 ```
 
-**Note:** `{publication_id}` and `{segment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{segment_id}` stand for real values; fill each of them in before sending the request.
 
 ### Tiers API
 
@@ -342,7 +344,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/segments/{segment_id}' -X D
 maton api '/beehiiv/v2/publications/{publication_id}/tiers'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Tier
 
@@ -350,7 +352,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/tiers'
 maton api '/beehiiv/v2/publications/{publication_id}/tiers/{tier_id}'
 ```
 
-**Note:** `{publication_id}` and `{tier_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{tier_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Tier
 
@@ -363,7 +365,7 @@ maton api -X POST '/beehiiv/v2/publications/{publication_id}/tiers' -H 'Content-
 JSON
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Tier
 
@@ -375,7 +377,7 @@ maton api -X PATCH '/beehiiv/v2/publications/{publication_id}/tiers/{tier_id}' -
 JSON
 ```
 
-**Note:** `{publication_id}` and `{tier_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{tier_id}` stand for real values; fill each of them in before sending the request.
 
 ### Automations API
 
@@ -385,7 +387,7 @@ JSON
 maton api '/beehiiv/v2/publications/{publication_id}/automations'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Automation
 
@@ -393,7 +395,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/automations'
 maton api '/beehiiv/v2/publications/{publication_id}/automations/{automation_id}'
 ```
 
-**Note:** `{publication_id}` and `{automation_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{automation_id}` stand for real values; fill each of them in before sending the request.
 
 ### Referral Program API
 
@@ -403,7 +405,7 @@ maton api '/beehiiv/v2/publications/{publication_id}/automations/{automation_id}
 maton api '/beehiiv/v2/publications/{publication_id}/referral_program'
 ```
 
-**Note:** `{publication_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{publication_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 
@@ -415,7 +417,7 @@ beehiiv supports two pagination methods:
 maton api '/beehiiv/v2/publications/{publication_id}/subscriptions?limit=10&cursor={next_cursor}'
 ```
 
-**Note:** `{publication_id}` and `{next_cursor}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{publication_id}` and `{next_cursor}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json

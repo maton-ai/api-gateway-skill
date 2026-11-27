@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.linkedin.com/rest/me`
-- Gateway: `https://api.maton.ai/linkedin-community-management/rest/me`
+- Upstream: `api.linkedin.com/rest/me`
+- Gateway: `api.maton.ai/linkedin-community-management/rest/me`
 
 **Important:** All requests require the `X-Restli-Protocol-Version` header, and take a `LinkedIn-Version` header (`YYYYMM`, e.g. `202606`). If you leave `LinkedIn-Version` out, Maton sends `202606`.
 
@@ -43,7 +43,7 @@ Look up a LinkedIn member's profile by their person ID. The person ID can be obt
 maton api '/linkedin-community-management/rest/people/(id:{personId})' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{personId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -80,7 +80,7 @@ maton api '/linkedin-community-management/rest/people/(id:{personId})?fields=loc
 ```
 
 **Note:**
-- `{personId}` is a placeholder. Replace it with a real value before sending the request.
+- `{personId}` stands for a real value; fill it in before sending the request.
 - The `(id:{personId})` syntax uses Rest.li composite key format — parentheses are required
 - Use `curl -g` to prevent shell glob expansion of parentheses
 - Non-connected members may return `{"id": "private"}` with limited data
@@ -94,7 +94,7 @@ maton api '/linkedin-community-management/rest/people/(id:{personId})?fields=loc
 maton api '/linkedin-community-management/rest/organizations?q=vanityName&vanityName={vanityName}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{vanityName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{vanityName}` stands for a real value; fill it in before sending the request.
 
 #### Get Organization by ID (Admin Required)
 
@@ -102,7 +102,7 @@ maton api '/linkedin-community-management/rest/organizations?q=vanityName&vanity
 maton api '/linkedin-community-management/rest/organizations/{organizationId}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### Get Organization Follower Count
 
@@ -150,7 +150,7 @@ maton api -X POST '/linkedin-community-management/rest/posts' -H 'LinkedIn-Versi
 JSON
 ```
 
-**Note:** `{orgId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Author can be `urn:li:person:{personId}` for member posts or `urn:li:organization:{orgId}` for organization posts.
 
@@ -181,7 +181,7 @@ maton api -X POST '/linkedin-community-management/rest/posts' -H 'LinkedIn-Versi
 JSON
 ```
 
-**Note:** `{orgId}` and `{videoId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{orgId}` and `{videoId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Article Post
 
@@ -210,7 +210,7 @@ maton api -X POST '/linkedin-community-management/rest/posts' -H 'LinkedIn-Versi
 JSON
 ```
 
-**Note:** `{orgId}` and `{imageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{orgId}` and `{imageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Post by URN
 
@@ -218,7 +218,7 @@ JSON
 maton api '/linkedin-community-management/rest/posts/{encoded_postUrn}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{encoded_postUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encoded_postUrn}` stands for a real value; fill it in before sending the request.
 
 **Note:** URNs must be URL-encoded: `urn:li:share:123` becomes `urn%3Ali%3Ashare%3A123`.
 
@@ -252,17 +252,17 @@ maton api -X POST '/linkedin-community-management/rest/posts/{encoded_postUrn}' 
 JSON
 ```
 
-**Note:** `{encoded_postUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encoded_postUrn}` stands for a real value; fill it in before sending the request.
 
 Returns `204` on success. Only `commentary`, `contentCallToActionLabel`, `contentLandingPage`, and `lifecycleState` can be updated.
 
 #### Delete Post
 
 ```bash
-maton api '/linkedin-community-management/rest/posts/{encoded_postUrn}' -X DELETE -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0' -H 'X-RestLi-Method: DELETE'
+maton api '/linkedin-community-management/rest/posts/{encoded_postUrn}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0' -X DELETE -H X-RestLi-Method:DELETE
 ```
 
-**Note:** `{encoded_postUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encoded_postUrn}` stands for a real value; fill it in before sending the request.
 
 Returns `204` on success.
 
@@ -288,7 +288,7 @@ maton api -X POST '/linkedin-community-management/rest/posts' -H 'LinkedIn-Versi
 JSON
 ```
 
-**Note:** `{orgId}` and `{originalPostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{orgId}` and `{originalPostId}` stand for real values; fill each of them in before sending the request.
 
 ### Comments API
 
@@ -298,7 +298,7 @@ JSON
 maton api '/linkedin-community-management/rest/socialActions/{encoded_postUrn}/comments' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{encoded_postUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encoded_postUrn}` stands for a real value; fill it in before sending the request.
 
 #### Get Specific Comment
 
@@ -306,7 +306,7 @@ maton api '/linkedin-community-management/rest/socialActions/{encoded_postUrn}/c
 maton api '/linkedin-community-management/rest/socialActions/{encoded_postUrn}/comments/{commentId}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{encoded_postUrn}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{encoded_postUrn}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Comment
 
@@ -322,7 +322,7 @@ maton api -X POST '/linkedin-community-management/rest/socialActions/{encoded_po
 JSON
 ```
 
-**Note:** `{encoded_postUrn}`, `{orgId}` and `{activityId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{encoded_postUrn}`, `{orgId}` and `{activityId}` stand for real values; fill each of them in before sending the request.
 
 Returns `201` with `x-restli-id` header containing the comment ID.
 
@@ -341,7 +341,7 @@ maton api -X POST '/linkedin-community-management/rest/socialActions/{encoded_co
 JSON
 ```
 
-**Note:** `{encoded_commentUrn}`, `{orgId}`, `{shareId}`, `{activityId}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{encoded_commentUrn}`, `{orgId}`, `{shareId}`, `{activityId}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### Edit Comment
 
@@ -359,15 +359,15 @@ maton api -X POST '/linkedin-community-management/rest/socialActions/{encoded_po
 JSON
 ```
 
-**Note:** `{encoded_postUrn}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{encoded_postUrn}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Comment
 
 ```bash
-maton api '/linkedin-community-management/rest/socialActions/{encoded_postUrn}/comments/{commentId}?actor=urn%3Ali%3Aorganization%3A{orgId}' -X DELETE -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
+maton api '/linkedin-community-management/rest/socialActions/{encoded_postUrn}/comments/{commentId}?actor=urn%3Ali%3Aorganization%3A{orgId}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0' -X DELETE
 ```
 
-**Note:** `{encoded_postUrn}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{encoded_postUrn}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 ### Reactions API
 
@@ -382,7 +382,7 @@ maton api -X POST '/linkedin-community-management/rest/reactions?actor=urn%3Ali%
 JSON
 ```
 
-**Note:** `{activityId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{activityId}` stands for a real value; fill it in before sending the request.
 
 **Reaction types:** `LIKE`, `PRAISE` (Celebrate), `EMPATHY` (Love), `INTEREST` (Insightful), `APPRECIATION` (Support), `ENTERTAINMENT` (Funny).
 
@@ -392,15 +392,15 @@ JSON
 maton api '/linkedin-community-management/rest/reactions/(entity:{encoded_entityUrn})?q=entity' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{encoded_entityUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encoded_entityUrn}` stands for a real value; fill it in before sending the request.
 
 #### Delete Reaction
 
 ```bash
-maton api '/linkedin-community-management/rest/reactions/(actor:{encoded_actorUrn},entity:{encoded_entityUrn})' -X DELETE -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
+maton api '/linkedin-community-management/rest/reactions/(actor:{encoded_actorUrn},entity:{encoded_entityUrn})' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0' -X DELETE
 ```
 
-**Note:** `{encoded_actorUrn}` and `{encoded_entityUrn}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{encoded_actorUrn}` and `{encoded_entityUrn}` stand for real values; fill each of them in before sending the request.
 
 Returns `204` on success.
 
@@ -422,7 +422,7 @@ Returns follower counts segmented by geo, function, industry, seniority, and sta
 maton api '/linkedin-community-management/rest/organizationalEntityFollowerStatistics?q=organizationalEntity&organizationalEntity=urn%3Ali%3Aorganization%3A{orgId}&timeIntervals.timeGranularityType=DAY&timeIntervals.timeRange.start={startMs}&timeIntervals.timeRange.end={endMs}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{startMs}` and `{endMs}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startMs}` and `{endMs}` stand for real values; fill each of them in before sending the request.
 
 `timeGranularityType` can be `DAY`, `WEEK`, or `MONTH`. Timestamps are milliseconds since epoch.
 
@@ -438,7 +438,7 @@ maton api '/linkedin-community-management/rest/organizationPageStatistics?q=orga
 maton api '/linkedin-community-management/rest/organizationPageStatistics?q=organization&organization=urn%3Ali%3Aorganization%3A{orgId}&timeIntervals.timeGranularityType=DAY&timeIntervals.timeRange.start={startMs}&timeIntervals.timeRange.end={endMs}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{startMs}` and `{endMs}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startMs}` and `{endMs}` stand for real values; fill each of them in before sending the request.
 
 #### Organization Share Statistics (Lifetime)
 
@@ -470,7 +470,7 @@ maton api '/linkedin-community-management/rest/organizationalEntityShareStatisti
 maton api '/linkedin-community-management/rest/organizationalEntityShareStatistics?q=organizationalEntity&organizationalEntity=urn%3Ali%3Aorganization%3A{orgId}&timeIntervals.timeGranularityType=DAY&timeIntervals.timeRange.start={startMs}&timeIntervals.timeRange.end={endMs}' -H 'LinkedIn-Version: 202606' -H 'X-Restli-Protocol-Version: 2.0.0'
 ```
 
-**Note:** `{startMs}` and `{endMs}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startMs}` and `{endMs}` stand for real values; fill each of them in before sending the request.
 
 #### Share Statistics for Specific Posts
 

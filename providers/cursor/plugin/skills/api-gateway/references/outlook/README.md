@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/me`
-- Gateway: `https://api.maton.ai/outlook/v1.0/me`
+- Upstream: `graph.microsoft.com/v1.0/me`
+- Gateway: `api.maton.ai/outlook/v1.0/me`
 
 **Important:** This file documents Outlook route shapes. For any non-read endpoint below, first retrieve the target item where possible, verify the connected mailbox, and confirm the exact recipient, resource, payload, and expected result with the user. Prefer draft and read-before-change workflows.
 
@@ -56,7 +56,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/mailFolders/{folderId}'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Create Mail Folder
 
@@ -86,7 +86,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/mailFolders/{folderId}' -X DELETE
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### List Child Folders
 
@@ -100,7 +100,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/mailFolders/{folderId}/childFolders'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 ### Messages API
 
@@ -152,7 +152,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/messages/{messageId}'
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Create Draft
 
@@ -223,7 +223,7 @@ Or with `maton api`:
 maton api -X POST '/outlook/v1.0/me/messages/{messageId}/send'
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Update Message (Mark as Read)
 
@@ -241,7 +241,7 @@ maton api -X PATCH '/outlook/v1.0/me/messages/{messageId}' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Message
 
@@ -255,7 +255,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/messages/{messageId}' -X DELETE
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Move Message
 
@@ -273,7 +273,7 @@ maton api -X POST '/outlook/v1.0/me/messages/{messageId}/move' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{messageId}` and `{folderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{messageId}` and `{folderId}` stand for real values; fill each of them in before sending the request.
 
 #### Search Messages
 
@@ -337,7 +337,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/events/{eventId}'
 ```
 
-**Note:** `{eventId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{eventId}` stands for a real value; fill it in before sending the request.
 
 #### Create Event
 
@@ -383,7 +383,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/events/{eventId}' -X DELETE
 ```
 
-**Note:** `{eventId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{eventId}` stands for a real value; fill it in before sending the request.
 
 ### Contacts API
 
@@ -411,7 +411,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/contacts/{contactId}'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -447,7 +447,7 @@ Or with `maton api`:
 maton api '/outlook/v1.0/me/contacts/{contactId}' -X DELETE
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### OData Query parameters
 

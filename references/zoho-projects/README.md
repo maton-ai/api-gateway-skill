@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://projectsapi.zoho.com/api/v3/portals`
-- Gateway: `https://api.maton.ai/zoho-projects/api/v3/portals`
+- Upstream: `projectsapi.zoho.com/api/v3/portals`
+- Gateway: `api.maton.ai/zoho-projects/api/v3/portals`
 
 **Important:** V3 uses `/api/v3/` prefix (not `/restapi/`) and no trailing slashes (trailing slashes return 400)
 
@@ -52,7 +52,7 @@ maton api '/zoho-projects/api/v3/portals'
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects'
 ```
 
-**Note:** `{portal_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{portal_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:** `page`, `per_page`, `status` (`active`, `archived`, `template`)
 
@@ -83,7 +83,7 @@ maton api '/zoho-projects/api/v3/portal/{portal_id}/projects'
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}'
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Project
 
@@ -96,7 +96,7 @@ maton api -X POST '/zoho-projects/api/v3/portal/{portal_id}/projects' -H 'Conten
 JSON
 ```
 
-**Note:** `{portal_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{portal_id}` stands for a real value; fill it in before sending the request.
 
 **Response (201):**
 ```json
@@ -125,7 +125,7 @@ maton api -X PATCH '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_i
 JSON
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Project
 
@@ -133,7 +133,7 @@ JSON
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}' -X DELETE
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -145,7 +145,7 @@ Returns 204 No Content on success.
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks'
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:** `page`, `per_page`, `owner`, `status`, `priority`, `tasklist_id`, `sort_by`
 
@@ -192,7 +192,7 @@ maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks'
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks/{task_id}'
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{task_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{task_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Task
 
@@ -207,7 +207,7 @@ maton api -X POST '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id
 JSON
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{tasklist_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{tasklist_id}` stand for real values; fill each of them in before sending the request.
 
 Optional fields: `person_responsible`, `tasklist_id`, `start_date`, `end_date`, `priority`, `description`
 
@@ -224,7 +224,7 @@ maton api -X PATCH '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_i
 JSON
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{task_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{task_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Task
 
@@ -232,7 +232,7 @@ JSON
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks/{task_id}' -X DELETE
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{task_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{task_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -244,7 +244,7 @@ Returns 204 No Content on success.
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks/{task_id}/comments'
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{task_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{task_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -279,7 +279,7 @@ maton api -X POST '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id
 JSON
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{task_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{task_id}` stand for real values; fill each of them in before sending the request.
 
 Note: The field name is `comment`, not `content`.
 
@@ -293,7 +293,7 @@ Note: The field name is `comment`, not `content`.
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks/{task_id}/comments/{comment_id}' -X DELETE
 ```
 
-**Note:** `{portal_id}`, `{project_id}`, `{task_id}` and `{comment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}`, `{task_id}` and `{comment_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -305,7 +305,7 @@ Returns 204 No Content on success.
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasklists'
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -343,7 +343,7 @@ maton api -X POST '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id
 JSON
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 Optional fields: `milestone_id`, `flag` (`internal` or `external`)
 
@@ -359,7 +359,7 @@ maton api -X PATCH '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_i
 JSON
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{tasklist_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{tasklist_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Tasklist
 
@@ -367,7 +367,7 @@ JSON
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasklists/{tasklist_id}' -X DELETE
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{tasklist_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{tasklist_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -379,7 +379,7 @@ Returns 204 No Content on success.
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/milestones'
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -422,7 +422,7 @@ maton api -X POST '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id
 JSON
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{user_zpuid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{user_zpuid}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Date format for creating milestones is `MM-dd-yyyy`.
 
@@ -446,7 +446,7 @@ maton api -X PATCH '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_i
 JSON
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{milestone_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{milestone_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Milestone
 
@@ -454,7 +454,7 @@ JSON
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/milestones/{milestone_id}' -X DELETE
 ```
 
-**Note:** `{portal_id}`, `{project_id}` and `{milestone_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}`, `{project_id}` and `{milestone_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -466,7 +466,7 @@ Returns 204 No Content on success.
 maton api '/zoho-projects/api/v3/portal/{portal_id}/users'
 ```
 
-**Note:** `{portal_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{portal_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -500,7 +500,7 @@ Page-based pagination with `page` and `per_page` parameters:
 maton api '/zoho-projects/api/v3/portal/{portal_id}/projects/{project_id}/tasks?page=1&per_page=50'
 ```
 
-**Note:** `{portal_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{portal_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 Response includes `page_info`:
 ```json

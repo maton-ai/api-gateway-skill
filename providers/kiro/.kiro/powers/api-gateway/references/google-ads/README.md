@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://googleads.googleapis.com/v24/customers:listAccessibleCustomers`
-- Gateway: `https://api.maton.ai/google-ads/v24/customers:listAccessibleCustomers`
+- Upstream: `googleads.googleapis.com/v24/customers:listAccessibleCustomers`
+- Gateway: `api.maton.ai/google-ads/v24/customers:listAccessibleCustomers`
 
 ### Customers API
 
@@ -44,7 +44,7 @@ maton api -X POST '/google-ads/v24/customers/{customerId}/googleAds:search' -H '
 JSON
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 **Note:** For a client account under a manager (MCC) account, see [Manager (MCC) Account Access](#manager-mcc-account-access).
 
@@ -64,7 +64,7 @@ maton api -X POST '/google-ads/v24/customers/{customerId}/googleAds:searchStream
 JSON
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 #### List Campaigns
 
@@ -88,7 +88,7 @@ maton api -X POST '/google-ads/v24/customers/{customerId}/googleAds:search' -H '
 JSON
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Keyword queries request metrics, so they cannot be run against a manager (MCC) account directly. Run against the client customer ID under the manager, optionally with `--login-customer-id`.
 
@@ -114,7 +114,7 @@ maton api -X POST '/google-ads/v24/customers/{customerId}/campaigns:mutate' -H '
 JSON
 ```
 
-**Note:** `{customerId}` and `{budgetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{customerId}` and `{budgetId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Campaign Status
 
@@ -134,7 +134,7 @@ maton api -X POST '/google-ads/v24/customers/{customerId}/campaigns:mutate' -H '
 JSON
 ```
 
-**Note:** `{customerId}` and `{campaignId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{customerId}` and `{campaignId}` stand for real values; fill each of them in before sending the request.
 
 ### Pagination
 

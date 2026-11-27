@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{subdomain}.posthog.com/api/organizations/@current/`
-- Gateway: `https://api.maton.ai/posthog/api/organizations/@current/`
+- Upstream: `{subdomain}.posthog.com/api/organizations/@current/`
+- Gateway: `api.maton.ai/posthog/api/organizations/@current/`
 
 ### Organizations API
 
@@ -78,7 +78,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/query/' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -98,13 +98,15 @@ JSON
 
 ### Persons API
 
+> **Personal data.** Person records carry emails, names, distinct ids, and the properties your product attached to them. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
+
 #### List Persons
 
 ```bash
 maton api '/posthog/api/projects/{project_id}/persons/?limit=10'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -132,7 +134,7 @@ maton api '/posthog/api/projects/{project_id}/persons/?limit=10'
 maton api '/posthog/api/projects/{project_id}/persons/{person_uuid}/'
 ```
 
-**Note:** `{project_id}` and `{person_uuid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{person_uuid}` stand for real values; fill each of them in before sending the request.
 
 ### Dashboards API
 
@@ -142,7 +144,7 @@ maton api '/posthog/api/projects/{project_id}/persons/{person_uuid}/'
 maton api '/posthog/api/projects/{project_id}/dashboards/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Dashboard
 
@@ -150,7 +152,7 @@ maton api '/posthog/api/projects/{project_id}/dashboards/'
 maton api '/posthog/api/projects/{project_id}/dashboards/{dashboard_id}/'
 ```
 
-**Note:** `{project_id}` and `{dashboard_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{dashboard_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Dashboard
 
@@ -163,7 +165,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/dashboards/' -H 'Content-T
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Dashboard
 
@@ -175,7 +177,7 @@ maton api -X PATCH '/posthog/api/projects/{project_id}/dashboards/{dashboard_id}
 JSON
 ```
 
-**Note:** `{project_id}` and `{dashboard_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{dashboard_id}` stand for real values; fill each of them in before sending the request.
 
 ### Insights API
 
@@ -185,7 +187,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/insights/?limit=10'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Insight
 
@@ -193,7 +195,7 @@ maton api '/posthog/api/projects/{project_id}/insights/?limit=10'
 maton api '/posthog/api/projects/{project_id}/insights/{insight_id}/'
 ```
 
-**Note:** `{project_id}` and `{insight_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{insight_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Insight
 
@@ -214,7 +216,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/insights/' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Feature Flags API
 
@@ -224,7 +226,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/feature_flags/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Feature Flag
 
@@ -232,7 +234,7 @@ maton api '/posthog/api/projects/{project_id}/feature_flags/'
 maton api '/posthog/api/projects/{project_id}/feature_flags/{flag_id}/'
 ```
 
-**Note:** `{project_id}` and `{flag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{flag_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Feature Flag
 
@@ -249,7 +251,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/feature_flags/' -H 'Conten
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Feature Flag
 
@@ -261,7 +263,7 @@ maton api -X PATCH '/posthog/api/projects/{project_id}/feature_flags/{flag_id}/'
 JSON
 ```
 
-**Note:** `{project_id}` and `{flag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{flag_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Feature Flag
 
@@ -275,7 +277,7 @@ maton api -X PATCH '/posthog/api/projects/{project_id}/feature_flags/{flag_id}/'
 JSON
 ```
 
-**Note:** `{project_id}` and `{flag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{flag_id}` stand for real values; fill each of them in before sending the request.
 
 ### Cohorts API
 
@@ -285,7 +287,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/cohorts/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Cohort
 
@@ -293,7 +295,7 @@ maton api '/posthog/api/projects/{project_id}/cohorts/'
 maton api '/posthog/api/projects/{project_id}/cohorts/{cohort_id}/'
 ```
 
-**Note:** `{project_id}` and `{cohort_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{cohort_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Cohort
 
@@ -312,7 +314,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/cohorts/' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Actions API
 
@@ -322,7 +324,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/actions/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Action
 
@@ -335,9 +337,11 @@ maton api -X POST '/posthog/api/projects/{project_id}/actions/' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Session Recordings API
+
+> **Recordings are replays of real users.** A session recording shows what a person did and typed in the product, and can contain anything they entered. Read one only for the task at hand, do not transcribe or forward its contents, and prefer aggregate queries when a replay is not needed.
 
 #### List Session Recordings
 
@@ -345,7 +349,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/session_recordings/?limit=10'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -372,7 +376,7 @@ maton api '/posthog/api/projects/{project_id}/session_recordings/?limit=10'
 maton api '/posthog/api/projects/{project_id}/session_recordings/{recording_id}/'
 ```
 
-**Note:** `{project_id}` and `{recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{recording_id}` stand for real values; fill each of them in before sending the request.
 
 ### Annotations API
 
@@ -382,7 +386,7 @@ maton api '/posthog/api/projects/{project_id}/session_recordings/{recording_id}/
 maton api '/posthog/api/projects/{project_id}/annotations/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Annotation
 
@@ -396,7 +400,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/annotations/' -H 'Content-
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Surveys API
 
@@ -406,7 +410,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/surveys/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Survey
 
@@ -425,7 +429,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/surveys/' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Experiments API
 
@@ -435,7 +439,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/experiments/'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Experiment
 
@@ -448,7 +452,7 @@ maton api -X POST '/posthog/api/projects/{project_id}/experiments/' -H 'Content-
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Event Definitions API
 
@@ -458,7 +462,7 @@ JSON
 maton api '/posthog/api/projects/{project_id}/event_definitions/?limit=10'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Property Definitions API
 
@@ -468,7 +472,7 @@ maton api '/posthog/api/projects/{project_id}/event_definitions/?limit=10'
 maton api '/posthog/api/projects/{project_id}/property_definitions/?limit=10'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 
@@ -478,7 +482,7 @@ PostHog uses offset-based pagination:
 maton api '/posthog/api/projects/{project_id}/persons/?limit=10&offset=20'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 Response includes pagination info:
 

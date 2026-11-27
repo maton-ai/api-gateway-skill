@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.zoom.us/v2/users/me`
-- Gateway: `https://api.maton.ai/zoom/v2/users/me`
+- Upstream: `api.zoom.us/v2/users/me`
+- Gateway: `api.maton.ai/zoom/v2/users/me`
 
 ### Users API
 
@@ -53,7 +53,7 @@ maton api '/zoom/v2/users/me/meetings'
 maton api '/zoom/v2/users/{userId}/meetings'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -119,7 +119,7 @@ maton api -X POST '/zoom/v2/users/{userId}/meetings' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 **Meeting Types:**
 - `1` - Instant meeting
@@ -171,7 +171,7 @@ JSON
 maton api '/zoom/v2/meetings/{meetingId}'
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 **Path Parameters:**
 - `meetingId` - Meeting ID or UUID (double-encode UUID if it contains `/` or `//`)
@@ -190,7 +190,7 @@ maton api -X PATCH '/zoom/v2/meetings/{meetingId}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 **Example - Update Meeting:**
 
@@ -206,7 +206,7 @@ maton api -X PATCH '/zoom/v2/meetings/{meetingId}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Meeting
 
@@ -214,7 +214,7 @@ JSON
 maton api '/zoom/v2/meetings/{meetingId}' -X DELETE
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `schedule_for_reminder` - Send cancellation email to registrants (boolean)
@@ -230,7 +230,7 @@ maton api '/zoom/v2/users/me/recordings'
 maton api '/zoom/v2/users/{userId}/recordings'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -286,7 +286,7 @@ maton api '/zoom/v2/users/{userId}/recordings'
 maton api '/zoom/v2/users/{userId}/recordings'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 #### Get Meeting Recordings
 
@@ -294,7 +294,7 @@ maton api '/zoom/v2/users/{userId}/recordings'
 maton api '/zoom/v2/meetings/{meetingId}/recordings'
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Meeting Recordings
 
@@ -302,7 +302,7 @@ maton api '/zoom/v2/meetings/{meetingId}/recordings'
 maton api '/zoom/v2/meetings/{meetingId}/recordings' -X DELETE
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 ### Webinars API
 
@@ -316,7 +316,7 @@ maton api '/zoom/v2/users/me/webinars'
 maton api '/zoom/v2/users/{userId}/webinars'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 #### Create Webinar
 
@@ -332,7 +332,7 @@ maton api -X POST '/zoom/v2/users/{userId}/webinars' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 **Webinar Types:**
 - `5` - Scheduled webinar
@@ -346,7 +346,7 @@ maton api '/zoom/v2/webinars/{webinarId}'
 maton api '/zoom/v2/webinars/{webinarId}' -X DELETE
 ```
 
-**Note:** `{webinarId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{webinarId}` stands for a real value; fill it in before sending the request.
 
 #### Update Webinar
 
@@ -358,7 +358,7 @@ maton api -X PATCH '/zoom/v2/webinars/{webinarId}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{webinarId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{webinarId}` stands for a real value; fill it in before sending the request.
 
 ### Meeting Registrants API
 
@@ -368,7 +368,7 @@ JSON
 maton api '/zoom/v2/meetings/{meetingId}/registrants'
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 #### Add Registrant
 
@@ -384,7 +384,7 @@ maton api -X POST '/zoom/v2/meetings/{meetingId}/registrants' \
 EOF
 ```
 
-**Note:** `{meetingId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingId}` stands for a real value; fill it in before sending the request.
 
 ### Past Meetings API
 
@@ -394,7 +394,7 @@ EOF
 maton api '/zoom/v2/past_meetings/{meetingUUID}/participants'
 ```
 
-**Note:** `{meetingUUID}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingUUID}` stands for a real value; fill it in before sending the request.
 
 **Note:** Use double-encoded UUID if it contains `/` or `//`.
 
@@ -404,7 +404,7 @@ maton api '/zoom/v2/past_meetings/{meetingUUID}/participants'
 maton api '/zoom/v2/past_meetings/{meetingUUID}'
 ```
 
-**Note:** `{meetingUUID}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meetingUUID}` stands for a real value; fill it in before sending the request.
 
 ### Meeting Types
 
@@ -431,7 +431,7 @@ Cursor-based pagination using `next_page_token`:
 maton api '/zoom/v2/users/me/meetings?page_size=50&next_page_token={token}'
 ```
 
-**Note:** `{token}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{token}` stands for a real value; fill it in before sending the request.
 
 Response includes:
 ```json

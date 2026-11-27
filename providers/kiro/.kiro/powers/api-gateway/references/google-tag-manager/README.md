@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://tagmanager.googleapis.com/tagmanager/v2/accounts`
-- Gateway: `https://api.maton.ai/google-tag-manager/tagmanager/v2/accounts`
+- Upstream: `tagmanager.googleapis.com/tagmanager/v2/accounts`
+- Gateway: `api.maton.ai/google-tag-manager/tagmanager/v2/accounts`
 
 **Important:** Resources follow a hierarchical pattern: `accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/{resource}/{resourceId}`
 
@@ -45,7 +45,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts'
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 ### Containers API
 
@@ -55,7 +55,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}'
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -97,7 +97,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Valid usage contexts:** `web`, `android`, `ios`, `amp`
 
@@ -107,7 +107,7 @@ JSON
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}' -X DELETE
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 ### Workspaces API
 
@@ -117,7 +117,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces'
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -145,7 +145,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Workspace Status
 
@@ -153,7 +153,7 @@ JSON
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/status'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Version from Workspace
 
@@ -166,7 +166,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Workspace
 
@@ -174,7 +174,7 @@ JSON
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 ### Tags API
 
@@ -184,7 +184,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/tags'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Tag
 
@@ -192,7 +192,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/tags/{tagId}'
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{tagId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{tagId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Tag
 
@@ -213,7 +213,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{triggerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{triggerId}` stand for real values; fill each of them in before sending the request.
 
 **Common tag types:** `html` (Custom HTML), `ua` (Universal Analytics), `gaawc` (GA4 Config), `gaawe` (GA4 Event), `gclidw` (Conversion Linker), `img` (Custom Image)
 
@@ -236,7 +236,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{triggerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{triggerId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Tag
 
@@ -252,7 +252,7 @@ maton api -X PUT '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contain
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}`, `{tagId}`, `{triggerId}` and `{current_fingerprint}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}`, `{tagId}`, `{triggerId}` and `{current_fingerprint}` stand for real values; fill each of them in before sending the request.
 
 Include the current `fingerprint` value to ensure you're updating the latest version.
 
@@ -262,7 +262,7 @@ Include the current `fingerprint` value to ensure you're updating the latest ver
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/tags/{tagId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{tagId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{tagId}` stand for real values; fill each of them in before sending the request.
 
 ### Triggers API
 
@@ -272,7 +272,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/triggers'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Trigger
 
@@ -302,7 +302,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 **Common trigger types:** `pageview`, `domReady`, `windowLoaded`, `customEvent`, `click`, `linkClick`, `formSubmit`, `timer`, `scrollDepth`
 
@@ -334,7 +334,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Trigger
 
@@ -348,7 +348,7 @@ maton api -X PUT '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contain
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}`, `{triggerId}` and `{current_fingerprint}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}`, `{triggerId}` and `{current_fingerprint}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Trigger
 
@@ -356,7 +356,7 @@ JSON
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/triggers/{triggerId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{triggerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{triggerId}` stand for real values; fill each of them in before sending the request.
 
 ### Variables API
 
@@ -366,7 +366,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/variables'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Variable
 
@@ -383,7 +383,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 **Common variable types:** `v` (Data Layer), `j` (JavaScript Variable), `jsm` (Custom JavaScript), `c` (Constant), `k` (Cookie), `u` (URL), `f` (DOM Element)
 
@@ -400,7 +400,7 @@ maton api -X PUT '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contain
 JSON
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}`, `{variableId}` and `{current_fingerprint}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}`, `{variableId}` and `{current_fingerprint}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Variable
 
@@ -408,7 +408,7 @@ JSON
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/variables/{variableId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{variableId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}`, `{workspaceId}` and `{variableId}` stand for real values; fill each of them in before sending the request.
 
 ### Built-In Variables API
 
@@ -418,7 +418,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/workspaces/{workspaceId}/built_in_variables'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{workspaceId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -457,7 +457,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/environments'
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Environment
 
@@ -470,7 +470,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 JSON
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Environment
 
@@ -478,7 +478,7 @@ JSON
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/environments/{environmentId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{environmentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{environmentId}` stand for real values; fill each of them in before sending the request.
 
 ### Container Versions API
 
@@ -488,7 +488,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/version_headers'
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Version
 
@@ -496,7 +496,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/versions/{versionId}'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{versionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{versionId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Live Version
 
@@ -504,7 +504,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/versions:live'
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 #### Publish Version
 
@@ -512,7 +512,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/versions/{versionId}:publish'
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{versionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{versionId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Version
 
@@ -520,7 +520,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/contai
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{containerId}/versions/{versionId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{containerId}` and `{versionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{containerId}` and `{versionId}` stand for real values; fill each of them in before sending the request.
 
 ### User Permissions API
 
@@ -530,7 +530,7 @@ maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/containers/{co
 maton api '/google-tag-manager/tagmanager/v2/accounts/{accountId}/user_permissions'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -573,7 +573,7 @@ maton api -X POST '/google-tag-manager/tagmanager/v2/accounts/{accountId}/user_p
 JSON
 ```
 
-**Note:** `{accountId}` and `{containerId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{containerId}` stand for real values; fill each of them in before sending the request.
 
 **Permission levels:** `noAccess`, `read`, `edit`, `approve`, `publish` (container); `noAccess`, `user`, `admin` (account)
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://calendar.zoho.com/api/v1/calendars`
-- Gateway: `https://api.maton.ai/zoho-calendar/api/v1/calendars`
+- Upstream: `calendar.zoho.com/api/v1/calendars`
+- Gateway: `api.maton.ai/zoho-calendar/api/v1/calendars`
 
 ### Calendars API
 
@@ -44,7 +44,7 @@ maton api '/zoho-calendar/api/v1/calendars'
 maton api -X POST '/zoho-calendar/api/v1/calendars?calendarData={json}'
 ```
 
-**Note:** `{json}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{json}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `name` (required) - Calendar name (max 50 characters)
@@ -81,7 +81,7 @@ maton api -X POST '/zoho-calendar/api/v1/calendars?calendarData={urllib.parse.qu
 maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}' -X DELETE
 ```
 
-**Note:** `{calendar_uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{calendar_uid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -103,7 +103,7 @@ maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}' -X DELETE
 maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events?range={json}'
 ```
 
-**Note:** `{calendar_uid}` and `{json}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendar_uid}` and `{json}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -119,7 +119,7 @@ maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events?range={json}'
 maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events?range={urllib.parse.quote(range_param)}'
 ```
 
-**Note:** `{calendar_uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{calendar_uid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -147,7 +147,7 @@ maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events?range={urllib.p
 maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_uid}'
 ```
 
-**Note:** `{calendar_uid}` and `{event_uid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendar_uid}` and `{event_uid}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -161,7 +161,7 @@ maton api '/zoho-calendar/api/v1/calendars/fda9b0b4ad834257b622cb3dc3555727/even
 maton api -X POST '/zoho-calendar/api/v1/calendars/{calendar_uid}/events?eventdata={json}'
 ```
 
-**Note:** `{calendar_uid}` and `{json}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendar_uid}` and `{json}` stand for real values; fill each of them in before sending the request.
 
 **Request body (in eventdata):**
 - `dateandtime` (required) - Object with `start`, `end`, and optionally `timezone`
@@ -179,16 +179,16 @@ maton api -X POST '/zoho-calendar/api/v1/calendars/{calendar_uid}/events?eventda
 
 **Example:**
 
-Zoho takes the event as URL-encoded JSON in the `eventdata` query parameter, so encode the payload first and pass it to `maton api`:
+Zoho takes the event as URL-encoded JSON in the `eventdata` query parameter, so encode the payload into a variable first and pass that to `maton api`:
 
 ```bash
 EVENTDATA='{"title":"Team Meeting","dateandtime":{"timezone":"America/Los_Angeles","start":"20260220T170000Z","end":"20260220T180000Z"},"description":"Weekly team sync","location":"Conference Room A"}'
 
-maton api -X POST "/zoho-calendar/api/v1/calendars/{calendar_uid}/events?eventdata=$(printf '%s' "$EVENTDATA" \
-  | python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.stdin.read()), end="")')"
+ENCODED=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]), end="")' "$EVENTDATA")
+maton api -X POST "/zoho-calendar/api/v1/calendars/{calendar_uid}/events?eventdata=$ENCODED"
 ```
 
-**Note:** `{calendar_uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{calendar_uid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -215,7 +215,7 @@ maton api -X POST "/zoho-calendar/api/v1/calendars/{calendar_uid}/events?eventda
 maton api -X PUT '/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_uid}?eventdata={json}'
 ```
 
-**Note:** `{calendar_uid}`, `{event_uid}` and `{json}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendar_uid}`, `{event_uid}` and `{json}` stand for real values; fill each of them in before sending the request.
 
 **Request body (in eventdata):**
 - `dateandtime` (required) - Start and end times
@@ -235,11 +235,11 @@ maton api -X PUT '/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_u
 ```bash
 EVENTDATA='{"title":"Updated Team Meeting","dateandtime":{"timezone":"America/Los_Angeles","start":"20260220T180000Z","end":"20260220T190000Z"},"etag":1770368451507}'
 
-maton api -X PUT "/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_uid}?eventdata=$(printf '%s' "$EVENTDATA" \
-  | python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.stdin.read()), end="")')"
+ENCODED=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]), end="")' "$EVENTDATA")
+maton api -X PUT "/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_uid}?eventdata=$ENCODED"
 ```
 
-**Note:** `{calendar_uid}` and `{event_uid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendar_uid}` and `{event_uid}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Event
 
@@ -247,7 +247,7 @@ maton api -X PUT "/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_u
 maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_uid}' -X DELETE
 ```
 
-**Note:** `{calendar_uid}` and `{event_uid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendar_uid}` and `{event_uid}` stand for real values; fill each of them in before sending the request.
 
 **Required Header:**
 - `etag` - Current etag value of the event
@@ -255,7 +255,7 @@ maton api '/zoho-calendar/api/v1/calendars/{calendar_uid}/events/{event_uid}' -X
 **Example:**
 
 ```bash
-maton api '/zoho-calendar/api/v1/calendars/fda9b0b4ad834257b622cb3dc3555727/events/c63e8b9fcb3e48c2a00b16729932d636@zoho.com' -X DELETE -H 'etag: 1770368451507'
+maton api '/zoho-calendar/api/v1/calendars/fda9b0b4ad834257b622cb3dc3555727/events/c63e8b9fcb3e48c2a00b16729932d636@zoho.com' -H 'etag: 1770368451507' -X DELETE
 ```
 
 **Response:**

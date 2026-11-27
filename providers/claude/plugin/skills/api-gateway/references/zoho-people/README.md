@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://people.zoho.com/people/api/forms`
-- Gateway: `https://api.maton.ai/zoho-people/people/api/forms`
+- Upstream: `people.zoho.com/people/api/forms`
+- Gateway: `api.maton.ai/zoho-people/people/api/forms`
 
 ### Forms API
 
@@ -64,7 +64,7 @@ maton api '/zoho-people/people/api/forms'
 maton api '/zoho-people/people/api/forms/employee/getRecords?sIndex={startIndex}&limit={limit}'
 ```
 
-**Note:** `{startIndex}` and `{limit}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startIndex}` and `{limit}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -116,7 +116,7 @@ maton api '/zoho-people/people/api/forms/employee/getRecords?sIndex=1&limit=10'
 maton api '/zoho-people/api/forms/{viewName}/records?rec_limit={limit}'
 ```
 
-**Note:** `{viewName}` and `{limit}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{viewName}` and `{limit}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -130,7 +130,7 @@ maton api '/zoho-people/api/forms/P_EmployeeView/records?rec_limit=10'
 maton api '/zoho-people/people/api/forms/employee/getRecords?SearchColumn=EMPLOYEEID&SearchValue={employeeId}'
 ```
 
-**Note:** `{employeeId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{employeeId}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -144,7 +144,7 @@ maton api '/zoho-people/people/api/forms/employee/getRecords?SearchColumn=EMPLOY
 maton api '/zoho-people/people/api/forms/employee/getRecords?SearchColumn=EMPLOYEEMAILALIAS&SearchValue={email}'
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 ### Department API
 
@@ -154,7 +154,7 @@ maton api '/zoho-people/people/api/forms/employee/getRecords?SearchColumn=EMPLOY
 maton api '/zoho-people/people/api/forms/department/getRecords?sIndex={startIndex}&limit={limit}'
 ```
 
-**Note:** `{startIndex}` and `{limit}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startIndex}` and `{limit}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -192,7 +192,7 @@ maton api '/zoho-people/people/api/forms/department/getRecords?sIndex=1&limit=50
 maton api '/zoho-people/people/api/forms/designation/getRecords?sIndex={startIndex}&limit={limit}'
 ```
 
-**Note:** `{startIndex}` and `{limit}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startIndex}` and `{limit}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -233,7 +233,7 @@ inputData={field1:'value1',field2:'value2'}
 BODY
 ```
 
-**Note:** `{formLinkName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formLinkName}` stands for a real value; fill it in before sending the request.
 
 **Example - Create Department:**
 
@@ -269,7 +269,7 @@ inputData={field1:'newValue'}&recordId={recordId}
 BODY
 ```
 
-**Note:** `{formLinkName}` and `{recordId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formLinkName}` and `{recordId}` stand for real values; fill each of them in before sending the request.
 
 **Example - Update Employee:**
 
@@ -289,7 +289,7 @@ BODY
 maton api '/zoho-people/people/api/forms/leave/getRecords?sIndex={startIndex}&limit={limit}'
 ```
 
-**Note:** `{startIndex}` and `{limit}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{startIndex}` and `{limit}` stand for real values; fill each of them in before sending the request.
 
 #### Add Leave
 
@@ -309,7 +309,7 @@ Note: Attendance endpoints require additional OAuth scopes.
 maton api '/zoho-people/people/api/attendance/getAttendanceEntries?date={date}&dateFormat={format}'
 ```
 
-**Note:** `{date}` and `{format}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{date}` and `{format}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -328,7 +328,7 @@ dateFormat=dd/MM/yyyy HH:mm:ss&checkIn={datetime}&checkOut={datetime}&empId={emp
 BODY
 ```
 
-**Note:** `{datetime}` and `{empId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{datetime}` and `{empId}` stand for real values; fill each of them in before sending the request.
 
 ### Common Form Link Names
 
@@ -348,7 +348,7 @@ Zoho People uses index-based pagination:
 maton api '/zoho-people/people/api/forms/{formLinkName}/getRecords?sIndex=1&limit=200'
 ```
 
-**Note:** `{formLinkName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formLinkName}` stands for a real value; fill it in before sending the request.
 
 - `sIndex`: Starting index (1-based)
 - `limit`: Number of records per request (max 200)
@@ -365,7 +365,7 @@ For subsequent pages:
 - Maximum 200 records per GET request
 - Insert/Update operations use form-urlencoded data with `inputData` JSON
 - Date format varies by field and organization settings
-- Some endpoints (attendance, leave) require additional OAuth scopes. If you receive an `INVALID_OAUTHSCOPE` error, contact Maton support at support@maton.ai with the specific operations/APIs you need and your use-case
+- Some endpoints (attendance, leave) require additional OAuth scopes. If you receive an `INVALID_OAUTHSCOPE` error, the connection wasn't granted that scope: tell the user, who can add it by reauthorizing the connection with `--scopes` (see Reauthorize Connection). If the app doesn't offer the scope, contact Maton support at support@maton.ai with the operations you need
 - Response structure wraps data in `response.result[]` array
 
 ### Resources

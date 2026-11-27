@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.atlassian.com/oauth/token/accessible-resources`
-- Gateway: `https://api.maton.ai/confluence/oauth/token/accessible-resources`
+- Upstream: `api.atlassian.com/oauth/token/accessible-resources`
+- Gateway: `api.maton.ai/confluence/oauth/token/accessible-resources`
 
 **Important:**
 
@@ -61,7 +61,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages?status=current'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages?body-format=storage'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -104,7 +104,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}?body-f
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}?body-format=view'
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 **Body formats:**
 - `storage` - Confluence storage format (XML-like)
@@ -127,7 +127,7 @@ maton api -X POST '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages' -H 'Co
 JSON
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 To create a child page, include `parentId`:
 
@@ -177,7 +177,7 @@ maton api -X PUT '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}
 JSON
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** You must increment the version number with each update.
 
@@ -187,7 +187,7 @@ JSON
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}' -X DELETE
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -197,7 +197,7 @@ Returns `204 No Content` on success.
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/children'
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Page Versions
 
@@ -205,7 +205,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/childr
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/versions'
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Page Labels
 
@@ -213,7 +213,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/versio
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/labels'
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Page Attachments
 
@@ -221,7 +221,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/labels
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/attachments'
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Page Comments
 
@@ -229,7 +229,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/attach
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/footer-comments'
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Page Properties
 
@@ -239,7 +239,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/proper
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/properties/{propertyId}'
 ```
 
-**Note:** `{cloudId}`, `{pageId}` and `{propertyId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}`, `{pageId}` and `{propertyId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Page Property
 
@@ -252,7 +252,7 @@ maton api -X POST '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId
 JSON
 ```
 
-**Note:** `{cloudId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Page Property
 
@@ -266,7 +266,7 @@ maton api -X PUT '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}
 JSON
 ```
 
-**Note:** `{cloudId}`, `{pageId}` and `{propertyId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}`, `{pageId}` and `{propertyId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Page Property
 
@@ -274,7 +274,7 @@ JSON
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages/{pageId}/properties/{propertyId}' -X DELETE
 ```
 
-**Note:** `{cloudId}`, `{pageId}` and `{propertyId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}`, `{pageId}` and `{propertyId}` stand for real values; fill each of them in before sending the request.
 
 ### Spaces API
 
@@ -288,7 +288,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces?limit=25'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces?type=global'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -317,7 +317,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces?type=global'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Space Pages
 
@@ -325,7 +325,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/pages'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Space Blogposts
 
@@ -333,7 +333,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/page
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/blogposts'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Space Properties
 
@@ -341,7 +341,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/blog
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/properties'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Space Property
 
@@ -354,7 +354,7 @@ maton api -X POST '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{space
 JSON
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Space Permissions
 
@@ -362,7 +362,7 @@ JSON
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/permissions'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Space Labels
 
@@ -370,7 +370,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/perm
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/spaces/{spaceId}/labels'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 ### Blogposts API
 
@@ -384,7 +384,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts?space-id={s
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts?limit=25'
 ```
 
-**Note:** `{cloudId}` and `{spaceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{spaceId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Blogpost
 
@@ -394,7 +394,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId}?body-format=storage'
 ```
 
-**Note:** `{cloudId}` and `{blogpostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{blogpostId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Blogpost
 
@@ -411,7 +411,7 @@ maton api -X POST '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts' -H
 JSON
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Update Blogpost
 
@@ -432,7 +432,7 @@ maton api -X PUT '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blo
 JSON
 ```
 
-**Note:** `{cloudId}` and `{blogpostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{blogpostId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Blogpost
 
@@ -440,7 +440,7 @@ JSON
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId}' -X DELETE
 ```
 
-**Note:** `{cloudId}` and `{blogpostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{blogpostId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Blogpost Labels
 
@@ -448,7 +448,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId}/labels'
 ```
 
-**Note:** `{cloudId}` and `{blogpostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{blogpostId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Blogpost Versions
 
@@ -456,7 +456,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId}/versions'
 ```
 
-**Note:** `{cloudId}` and `{blogpostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{blogpostId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Blogpost Comments
 
@@ -464,7 +464,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/blogposts/{blogpostId}/footer-comments'
 ```
 
-**Note:** `{cloudId}` and `{blogpostId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{blogpostId}` stand for real values; fill each of them in before sending the request.
 
 ### Comments API
 
@@ -476,7 +476,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments?body-format=storage'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Get Comment
 
@@ -484,7 +484,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments?body-
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments/{commentId}'
 ```
 
-**Note:** `{cloudId}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Footer Comment
 
@@ -500,7 +500,7 @@ maton api -X POST '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-commen
 JSON
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 For blogpost comments:
 ```json
@@ -527,7 +527,7 @@ maton api -X PUT '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comment
 JSON
 ```
 
-**Note:** `{cloudId}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Comment
 
@@ -535,7 +535,7 @@ JSON
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments/{commentId}' -X DELETE
 ```
 
-**Note:** `{cloudId}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Comment Replies
 
@@ -543,7 +543,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments/{comm
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments/{commentId}/children'
 ```
 
-**Note:** `{cloudId}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 #### List Inline Comments
 
@@ -551,7 +551,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/footer-comments/{comm
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/inline-comments'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 ### Attachments API
 
@@ -563,7 +563,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/attachments'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/attachments?limit=25'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Get Attachment
 
@@ -571,7 +571,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/attachments?limit=25'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/attachments/{attachmentId}'
 ```
 
-**Note:** `{cloudId}` and `{attachmentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{attachmentId}` stand for real values; fill each of them in before sending the request.
 
 ### Tasks API
 
@@ -581,7 +581,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/attachments/{attachme
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/tasks'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Get Task
 
@@ -589,7 +589,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/tasks'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/tasks/{taskId}'
 ```
 
-**Note:** `{cloudId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 ### Labels API
 
@@ -601,7 +601,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/labels'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/labels?prefix=global'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 ### Custom Content API
 
@@ -613,7 +613,7 @@ maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/custom-content'
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/custom-content?type={customContentType}'
 ```
 
-**Note:** `{cloudId}` and `{customContentType}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{customContentType}` stand for real values; fill each of them in before sending the request.
 
 ### User API
 
@@ -623,7 +623,7 @@ The current user endpoint uses the V1 REST API:
 maton api '/confluence/ex/confluence/{cloudId}/wiki/rest/api/user/current'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -645,7 +645,7 @@ The V2 API uses cursor-based pagination. Responses include a `_links.next` URL w
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages?limit=25'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -663,7 +663,7 @@ To get the next page, extract the cursor and pass it:
 maton api '/confluence/ex/confluence/{cloudId}/wiki/api/v2/pages?limit=25&cursor=eyJpZCI6Ijk4MzkyIn0'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

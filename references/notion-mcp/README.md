@@ -7,7 +7,7 @@
 **App name:** `notion`
 **Upstream base URL:** `mcp.notion.com` (MCP server)
 
-This app is reached over MCP, so there is no upstream REST path to rewrite. Each MCP tool is a `POST` to the app name followed by the tool name; the arguments go in the JSON body. The API credentials are stored in the Maton connection, and the gateway injects them so requests never carry them. For example: `https://api.maton.ai/notion/notion-search`
+This app is reached over MCP, so there is no upstream REST path to rewrite. Each MCP tool is a `POST` to the app name followed by the tool name; the arguments go in the JSON body. The API credentials are stored in the Maton connection, and the gateway injects them so requests never carry them. For example: `api.maton.ai/notion/notion-search`
 
 **Important:** MCP requests use the `Mcp-Session-Id` header for session management. If not specified, the gateway initializes a new session and returns the session ID in the `Mcp-Session-Id` response header. You can include this session ID in subsequent requests to reuse the same session.
 

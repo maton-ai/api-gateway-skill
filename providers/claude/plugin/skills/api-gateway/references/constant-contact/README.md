@@ -4,7 +4,7 @@
 
 > **Safety:** All write operations (POST, PUT, PATCH, DELETE) require explicit user confirmation before execution. Verify the target resource and intended effect with the user first. See the main [SKILL.md](../../SKILL.md#security--permissions) for full security policy.
 
-> **Privacy — contact records are personal data about real people.** Contacts carry names, email addresses, phone numbers, postal addresses, and custom fields; contact-level reports add behavioral data (what each person opened and clicked, and when). This is personal data under GDPR/CCPA, and these are subscribers who gave their details to the user's organization for mailing purposes — not to an agent.
+> **Privacy — contact records are personal data about real people.** Contacts carry names, email addresses, phone numbers, postal addresses, and custom fields; contact-level reports add behavioral data (what each person opened and clicked, and when). This is personal data under GDPR/CCPA, and these are subscribers who gave their details to the user’s organization for mailing purposes — not to an agent.
 > - **Request the narrowest scope that answers the question.** Fetch specific `contact_ids` rather than paging the whole list, and name only the `fields` the task needs. Do not enumerate contacts to browse.
 > - **Never forward contact data to a third-party host** — not to a trigger destination, external webhook, spreadsheet service, or enrichment API — without explicit user approval for that specific transfer.
 > - **Bulk export and per-contact activity reports are the highest-exposure calls here.** See the warnings at [Export Contacts](#export-contacts) and [Reporting](#reporting-api).
@@ -15,8 +15,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.cc.email/v3/account/summary`
-- Gateway: `https://api.maton.ai/constant-contact/v3/account/summary`
+- Upstream: `api.cc.email/v3/account/summary`
+- Gateway: `api.maton.ai/constant-contact/v3/account/summary`
 
 ### Account API
 
@@ -108,7 +108,7 @@ maton api '/constant-contact/v3/contacts?limit=50'
 maton api '/constant-contact/v3/contacts/{contact_id}'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `include` - Include subresources: `custom_fields`, `list_memberships`, `taggings`, `notes` (comma-separated)
@@ -118,7 +118,7 @@ maton api '/constant-contact/v3/contacts/{contact_id}'
 maton api '/constant-contact/v3/contacts/{contact_id}?include=custom_fields,list_memberships,taggings,notes'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -187,7 +187,7 @@ maton api -X PUT '/constant-contact/v3/contacts/{contact_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 **IMPORTANT:** The `update_source` field is required.
 
@@ -199,7 +199,7 @@ Valid `update_source` values: `Account`, `Contact`, `Landing Page`
 maton api '/constant-contact/v3/contacts/{contact_id}' -X DELETE
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -287,7 +287,7 @@ maton api '/constant-contact/v3/contact_lists?include_membership_count=all'
 maton api '/constant-contact/v3/contact_lists/{list_id}'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `include_membership_count` - Include membership count: `all`, `active`, `unsubscribed`
@@ -316,7 +316,7 @@ maton api -X PUT '/constant-contact/v3/contact_lists/{list_id}' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact List
 
@@ -324,7 +324,7 @@ JSON
 maton api '/constant-contact/v3/contact_lists/{list_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 Returns `202 Accepted` (deletion is asynchronous).
 
@@ -359,7 +359,7 @@ maton api -X PUT '/constant-contact/v3/contact_tags/{tag_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Tag
 
@@ -367,7 +367,7 @@ JSON
 maton api '/constant-contact/v3/contact_tags/{tag_id}' -X DELETE
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 Returns `202 Accepted` (deletion is asynchronous).
 
@@ -411,7 +411,7 @@ Valid types: `string`, `date`
 maton api '/constant-contact/v3/contact_custom_fields/{custom_field_id}' -X DELETE
 ```
 
-**Note:** `{custom_field_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{custom_field_id}` stands for a real value; fill it in before sending the request.
 
 ### Email Campaigns API
 
@@ -449,7 +449,7 @@ maton api '/constant-contact/v3/emails'
 maton api '/constant-contact/v3/emails/{campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -503,7 +503,7 @@ maton api -X PATCH '/constant-contact/v3/emails/{campaign_id}' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Email Campaign
 
@@ -511,7 +511,7 @@ JSON
 maton api '/constant-contact/v3/emails/{campaign_id}' -X DELETE
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -523,7 +523,7 @@ Returns `204 No Content` on success.
 maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}'
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -559,7 +559,7 @@ maton api -X PUT '/constant-contact/v3/emails/activities/{campaign_activity_id}'
 JSON
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 **IMPORTANT:** `from_email` is required in the update body. Omitting it returns a validation error.
 
@@ -571,7 +571,7 @@ Returns the rendered HTML and text preview of the email.
 maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/previews'
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -599,7 +599,7 @@ maton api -X POST '/constant-contact/v3/emails/activities/{campaign_activity_id}
 JSON
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -613,7 +613,7 @@ maton api -X POST '/constant-contact/v3/emails/activities/{campaign_activity_id}
 JSON
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 **Note:** The campaign activity must have a valid `from_email`, a physical address on the account, and at least one target list or segment before scheduling.
 
@@ -623,7 +623,7 @@ JSON
 maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/schedules'
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 #### Unschedule Campaign
 
@@ -631,7 +631,7 @@ maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/schedul
 maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/schedules' -X DELETE
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Non-Opener Resend
 
@@ -639,7 +639,7 @@ maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/schedul
 maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/non_opener_resends'
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 Returns resend details for sent campaigns. Returns empty array if no resend is configured.
 
@@ -649,7 +649,7 @@ Returns resend details for sent campaigns. Returns empty array if no resend is c
 maton api '/constant-contact/v3/emails/activities/{campaign_activity_id}/abtest'
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 ### Segments API
 
@@ -669,7 +669,7 @@ maton api '/constant-contact/v3/segments'
 maton api '/constant-contact/v3/segments/{segment_id}'
 ```
 
-**Note:** `{segment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Segment
 
@@ -700,7 +700,7 @@ maton api -X PUT '/constant-contact/v3/segments/{segment_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{segment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Segment
 
@@ -708,7 +708,7 @@ JSON
 maton api '/constant-contact/v3/segments/{segment_id}' -X DELETE
 ```
 
-**Note:** `{segment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
 
 ### Bulk Activities API
 
@@ -728,7 +728,7 @@ maton api '/constant-contact/v3/activities'
 maton api '/constant-contact/v3/activities/{activity_id}'
 ```
 
-**Note:** `{activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{activity_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -813,7 +813,7 @@ JSON
 
 #### Export Contacts
 
-> **⚠ Bulk personal data — confirm scope and purpose first.** An export produces a downloadable file of subscribers' names, email addresses, and any other requested fields. Omitting `contact_ids` or widening `fields` can pull the organization's entire mailing list into a single artifact — the exact shape of a data breach if it is then posted, forwarded, or logged.
+> **⚠ Bulk personal data — confirm scope and purpose first.** An export produces a downloadable file of subscribers’ names, email addresses, and any other requested fields. Omitting `contact_ids` or widening `fields` can pull the organization’s entire mailing list into a single artifact — the exact shape of a data breach if it is then posted, forwarded, or logged.
 > - Ask the user what the export is *for*, and scope `contact_ids` and `fields` to that. Prefer an explicit ID list over "everything".
 > - The resulting file is personal data: do not paste its contents into shared surfaces, do not send it to any host other than `api.maton.ai` without explicit approval, and do not retain it beyond the task.
 
@@ -847,7 +847,7 @@ After the export activity completes, download the CSV:
 maton api '/constant-contact/v3/contact_exports/{export_id}'
 ```
 
-**Note:** `{export_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{export_id}` stands for a real value; fill it in before sending the request.
 
 Returns CSV data.
 
@@ -912,19 +912,19 @@ Returns detailed metrics for a specific sent campaign activity.
 maton api '/constant-contact/v3/reports/email_reports/{campaign_activity_id}'
 ```
 
-**Note:** `{campaign_activity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_activity_id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Only available for sent campaigns. Draft campaigns return 404.
 
 #### Contact Activity Summary
 
-> **Per-person behavioral data.** This returns what one identified subscriber did — which campaigns they opened, what they clicked, when. Aggregate campaign reports above answer most reporting questions without singling anyone out; prefer them. Fetch an individual's activity only when the user's task actually requires that person, and do not compile activity across contacts into a profile.
+> **Per-person behavioral data.** This returns what one identified subscriber did — which campaigns they opened, what they clicked, when. Aggregate campaign reports above answer most reporting questions without singling anyone out; prefer them. Fetch an individual’s activity only when the user’s task actually requires that person, and do not compile activity across contacts into a profile.
 
 ```bash
 maton api '/constant-contact/v3/reports/contact_reports/{contact_id}/activity_summary'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 

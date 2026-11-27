@@ -9,10 +9,20 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://docs.googleapis.com/v1/documents`
-- Gateway: `https://api.maton.ai/google-docs/v1/documents`
+- Upstream: `docs.googleapis.com/v1/documents`
+- Gateway: `api.maton.ai/google-docs/v1/documents`
 
 ### Documents API
+
+#### List Documents
+
+Lists the user's documents through Google Drive's `files.list`, on this connection. Takes `files.list`'s parameters (`q`, `orderBy`, `pageSize`, `pageToken`, `fields`, `corpora`, `driveId`, `includeItemsFromAllDrives`, `supportsAllDrives`) and returns Drive's response; the gateway always limits results to this app's file type and leaves out trashed files.
+
+With the `https://www.googleapis.com/auth/drive.readonly` scope it lists all the user's documents. With only `drive.file` (included by default) it lists just the documents created or opened through Maton, and the response carries a `maton_hint` field (and an `X-Maton-Hint` header) saying so; with neither scope it returns a `403` naming `drive.readonly`. To list everything, add `drive.readonly` when creating the connection, or with `maton connection reauthorize {connection_id} --scopes` listing the connection's current scopes plus `drive.readonly`. Other Drive endpoints are refused here; use a `google-drive` connection for them.
+
+```bash
+maton api "/google-docs/drive/v3/files?q=name%20contains%20'Notes'&orderBy=modifiedTime%20desc&pageSize=20&fields=nextPageToken,files(id,name,modifiedTime)"
+```
 
 #### Get Document
 
@@ -27,7 +37,7 @@ Or with `maton api`:
 maton api '/google-docs/v1/documents/{documentId}'
 ```
 
-**Note:** `{documentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{documentId}` stands for a real value; fill it in before sending the request.
 
 #### Create Document
 
@@ -68,7 +78,7 @@ maton api -X POST '/google-docs/v1/documents/{documentId}:batchUpdate' -H 'Conte
 JSON
 ```
 
-**Note:** `{documentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{documentId}` stands for a real value; fill it in before sending the request.
 
 ### Common BatchUpdate Requests
 

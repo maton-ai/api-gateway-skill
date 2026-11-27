@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://slack.com/api/auth.test`
-- Gateway: `https://api.maton.ai/slack/api/auth.test`
+- Upstream: `slack.com/api/auth.test`
+- Gateway: `api.maton.ai/slack/api/auth.test`
 
 ### Auth API
 
@@ -117,7 +117,8 @@ maton slack message delete --channel C0123456789 --ts 1234567890.123456
 Or with `maton api`:
 
 ```bash
-maton api -X POST '/slack/api/chat.delete' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /slack/api/chat.delete \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "channel": "C0123456789",
   "ts": "1234567890.123456"
@@ -604,7 +605,8 @@ maton slack reaction remove --channel C0123456789 --ts 1234567890.123456 --emoji
 Or with `maton api`:
 
 ```bash
-maton api -X POST '/slack/api/reactions.remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /slack/api/reactions.remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "channel": "C0123456789",
   "name": "thumbsup",
@@ -677,7 +679,8 @@ maton slack star remove --channel C0123456789 --ts 1234567890.123456
 Or with `maton api`:
 
 ```bash
-maton api -X POST '/slack/api/stars.remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /slack/api/stars.remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "channel": "C0123456789",
   "timestamp": "1234567890.123456"
@@ -725,7 +728,8 @@ maton slack pin remove --channel C0123456789 --ts 1234567890.123456
 Or with `maton api`:
 
 ```bash
-maton api -X POST '/slack/api/pins.remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /slack/api/pins.remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "channel": "C0123456789",
   "timestamp": "1234567890.123456"
@@ -794,7 +798,8 @@ maton slack bookmark remove --channel C0123456789 --bookmark-id Bk0123456789
 Or with `maton api`:
 
 ```bash
-maton api -X POST '/slack/api/bookmarks.remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /slack/api/bookmarks.remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "bookmark_id": "Bk0123456789",
   "channel_id": "C0123456789"
@@ -848,17 +853,20 @@ maton slack file list --channel C0123456789 --user U0123456789 --types images,pd
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/slack-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="channels"\r\n\r\nC0123456789\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="content"\r\n\r\nfile content here\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="filename"\r\n\r\nexample.txt\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="title"\r\n\r\nExample File\r\n' "$BOUNDARY"
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/slack/api/files.upload' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 #### Upload File v2 (Get Upload URL)
@@ -893,7 +901,8 @@ maton slack file delete F0123456789
 Or with `maton api`:
 
 ```bash
-maton api -X POST '/slack/api/files.delete' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /slack/api/files.delete \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "file": "F0123456789"
 }
@@ -961,9 +970,9 @@ maton slack reaction add --channel C012 --ts 1700000000.000100 --emoji thumbsup
 
 ### Resources
 
-- [Slack API Methods](https://api.slack.com/methods)
-- [Slack Web API Reference](https://api.slack.com/web)
-- [Block Kit Reference](https://api.slack.com/reference/block-kit)
-- [Message Formatting](https://api.slack.com/reference/surfaces/formatting)
-- [Rate Limits](https://api.slack.com/docs/rate-limits)
+- [Slack API Methods](https://docs.slack.dev/reference/methods)
+- Slack Web API Reference: `api.slack.com/web`
+- [Block Kit Reference](https://docs.slack.dev/block-kit/)
+- [Message Formatting](https://docs.slack.dev/messaging/formatting-message-text)
+- [Rate Limits](https://docs.slack.dev/apis/web-api/rate-limits)
 - [Maton CLI Manual](https://cli.maton.ai/manual)

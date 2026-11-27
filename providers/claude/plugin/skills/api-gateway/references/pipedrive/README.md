@@ -16,8 +16,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.pipedrive.com/api/v1/deals`
-- Gateway: `https://api.maton.ai/pipedrive/api/v1/deals`
+- Upstream: `api.pipedrive.com/api/v1/deals`
+- Gateway: `api.maton.ai/pipedrive/api/v1/deals`
 
 ### Deals API
 
@@ -48,7 +48,7 @@ maton api '/pipedrive/api/v1/deals?status=open&limit=50'
 maton api '/pipedrive/api/v1/deals/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Deal
 
@@ -78,7 +78,7 @@ maton api -X PUT '/pipedrive/api/v1/deals/{id}' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Deal
 
@@ -86,7 +86,7 @@ JSON
 maton api '/pipedrive/api/v1/deals/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Search Deals
 
@@ -114,7 +114,7 @@ maton api '/pipedrive/api/v1/persons'
 maton api '/pipedrive/api/v1/persons/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Person
 
@@ -141,7 +141,7 @@ maton api -X PUT '/pipedrive/api/v1/persons/{id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Person
 
@@ -149,7 +149,7 @@ JSON
 maton api '/pipedrive/api/v1/persons/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Search Persons
 
@@ -171,7 +171,7 @@ maton api '/pipedrive/api/v1/organizations'
 maton api '/pipedrive/api/v1/organizations/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Organization
 
@@ -195,7 +195,7 @@ maton api -X PUT '/pipedrive/api/v1/organizations/{id}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Organization
 
@@ -203,7 +203,7 @@ JSON
 maton api '/pipedrive/api/v1/organizations/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Activities API
 
@@ -226,7 +226,7 @@ maton api '/pipedrive/api/v1/activities'
 maton api '/pipedrive/api/v1/activities/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Activity
 
@@ -256,7 +256,7 @@ maton api -X PUT '/pipedrive/api/v1/activities/{id}' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Activity
 
@@ -264,7 +264,7 @@ JSON
 maton api '/pipedrive/api/v1/activities/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Pipelines API
 
@@ -280,7 +280,7 @@ maton api '/pipedrive/api/v1/pipelines'
 maton api '/pipedrive/api/v1/pipelines/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Stages API
 
@@ -299,7 +299,7 @@ maton api '/pipedrive/api/v1/stages'
 maton api '/pipedrive/api/v1/stages/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Notes API
 

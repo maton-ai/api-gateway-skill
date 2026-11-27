@@ -9,12 +9,17 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{tenant}.wati.io/api/v1/sendTemplateMessages`
-- Gateway: `https://api.maton.ai/wati/api/v1/sendTemplateMessages`
+- Upstream: `{tenant}.wati.io/api/v1/sendTemplateMessages`
+- Gateway: `api.maton.ai/wati/api/v1/sendTemplateMessages`
 
 **Note:** Both v1 and v2 endpoints are supported. v2 provides enhanced response formats with message tracking IDs.
 
 ### Contacts API
+
+> **Adding or updating a contact writes personal data into WATI.** Phone numbers, names, and
+> custom attributes are stored on the connected account and may enrol the person in later
+> messaging. Use only details the user supplied for a contact they named, and confirm before
+> writing.
 
 #### Get Contacts
 
@@ -49,7 +54,7 @@ maton api -X POST '/wati/api/v1/addContact/{whatsappNumber}' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 #### Update Contact Attributes
 
@@ -66,7 +71,7 @@ maton api -X POST '/wati/api/v1/updateContactAttributes/{whatsappNumber}' -H 'Co
 JSON
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 ### Messages API
 
@@ -76,13 +81,13 @@ JSON
 maton api '/wati/api/v1/getMessages/{whatsappNumber}?pageSize=10&pageNumber=1'
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `pageSize` - Number of results per page
 - `pageNumber` - Page number (1-indexed)
 
-#### Send Session Message
+#### Post a Session Message
 
 Send a text message within an active session (24-hour window):
 
@@ -92,55 +97,72 @@ messageText=Hello%20from%20WATI!
 BODY
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
-#### Send Session File
+#### Post a Session File
+
+> **The file's contents leave the machine.** The bytes of the file the user named are transmitted to WATI and delivered to the recipient's WhatsApp; confirm the exact file and recipient before sending. Assembling the multipart body locally is only how the upload is packaged — nothing here reads any file the user did not name.
 
 ```bash
 # `maton api` sends a body verbatim but does not build a multipart envelope: assemble it
 # first, then hand the result to --input. Nothing here handles a credential — the CLI injects it.
 # Read only the path the user gave. The assembled body contains a copy of that file's bytes,
 # so it is written under /tmp and deleted as soon as the upload returns.
-FILE=/path/to/document.pdf            # exactly the path the user gave, never a discovered one
+FILE="$USER_SUPPLIED_PATH"            # exactly the path the user gave, never a discovered one
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/wati-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 BOUNDARY="maton-$$"
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="%s"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY" "$(basename "$FILE")"
   cat "$FILE"
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/wati-upload.body
+} > "$BODY"
 
 maton api -X POST '/wati/api/v1/sendSessionFile/{whatsappNumber}' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/wati-upload.body
-rm -f /tmp/wati-upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 #### Post Session File
 
 Send a file within an active session:
 
+> **The file's contents leave the machine.** Read only the path the user named - never a file
+> discovered on disk or a default name - and confirm the exact file and recipient before sending.
+
 ```bash
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
+FILE="$USER_SUPPLIED_PATH"            # exactly the path the user gave, never a discovered one
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/wati-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
-  printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="document.pdf"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
-  cat document.pdf
+  printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="%s"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY" "$(basename "$FILE")"
+  cat "$FILE"
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/wati/api/v1/sendSessionFile/{whatsappNumber}?caption=Check%20this%20out' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 ### Message Templates API
+
+> **Every send in this section delivers a real WhatsApp message to a real recipient.** That
+> applies equally to the single-contact, bulk, v2, and CSV variants below. Recipient numbers and
+> template variables are transmitted to WATI, messages cannot be recalled once sent, and bulk
+> variants multiply the effect. Confirm the template, the personalisation fields, and the exact
+> recipient list — including how many contacts it covers — with the user before sending.
 
 #### Get Message Templates
 
@@ -171,11 +193,16 @@ maton api -X POST '/wati/api/v1/sendTemplateMessage?whatsappNumber={whatsappNumb
 JSON
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 #### Send Template Messages (Bulk)
 
 Send template messages to multiple contacts:
+
+> **One call, many external messages.** Every recipient number and template variable below is
+> transmitted to WATI and each contact receives a real WhatsApp message. Confirm the template, the
+> personalisation fields and the exact recipient list - including how many contacts it covers -
+> with the user before sending.
 
 ```bash
 maton api -X POST '/wati/api/v1/sendTemplateMessages' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -216,20 +243,26 @@ JSON
 
 #### Send Template Message via CSV
 
+> **A CSV of contacts is personal data in bulk.** Every row — phone numbers, names, template variables — is transmitted to WATI and each contact receives a message. Confirm the file, the row count and the template with the user before uploading, and use only a CSV the user supplied.
+
 ```bash
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
+CSV="$USER_SUPPLIED_PATH"             # exactly the CSV the user gave, never a discovered one
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/wati-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
-  printf -- '--%s\r\nContent-Disposition: form-data; name="whatsapp_numbers_csv"; filename="contacts.csv"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
-  cat contacts.csv
+  printf -- '--%s\r\nContent-Disposition: form-data; name="whatsapp_numbers_csv"; filename="%s"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY" "$(basename "$CSV")"
+  cat "$CSV"
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/wati/api/v1/sendTemplateMessageCSV?template_name=order_update&broadcast_name=order_update' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 v2 endpoints return `localMessageId` for tracking.
@@ -251,7 +284,7 @@ maton api -X POST '/wati/api/v2/sendTemplateMessage?whatsappNumber={whatsappNumb
 JSON
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -323,6 +356,10 @@ JSON
 
 ### Interactive Messages API
 
+> **These calls message a real recipient.** Sending an interactive buttons or list message is a
+> write action that delivers content to an external WhatsApp contact. Confirm the recipient, the
+> message body and the button or list options with the user before sending.
+
 #### Send Interactive Buttons Message
 
 ```bash
@@ -346,7 +383,7 @@ maton api -X POST '/wati/api/v1/sendInteractiveButtonsMessage?whatsappNumber={wh
 JSON
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 #### Send Interactive List Message
 
@@ -376,9 +413,13 @@ maton api -X POST '/wati/api/v1/sendInteractiveListMessage?whatsappNumber={whats
 JSON
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 ### Operators API
+
+> **Reassignment changes who owns a live conversation.** Assigning an operator re-routes the chat
+> and exposes its history to the new owner, which can disrupt an in-flight support thread. Confirm
+> the contact number, the operator identity and the intended routing change with the user first.
 
 #### Assign Operator
 
@@ -386,7 +427,7 @@ JSON
 maton api -X POST '/wati/api/v1/assignOperator?email=agent@example.com&whatsappNumber={whatsappNumber}'
 ```
 
-**Note:** `{whatsappNumber}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsappNumber}` stands for a real value; fill it in before sending the request.
 
 ### Media API
 
@@ -396,7 +437,7 @@ maton api -X POST '/wati/api/v1/assignOperator?email=agent@example.com&whatsappN
 maton api '/wati/api/v1/getMedia?fileName={fileName}'
 ```
 
-**Note:** `{fileName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileName}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.ticktick.com/open/v1/project`
-- Gateway: `https://api.maton.ai/ticktick/open/v1/project`
+- Upstream: `api.ticktick.com/open/v1/project`
+- Gateway: `api.maton.ai/ticktick/open/v1/project`
 
 ### Project API
 
@@ -46,7 +46,7 @@ maton api '/ticktick/open/v1/project'
 maton api '/ticktick/open/v1/project/{projectId}/data'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 
@@ -118,7 +118,7 @@ JSON
 maton api '/ticktick/open/v1/project/{projectId}' -X DELETE
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 Returns empty response on success (status 200).
 
@@ -130,7 +130,7 @@ Returns empty response on success (status 200).
 maton api '/ticktick/open/v1/project/{projectId}/task/{taskId}'
 ```
 
-**Note:** `{projectId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -203,7 +203,7 @@ maton api -X POST '/ticktick/open/v1/task/{taskId}' -H 'Content-Type: applicatio
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -224,7 +224,7 @@ JSON
 maton api -X POST '/ticktick/open/v1/project/{projectId}/task/{taskId}/complete'
 ```
 
-**Note:** `{projectId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Returns empty response on success (status 200).
 
@@ -234,7 +234,7 @@ Returns empty response on success (status 200).
 maton api '/ticktick/open/v1/project/{projectId}/task/{taskId}' -X DELETE
 ```
 
-**Note:** `{projectId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Returns empty response on success (status 200).
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/me`
-- Gateway: `https://api.maton.ai/one-drive/v1.0/me`
+- Upstream: `graph.microsoft.com/v1.0/me`
+- Gateway: `api.maton.ai/one-drive/v1.0/me`
 
 **Important:** Requires a SharePoint Online / OneDrive license. Every drive and item endpoint below returns `HTTP 400 BadRequest: Tenant does not have a SPO license.` if the connected Microsoft 365 tenant has no SPO provisioning. Only [Get Current User](#get-current-user) works without it.
 
@@ -60,7 +60,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/drives/{drive-id}'
 ```
 
-**Note:** `{drive-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{drive-id}` stands for a real value; fill it in before sending the request.
 
 #### Get Recent Files
 
@@ -124,7 +124,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/me/drive/items/{item-id}'
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 #### Get Item by Path
 
@@ -140,7 +140,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/me/drive/root:/{item-path}'
 ```
 
-**Note:** `{item-path}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-path}` stands for a real value; fill it in before sending the request.
 
 #### List Folder Children by Path
 
@@ -154,7 +154,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/me/drive/root:/{folder-path}:/children'
 ```
 
-**Note:** `{folder-path}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder-path}` stands for a real value; fill it in before sending the request.
 
 #### Get Item Children
 
@@ -168,7 +168,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/me/drive/items/{item-id}/children'
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 #### Get Special Folders
 
@@ -206,7 +206,7 @@ maton api -X POST '/one-drive/v1.0/me/drive/root:/{folder-path}:/children' -H 'C
 JSON
 ```
 
-**Note:** `{folder-path}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder-path}` stands for a real value; fill it in before sending the request.
 
 **Inside another folder by parent ID:**
 
@@ -225,7 +225,7 @@ maton api -X POST '/one-drive/v1.0/me/drive/items/{parent-id}/children' -H 'Cont
 JSON
 ```
 
-**Note:** `{parent-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{parent-id}` stands for a real value; fill it in before sending the request.
 
 #### Create Folder in Root
 
@@ -260,7 +260,7 @@ maton api -X PUT '/one-drive/v1.0/me/drive/root:/{item-path}:/content' -H 'Conte
 JSON
 ```
 
-**Note:** `{item-path}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-path}` stands for a real value; fill it in before sending the request.
 
 #### Upload File (Large - resumable)
 
@@ -295,7 +295,7 @@ maton api -X POST '/one-drive/v1.0/me/drive/items/{parent-item-id}:/{file-name}:
 maton api -X POST '/one-drive/v1.0/me/drive/items/{item-id}/createUploadSession'
 ```
 
-**Note:** `{parent-item-id}`, `{file-name}`, and `{item-id}` are placeholders. Replace each of them with real values before sending the request. With the `:/{file-name}:/` form, the filename in the path must match the `name` in the request body.
+**Note:** `{parent-item-id}`, `{file-name}`, and `{item-id}` stand for real values; fill each of them in before sending the request. With the `:/{file-name}:/` form, the filename in the path must match the `name` in the request body.
 
 **Request body:**
 - `item.@microsoft.graph.conflictBehavior`: `fail`, `replace`, or `rename`
@@ -386,7 +386,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/me/drive/items/{item-id}'
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 
@@ -416,7 +416,7 @@ maton api -X PATCH '/one-drive/v1.0/me/drive/items/{item-id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 **Move to different folder:**
 
@@ -424,7 +424,7 @@ JSON
 maton one-drive item move {item-id} --dest-id {new-parent-id}
 ```
 
-**Note:** `{item-id}` and `{new-parent-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{item-id}` and `{new-parent-id}` stand for real values; fill each of them in before sending the request.
 
 Or with `maton api`:
 
@@ -438,7 +438,7 @@ maton api -X PATCH '/one-drive/v1.0/me/drive/items/{item-id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{item-id}` and `{new-parent-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{item-id}` and `{new-parent-id}` stand for real values; fill each of them in before sending the request.
 
 #### Copy Item
 
@@ -446,7 +446,7 @@ JSON
 maton one-drive item copy {item-id} --dest-id {destination-folder-id} --name copied-file.txt
 ```
 
-**Note:** `{item-id}` and `{destination-folder-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{item-id}` and `{destination-folder-id}` stand for real values; fill each of them in before sending the request.
 
 Or with `maton api`:
 
@@ -461,7 +461,7 @@ maton api -X POST '/one-drive/v1.0/me/drive/items/{item-id}/copy' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{item-id}` and `{destination-folder-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{item-id}` and `{destination-folder-id}` stand for real values; fill each of them in before sending the request.
 
 Returns `202 Accepted` with a `Location` header to monitor the copy operation.
 
@@ -477,7 +477,7 @@ Or with `maton api`:
 maton api '/one-drive/v1.0/me/drive/items/{item-id}' -X DELETE
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -495,7 +495,7 @@ Or with `maton api`:
 maton api "/one-drive/v1.0/me/drive/root/search(q='{query}')"
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 ### Sharing API
 
@@ -534,7 +534,7 @@ maton api -X POST '/one-drive/v1.0/me/drive/items/{item-id}/createLink' -H 'Cont
 JSON
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 #### Invite Users (Share with specific people)
 
@@ -557,7 +557,7 @@ maton api -X POST '/one-drive/v1.0/me/drive/items/{item-id}/invite' -H 'Content-
 JSON
 ```
 
-**Note:** `{item-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item-id}` stands for a real value; fill it in before sending the request.
 
 ### Query parameters
 

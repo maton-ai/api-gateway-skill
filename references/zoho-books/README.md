@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.zohoapis.com/books/v3/contacts`
-- Gateway: `https://api.maton.ai/zoho-books/books/v3/contacts`
+- Upstream: `www.zohoapis.com/books/v3/contacts`
+- Gateway: `api.maton.ai/zoho-books/books/v3/contacts`
 
 **Important:** Zoho Books organizes data into modules. Key modules include:
 
@@ -56,7 +56,7 @@ maton api '/zoho-books/books/v3/contacts'
 maton api '/zoho-books/books/v3/contacts/{contact_id}'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -121,7 +121,7 @@ maton api -X PUT '/zoho-books/books/v3/contacts/{contact_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -134,7 +134,7 @@ maton api -X PUT '/zoho-books/books/v3/contacts/{contact_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -142,7 +142,7 @@ JSON
 maton api '/zoho-books/books/v3/contacts/{contact_id}' -X DELETE
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -166,7 +166,7 @@ maton api '/zoho-books/books/v3/invoices'
 maton api '/zoho-books/books/v3/invoices/{invoice_id}'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Invoice
 
@@ -207,7 +207,7 @@ maton api -X PUT '/zoho-books/books/v3/invoices/{invoice_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Invoice
 
@@ -215,7 +215,7 @@ JSON
 maton api '/zoho-books/books/v3/invoices/{invoice_id}' -X DELETE
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Invoice Actions
 
@@ -232,7 +232,7 @@ maton api -X POST '/zoho-books/books/v3/invoices/{invoice_id}/email' -H 'Content
 JSON
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 ### Bills API
 
@@ -281,7 +281,7 @@ maton api -X PUT '/zoho-books/books/v3/bills/{bill_id}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{bill_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bill_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Bill
 
@@ -289,7 +289,7 @@ JSON
 maton api '/zoho-books/books/v3/bills/{bill_id}' -X DELETE
 ```
 
-**Note:** `{bill_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bill_id}` stands for a real value; fill it in before sending the request.
 
 ### Expenses API
 
@@ -335,7 +335,7 @@ maton api -X PUT '/zoho-books/books/v3/expenses/{expense_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{expense_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{expense_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Expense
 
@@ -343,7 +343,7 @@ JSON
 maton api '/zoho-books/books/v3/expenses/{expense_id}' -X DELETE
 ```
 
-**Note:** `{expense_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{expense_id}` stands for a real value; fill it in before sending the request.
 
 ### Sales Orders API
 
@@ -445,7 +445,7 @@ Continue fetching while `has_more_page` is `true`, incrementing `page` each time
 - All successful responses have `code: 0` and a `message` field
 - Dates should be in `yyyy-mm-dd` format
 - Contact types are `customer` or `vendor`
-- Some modules (items, chart of accounts, bank accounts, projects) may require additional OAuth scopes. If you receive a scope error, contact Maton support at support@maton.ai with the specific operations/APIs you need and your use-case
+- Some modules (items, chart of accounts, bank accounts, projects) may require additional OAuth scopes. If you receive a scope error, the connection wasn't granted that scope: tell the user, who can add it by reauthorizing the connection with `--scopes` (see Reauthorize Connection). If the app doesn't offer the scope, contact Maton support at support@maton.ai with the operations you need
 - Rate limits: 100 requests/minute per organization
 - Daily limits vary by plan: Free (1,000), Standard (2,000), Professional (5,000), Paid (10,000)
 

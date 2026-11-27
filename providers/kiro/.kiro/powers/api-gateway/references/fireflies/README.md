@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.fireflies.ai/graphql`
-- Gateway: `https://api.maton.ai/fireflies/graphql`
+- Upstream: `api.fireflies.ai/graphql`
+- Gateway: `api.maton.ai/fireflies/graphql`
 
 ### Users API
 
@@ -67,9 +67,11 @@ maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{transcriptId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{transcriptId}` stands for a real value; fill it in before sending the request.
 
 #### Upload Audio
+
+> **Meeting content is personal data of everyone on the call.** The URL you pass is fetched by Fireflies, transcribed, and retained with the attendee identities you list; an optional webhook forwards the result onward. Upload only recordings the user has the right to process, name the attendees only when the user supplied them, and confirm any `webhook` destination separately as standing egress.
 
 ```bash
 maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -80,7 +82,7 @@ maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{audioUrl}` and `{title}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{audioUrl}` and `{title}` stand for real values; fill each of them in before sending the request.
 
 **Input:**
 - `url` (required): Publicly accessible HTTPS URL of the media file (mp3, mp4, wav, m4a, ogg)
@@ -102,7 +104,7 @@ maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{transcriptId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{transcriptId}` stands for a real value; fill it in before sending the request.
 
 #### Update Meeting Title
 
@@ -115,7 +117,7 @@ maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{transcriptId}` and `{title}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{transcriptId}` and `{title}` stand for real values; fill each of them in before sending the request.
 
 **Input:**
 - `id` (required): Transcript ID
@@ -167,6 +169,8 @@ JSON
 
 #### Create AskFred Thread
 
+> **Cross-meeting queries aggregate.** An AskFred prompt can draw on every transcript the filters match, so a broad participant or date range surfaces content from meetings the user may not have meant to include. Scope the filters to what the task needs and summarise rather than quoting whole transcripts.
+
 ```bash
 maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --input - <<'JSON'
 {
@@ -176,13 +180,13 @@ maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{transcriptId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{transcriptId}` stands for a real value; fill it in before sending the request.
 
 **Input:**
 - `query` (required): Natural language question
 - `transcript_id`: Scope the question to one meeting
 - `filters`: Cross-meeting scope — `{start_time, end_time, participants}` — used instead of `transcript_id`
-- `response_language`: e.g. `en`
+- `response_language`: the language for the answer; `en` is only an example — use the user's language
 - `format_mode`: e.g. `markdown`
 
 #### Continue AskFred Thread
@@ -196,7 +200,7 @@ maton api -X POST '/fireflies/graphql' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{threadId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{threadId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

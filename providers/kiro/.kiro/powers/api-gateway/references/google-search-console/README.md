@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.googleapis.com/webmasters/v3/sites`
-- Gateway: `https://api.maton.ai/google-search-console/webmasters/v3/sites`
+- Upstream: `www.googleapis.com/webmasters/v3/sites`
+- Gateway: `api.maton.ai/google-search-console/webmasters/v3/sites`
 
 ### Sites API
 
@@ -22,7 +22,7 @@ maton api '/google-search-console/webmasters/v3/sites'
 maton api '/google-search-console/webmasters/v3/sites/{siteUrl}'
 ```
 
-**Note:** `{siteUrl}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{siteUrl}` stands for a real value; fill it in before sending the request.
 
 Note: Site URL must be URL-encoded (e.g., `https%3A%2F%2Fexample.com%2F`)
 
@@ -32,7 +32,7 @@ Note: Site URL must be URL-encoded (e.g., `https%3A%2F%2Fexample.com%2F`)
 maton api '/google-search-console/webmasters/v3/sites/{siteUrl}'
 ```
 
-**Note:** `{siteUrl}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{siteUrl}` stands for a real value; fill it in before sending the request.
 
 Note: Site URL must be URL-encoded (e.g., `https%3A%2F%2Fexample.com%2F`)
 
@@ -53,7 +53,7 @@ maton api -X POST '/google-search-console/webmasters/v3/sites/{siteUrl}/searchAn
 EOF
 ```
 
-**Note:** `{siteUrl}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{siteUrl}` stands for a real value; fill it in before sending the request.
 
 ### Sitemaps API
 
@@ -64,7 +64,7 @@ maton api '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps'
 
 ```
 
-**Note:** `{siteUrl}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{siteUrl}` stands for a real value; fill it in before sending the request.
 
 #### Get Sitemap
 
@@ -72,7 +72,7 @@ maton api '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps'
 maton api '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}'
 ```
 
-**Note:** `{siteUrl}` and `{feedpath}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{siteUrl}` and `{feedpath}` stand for real values; fill each of them in before sending the request.
 
 #### Submit Sitemap
 
@@ -80,7 +80,7 @@ maton api '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpa
 maton api -X PUT '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}'
 ```
 
-**Note:** `{siteUrl}` and `{feedpath}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{siteUrl}` and `{feedpath}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Sitemap
 
@@ -88,7 +88,7 @@ maton api -X PUT '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps/
 maton api '/google-search-console/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}' -X DELETE
 ```
 
-**Note:** `{siteUrl}` and `{feedpath}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{siteUrl}` and `{feedpath}` stand for real values; fill each of them in before sending the request.
 
 ### URL Inspection API
 

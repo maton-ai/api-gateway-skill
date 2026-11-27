@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://coda.io/apis/v1/whoami`
-- Gateway: `https://api.maton.ai/coda/apis/v1/whoami`
+- Upstream: `coda.io/apis/v1/whoami`
+- Gateway: `api.maton.ai/coda/apis/v1/whoami`
 
 ### Account API
 
@@ -74,7 +74,7 @@ JSON
 maton api '/coda/apis/v1/docs/{docId}'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Doc
 
@@ -82,7 +82,7 @@ maton api '/coda/apis/v1/docs/{docId}'
 maton api '/coda/apis/v1/docs/{docId}' -X DELETE
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 ### Pages API
 
@@ -92,7 +92,7 @@ maton api '/coda/apis/v1/docs/{docId}' -X DELETE
 maton api '/coda/apis/v1/docs/{docId}/pages'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Page size
@@ -110,7 +110,7 @@ maton api -X POST '/coda/apis/v1/docs/{docId}/pages' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 #### Get Page
 
@@ -118,7 +118,7 @@ JSON
 maton api '/coda/apis/v1/docs/{docId}/pages/{pageIdOrName}'
 ```
 
-**Note:** `{docId}` and `{pageIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{pageIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Update Page
 
@@ -131,7 +131,7 @@ maton api -X PUT '/coda/apis/v1/docs/{docId}/pages/{pageIdOrName}' -H 'Content-T
 JSON
 ```
 
-**Note:** `{docId}` and `{pageIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{pageIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Page
 
@@ -139,7 +139,7 @@ JSON
 maton api '/coda/apis/v1/docs/{docId}/pages/{pageIdOrName}' -X DELETE
 ```
 
-**Note:** `{docId}` and `{pageIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{pageIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Tables API
 
@@ -149,7 +149,7 @@ maton api '/coda/apis/v1/docs/{docId}/pages/{pageIdOrName}' -X DELETE
 maton api '/coda/apis/v1/docs/{docId}/tables'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Page size
@@ -163,7 +163,7 @@ maton api '/coda/apis/v1/docs/{docId}/tables'
 maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}'
 ```
 
-**Note:** `{docId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Columns API
 
@@ -173,7 +173,7 @@ maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}'
 maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/columns'
 ```
 
-**Note:** `{docId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `limit` - Page size
@@ -185,7 +185,7 @@ maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/columns'
 maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/columns/{columnIdOrName}'
 ```
 
-**Note:** `{docId}`, `{tableIdOrName}` and `{columnIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}`, `{tableIdOrName}` and `{columnIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Rows API
 
@@ -195,7 +195,7 @@ maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/columns/{columnIdOr
 maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows'
 ```
 
-**Note:** `{docId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `query` - Filter rows by search query
@@ -211,7 +211,7 @@ maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows'
 maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}'
 ```
 
-**Note:** `{docId}`, `{tableIdOrName}` and `{rowIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}`, `{tableIdOrName}` and `{rowIdOrName}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `useColumnNames` - Use column names instead of IDs
@@ -235,7 +235,7 @@ maton api -X POST '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows' -H 'C
 JSON
 ```
 
-**Note:** `{docId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 - Use `keyColumns` for upsert behavior (update if exists, insert if not)
 - Row inserts/upserts are processed asynchronously (returns requestId)
@@ -254,7 +254,7 @@ maton api -X PUT '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdO
 JSON
 ```
 
-**Note:** `{docId}`, `{tableIdOrName}` and `{rowIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}`, `{tableIdOrName}` and `{rowIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Row
 
@@ -262,7 +262,7 @@ JSON
 maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}' -X DELETE
 ```
 
-**Note:** `{docId}`, `{tableIdOrName}` and `{rowIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}`, `{tableIdOrName}` and `{rowIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Formulas API
 
@@ -272,7 +272,7 @@ maton api '/coda/apis/v1/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}'
 maton api '/coda/apis/v1/docs/{docId}/formulas'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 #### Get Formula
 
@@ -280,7 +280,7 @@ maton api '/coda/apis/v1/docs/{docId}/formulas'
 maton api '/coda/apis/v1/docs/{docId}/formulas/{formulaIdOrName}'
 ```
 
-**Note:** `{docId}` and `{formulaIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{formulaIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Controls API
 
@@ -290,7 +290,7 @@ maton api '/coda/apis/v1/docs/{docId}/formulas/{formulaIdOrName}'
 maton api '/coda/apis/v1/docs/{docId}/controls'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 #### Get Control
 
@@ -298,7 +298,7 @@ maton api '/coda/apis/v1/docs/{docId}/controls'
 maton api '/coda/apis/v1/docs/{docId}/controls/{controlIdOrName}'
 ```
 
-**Note:** `{docId}` and `{controlIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{controlIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Permissions API
 
@@ -308,7 +308,7 @@ maton api '/coda/apis/v1/docs/{docId}/controls/{controlIdOrName}'
 maton api '/coda/apis/v1/docs/{docId}/acl/metadata'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 #### List Permissions
 
@@ -316,7 +316,7 @@ maton api '/coda/apis/v1/docs/{docId}/acl/metadata'
 maton api '/coda/apis/v1/docs/{docId}/acl/permissions'
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 #### Add Permission
 
@@ -332,7 +332,7 @@ maton api -X POST '/coda/apis/v1/docs/{docId}/acl/permissions' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{docId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{docId}` stands for a real value; fill it in before sending the request.
 
 Access values: `readonly`, `write`, `comment`
 
@@ -342,7 +342,7 @@ Access values: `readonly`, `write`, `comment`
 maton api '/coda/apis/v1/docs/{docId}/acl/permissions/{permissionId}' -X DELETE
 ```
 
-**Note:** `{docId}` and `{permissionId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{docId}` and `{permissionId}` stand for real values; fill each of them in before sending the request.
 
 ### Categories API
 
@@ -360,7 +360,7 @@ maton api '/coda/apis/v1/categories'
 maton api '/coda/apis/v1/resolveBrowserLink?url={encodedUrl}'
 ```
 
-**Note:** `{encodedUrl}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encodedUrl}` stands for a real value; fill it in before sending the request.
 
 Converts a Coda browser URL to API resource information.
 
@@ -381,7 +381,7 @@ Check mutation status:
 maton api '/coda/apis/v1/mutationStatus/{requestId}'
 ```
 
-**Note:** `{requestId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{requestId}` stands for a real value; fill it in before sending the request.
 
 Response:
 ```json

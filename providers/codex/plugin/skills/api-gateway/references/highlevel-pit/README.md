@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://services.leadconnectorhq.com/locations/`
-- Gateway: `https://api.maton.ai/highlevel-pit/locations/`
+- Upstream: `services.leadconnectorhq.com/locations/`
+- Gateway: `api.maton.ai/highlevel-pit/locations/`
 
 **Important:** GoHighLevel uses Agency tokens and Sub-Account tokens with different scopes:
 
@@ -29,7 +29,7 @@ Use the `Maton-Connection` header to specify which token to use.
 maton api '/highlevel-pit/locations/search?companyId={companyId}'
 ```
 
-**Note:** `{companyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{companyId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `companyId` (required) - The agency's company ID
@@ -65,7 +65,7 @@ maton api '/highlevel-pit/locations/search?companyId={companyId}'
 maton api '/highlevel-pit/locations/{locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -105,7 +105,7 @@ maton api -X POST '/highlevel-pit/locations/' \
 EOF
 ```
 
-**Note:** `{companyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{companyId}` stands for a real value; fill it in before sending the request.
 
 ##### Update Location
 
@@ -119,7 +119,7 @@ maton api -X PUT '/highlevel-pit/locations/{locationId}' \
 EOF
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 ##### Delete Location
 
@@ -127,7 +127,7 @@ EOF
 maton api '/highlevel-pit/locations/{locationId}' -X DELETE
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Snapshots API
 
@@ -137,7 +137,7 @@ maton api '/highlevel-pit/locations/{locationId}' -X DELETE
 maton api '/highlevel-pit/snapshots/?companyId={companyId}'
 ```
 
-**Note:** `{companyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{companyId}` stands for a real value; fill it in before sending the request.
 
 ### Sub-Account Token
 
@@ -149,7 +149,7 @@ maton api '/highlevel-pit/snapshots/?companyId={companyId}'
 maton api '/highlevel-pit/contacts/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `locationId` (required)
@@ -191,7 +191,7 @@ maton api '/highlevel-pit/contacts/?locationId={locationId}'
 maton api '/highlevel-pit/contacts/{contactId}'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -229,7 +229,7 @@ maton api -X POST '/highlevel-pit/contacts/' \
 EOF
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 ##### Update Contact
 
@@ -243,7 +243,7 @@ maton api -X PUT '/highlevel-pit/contacts/{contactId}' \
 EOF
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ##### Delete Contact
 
@@ -251,7 +251,7 @@ EOF
 maton api '/highlevel-pit/contacts/{contactId}' -X DELETE
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Contact Tags API
 
@@ -265,7 +265,7 @@ maton api -X POST '/highlevel-pit/contacts/{contactId}/tags' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -278,14 +278,15 @@ JSON
 ##### Remove Tags
 
 ```bash
-maton api '/highlevel-pit/contacts/{contactId}/tags' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/highlevel-pit/contacts/{contactId}/tags' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
   "tags": ["vip"]
 }
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -304,7 +305,7 @@ maton api '/highlevel-pit/contacts/{contactId}/notes'
 maton api '/highlevel-pit/contacts/{contactId}/notes/{noteId}' -X DELETE
 ```
 
-**Note:** `{contactId}` and `{noteId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{contactId}` and `{noteId}` stand for real values; fill each of them in before sending the request.
 
 ##### Create Note
 
@@ -316,7 +317,7 @@ maton api -X POST '/highlevel-pit/contacts/{contactId}/notes' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -340,7 +341,7 @@ maton api -X PUT '/highlevel-pit/contacts/{contactId}/notes/{noteId}' -H 'Conten
 JSON
 ```
 
-**Note:** `{contactId}` and `{noteId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{contactId}` and `{noteId}` stand for real values; fill each of them in before sending the request.
 
 #### Tasks API
 
@@ -367,7 +368,7 @@ maton api -X POST '/highlevel-pit/contacts/{contactId}/tasks' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -394,7 +395,7 @@ maton api -X PUT '/highlevel-pit/contacts/{contactId}/tasks/{taskId}' -H 'Conten
 JSON
 ```
 
-**Note:** `{contactId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{contactId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 ##### Delete Task
 
@@ -402,7 +403,7 @@ JSON
 maton api '/highlevel-pit/contacts/{contactId}/tasks/{taskId}' -X DELETE
 ```
 
-**Note:** `{contactId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{contactId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Opportunities API
 
@@ -411,7 +412,7 @@ maton api '/highlevel-pit/opportunities/{opportunityId}'
 maton api '/highlevel-pit/opportunities/{opportunityId}' -X DELETE
 ```
 
-**Note:** `{opportunityId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{opportunityId}` stands for a real value; fill it in before sending the request.
 
 ##### Search Opportunities
 
@@ -419,7 +420,7 @@ maton api '/highlevel-pit/opportunities/{opportunityId}' -X DELETE
 maton api '/highlevel-pit/opportunities/search?location_id={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `location_id` (required)
@@ -475,7 +476,7 @@ maton api -X POST '/highlevel-pit/opportunities/' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{pipelineId}`, `{locationId}`, `{stageId}` and `{contactId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{pipelineId}`, `{locationId}`, `{stageId}` and `{contactId}` stand for real values; fill each of them in before sending the request.
 
 ##### Update Opportunity
 
@@ -492,7 +493,7 @@ maton api -X PUT '/highlevel-pit/opportunities/{opportunityId}' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{opportunityId}` and `{pipelineId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{opportunityId}` and `{pipelineId}` stand for real values; fill each of them in before sending the request.
 
 #### Pipelines API
 
@@ -502,7 +503,7 @@ JSON
 maton api '/highlevel-pit/opportunities/pipelines?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -538,7 +539,7 @@ maton api '/highlevel-pit/opportunities/pipelines?locationId={locationId}'
 maton api '/highlevel-pit/calendars/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -583,7 +584,7 @@ maton api -X POST '/highlevel-pit/calendars/' -H 'Content-Type: application/json
 JSON
 ```
 
-**Note:** `{locationId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{locationId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 ##### Update Calendar
 
@@ -606,7 +607,7 @@ maton api -X PUT '/highlevel-pit/calendars/{calendarId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{calendarId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendarId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 ##### Get Calendar Events
 
@@ -616,7 +617,7 @@ Requires at least one of `calendarId`, `userId`, or `groupId`.
 maton api '/highlevel-pit/calendars/events?locationId={locationId}&calendarId={calendarId}&startTime={epochMs}&endTime={epochMs}'
 ```
 
-**Note:** `{locationId}`, `{calendarId}` and `{epochMs}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{locationId}`, `{calendarId}` and `{epochMs}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `locationId` (required)
@@ -630,7 +631,7 @@ maton api '/highlevel-pit/calendars/events?locationId={locationId}&calendarId={c
 maton api '/highlevel-pit/calendars/{calendarId}/free-slots?startDate={epochMs}&endDate={epochMs}&timezone={timezone}'
 ```
 
-**Note:** `{calendarId}`, `{epochMs}` and `{timezone}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{calendarId}`, `{epochMs}` and `{timezone}` stand for real values; fill each of them in before sending the request.
 
 ##### Calendar Groups
 
@@ -638,7 +639,7 @@ maton api '/highlevel-pit/calendars/{calendarId}/free-slots?startDate={epochMs}&
 maton api '/highlevel-pit/calendars/groups?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Conversations API
 
@@ -647,7 +648,7 @@ maton api '/highlevel-pit/conversations/{conversationId}'
 maton api '/highlevel-pit/conversations/{conversationId}/messages'
 ```
 
-**Note:** `{conversationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversationId}` stands for a real value; fill it in before sending the request.
 
 ##### Search Conversations
 
@@ -655,7 +656,7 @@ maton api '/highlevel-pit/conversations/{conversationId}/messages'
 maton api '/highlevel-pit/conversations/search?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `locationId` (required)
@@ -694,7 +695,7 @@ maton api -X POST '/highlevel-pit/conversations/' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{locationId}` and `{contactId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{locationId}` and `{contactId}` stand for real values; fill each of them in before sending the request.
 
 #### Users API
 
@@ -704,7 +705,7 @@ JSON
 maton api '/highlevel-pit/users/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -735,7 +736,7 @@ maton api '/highlevel-pit/users/?locationId={locationId}'
 maton api '/highlevel-pit/locations/{locationId}/tags'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -760,7 +761,7 @@ maton api -X POST '/highlevel-pit/locations/{locationId}/tags' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 ##### Update Tag
 
@@ -772,7 +773,7 @@ maton api -X PUT '/highlevel-pit/locations/{locationId}/tags/{tagId}' -H 'Conten
 JSON
 ```
 
-**Note:** `{locationId}` and `{tagId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{locationId}` and `{tagId}` stand for real values; fill each of them in before sending the request.
 
 #### Custom Fields API
 
@@ -782,7 +783,7 @@ JSON
 maton api '/highlevel-pit/locations/{locationId}/customFields'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -812,7 +813,7 @@ maton api -X POST '/highlevel-pit/locations/{locationId}/customFields' -H 'Conte
 JSON
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 Valid `dataType` values: `TEXT`, `LARGE_TEXT`, `NUMERICAL`, `PHONE`, `MONETORY`, `CHECKBOX`, `SINGLE_OPTIONS`, `MULTIPLE_OPTIONS`, `FLOAT`, `DATE`, `TEXTBOX_LIST`, `FILE_UPLOAD`, `SIGNATURE`
 
@@ -828,7 +829,7 @@ maton api -X PUT '/highlevel-pit/locations/{locationId}/customFields/{customFiel
 JSON
 ```
 
-**Note:** `{locationId}` and `{customFieldId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{locationId}` and `{customFieldId}` stand for real values; fill each of them in before sending the request.
 
 #### Custom Values API
 
@@ -838,7 +839,7 @@ JSON
 maton api '/highlevel-pit/locations/{locationId}/customValues'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -866,7 +867,7 @@ maton api -X POST '/highlevel-pit/locations/{locationId}/customValues' -H 'Conte
 JSON
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 ##### Update Custom Value
 
@@ -879,7 +880,7 @@ maton api -X PUT '/highlevel-pit/locations/{locationId}/customValues/{customValu
 JSON
 ```
 
-**Note:** `{locationId}` and `{customValueId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{locationId}` and `{customValueId}` stand for real values; fill each of them in before sending the request.
 
 #### Businesses API
 
@@ -889,7 +890,7 @@ JSON
 maton api '/highlevel-pit/businesses/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -924,7 +925,7 @@ maton api -X POST '/highlevel-pit/businesses/' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 ##### Update Business
 
@@ -937,7 +938,7 @@ maton api -X PUT '/highlevel-pit/businesses/{businessId}' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{businessId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{businessId}` stands for a real value; fill it in before sending the request.
 
 #### Products API
 
@@ -947,7 +948,7 @@ JSON
 maton api '/highlevel-pit/products/{productId}?locationId={locationId}'
 ```
 
-**Note:** `{productId}` and `{locationId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{locationId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** `locationId` query parameter is required even for single product retrieval.
 
@@ -964,7 +965,7 @@ maton api -X POST '/highlevel-pit/products/' -H 'Content-Type: application/json'
 JSON
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Invoices API
 
@@ -976,7 +977,7 @@ JSON
 maton api '/highlevel-pit/invoices/?altId={locationId}&altType=location&limit=20&offset=0'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 
 ##### Get Invoice
@@ -985,7 +986,7 @@ maton api '/highlevel-pit/invoices/?altId={locationId}&altType=location&limit=20
 maton api '/highlevel-pit/invoices/{invoiceId}?altId={locationId}&altType=location'
 ```
 
-**Note:** `{invoiceId}` and `{locationId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{invoiceId}` and `{locationId}` stand for real values; fill each of them in before sending the request.
 
 #### Payments
 
@@ -995,7 +996,7 @@ maton api '/highlevel-pit/payments/transactions?altId={locationId}&altType=locat
 maton api '/highlevel-pit/payments/subscriptions?altId={locationId}&altType=location'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Trigger Links API
 
@@ -1011,7 +1012,7 @@ maton api -X POST '/highlevel-pit/links/' -H 'Content-Type: application/json' --
 JSON
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -1036,7 +1037,7 @@ maton api -X PUT '/highlevel-pit/links/{linkId}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{linkId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{linkId}` stands for a real value; fill it in before sending the request.
 
 #### Funnels API
 
@@ -1046,7 +1047,7 @@ JSON
 maton api '/highlevel-pit/funnels/funnel/list?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -1064,7 +1065,7 @@ maton api '/highlevel-pit/funnels/funnel/list?locationId={locationId}'
 maton api '/highlevel-pit/social-media-posting/{locationId}/accounts'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -1083,7 +1084,7 @@ maton api '/highlevel-pit/social-media-posting/{locationId}/accounts'
 maton api '/highlevel-pit/social-media-posting/{locationId}/categories'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Workflows API
 
@@ -1093,7 +1094,7 @@ maton api '/highlevel-pit/social-media-posting/{locationId}/categories'
 maton api '/highlevel-pit/workflows/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Campaigns API
 
@@ -1103,7 +1104,7 @@ maton api '/highlevel-pit/workflows/?locationId={locationId}'
 maton api '/highlevel-pit/campaigns/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Forms API
 
@@ -1113,7 +1114,7 @@ maton api '/highlevel-pit/campaigns/?locationId={locationId}'
 maton api '/highlevel-pit/forms/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Surveys API
 
@@ -1123,7 +1124,7 @@ maton api '/highlevel-pit/forms/?locationId={locationId}'
 maton api '/highlevel-pit/surveys/?locationId={locationId}'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 #### Files API
 
@@ -1135,7 +1136,7 @@ maton api '/highlevel-pit/surveys/?locationId={locationId}'
 maton api '/highlevel-pit/medias/files?altId={locationId}&altType=location&type=file&limit=20'
 ```
 
-**Note:** `{locationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{locationId}` stands for a real value; fill it in before sending the request.
 
 Valid `type` values: `file`, `image`, `video`, `audio`
 

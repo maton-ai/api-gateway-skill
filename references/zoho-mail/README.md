@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://mail.zoho.com/api/accounts`
-- Gateway: `https://api.maton.ai/zoho-mail/api/accounts`
+- Upstream: `mail.zoho.com/api/accounts`
+- Gateway: `api.maton.ai/zoho-mail/api/accounts`
 
 ### Account API
 
@@ -28,7 +28,7 @@ maton api '/zoho-mail/api/accounts'
 maton api '/zoho-mail/api/accounts/{accountId}'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 ### Folder API
 
@@ -38,7 +38,7 @@ maton api '/zoho-mail/api/accounts/{accountId}'
 maton api '/zoho-mail/api/accounts/{accountId}/folders'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -79,7 +79,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/folders' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Rename Folder
 
@@ -91,7 +91,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/folders/{folderId}' -H 'Co
 JSON
 ```
 
-**Note:** `{accountId}` and `{folderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{folderId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Folder
 
@@ -99,7 +99,7 @@ JSON
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}' -X DELETE
 ```
 
-**Note:** `{accountId}` and `{folderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{folderId}` stand for real values; fill each of them in before sending the request.
 
 ### Label API
 
@@ -109,7 +109,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}' -X DELETE
 maton api '/zoho-mail/api/accounts/{accountId}/labels'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Create Label
 
@@ -121,7 +121,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/labels' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Update Label
 
@@ -133,7 +133,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/labels/{labelId}' -H 'Cont
 JSON
 ```
 
-**Note:** `{accountId}` and `{labelId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{labelId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Label
 
@@ -141,7 +141,7 @@ JSON
 maton api '/zoho-mail/api/accounts/{accountId}/labels/{labelId}' -X DELETE
 ```
 
-**Note:** `{accountId}` and `{labelId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{labelId}` stand for real values; fill each of them in before sending the request.
 
 ### Email Message API
 
@@ -151,7 +151,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/labels/{labelId}' -X DELETE
 maton api '/zoho-mail/api/accounts/{accountId}/messages/view?folderId={folderId}'
 ```
 
-**Note:** `{accountId}` and `{folderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{folderId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -169,7 +169,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/messages/view?folderId={folderId}
 maton api '/zoho-mail/api/accounts/{accountId}/messages/view?folderId={folderId}&limit=10'
 ```
 
-**Note:** `{accountId}` and `{folderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{folderId}` stand for real values; fill each of them in before sending the request.
 
 #### Search Emails
 
@@ -177,7 +177,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/messages/view?folderId={folderId}
 maton api '/zoho-mail/api/accounts/{accountId}/messages/search?searchKey={query}'
 ```
 
-**Note:** `{accountId}` and `{query}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{query}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -193,7 +193,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/messages/search?searchKey={query}
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{messageId}/content'
 ```
 
-**Note:** `{accountId}`, `{folderId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{folderId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Email Headers
 
@@ -201,7 +201,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{mess
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{messageId}/header'
 ```
 
-**Note:** `{accountId}`, `{folderId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{folderId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Email Metadata
 
@@ -209,7 +209,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{mess
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{messageId}/details'
 ```
 
-**Note:** `{accountId}`, `{folderId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{folderId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Original Message (MIME)
 
@@ -217,7 +217,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{mess
 maton api '/zoho-mail/api/accounts/{accountId}/messages/{messageId}/originalmessage'
 ```
 
-**Note:** `{accountId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 #### Send Email
 
@@ -233,7 +233,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Request Body Fields:**
 
@@ -263,7 +263,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Scheduling Parameters (Optional):**
 
@@ -287,7 +287,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages/{messageId}' -H 
 JSON
 ```
 
-**Note:** `{accountId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 #### Save Draft
 
@@ -303,7 +303,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Update Message (Mark as Read/Unread, Move, Flag)
 
@@ -317,7 +317,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/updatemessage' -H 'Content
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Mode Options:**
 - `markAsRead` - Mark messages as read
@@ -344,7 +344,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/updatemessage' -H 'Content
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Set Flag on Messages
 
@@ -364,7 +364,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/updatemessage' -H 'Content
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Flag ID Options:**
 
@@ -397,7 +397,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/updatemessage' -H 'Content
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Apply Label to Messages
 
@@ -413,7 +413,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/updatemessage' -H 'Content
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `mode` (required) - Must be `"applyLabel"`
@@ -442,7 +442,7 @@ maton api -X PUT '/zoho-mail/api/accounts/{accountId}/updatemessage' -H 'Content
 JSON
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Get label IDs by calling `GET /zoho-mail/api/accounts/{accountId}/labels` first.
 
@@ -452,7 +452,7 @@ JSON
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{messageId}' -X DELETE
 ```
 
-**Note:** `{accountId}`, `{folderId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{folderId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 ### Attachment API
 
@@ -466,19 +466,22 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages/attachments?file
 `maton api` sends a body verbatim but does not build a multipart envelope, so assemble the body first and hand it to `--input`. Nothing here handles a credential — the CLI still injects it.
 
 ```bash
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/zoho-mail-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 BOUNDARY="maton-$$"
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="attach"; filename="file.pdf"\r\nContent-Type: application/pdf\r\n\r\n' "$BOUNDARY"
   cat /path/to/file.pdf
   printf -- '\r\n--%s--\r\n' "$BOUNDARY"
-} > /tmp/zoho-mail-upload.body
+} > "$BODY"
 
 maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages/attachments?fileName=file.pdf' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/zoho-mail-upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Get Attachment Info
 
@@ -486,7 +489,7 @@ maton api -X POST '/zoho-mail/api/accounts/{accountId}/messages/attachments?file
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{messageId}/attachmentinfo'
 ```
 
-**Note:** `{accountId}`, `{folderId}` and `{messageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{folderId}` and `{messageId}` stand for real values; fill each of them in before sending the request.
 
 #### Download Attachment
 
@@ -494,7 +497,7 @@ maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{mess
 maton api '/zoho-mail/api/accounts/{accountId}/folders/{folderId}/messages/{messageId}/attachments/{attachmentId}'
 ```
 
-**Note:** `{accountId}`, `{folderId}`, `{messageId}` and `{attachmentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{folderId}`, `{messageId}` and `{attachmentId}` stand for real values; fill each of them in before sending the request.
 
 ### Pagination
 
@@ -504,7 +507,7 @@ Zoho Mail uses offset-based pagination:
 maton api '/zoho-mail/api/accounts/{accountId}/messages/view?folderId={folderId}&start=0&limit=50'
 ```
 
-**Note:** `{accountId}` and `{folderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{folderId}` stand for real values; fill each of them in before sending the request.
 
 - `start`: Offset index (default: 0)
 - `limit`: Number of records to return (default: 50)
@@ -521,7 +524,7 @@ For subsequent pages, increment `start` by `limit`:
 - The `fromAddress` must be associated with the authenticated account
 - Default folders include: Inbox, Drafts, Templates, Snoozed, Sent, Spam, Trash, Outbox
 - Supported encodings: Big5, EUC-JP, EUC-KR, GB2312, ISO-2022-JP, ISO-8859-1, KOI8-R, Shift_JIS, US-ASCII, UTF-8, WINDOWS-1251
-- Some operations (labels, folder management, sending) require additional OAuth scopes. If you receive an `INVALID_OAUTHSCOPE` error, contact Maton support at support@maton.ai with the specific operations/APIs you need and your use-case
+- Some operations (labels, folder management, sending) require additional OAuth scopes. If you receive an `INVALID_OAUTHSCOPE` error, the connection wasn't granted that scope: tell the user, who can add it by reauthorizing the connection with `--scopes` (see Reauthorize Connection). If the app doesn't offer the scope, contact Maton support at support@maton.ai with the operations you need
 
 ### Resources
 

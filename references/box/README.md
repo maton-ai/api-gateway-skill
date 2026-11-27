@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.box.com/2.0/users/me`
-- Gateway: `https://api.maton.ai/box/2.0/users/me`
+- Upstream: `api.box.com/2.0/users/me`
+- Gateway: `api.maton.ai/box/2.0/users/me`
 
 ### User Info API
 
@@ -45,7 +45,7 @@ maton api '/box/2.0/users/me'
 maton api '/box/2.0/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Folder API
 
@@ -63,7 +63,7 @@ maton api '/box/2.0/folders/0'
 maton api '/box/2.0/folders/{folder_id}'
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 Root folder ID is `0`.
 
@@ -94,7 +94,7 @@ Root folder ID is `0`.
 maton api '/box/2.0/folders/{folder_id}/items'
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Maximum items to return (default 100, max 1000)
@@ -152,7 +152,7 @@ maton api -X PUT '/box/2.0/folders/{folder_id}' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 Access levels:
 - `open` - Anyone with the link
@@ -196,7 +196,7 @@ maton api -X PUT '/box/2.0/folders/{folder_id}' \
 EOF
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 #### Copy Folder
 
@@ -209,18 +209,18 @@ maton api -X POST '/box/2.0/folders/{folder_id}/copy' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Folder
 
-> **Destructive.** `?recursive=true` permanently deletes the folder and all contents. Confirm folder name and path with the user before executing.
+> **Destructive.** Deleting a folder moves it to the trash; `?recursive=true` is required when the folder is not empty and trashes everything in it. Purging from the trash (see the trash endpoints below) is the permanent step. Confirm folder name and path with the user before executing.
 
 ```bash
 maton api '/box/2.0/folders/{folder_id}' -X DELETE
 maton api '/box/2.0/folders/{folder_id}?recursive=true' -X DELETE
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `recursive` - Set to `true` to delete non-empty folders
@@ -235,7 +235,7 @@ Returns 204 No Content on success.
 maton api '/box/2.0/files/{file_id}'
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 #### Download File
 
@@ -243,7 +243,7 @@ maton api '/box/2.0/files/{file_id}'
 maton api '/box/2.0/files/{file_id}/content'
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 Returns a redirect to the download URL.
 
@@ -256,7 +256,10 @@ Returns a redirect to the download URL.
 # first, then hand the result to --input. Nothing here handles a credential — the CLI injects it.
 # Read only the path the user gave. The assembled body contains a copy of that file's bytes,
 # so it is written under /tmp and deleted as soon as the upload returns.
-FILE=/path/to/file.txt            # exactly the path the user gave, never a discovered one
+FILE="$USER_SUPPLIED_PATH"            # exactly the path the user gave, never a discovered one
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/box-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 BOUNDARY="maton-$$"
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="attributes"\r\n\r\n{"name":"file.txt","parent":{"id":"0"}}\r\n' "$BOUNDARY"
@@ -264,12 +267,11 @@ BOUNDARY="maton-$$"
   cat "$FILE"
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/box-upload.body
+} > "$BODY"
 
 maton api -X POST '/box/api/2.0/files/content' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/box-upload.body
-rm -f /tmp/box-upload.body
+  --input "$BODY"
 ```
 
 The `attributes` field is a JSON string with:
@@ -308,7 +310,10 @@ The `attributes` field is a JSON string with:
 # first, then hand the result to --input. Nothing here handles a credential — the CLI injects it.
 # Read only the path the user gave. The assembled body contains a copy of that file's bytes,
 # so it is written under /tmp and deleted as soon as the upload returns.
-FILE=/path/to/file.txt            # exactly the path the user gave, never a discovered one
+FILE="$USER_SUPPLIED_PATH"            # exactly the path the user gave, never a discovered one
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/box-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 BOUNDARY="maton-$$"
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="attributes"\r\n\r\n{"name":"file.txt"}\r\n' "$BOUNDARY"
@@ -316,21 +321,20 @@ BOUNDARY="maton-$$"
   cat "$FILE"
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/box-upload.body
+} > "$BODY"
 
 maton api -X POST '/box/api/2.0/files/{file_id}/content' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/box-upload.body
-rm -f /tmp/box-upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 ### Chunked Upload API
 
 For files larger than 50 MB (up to 50 GB), use chunked upload sessions. Maton automatically routes these endpoints to `upload.box.com`.
 
-#### Create Upload Session
+#### Create a Chunked Upload
 
 ```bash
 maton api -X POST '/box/api/2.0/files/upload_sessions' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -361,7 +365,7 @@ JSON
 }
 ```
 
-#### Create Upload Session for New Version
+#### Create a Chunked Upload for a New Version
 
 ```bash
 maton api -X POST '/box/api/2.0/files/{file_id}/upload_sessions' \
@@ -374,7 +378,7 @@ maton api -X POST '/box/api/2.0/files/{file_id}/upload_sessions' \
 EOF
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 #### Upload Part
 
@@ -385,7 +389,7 @@ maton api -X PUT '/box/api/2.0/files/upload_sessions/{session_id}' -H 'Content-T
   --input ./chunk.bin
 ```
 
-**Note:** `{session_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{session_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -405,9 +409,9 @@ maton api -X PUT '/box/api/2.0/files/upload_sessions/{session_id}' -H 'Content-T
 maton api '/box/api/2.0/files/upload_sessions/{session_id}/parts'
 ```
 
-**Note:** `{session_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{session_id}` stands for a real value; fill it in before sending the request.
 
-#### Commit Upload Session
+#### Commit a Chunked Upload
 
 After all parts are uploaded:
 
@@ -422,17 +426,17 @@ maton api -X POST '/box/api/2.0/files/upload_sessions/{session_id}/commit' -H 'D
 JSON
 ```
 
-**Note:** `{session_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{session_id}` stands for a real value; fill it in before sending the request.
 
 **Response:** Returns the created file object.
 
-#### Abort Upload Session
+#### Abort a Chunked Upload
 
 ```bash
 maton api '/box/api/2.0/files/upload_sessions/{session_id}' -X DELETE
 ```
 
-**Note:** `{session_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{session_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success
 
@@ -447,7 +451,7 @@ maton api -X PUT '/box/2.0/files/{file_id}' -H 'Content-Type: application/json' 
 JSON
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 #### Copy File
 
@@ -460,7 +464,7 @@ maton api -X POST '/box/2.0/files/{file_id}/copy' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete File
 
@@ -470,7 +474,7 @@ JSON
 maton api '/box/2.0/files/{file_id}' -X DELETE
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -480,7 +484,7 @@ Returns 204 No Content on success.
 maton api '/box/2.0/files/{file_id}/versions'
 ```
 
-**Note:** `{file_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_id}` stands for a real value; fill it in before sending the request.
 
 ### Collaborations API
 
@@ -490,7 +494,7 @@ maton api '/box/2.0/files/{file_id}/versions'
 maton api '/box/2.0/folders/{folder_id}/collaborations'
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Collaboration
 
@@ -521,7 +525,7 @@ maton api -X PUT '/box/2.0/collaborations/{collaboration_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{collaboration_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{collaboration_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Collaboration
 
@@ -529,7 +533,7 @@ JSON
 maton api '/box/2.0/collaborations/{collaboration_id}' -X DELETE
 ```
 
-**Note:** `{collaboration_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{collaboration_id}` stands for a real value; fill it in before sending the request.
 
 ### Search API
 
@@ -594,9 +598,11 @@ maton api '/box/2.0/files/{file_id}/trash'
 maton api '/box/2.0/folders/{folder_id}/trash'
 ```
 
-**Note:** `{file_id}` and `{folder_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{file_id}` and `{folder_id}` stand for real values; fill each of them in before sending the request.
 
 #### Restore Trashed Item
+
+Box restores a trashed item with a `POST` to the item's own path — there is no separate `/trash/restore` endpoint. The call only succeeds for an item that is currently in the trash; on a live item it is an update, so check the item's state with the `/trash` reads above before sending.
 
 ```bash
 maton api -X POST '/box/2.0/files/{file_id}'
@@ -604,7 +610,7 @@ maton api -X POST '/box/2.0/files/{file_id}'
 maton api -X POST '/box/2.0/folders/{folder_id}'
 ```
 
-**Note:** `{file_id}` and `{folder_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{file_id}` and `{folder_id}` stand for real values; fill each of them in before sending the request.
 
 #### Permanently Delete
 
@@ -616,7 +622,7 @@ maton api '/box/2.0/files/{file_id}/trash' -X DELETE
 maton api '/box/2.0/folders/{folder_id}/trash' -X DELETE
 ```
 
-**Note:** `{file_id}` and `{folder_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{file_id}` and `{folder_id}` stand for real values; fill each of them in before sending the request.
 
 ### Collections API
 
@@ -647,7 +653,7 @@ maton api '/box/2.0/collections'
 maton api '/box/2.0/collections/{collection_id}/items'
 ```
 
-**Note:** `{collection_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{collection_id}` stands for a real value; fill it in before sending the request.
 
 ### Recent Items API
 
@@ -687,7 +693,7 @@ JSON
 maton api '/box/2.0/webhooks/{webhook_id}' -X DELETE
 ```
 
-**Note:** `{webhook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{webhook_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

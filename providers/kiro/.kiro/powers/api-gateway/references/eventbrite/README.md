@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.eventbriteapi.com/v3/users/me/`
-- Gateway: `https://api.maton.ai/eventbrite/v3/users/me/`
+- Upstream: `www.eventbriteapi.com/v3/users/me/`
+- Gateway: `api.maton.ai/eventbrite/v3/users/me/`
 
 **Important:** All Eventbrite API paths should end with a trailing slash.
 
@@ -55,7 +55,7 @@ maton api '/eventbrite/v3/users/me/orders/'
 maton api '/eventbrite/v3/organizations/{organization_id}/events/'
 ```
 
-**Note:** `{organization_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `status` - Filter: `draft`, `live`, `started`, `ended`, `completed`, `canceled`
@@ -68,7 +68,7 @@ maton api '/eventbrite/v3/organizations/{organization_id}/events/'
 maton api '/eventbrite/v3/organizations/{organization_id}/venues/'
 ```
 
-**Note:** `{organization_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Venue
 
@@ -89,7 +89,7 @@ maton api -X POST '/eventbrite/v3/organizations/{organization_id}/venues/' -H 'C
 JSON
 ```
 
-**Note:** `{organization_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_id}` stands for a real value; fill it in before sending the request.
 
 ### Event API
 
@@ -101,7 +101,7 @@ Include related data by using the `expand` parameter:
 maton api '/eventbrite/v3/events/{event_id}/?expand=venue,ticket_classes,category'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 **Common expansions:**
 - `venue` - Include venue details
@@ -117,7 +117,7 @@ maton api '/eventbrite/v3/events/{event_id}/?expand=venue,ticket_classes,categor
 maton api '/eventbrite/v3/events/{event_id}/?expand=venue,ticket_classes,category'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Event
 
@@ -149,7 +149,7 @@ maton api -X POST '/eventbrite/v3/organizations/{organization_id}/events/' -H 'C
 JSON
 ```
 
-**Note:** `{organization_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Event
 
@@ -164,7 +164,7 @@ maton api -X POST '/eventbrite/v3/events/{event_id}/' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 #### Publish Event
 
@@ -172,7 +172,7 @@ JSON
 maton api -X POST '/eventbrite/v3/events/{event_id}/publish/'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 #### Unpublish Event
 
@@ -180,7 +180,7 @@ maton api -X POST '/eventbrite/v3/events/{event_id}/publish/'
 maton api -X POST '/eventbrite/v3/events/{event_id}/unpublish/'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Event
 
@@ -188,7 +188,7 @@ maton api -X POST '/eventbrite/v3/events/{event_id}/unpublish/'
 maton api -X POST '/eventbrite/v3/events/{event_id}/cancel/'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Event
 
@@ -196,7 +196,7 @@ maton api -X POST '/eventbrite/v3/events/{event_id}/cancel/'
 maton api '/eventbrite/v3/events/{event_id}/' -X DELETE
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 ### Ticket Classes API
 
@@ -206,7 +206,7 @@ maton api '/eventbrite/v3/events/{event_id}/' -X DELETE
 maton api '/eventbrite/v3/events/{event_id}/ticket_classes/'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Ticket Class
 
@@ -227,7 +227,7 @@ maton api -X POST '/eventbrite/v3/events/{event_id}/ticket_classes/' -H 'Content
 JSON
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 For free tickets, omit the `cost` field or set `free: true`.
 
@@ -243,7 +243,7 @@ maton api -X POST '/eventbrite/v3/events/{event_id}/ticket_classes/{ticket_class
 JSON
 ```
 
-**Note:** `{event_id}` and `{ticket_class_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{event_id}` and `{ticket_class_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Ticket Class
 
@@ -251,7 +251,7 @@ JSON
 maton api '/eventbrite/v3/events/{event_id}/ticket_classes/{ticket_class_id}/' -X DELETE
 ```
 
-**Note:** `{event_id}` and `{ticket_class_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{event_id}` and `{ticket_class_id}` stand for real values; fill each of them in before sending the request.
 
 ### Attendees API
 
@@ -261,7 +261,7 @@ maton api '/eventbrite/v3/events/{event_id}/ticket_classes/{ticket_class_id}/' -
 maton api '/eventbrite/v3/events/{event_id}/attendees/'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `status` - Filter by status: `attending`, `not_attending`, `unpaid`
@@ -273,7 +273,7 @@ maton api '/eventbrite/v3/events/{event_id}/attendees/'
 maton api '/eventbrite/v3/events/{event_id}/attendees/{attendee_id}/'
 ```
 
-**Note:** `{event_id}` and `{attendee_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{event_id}` and `{attendee_id}` stand for real values; fill each of them in before sending the request.
 
 ### Event Orders API
 
@@ -283,7 +283,7 @@ maton api '/eventbrite/v3/events/{event_id}/attendees/{attendee_id}/'
 maton api '/eventbrite/v3/events/{event_id}/orders/'
 ```
 
-**Note:** `{event_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{event_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `status` - Filter by status: `active`, `inactive`, `all`
@@ -295,7 +295,7 @@ maton api '/eventbrite/v3/events/{event_id}/orders/'
 maton api '/eventbrite/v3/orders/{order_id}/'
 ```
 
-**Note:** `{order_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{order_id}` stands for a real value; fill it in before sending the request.
 
 ### Venues API
 
@@ -305,7 +305,7 @@ maton api '/eventbrite/v3/orders/{order_id}/'
 maton api '/eventbrite/v3/venues/{venue_id}/'
 ```
 
-**Note:** `{venue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{venue_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Venue
 
@@ -319,7 +319,7 @@ maton api -X POST '/eventbrite/v3/venues/{venue_id}/' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{venue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{venue_id}` stands for a real value; fill it in before sending the request.
 
 ### Categories API
 
@@ -348,7 +348,7 @@ maton api '/eventbrite/v3/categories/'
 maton api '/eventbrite/v3/categories/{category_id}/'
 ```
 
-**Note:** `{category_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{category_id}` stands for a real value; fill it in before sending the request.
 
 ### Subcategories API
 
@@ -398,7 +398,7 @@ maton api '/eventbrite/v3/organizations/{org_id}/events/?page_size=50'
 maton api '/eventbrite/v3/organizations/{org_id}/events/?continuation=eyJwYWdlIjogMn0'
 ```
 
-**Note:** `{org_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org_id}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

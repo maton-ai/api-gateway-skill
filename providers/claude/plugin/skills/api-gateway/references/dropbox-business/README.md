@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.dropboxapi.com/2/team/get_info`
-- Gateway: `https://api.maton.ai/dropbox-business/2/team/get_info`
+- Upstream: `api.dropboxapi.com/2/team/get_info`
+- Gateway: `api.maton.ai/dropbox-business/2/team/get_info`
 
 **Note:** Dropbox Business API uses POST for almost all endpoints, including read operations. Request bodies should be JSON (use `null` for endpoints with no parameters).
 
@@ -272,7 +272,8 @@ JSON
 #### Remove Member
 
 ```bash
-maton api -X POST '/dropbox-business/2/team/members/remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /dropbox-business/2/team/members/remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "user": {".tag": "email", "email": "user@company.com"},
   "wipe_data": true,
@@ -286,7 +287,8 @@ JSON
 #### Check Remove Job Status
 
 ```bash
-maton api -X POST '/dropbox-business/2/team/members/remove/job_status/get' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /dropbox-business/2/team/members/remove/job_status/get \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "async_job_id": "dbjid:..."
 }
@@ -372,7 +374,8 @@ JSON
 #### Delete Secondary Emails
 
 ```bash
-maton api -X POST '/dropbox-business/2/team/members/secondary_emails/delete' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /dropbox-business/2/team/members/secondary_emails/delete \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "emails_to_delete": [
     {
@@ -469,7 +472,8 @@ JSON
 #### Remove Members from Group
 
 ```bash
-maton api -X POST '/dropbox-business/2/team/groups/members/remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /dropbox-business/2/team/groups/members/remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "group": {".tag": "group_id", "group_id": "g:1d31f47b..."},
   "users": [{".tag": "email", "email": "user@company.com"}],
@@ -525,7 +529,8 @@ JSON
 #### Delete Group
 
 ```bash
-maton api -X POST '/dropbox-business/2/team/groups/delete' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /dropbox-business/2/team/groups/delete \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   ".tag": "group_id",
   "group_id": "g:1d31f47b..."

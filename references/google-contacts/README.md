@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://people.googleapis.com/v1/people:createContact`
-- Gateway: `https://api.maton.ai/google-contacts/v1/people:createContact`
+- Upstream: `people.googleapis.com/v1/people:createContact`
+- Gateway: `api.maton.ai/google-contacts/v1/people:createContact`
 
 ### Contact API
 
@@ -49,7 +49,7 @@ maton api '/google-contacts/v1/people/me/connections?personFields=names,emailAdd
 maton api '/google-contacts/v1/people/{resourceName}?personFields=names,emailAddresses,phoneNumbers'
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 Example: `GET /google-contacts/v1/people/c1234567890?personFields=names,emailAddresses`
 
@@ -80,7 +80,7 @@ maton api -X PATCH '/google-contacts/v1/people/{resourceName}:updateContact?upda
 JSON
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 **Note:** Include the `etag` from the get/list response to ensure you're updating the latest version.
 
@@ -90,7 +90,7 @@ JSON
 maton api '/google-contacts/v1/people/{resourceName}:deleteContact' -X DELETE
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 #### Batch Get Contacts
 
@@ -176,7 +176,7 @@ maton api '/google-contacts/v1/contactGroups?pageSize=100'
 maton api '/google-contacts/v1/contactGroups/{resourceName}?maxMembers=100'
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 Use `contactGroups/starred`, `contactGroups/family`, etc. for system groups, or the resource name for user groups.
 
@@ -198,7 +198,7 @@ JSON
 maton api '/google-contacts/v1/contactGroups/{resourceName}?deleteContacts=false' -X DELETE
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 Set `deleteContacts=true` to also delete the contacts in the group.
 
@@ -221,7 +221,7 @@ maton api -X POST '/google-contacts/v1/contactGroups/{resourceName}/members:modi
 JSON
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 ### Other Contacts API
 
@@ -241,7 +241,7 @@ maton api -X POST '/google-contacts/v1/{resourceName}:copyOtherContactToMyContac
 JSON
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 ### Person Fields
 

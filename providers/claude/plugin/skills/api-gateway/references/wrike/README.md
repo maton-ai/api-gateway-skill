@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.wrike.com/api/v4/spaces`
-- Gateway: `https://api.maton.ai/wrike/api/v4/spaces`
+- Upstream: `www.wrike.com/api/v4/spaces`
+- Gateway: `api.maton.ai/wrike/api/v4/spaces`
 
 ### Spaces API
 
@@ -44,7 +44,7 @@ maton api '/wrike/api/v4/spaces'
 maton api '/wrike/api/v4/spaces/{spaceId}'
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 #### Create Space
 
@@ -66,7 +66,7 @@ maton api -X PUT '/wrike/api/v4/spaces/{spaceId}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Space
 
@@ -74,7 +74,7 @@ JSON
 maton api '/wrike/api/v4/spaces/{spaceId}' -X DELETE
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 ### Folders API
 
@@ -119,7 +119,7 @@ maton api '/wrike/api/v4/folders'
 maton api '/wrike/api/v4/spaces/{spaceId}/folders'
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 #### Get Folder
 
@@ -129,7 +129,7 @@ maton api '/wrike/api/v4/folders/{folderId}'
 maton api '/wrike/api/v4/folders/{folderId},{folderId},...'  # up to 100 IDs
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Get Subfolders
 
@@ -137,7 +137,7 @@ maton api '/wrike/api/v4/folders/{folderId},{folderId},...'  # up to 100 IDs
 maton api '/wrike/api/v4/folders/{folderId}/folders'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Create Folder
 
@@ -149,7 +149,7 @@ maton api -X POST '/wrike/api/v4/folders/{parentFolderId}/folders' -H 'Content-T
 JSON
 ```
 
-**Note:** `{parentFolderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{parentFolderId}` stands for a real value; fill it in before sending the request.
 
 #### Update Folder
 
@@ -161,7 +161,7 @@ maton api -X PUT '/wrike/api/v4/folders/{folderId}' -H 'Content-Type: applicatio
 JSON
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Folder
 
@@ -169,7 +169,7 @@ JSON
 maton api '/wrike/api/v4/folders/{folderId}' -X DELETE
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Copy Folder
 
@@ -182,7 +182,7 @@ maton api -X POST '/wrike/api/v4/copy_folder/{folderId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{folderId}` and `{destinationFolderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{folderId}` and `{destinationFolderId}` stand for real values; fill each of them in before sending the request.
 
 ### Tasks API
 
@@ -225,7 +225,7 @@ maton api '/wrike/api/v4/tasks'
 maton api '/wrike/api/v4/folders/{folderId}/tasks'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### List Tasks in Space
 
@@ -233,7 +233,7 @@ maton api '/wrike/api/v4/folders/{folderId}/tasks'
 maton api '/wrike/api/v4/spaces/{spaceId}/tasks'
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 #### Get Task
 
@@ -243,7 +243,7 @@ maton api '/wrike/api/v4/tasks/{taskId}'
 maton api '/wrike/api/v4/tasks/{taskId},{taskId},...'  # up to 100 IDs
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -261,7 +261,7 @@ maton api -X POST '/wrike/api/v4/folders/{folderId}/tasks' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -295,7 +295,7 @@ maton api -X PUT '/wrike/api/v4/tasks/{taskId}' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Update Multiple Tasks
 
@@ -307,7 +307,7 @@ maton api -X PUT '/wrike/api/v4/tasks/{taskId},{taskId},...' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -315,7 +315,7 @@ JSON
 maton api '/wrike/api/v4/tasks/{taskId}' -X DELETE
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 ### Comments API
 
@@ -331,7 +331,7 @@ maton api '/wrike/api/v4/folders/{folderId}/comments'
 maton api '/wrike/api/v4/comments/{commentId},{commentId},...'  # up to 100 IDs
 ```
 
-**Note:** `{taskId}`, `{folderId}` and `{commentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}`, `{folderId}` and `{commentId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -360,7 +360,7 @@ maton api -X POST '/wrike/api/v4/tasks/{taskId}/comments' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Update Comment
 
@@ -372,7 +372,7 @@ maton api -X PUT '/wrike/api/v4/comments/{commentId}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{commentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{commentId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Comment
 
@@ -380,7 +380,7 @@ JSON
 maton api '/wrike/api/v4/comments/{commentId}' -X DELETE
 ```
 
-**Note:** `{commentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{commentId}` stands for a real value; fill it in before sending the request.
 
 ### Attachments API
 
@@ -396,7 +396,7 @@ maton api '/wrike/api/v4/folders/{folderId}/attachments'
 maton api '/wrike/api/v4/attachments/{attachmentId},{attachmentId},...'  # up to 100 IDs
 ```
 
-**Note:** `{taskId}`, `{folderId}` and `{attachmentId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}`, `{folderId}` and `{attachmentId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -424,7 +424,7 @@ maton api '/wrike/api/v4/attachments/{attachmentId},{attachmentId},...'  # up to
 maton api '/wrike/api/v4/attachments/{attachmentId}/download'
 ```
 
-**Note:** `{attachmentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{attachmentId}` stands for a real value; fill it in before sending the request.
 
 #### Get Attachment Preview
 
@@ -432,7 +432,7 @@ maton api '/wrike/api/v4/attachments/{attachmentId}/download'
 maton api '/wrike/api/v4/attachments/{attachmentId}/preview'
 ```
 
-**Note:** `{attachmentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{attachmentId}` stands for a real value; fill it in before sending the request.
 
 #### Get Attachment Access URL
 
@@ -440,7 +440,7 @@ maton api '/wrike/api/v4/attachments/{attachmentId}/preview'
 maton api '/wrike/api/v4/attachments/{attachmentId}/url'
 ```
 
-**Note:** `{attachmentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{attachmentId}` stands for a real value; fill it in before sending the request.
 
 #### Update Attachment
 
@@ -452,7 +452,7 @@ maton api -X PUT '/wrike/api/v4/attachments/{attachmentId}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{attachmentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{attachmentId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Attachment
 
@@ -460,7 +460,7 @@ JSON
 maton api '/wrike/api/v4/attachments/{attachmentId}' -X DELETE
 ```
 
-**Note:** `{attachmentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{attachmentId}` stands for a real value; fill it in before sending the request.
 
 ### Contacts API
 
@@ -474,7 +474,7 @@ maton api '/wrike/api/v4/contacts'
 maton api '/wrike/api/v4/contacts/{contactId},{contactId},...'  # up to 100 IDs
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -516,7 +516,7 @@ maton api -X PUT '/wrike/api/v4/contacts/{contactId}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### Groups API
 
@@ -528,7 +528,7 @@ maton api '/wrike/api/v4/groups'
 maton api '/wrike/api/v4/groups/{groupId}'
 ```
 
-**Note:** `{groupId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -569,7 +569,7 @@ maton api -X PUT '/wrike/api/v4/groups/{groupId}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{groupId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Group
 
@@ -577,7 +577,7 @@ JSON
 maton api '/wrike/api/v4/groups/{groupId}' -X DELETE
 ```
 
-**Note:** `{groupId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupId}` stands for a real value; fill it in before sending the request.
 
 ### Workflows API
 
@@ -589,7 +589,7 @@ maton api '/wrike/api/v4/workflows'
 maton api '/wrike/api/v4/spaces/{spaceId}/workflows'
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -649,7 +649,7 @@ maton api -X PUT '/wrike/api/v4/workflows/{workflowId}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{workflowId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflowId}` stands for a real value; fill it in before sending the request.
 
 ### Custom Fields API
 
@@ -663,7 +663,7 @@ maton api '/wrike/api/v4/spaces/{spaceId}/customfields'
 maton api '/wrike/api/v4/customfields/{customfieldId},{customfieldId},...'  # up to 100 IDs
 ```
 
-**Note:** `{spaceId}` and `{customfieldId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{spaceId}` and `{customfieldId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -713,7 +713,7 @@ maton api -X PUT '/wrike/api/v4/customfields/{customfieldId}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{customfieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customfieldId}` stands for a real value; fill it in before sending the request.
 
 ### Timelogs API
 
@@ -731,7 +731,7 @@ maton api '/wrike/api/v4/contacts/{contactId}/timelogs'
 maton api '/wrike/api/v4/timelogs/{timelogId},{timelogId},...'  # up to 100 IDs
 ```
 
-**Note:** `{taskId}`, `{folderId}`, `{contactId}` and `{timelogId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}`, `{folderId}`, `{contactId}` and `{timelogId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Timelog
 
@@ -745,7 +745,7 @@ maton api -X POST '/wrike/api/v4/tasks/{taskId}/timelogs' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Update Timelog
 
@@ -758,7 +758,7 @@ maton api -X PUT '/wrike/api/v4/timelogs/{timelogId}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{timelogId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{timelogId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Timelog
 
@@ -766,7 +766,7 @@ JSON
 maton api '/wrike/api/v4/timelogs/{timelogId}' -X DELETE
 ```
 
-**Note:** `{timelogId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{timelogId}` stands for a real value; fill it in before sending the request.
 
 ### Timelog Categories API
 
@@ -784,7 +784,7 @@ maton api '/wrike/api/v4/tasks/{taskId}/dependencies'
 maton api '/wrike/api/v4/dependencies/{dependencyId},{dependencyId},...'  # up to 100 IDs
 ```
 
-**Note:** `{taskId}` and `{dependencyId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}` and `{dependencyId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -813,7 +813,7 @@ maton api -X POST '/wrike/api/v4/tasks/{taskId}/dependencies' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Update Dependency
 
@@ -825,7 +825,7 @@ maton api -X PUT '/wrike/api/v4/dependencies/{dependencyId}' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{dependencyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dependencyId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Dependency
 
@@ -833,7 +833,7 @@ JSON
 maton api '/wrike/api/v4/dependencies/{dependencyId}' -X DELETE
 ```
 
-**Note:** `{dependencyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dependencyId}` stands for a real value; fill it in before sending the request.
 
 ### Approvals API
 
@@ -849,7 +849,7 @@ maton api '/wrike/api/v4/folders/{folderId}/approvals'
 maton api '/wrike/api/v4/approvals/{approvalId},{approvalId},...'  # up to 100 IDs
 ```
 
-**Note:** `{taskId}`, `{folderId}` and `{approvalId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}`, `{folderId}` and `{approvalId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -886,7 +886,7 @@ maton api -X POST '/wrike/api/v4/tasks/{taskId}/approvals' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Update Approval
 
@@ -898,7 +898,7 @@ maton api -X PUT '/wrike/api/v4/approvals/{approvalId}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{approvalId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{approvalId}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Approval
 
@@ -906,7 +906,7 @@ JSON
 maton api '/wrike/api/v4/approvals/{approvalId}' -X DELETE
 ```
 
-**Note:** `{approvalId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{approvalId}` stands for a real value; fill it in before sending the request.
 
 ### Invitations API
 
@@ -962,7 +962,7 @@ maton api -X PUT '/wrike/api/v4/invitations/{invitationId}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{invitationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invitationId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Invitation
 
@@ -970,7 +970,7 @@ JSON
 maton api '/wrike/api/v4/invitations/{invitationId}' -X DELETE
 ```
 
-**Note:** `{invitationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invitationId}` stands for a real value; fill it in before sending the request.
 
 ### Work Schedules API
 
@@ -982,7 +982,7 @@ maton api '/wrike/api/v4/workschedules'
 maton api '/wrike/api/v4/workschedules/{workscheduleId}'
 ```
 
-**Note:** `{workscheduleId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workscheduleId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -1025,7 +1025,7 @@ maton api -X PUT '/wrike/api/v4/workschedules/{workscheduleId}' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{workscheduleId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workscheduleId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Work Schedule
 
@@ -1033,7 +1033,7 @@ JSON
 maton api '/wrike/api/v4/workschedules/{workscheduleId}' -X DELETE
 ```
 
-**Note:** `{workscheduleId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workscheduleId}` stands for a real value; fill it in before sending the request.
 
 ### Users API
 
@@ -1045,7 +1045,7 @@ maton api '/wrike/api/v4/workschedules/{workscheduleId}' -X DELETE
 maton api '/wrike/api/v4/users/{userId}'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -1107,7 +1107,7 @@ maton api -X PUT '/wrike/api/v4/users/{userId},{userId},...' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 ### Access Roles API
 
@@ -1201,7 +1201,7 @@ maton api '/wrike/api/v4/data_export'
 maton api '/wrike/api/v4/data_export/{data_exportId}'
 ```
 
-**Note:** `{data_exportId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{data_exportId}` stands for a real value; fill it in before sending the request.
 
 Returns 202 on first request (export generation starts automatically). Subsequent calls return available daily-updated exports.
 
@@ -1251,7 +1251,7 @@ Use `pageToken` parameter for subsequent requests:
 maton api '/wrike/api/v4/timelogs?pageToken={nextPageToken}'
 ```
 
-**Note:** `{nextPageToken}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{nextPageToken}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

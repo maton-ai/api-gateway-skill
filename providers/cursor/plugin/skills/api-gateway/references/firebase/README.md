@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://firebase.googleapis.com/v1beta1/projects`
-- Gateway: `https://api.maton.ai/firebase/v1beta1/projects`
+- Upstream: `firebase.googleapis.com/v1beta1/projects`
+- Gateway: `api.maton.ai/firebase/v1beta1/projects`
 
 ### Project API
 
@@ -47,7 +47,7 @@ maton api '/firebase/v1beta1/projects'
 maton api '/firebase/v1beta1/projects/{projectId}'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Update Project
 
@@ -61,7 +61,7 @@ maton api -X PATCH '/firebase/v1beta1/projects/{projectId}' \
 EOF
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### List Available Projects
 
@@ -75,13 +75,16 @@ maton api '/firebase/v1beta1/availableProjects'
 
 Add Firebase services to an existing Google Cloud project.
 
+> **This provisions billable services on a real GCP project.** Confirm the exact project id with
+> the user first — adding Firebase to the wrong project is not cleanly undone.
+
 ```bash
 maton api -X POST '/firebase/v1beta1/projects/{projectId}:addFirebase' -H 'Content-Type: application/json' --input - <<'JSON'
 {}
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 This returns a long-running operation. Check the operation status with:
 
@@ -89,7 +92,7 @@ This returns a long-running operation. Check the operation status with:
 maton api '/firebase/v1beta1/operations/{operationId}'
 ```
 
-**Note:** `{operationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{operationId}` stands for a real value; fill it in before sending the request.
 
 #### Get Admin SDK Config
 
@@ -97,9 +100,14 @@ maton api '/firebase/v1beta1/operations/{operationId}'
 maton api '/firebase/v1beta1/projects/{projectId}/adminSdkConfig'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 ### Web App API
+
+> **Create and update calls here change a real Firebase project.** A created app issues new
+> client configuration and counts against project limits; an update changes how existing
+> clients are identified. Confirm the project and the intended change with the user before
+> writing, and see the delete warnings below for the destructive operations.
 
 #### List Web Apps
 
@@ -107,7 +115,7 @@ maton api '/firebase/v1beta1/projects/{projectId}/adminSdkConfig'
 maton api '/firebase/v1beta1/projects/{projectId}/webApps'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Get Web App
 
@@ -115,7 +123,7 @@ maton api '/firebase/v1beta1/projects/{projectId}/webApps'
 maton api '/firebase/v1beta1/projects/{projectId}/webApps/{appId}'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Web App
 
@@ -127,7 +135,7 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}/webApps' -H 'Content-T
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Update Web App
 
@@ -139,7 +147,7 @@ maton api -X PATCH '/firebase/v1beta1/projects/{projectId}/webApps/{appId}?updat
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Web App Config
 
@@ -147,7 +155,7 @@ JSON
 maton api '/firebase/v1beta1/projects/{projectId}/webApps/{appId}/config'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -165,15 +173,21 @@ maton api '/firebase/v1beta1/projects/{projectId}/webApps/{appId}/config'
 
 #### Delete Web App
 
+> **Removing a web app is destructive.** Clients using it stop working at once. With
+> `"immediate": false` (shown) the app can be restored with its `:undelete` call for 30 days;
+> `"immediate": true` deletes it permanently, with no undelete, and needs its own explicit
+> approval. Confirm the exact project and app id with the user before running either.
+
 ```bash
-maton api -X POST '/firebase/v1beta1/projects/{projectId}/webApps/{appId}:remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /firebase/v1beta1/projects/{projectId}/webApps/{appId}:remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
-  "immediate": true
+  "immediate": false
 }
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Undelete Web App
 
@@ -183,7 +197,7 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}/webApps/{appId}:undele
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 ### Android App API
 
@@ -193,7 +207,7 @@ JSON
 maton api '/firebase/v1beta1/projects/{projectId}/androidApps'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Get Android App
 
@@ -201,7 +215,7 @@ maton api '/firebase/v1beta1/projects/{projectId}/androidApps'
 maton api '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Android App
 
@@ -214,7 +228,7 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}/androidApps' -H 'Conte
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Update Android App
 
@@ -226,7 +240,7 @@ maton api -X PATCH '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}?u
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Android App Config
 
@@ -236,19 +250,25 @@ Returns the google-services.json configuration.
 maton api '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}/config'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Android App
 
+> **Removing an Android app is destructive.** Clients using it stop working at once. With
+> `"immediate": false` (shown) the app can be restored with its `:undelete` call for 30 days;
+> `"immediate": true` deletes it permanently, with no undelete, and needs its own explicit
+> approval. Confirm the exact project and app id with the user before running either.
+
 ```bash
-maton api -X POST '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}:remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /firebase/v1beta1/projects/{projectId}/androidApps/{appId}:remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
-  "immediate": true
+  "immediate": false
 }
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### List SHA Certificates
 
@@ -256,7 +276,7 @@ JSON
 maton api '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}/sha'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Add SHA Certificate
 
@@ -269,15 +289,19 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}/sh
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete SHA Certificate
+
+> **Removing a SHA certificate breaks signing-key-dependent auth.** Android clients signed with
+> that key lose Google sign-in and other certificate-bound services immediately. Confirm the
+> project, the app and the exact certificate hash with the user before deleting.
 
 ```bash
 maton api '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}/sha/{shaId}' -X DELETE
 ```
 
-**Note:** `{projectId}`, `{appId}` and `{shaId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}`, `{appId}` and `{shaId}` stand for real values; fill each of them in before sending the request.
 
 ### iOS App API
 
@@ -287,7 +311,7 @@ maton api '/firebase/v1beta1/projects/{projectId}/androidApps/{appId}/sha/{shaId
 maton api '/firebase/v1beta1/projects/{projectId}/iosApps'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Get iOS App
 
@@ -295,7 +319,7 @@ maton api '/firebase/v1beta1/projects/{projectId}/iosApps'
 maton api '/firebase/v1beta1/projects/{projectId}/iosApps/{appId}'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Create iOS App
 
@@ -308,7 +332,7 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}/iosApps' -H 'Content-T
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Update iOS App
 
@@ -320,7 +344,7 @@ maton api -X PATCH '/firebase/v1beta1/projects/{projectId}/iosApps/{appId}?updat
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Get iOS App Config
 
@@ -330,19 +354,25 @@ Returns the `GoogleService-Info` iOS configuration file.
 maton api '/firebase/v1beta1/projects/{projectId}/iosApps/{appId}/config'
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete iOS App
 
+> **Removing an iOS app is destructive.** Clients using it stop working at once. With
+> `"immediate": false` (shown) the app can be restored with its `:undelete` call for 30 days;
+> `"immediate": true` deletes it permanently, with no undelete, and needs its own explicit
+> approval. Confirm the exact project and app id with the user before running either.
+
 ```bash
-maton api -X POST '/firebase/v1beta1/projects/{projectId}/iosApps/{appId}:remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /firebase/v1beta1/projects/{projectId}/iosApps/{appId}:remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
-  "immediate": true
+  "immediate": false
 }
 JSON
 ```
 
-**Note:** `{projectId}` and `{appId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{appId}` stand for real values; fill each of them in before sending the request.
 
 ### Google Analytics API
 
@@ -352,9 +382,13 @@ JSON
 maton api '/firebase/v1beta1/projects/{projectId}/analyticsDetails'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Add Google Analytics
+
+> **This links a real Analytics property and starts data collection.** App usage begins flowing
+> into the linked GA property, which has its own retention and sharing settings. Confirm the
+> project and the exact analytics account with the user before linking.
 
 ```bash
 maton api -X POST '/firebase/v1beta1/projects/{projectId}:addGoogleAnalytics' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -364,9 +398,12 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}:addGoogleAnalytics' -H
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Remove Google Analytics
+
+> **Unlinking Analytics stops data collection and can orphan historical reporting.** Confirm the
+> project with the user, and that they intend to lose the linkage, before running it.
 
 ```bash
 maton api -X POST '/firebase/v1beta1/projects/{projectId}:removeAnalytics' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -376,7 +413,7 @@ maton api -X POST '/firebase/v1beta1/projects/{projectId}:removeAnalytics' -H 'C
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 ### Available Locations API
 
@@ -386,7 +423,7 @@ JSON
 maton api '/firebase/v1beta1/projects/{projectId}/availableLocations'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://connect.squareup.com/v2/locations`
-- Gateway: `https://api.maton.ai/squareup/v2/locations`
+- Upstream: `connect.squareup.com/v2/locations`
+- Gateway: `api.maton.ai/squareup/v2/locations`
 
 ### Locations API
 
@@ -26,7 +26,7 @@ maton api '/squareup/v2/locations'
 maton api '/squareup/v2/locations/{location_id}'
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Location
 
@@ -55,7 +55,7 @@ maton api -X PUT '/squareup/v2/locations/{location_id}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 ### Merchants API
 
@@ -85,7 +85,7 @@ With filters:
 maton api '/squareup/v2/payments?location_id={location_id}&begin_time=2026-01-01T00:00:00Z&end_time=2026-02-01T00:00:00Z'
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Payment
 
@@ -93,7 +93,7 @@ maton api '/squareup/v2/payments?location_id={location_id}&begin_time=2026-01-01
 maton api '/squareup/v2/payments/{payment_id}'
 ```
 
-**Note:** `{payment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Payment
 
@@ -111,7 +111,7 @@ maton api -X POST '/squareup/v2/payments' -H 'Content-Type: application/json' --
 JSON
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Payment
 
@@ -129,7 +129,7 @@ maton api -X PUT '/squareup/v2/payments/{payment_id}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{payment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_id}` stands for a real value; fill it in before sending the request.
 
 #### Complete Payment
 
@@ -139,7 +139,7 @@ maton api -X POST '/squareup/v2/payments/{payment_id}/complete' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{payment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Payment
 
@@ -149,7 +149,7 @@ maton api -X POST '/squareup/v2/payments/{payment_id}/cancel' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{payment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_id}` stands for a real value; fill it in before sending the request.
 
 ### Refunds API
 
@@ -165,7 +165,7 @@ maton api '/squareup/v2/refunds'
 maton api '/squareup/v2/refunds/{refund_id}'
 ```
 
-**Note:** `{refund_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{refund_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Refund
 
@@ -183,7 +183,7 @@ maton api -X POST '/squareup/v2/refunds' -H 'Content-Type: application/json' --i
 JSON
 ```
 
-**Note:** `{payment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_id}` stands for a real value; fill it in before sending the request.
 
 ### Customers API
 
@@ -199,7 +199,7 @@ maton api '/squareup/v2/customers'
 maton api '/squareup/v2/customers/{customer_id}'
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Customer
 
@@ -226,7 +226,7 @@ maton api -X PUT '/squareup/v2/customers/{customer_id}' \
 EOF
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Customer
 
@@ -234,7 +234,7 @@ EOF
 maton api '/squareup/v2/customers/{customer_id}' -X DELETE
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Customers
 
@@ -278,7 +278,7 @@ maton api -X POST '/squareup/v2/orders' -H 'Content-Type: application/json' --in
 JSON
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Order
 
@@ -286,7 +286,7 @@ JSON
 maton api '/squareup/v2/orders/{order_id}'
 ```
 
-**Note:** `{order_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{order_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Order
 
@@ -304,7 +304,7 @@ maton api -X PUT '/squareup/v2/orders/{order_id}' \
 EOF
 ```
 
-**Note:** `{order_id}` and `{location_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{order_id}` and `{location_id}` stand for real values; fill each of them in before sending the request.
 
 #### Search Orders
 
@@ -319,7 +319,7 @@ maton api -X POST '/squareup/v2/orders/search' \
 EOF
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Batch Retrieve Orders
 
@@ -332,7 +332,7 @@ maton api -X POST '/squareup/v2/orders/batch-retrieve' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{location_id}`, `{order_id_1}` and `{order_id_2}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{location_id}`, `{order_id_1}` and `{order_id_2}` stand for real values; fill each of them in before sending the request.
 
 #### Pay Order
 
@@ -345,7 +345,7 @@ maton api -X POST '/squareup/v2/orders/{order_id}/pay' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{order_id}` and `{payment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{order_id}` and `{payment_id}` stand for real values; fill each of them in before sending the request.
 
 ### Catalog API
 
@@ -367,7 +367,7 @@ maton api '/squareup/v2/catalog/list?types=ITEM,CATEGORY'
 maton api '/squareup/v2/catalog/object/{object_id}'
 ```
 
-**Note:** `{object_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{object_id}` stands for a real value; fill it in before sending the request.
 
 #### Upsert Catalog Object
 
@@ -407,7 +407,7 @@ JSON
 maton api '/squareup/v2/catalog/object/{object_id}' -X DELETE
 ```
 
-**Note:** `{object_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{object_id}` stands for a real value; fill it in before sending the request.
 
 #### Batch Upsert
 
@@ -451,7 +451,7 @@ maton api '/squareup/v2/catalog/info'
 maton api '/squareup/v2/inventory/{catalog_object_id}'
 ```
 
-**Note:** `{catalog_object_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{catalog_object_id}` stands for a real value; fill it in before sending the request.
 
 #### Batch Retrieve Inventory Counts
 
@@ -464,7 +464,7 @@ maton api -X POST '/squareup/v2/inventory/counts/batch-retrieve' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{object_id_1}`, `{object_id_2}` and `{location_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{object_id_1}`, `{object_id_2}` and `{location_id}` stand for real values; fill each of them in before sending the request.
 
 #### Batch Change Inventory
 
@@ -488,7 +488,7 @@ maton api -X POST '/squareup/v2/inventory/changes/batch-create' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{object_id}` and `{location_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{object_id}` and `{location_id}` stand for real values; fill each of them in before sending the request.
 
 #### Retrieve Inventory Adjustment
 
@@ -496,7 +496,7 @@ JSON
 maton api '/squareup/v2/inventory/adjustments/{adjustment_id}'
 ```
 
-**Note:** `{adjustment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adjustment_id}` stands for a real value; fill it in before sending the request.
 
 ### Invoices API
 
@@ -506,7 +506,7 @@ maton api '/squareup/v2/inventory/adjustments/{adjustment_id}'
 maton api '/squareup/v2/invoices?location_id={location_id}'
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Invoice
 
@@ -514,7 +514,7 @@ maton api '/squareup/v2/invoices?location_id={location_id}'
 maton api '/squareup/v2/invoices/{invoice_id}'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Invoice
 
@@ -540,7 +540,7 @@ maton api -X POST '/squareup/v2/invoices' -H 'Content-Type: application/json' --
 JSON
 ```
 
-**Note:** `{location_id}`, `{order_id}` and `{customer_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{location_id}`, `{order_id}` and `{customer_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update Invoice
 
@@ -561,7 +561,7 @@ maton api -X PUT '/squareup/v2/invoices/{invoice_id}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{invoice_id}` and `{payment_request_uid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{invoice_id}` and `{payment_request_uid}` stand for real values; fill each of them in before sending the request.
 
 #### Publish Invoice
 
@@ -574,7 +574,7 @@ maton api -X POST '/squareup/v2/invoices/{invoice_id}/publish' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Invoice
 
@@ -586,7 +586,7 @@ maton api -X POST '/squareup/v2/invoices/{invoice_id}/cancel' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Invoice
 
@@ -594,7 +594,7 @@ JSON
 maton api '/squareup/v2/invoices/{invoice_id}' -X DELETE
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Invoices
 
@@ -611,7 +611,7 @@ maton api -X POST '/squareup/v2/invoices/search' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{location_id}` and `{customer_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{location_id}` and `{customer_id}` stand for real values; fill each of them in before sending the request.
 
 ### Team Members API
 
@@ -630,7 +630,7 @@ maton api -X POST '/squareup/v2/team-members/search' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Team Member
 
@@ -638,7 +638,7 @@ JSON
 maton api '/squareup/v2/team-members/{team_member_id}'
 ```
 
-**Note:** `{team_member_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team_member_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Team Member
 
@@ -652,7 +652,7 @@ maton api -X PUT '/squareup/v2/team-members/{team_member_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{team_member_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team_member_id}` stands for a real value; fill it in before sending the request.
 
 ### Loyalty API
 
@@ -668,7 +668,7 @@ maton api '/squareup/v2/loyalty/programs'
 maton api '/squareup/v2/loyalty/programs/{program_id}'
 ```
 
-**Note:** `{program_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{program_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Loyalty Accounts
 
@@ -682,7 +682,7 @@ maton api -X POST '/squareup/v2/loyalty/accounts/search' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Loyalty Account
 
@@ -700,7 +700,7 @@ maton api -X POST '/squareup/v2/loyalty/accounts' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{program_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{program_id}` stands for a real value; fill it in before sending the request.
 
 #### Accumulate Loyalty Points
 
@@ -716,7 +716,7 @@ maton api -X POST '/squareup/v2/loyalty/accounts/{account_id}/accumulate' -H 'Co
 JSON
 ```
 
-**Note:** `{account_id}`, `{order_id}` and `{location_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}`, `{order_id}` and `{location_id}` stand for real values; fill each of them in before sending the request.
 
 ### Payment Links API
 
@@ -732,7 +732,7 @@ maton api '/squareup/v2/online-checkout/payment-links'
 maton api '/squareup/v2/online-checkout/payment-links/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Payment Link
 
@@ -752,7 +752,7 @@ maton api -X POST '/squareup/v2/online-checkout/payment-links' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Payment Link
 
@@ -767,7 +767,7 @@ maton api -X PUT '/squareup/v2/online-checkout/payment-links/{id}' -H 'Content-T
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Payment Link
 
@@ -775,7 +775,7 @@ JSON
 maton api '/squareup/v2/online-checkout/payment-links/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Cards API
 
@@ -787,7 +787,7 @@ maton api '/squareup/v2/cards'
 maton api '/squareup/v2/cards?customer_id={customer_id}'
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Card
 
@@ -795,7 +795,7 @@ maton api '/squareup/v2/cards?customer_id={customer_id}'
 maton api '/squareup/v2/cards/{card_id}'
 ```
 
-**Note:** `{card_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{card_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Card
 
@@ -811,7 +811,7 @@ maton api -X POST '/squareup/v2/cards' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Disable Card
 
@@ -819,7 +819,7 @@ JSON
 maton api -X POST '/squareup/v2/cards/{card_id}/disable'
 ```
 
-**Note:** `{card_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{card_id}` stands for a real value; fill it in before sending the request.
 
 ### Payouts API
 
@@ -831,7 +831,7 @@ maton api '/squareup/v2/payouts'
 maton api '/squareup/v2/payouts?location_id={location_id}'
 ```
 
-**Note:** `{location_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{location_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Payout
 
@@ -839,7 +839,7 @@ maton api '/squareup/v2/payouts?location_id={location_id}'
 maton api '/squareup/v2/payouts/{payout_id}'
 ```
 
-**Note:** `{payout_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payout_id}` stands for a real value; fill it in before sending the request.
 
 #### List Payout Entries
 
@@ -847,7 +847,7 @@ maton api '/squareup/v2/payouts/{payout_id}'
 maton api '/squareup/v2/payouts/{payout_id}/payout-entries'
 ```
 
-**Note:** `{payout_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payout_id}` stands for a real value; fill it in before sending the request.
 
 ### Bank Accounts API
 
@@ -863,7 +863,7 @@ maton api '/squareup/v2/bank-accounts'
 maton api '/squareup/v2/bank-accounts/{bank_account_id}'
 ```
 
-**Note:** `{bank_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bank_account_id}` stands for a real value; fill it in before sending the request.
 
 ### Terminal API
 
@@ -892,7 +892,7 @@ maton api -X POST '/squareup/v2/terminals/checkouts' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{device_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{device_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Terminal Checkout
 
@@ -900,7 +900,7 @@ JSON
 maton api '/squareup/v2/terminals/checkouts/{checkout_id}'
 ```
 
-**Note:** `{checkout_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{checkout_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Terminal Checkouts
 
@@ -922,7 +922,7 @@ JSON
 maton api -X POST '/squareup/v2/terminals/checkouts/{checkout_id}/cancel'
 ```
 
-**Note:** `{checkout_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{checkout_id}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

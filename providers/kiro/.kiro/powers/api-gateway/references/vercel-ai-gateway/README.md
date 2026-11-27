@@ -13,8 +13,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://ai-gateway.vercel.sh/v1/models`
-- Gateway: `https://api.maton.ai/vercel-ai-gateway/v1/models`
+- Upstream: `ai-gateway.vercel.sh/v1/models`
+- Gateway: `api.maton.ai/vercel-ai-gateway/v1/models`
 
 **Important:** Not to be confused with `vercel` (`api.vercel.com`), which covers projects, deployments, and domains. This app is the inference gateway only. Also, the `/v1` prefix is mandatory. Paths without it return `404` with an **HTML** body rather than JSON.
 
@@ -66,7 +66,7 @@ Returns the entire catalog (315 models from 34 providers at time of testing) as 
 maton api '/vercel-ai-gateway/v1/models/{creator}/{model}'
 ```
 
-**Note:** `{creator}` and `{model}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{creator}` and `{model}` stand for real values; fill each of them in before sending the request.
 
 Returns a single model object with the same shape as a list entry. Example:
 
@@ -144,7 +144,7 @@ maton api '/vercel-ai-gateway/v1/models/anthropic/claude-haiku-4.5'
 maton api '/vercel-ai-gateway/v1/models/{creator}/{model}/endpoints'
 ```
 
-**Note:** `{creator}` and `{model}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{creator}` and `{model}` stand for real values; fill each of them in before sending the request.
 
 Shows every upstream provider that can serve a model, with per-provider pricing, limits, uptime, and latency — this is how you tell why two providers of the "same" model behave differently.
 
@@ -637,7 +637,7 @@ Free models make testing effectively free: a full sweep of every endpoint here c
 - **Token usage field names differ across three routes**: `prompt_tokens`/`completion_tokens` on `/v1/chat/completions`, `input_tokens`/`output_tokens` on `/v1/responses` and `/v1/messages`, `tokens_prompt`/`tokens_completion` on `/v1/generation`.
 - **Reasoning output is named differently on every route**: `message.reasoning` on `/v1/chat/completions`, an `output[]` item of `type: "reasoning"` on `/v1/responses`, a `content[]` block of `type: "thinking"` on `/v1/messages`.
 - `usage.cost` is a number while `provider_metadata.gateway.cost` and the `/v1/credits` fields are strings.
-- Wrong-method requests return `405` with an **empty body** (`POST`/`DELETE /v1/models`, `GET /v1/chat/completions`). Do not parse the response.
+- Wrong-method requests return `405` with an **empty body** (a `POST` or `DELETE` to `/v1/models`, a `GET` to `/v1/chat/completions`). Do not parse the response.
 - Uptime, `latency_last_1h`, and `throughput_last_1h` under `/endpoints` are live metrics that change between calls — do not snapshot them as facts.
 - A model served by multiple providers can have different context limits and pricing per provider. Check `/endpoints` rather than trusting the catalog's top-level `context_window`.
 - Natively, AI Gateway accepts an AI Gateway API key or a Vercel OIDC token; through Maton the credential is injected from the connection (method `API_KEY`, no OAuth browser step).

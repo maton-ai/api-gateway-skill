@@ -15,8 +15,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://app.clio.com/api/v4/matters`
-- Gateway: `https://api.maton.ai/clio/api/v4/matters`
+- Upstream: `app.clio.com/api/v4/matters`
+- Gateway: `api.maton.ai/clio/api/v4/matters`
 
 ### Matters API
 
@@ -32,7 +32,7 @@ maton api '/clio/api/v4/matters?fields=id,display_number,description,status,clie
 maton api '/clio/api/v4/matters/{id}?fields=id,display_number,description,status,open_date,close_date'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Matter
 
@@ -61,7 +61,7 @@ maton api -X PATCH '/clio/api/v4/matters/{id}' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Matter
 
@@ -69,7 +69,7 @@ JSON
 maton api '/clio/api/v4/matters/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Contacts API
 
@@ -85,7 +85,7 @@ maton api '/clio/api/v4/contacts?fields=id,name,type,primary_email_address,prima
 maton api '/clio/api/v4/contacts/{id}?fields=id,name,type,first_name,last_name,company'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact (Person)
 
@@ -129,7 +129,7 @@ maton api -X PATCH '/clio/api/v4/contacts/{id}' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -137,7 +137,7 @@ JSON
 maton api '/clio/api/v4/contacts/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Activities API
 
@@ -153,7 +153,7 @@ maton api '/clio/api/v4/activities?fields=id,type,date,quantity,matter{id,descri
 maton api '/clio/api/v4/activities/{id}?fields=id,type,date,quantity,note'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Activity
 
@@ -183,7 +183,7 @@ maton api -X PATCH '/clio/api/v4/activities/{id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Activity
 
@@ -191,7 +191,7 @@ JSON
 maton api '/clio/api/v4/activities/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Tasks API
 
@@ -207,7 +207,7 @@ maton api '/clio/api/v4/tasks?fields=id,name,status,due_at,priority,matter{id,de
 maton api '/clio/api/v4/tasks/{id}?fields=id,name,description,status,due_at,priority'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -239,7 +239,7 @@ maton api -X PATCH '/clio/api/v4/tasks/{id}' -H 'Content-Type: application/json'
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -247,7 +247,7 @@ JSON
 maton api '/clio/api/v4/tasks/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Calendar Entries API
 
@@ -263,7 +263,7 @@ maton api '/clio/api/v4/calendar_entries?fields=id,summary,start_at,end_at,matte
 maton api '/clio/api/v4/calendar_entries/{id}?fields=id,summary,description,start_at,end_at,location'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Calendar Entry
 
@@ -296,7 +296,7 @@ maton api -X PATCH '/clio/api/v4/calendar_entries/{id}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Calendar Entry
 
@@ -304,7 +304,7 @@ JSON
 maton api '/clio/api/v4/calendar_entries/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Documents API
 
@@ -320,7 +320,7 @@ maton api '/clio/api/v4/documents?fields=id,name,content_type,size,matter{id,des
 maton api '/clio/api/v4/documents/{id}?fields=id,name,content_type,size,created_at'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Download Document
 
@@ -330,7 +330,7 @@ maton api '/clio/api/v4/documents/{id}?fields=id,name,content_type,size,created_
 maton api '/clio/api/v4/documents/{id}/download'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Users API
 
@@ -360,7 +360,7 @@ maton api '/clio/api/v4/bills?fields=id,number,issued_at,due_at,total,balance,st
 maton api '/clio/api/v4/bills/{id}?fields=id,number,issued_at,due_at,total,balance,state'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

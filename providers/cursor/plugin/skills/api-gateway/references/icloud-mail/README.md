@@ -10,7 +10,7 @@
 Raw requests go to a single /commands endpoint, which takes the IMAP or SMTP commands as base64 in the request body. The app password is stored in the Maton connection, and the gateway logs in before the stream runs, so requests never carry it. For example:
 
 - Upstream: imap.mail.me.com ← a1 SELECT INBOX
-- Gateway: https://api.maton.ai/icloud-mail/commands ← {"commands": "<base64 of a1 SELECT INBOX>"}
+- Gateway: api.maton.ai/icloud-mail/commands ← {"commands": "<base64 of a1 SELECT INBOX>"}
 
 **Note:** Prefer the `maton icloud-mail` commands over calling /commands directly. Raw IMAP and SMTP are error-prone: you handle quoting, encoding and threading yourself without sanity checks. Use /commands only for gaps in the CLI following the [appendix](#appendix-raw-imap-and-smtp).
 
@@ -103,7 +103,7 @@ maton icloud-mail message get {messageId} --headers
 maton icloud-mail message get {messageId} --raw
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Prints the plaintext body without marking the message read. `--headers` adds From/To/Cc/Subject/Date, `--html` prints the HTML part, `--raw` the original source. `--json` adds the folder, flags, `message_id` and `thread_id`.
 
@@ -123,7 +123,7 @@ maton icloud-mail message reply {messageId} --body "Thanks!"
 maton icloud-mail message reply {messageId} --body "Draft reply" --draft
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The reply goes to the sender (or their `Reply-To` address, if set) and includes the threading headers and the quoted original so mail apps keep the conversation together. `--draft` saves the reply in `Drafts` instead of sending it and prints its draft ID.
 
@@ -134,7 +134,7 @@ maton icloud-mail message reply-all {messageId} --body "Sounds good"
 maton icloud-mail message reply-all {messageId} --body "Updated" --remove bob@example.com
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The reply goes to everyone in `To` and `Cc`, except the user's own address and any address passed with `--remove`. When replying to a message the user sent, it goes to that message's original recipients.
 
@@ -144,7 +144,7 @@ maton icloud-mail message reply-all {messageId} --body "Updated" --remove bob@ex
 maton icloud-mail message forward {messageId} --to dave@example.com --body "FYI"
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The original's header block and body are included. Its attachments are not re-attached; attach files with `-a`.
 
@@ -156,7 +156,7 @@ maton icloud-mail message modify {messageId} --unread --flag
 maton icloud-mail message modify {messageId} --move-to Archive
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** IMAP uses flags and folders rather than labels. The message gets a new ID in its new folder; the output prints it.
 
@@ -168,7 +168,7 @@ maton icloud-mail message untrash {messageId}
 maton icloud-mail message untrash {messageId} --to Archive
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** `trash` moves the message to `Deleted Messages` where it stays until the provider empties it. `untrash` moves it back to `INBOX` or to `--to` if given.
 
@@ -192,7 +192,7 @@ maton icloud-mail draft list
 maton icloud-mail draft get {draftId} --headers
 ```
 
-**Note:** `{draftId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{draftId}` stands for a real value; fill it in before sending the request.
 
 #### Send Draft
 
@@ -200,7 +200,7 @@ maton icloud-mail draft get {draftId} --headers
 maton icloud-mail draft send {draftId}
 ```
 
-**Note:** `{draftId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{draftId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Sends the draft as saved, then deletes it from `Drafts`. BCC recipients receive it but aren't shown in the delivered message's headers. iCloud Mail keeps no copy of what it sends so the CLI saves one in `Sent Messages` and prints its ID (`sent_id` in JSON, alongside `message_id`).
 
@@ -221,7 +221,7 @@ maton icloud-mail thread get {threadId}
 maton icloud-mail thread get {threadId} --json
 ```
 
-**Note:** `{threadId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{threadId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Lists every message in the conversation across all folders including `Sent` and `Trash`, oldest first, as summaries; use `message get` for bodies.
 
@@ -268,7 +268,7 @@ Common command errors:
 | `message … not found` | The ID is stale: the message moved (its ID changed) or was deleted. List the folder again to get its current ID. |
 | `Login with this app password failed recently …` | The app password was refused, and Maton waits before trying it again (5 minutes, doubling up to 6 hours), because repeated failures can lock it. Have the user enter a corrected app-specific password, through the connection's `url` while it is still valid or in a new connection; a corrected password is checked right away. |
 | `Several logins to this mailbox with app passwords that have not worked before failed recently …` | Too many new passwords failed for this mailbox. Don't create more connections: new passwords aren't tried until the time in the message. Ask the user to check the address and password, then retry after that time. |
-| `this mailbox sends through the Maton bridge, which isn't installed` | No bridge is registered. Ask the user to run `maton bridge install` on their own computer. Don't create a new connection. |
+| `this mailbox sends through the Maton bridge, which isn't installed` | No bridge is registered. Explain what a bridge installs and changes (see [Bridges](../../SKILL.md#bridges)), and only with the user's approval have them run `maton bridge install` on their own computer. Don't create a new connection. |
 | `this mailbox sends through the Maton bridge, which isn't running` | A bridge is registered but none is connected. See [Bridges](../../SKILL.md#bridges). Don't create a new connection. |
 | `The Maton bridge … is busy` / `disconnected before anything was sent` | Temporary (503). Retry after the `Retry-After` interval. |
 | `Your computer couldn't reach … through the Maton bridge` | The bridge's network blocks outbound mail ports, or the computer just went to sleep. Retry once; if it persists, the user needs another network. |
@@ -284,7 +284,7 @@ maton connection get {connection_id} --json connection_id,status,status_reason
 | (none, `PENDING`) | Connect page not finished. Open the connection's `url`. |
 | `credentials_verifying` | Password is being checked (next check at `metadata.verification.retry_at`, if set). Wait. |
 | `route_verifying` | Sending route is being set up. Wait a minute and check again. |
-| `bridge_missing` | No Maton bridge installed. Ask the user to run `maton bridge install` on their own computer. |
+| `bridge_missing` | No Maton bridge installed. Explain what a bridge installs and changes (see [Bridges](../../SKILL.md#bridges)), and only with the user's approval have them run `maton bridge install` on their own computer. |
 | `bridge_disconnected` | Bridge computer is asleep, offline, or logged out. Turns `ACTIVE` again when the bridge reconnects. |
 | `credentials_rejected` | Apple refused the app-specific password. Reauthorize the connection with a new app-specific password (`maton connection reauthorize {connection_id}`). |
 | `credentials_unverified` | Apple was unreachable for about an hour. Reauthorize the connection (`maton connection reauthorize {connection_id}`); the same password may work. |

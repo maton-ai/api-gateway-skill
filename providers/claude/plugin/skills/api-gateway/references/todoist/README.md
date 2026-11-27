@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.todoist.com/api/v1/projects`
-- Gateway: `https://api.maton.ai/todoist/api/v1/projects`
+- Upstream: `api.todoist.com/api/v1/projects`
+- Gateway: `api.maton.ai/todoist/api/v1/projects`
 
 ### Projects API
 
@@ -48,7 +48,7 @@ maton api '/todoist/api/v1/projects'
 maton api '/todoist/api/v1/projects/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Project
 
@@ -93,7 +93,7 @@ maton api -X POST '/todoist/api/v1/projects/{id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Project
 
@@ -101,7 +101,7 @@ JSON
 maton api '/todoist/api/v1/projects/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -111,7 +111,7 @@ Returns 204 No Content on success.
 maton api '/todoist/api/v1/projects/{id}/collaborators'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Tasks API
 
@@ -166,7 +166,7 @@ The `due.lang` value reflects the language Todoist parsed the due-date string in
 maton api '/todoist/api/v1/tasks/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -221,7 +221,7 @@ maton api -X POST '/todoist/api/v1/tasks/{id}' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Close Task (Complete)
 
@@ -229,7 +229,7 @@ JSON
 maton api -X POST '/todoist/api/v1/tasks/{id}/close'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content. For recurring tasks, this schedules the next occurrence.
 
@@ -239,7 +239,7 @@ Returns 204 No Content. For recurring tasks, this schedules the next occurrence.
 maton api -X POST '/todoist/api/v1/tasks/{id}/reopen'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content.
 
@@ -249,7 +249,7 @@ Returns 204 No Content.
 maton api '/todoist/api/v1/tasks/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content.
 
@@ -263,7 +263,7 @@ maton api '/todoist/api/v1/sections'
 maton api '/todoist/api/v1/sections?project_id={project_id}'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -289,7 +289,7 @@ maton api '/todoist/api/v1/sections?project_id={project_id}'
 maton api '/todoist/api/v1/sections/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Section
 
@@ -317,7 +317,7 @@ maton api -X POST '/todoist/api/v1/sections/{id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Section
 
@@ -325,7 +325,7 @@ JSON
 maton api '/todoist/api/v1/sections/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content.
 
@@ -359,7 +359,7 @@ maton api '/todoist/api/v1/labels'
 maton api '/todoist/api/v1/labels/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Label
 
@@ -390,7 +390,7 @@ maton api -X POST '/todoist/api/v1/labels/{id}' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Label
 
@@ -398,7 +398,7 @@ JSON
 maton api '/todoist/api/v1/labels/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content.
 
@@ -412,7 +412,7 @@ maton api '/todoist/api/v1/comments?task_id={task_id}'
 maton api '/todoist/api/v1/comments?project_id={project_id}'
 ```
 
-**Note:** `{task_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{task_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Either `task_id` or `project_id` is required.
 
@@ -440,7 +440,7 @@ maton api '/todoist/api/v1/comments?project_id={project_id}'
 maton api '/todoist/api/v1/comments/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Comment
 
@@ -467,7 +467,7 @@ maton api -X POST '/todoist/api/v1/comments/{id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Comment
 
@@ -475,7 +475,7 @@ JSON
 maton api '/todoist/api/v1/comments/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content.
 

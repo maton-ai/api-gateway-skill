@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://youtubeanalytics.googleapis.com/v2/groups`
-- Gateway: `https://api.maton.ai/youtube-analytics/v2/groups`
+- Upstream: `youtubeanalytics.googleapis.com/v2/groups`
+- Gateway: `api.maton.ai/youtube-analytics/v2/groups`
 
 ### Reports API
 
@@ -106,7 +106,7 @@ Or by specific IDs:
 maton api '/youtube-analytics/v2/groups?id={group_id}'
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -143,7 +143,7 @@ maton api '/youtube-analytics/v2/groups?id={group_id}'
 maton api '/youtube-analytics/v2/groups?id={group_id}'
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Group
 
@@ -193,7 +193,7 @@ maton api -X PUT '/youtube-analytics/v2/groups' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 Only the group title can be updated.
 
@@ -203,7 +203,7 @@ Only the group title can be updated.
 maton api '/youtube-analytics/v2/groups?id={group_id}' -X DELETE
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 ### Group Items API
 
@@ -213,7 +213,7 @@ maton api '/youtube-analytics/v2/groups?id={group_id}' -X DELETE
 maton api '/youtube-analytics/v2/groupItems?groupId={group_id}'
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -248,7 +248,7 @@ maton api -X POST '/youtube-analytics/v2/groupItems' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{group_id}` and `{video_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{group_id}` and `{video_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 201 on success, 204 if item already exists in group. Maximum 500 items per group.
 
@@ -258,7 +258,7 @@ Returns 201 on success, 204 if item already exists in group. Maximum 500 items p
 maton api '/youtube-analytics/v2/groupItems?id={group_item_id}' -X DELETE
 ```
 
-**Note:** `{group_item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_item_id}` stands for a real value; fill it in before sending the request.
 
 ### Report Parameters
 

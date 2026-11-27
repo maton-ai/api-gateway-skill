@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.zohoapis.com/bookings/v1/json/workspaces`
-- Gateway: `https://api.maton.ai/zoho-bookings/bookings/v1/json/workspaces`
+- Upstream: `www.zohoapis.com/bookings/v1/json/workspaces`
+- Gateway: `api.maton.ai/zoho-bookings/bookings/v1/json/workspaces`
 
 ### Workspaces API
 
@@ -77,7 +77,7 @@ BODY
 maton api '/zoho-bookings/bookings/v1/json/services?workspace_id={workspace_id}'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -155,7 +155,7 @@ BODY
 maton api '/zoho-bookings/bookings/v1/json/staffs?workspace_id={workspace_id}'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -197,6 +197,8 @@ maton api '/zoho-bookings/bookings/v1/json/staffs?workspace_id=47538140000000480
 ### Appointments API
 
 #### Book Appointment
+
+> **This books a real person and stores their details.** `customer_details` (name, email, phone) is saved with the appointment and the customer is notified. Use only details the user supplied and confirm the service, slot and customer before calling.
 
 ```bash
 maton api -X POST '/zoho-bookings/bookings/v1/json/appointment' -H 'Content-Type: application/x-www-form-urlencoded'
@@ -251,7 +253,7 @@ BODY
 maton api '/zoho-bookings/bookings/v1/json/getappointment?booking_id={booking_id}'
 ```
 
-**Note:** `{booking_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{booking_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 

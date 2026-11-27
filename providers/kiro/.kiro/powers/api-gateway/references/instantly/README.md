@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.instantly.ai/api/v2/campaigns`
-- Gateway: `https://api.maton.ai/instantly/api/v2/campaigns`
+- Upstream: `api.instantly.ai/api/v2/campaigns`
+- Gateway: `api.maton.ai/instantly/api/v2/campaigns`
 
 ### Campaigns API
 
@@ -32,7 +32,7 @@ maton api '/instantly/api/v2/campaigns?limit=10&status=1&search=keyword'
 maton api '/instantly/api/v2/campaigns/{campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign
 
@@ -71,7 +71,7 @@ Note: the `Etc/GMT` format is an Instantly API constraint, not a preference of t
 maton api -X POST '/instantly/api/v2/campaigns/{campaign_id}/activate'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Pause Campaign
 
@@ -79,7 +79,7 @@ maton api -X POST '/instantly/api/v2/campaigns/{campaign_id}/activate'
 maton api -X POST '/instantly/api/v2/campaigns/{campaign_id}/pause'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Campaign
 
@@ -87,7 +87,7 @@ maton api -X POST '/instantly/api/v2/campaigns/{campaign_id}/pause'
 maton api '/instantly/api/v2/campaigns/{campaign_id}' -X DELETE
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Campaigns by Lead Email
 
@@ -153,7 +153,7 @@ JSON
 maton api '/instantly/api/v2/leads/{lead_id}'
 ```
 
-**Note:** `{lead_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{lead_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Lead
 
@@ -161,7 +161,7 @@ maton api '/instantly/api/v2/leads/{lead_id}'
 maton api '/instantly/api/v2/leads/{lead_id}' -X DELETE
 ```
 
-**Note:** `{lead_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{lead_id}` stands for a real value; fill it in before sending the request.
 
 #### Move Leads
 
@@ -198,7 +198,7 @@ JSON
 maton api '/instantly/api/v2/lead-lists/{list_id}'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Lead List
 
@@ -210,7 +210,7 @@ maton api -X PATCH '/instantly/api/v2/lead-lists/{list_id}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Lead List
 
@@ -218,7 +218,7 @@ JSON
 maton api '/instantly/api/v2/lead-lists/{list_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 ### Accounts API
 
@@ -234,9 +234,11 @@ maton api '/instantly/api/v2/accounts?limit=10'
 maton api '/instantly/api/v2/accounts/{email}'
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 #### Create Account
+
+> **⚠ This body carries mailbox credentials.** `smtp_password` and `imap_password` are the user's own mail account secrets, sent to Instantly for storage. They must never pass through the agent: prefer `provider_code` OAuth providers, and when an app password is unavoidable have the user enter it in Instantly's own UI rather than dictating it here. Never place a real password in a command, a transcript, or a log; the values shown are placeholders.
 
 ```bash
 maton api -X POST '/instantly/api/v2/accounts' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -267,7 +269,7 @@ maton api -X PATCH '/instantly/api/v2/accounts/{email}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 #### Delete Account
 
@@ -275,7 +277,7 @@ JSON
 maton api '/instantly/api/v2/accounts/{email}' -X DELETE
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 #### Enable Warmup
 
@@ -311,7 +313,7 @@ maton api '/instantly/api/v2/emails?limit=20'
 maton api '/instantly/api/v2/emails/{email_id}'
 ```
 
-**Note:** `{email_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email_id}` stands for a real value; fill it in before sending the request.
 
 #### Reply to Email
 
@@ -341,7 +343,7 @@ JSON
 maton api -X POST '/instantly/api/v2/emails/threads/{thread_id}/mark-as-read'
 ```
 
-**Note:** `{thread_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{thread_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Unread Count
 
@@ -359,7 +361,7 @@ maton api -X PATCH '/instantly/api/v2/emails/{email_id}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{email_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Email
 
@@ -367,7 +369,7 @@ JSON
 maton api '/instantly/api/v2/emails/{email_id}' -X DELETE
 ```
 
-**Note:** `{email_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email_id}` stands for a real value; fill it in before sending the request.
 
 ### Analytics API
 
@@ -377,7 +379,7 @@ maton api '/instantly/api/v2/emails/{email_id}' -X DELETE
 maton api '/instantly/api/v2/campaigns/analytics?id={campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `id` - Campaign ID (leave empty for all campaigns)
@@ -391,7 +393,7 @@ maton api '/instantly/api/v2/campaigns/analytics?id={campaign_id}'
 maton api '/instantly/api/v2/campaigns/analytics/overview?id={campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Daily Campaign Analytics
 
@@ -399,7 +401,7 @@ maton api '/instantly/api/v2/campaigns/analytics/overview?id={campaign_id}'
 maton api '/instantly/api/v2/campaigns/analytics/daily?id={campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Campaign Step Analytics
 
@@ -407,7 +409,7 @@ maton api '/instantly/api/v2/campaigns/analytics/daily?id={campaign_id}'
 maton api '/instantly/api/v2/campaigns/analytics/steps?id={campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Warmup Analytics
 
@@ -457,7 +459,7 @@ JSON
 maton api '/instantly/api/v2/block-lists-entries/{entry_id}' -X DELETE
 ```
 
-**Note:** `{entry_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{entry_id}` stands for a real value; fill it in before sending the request.
 
 ### Email Verification API
 
@@ -467,7 +469,7 @@ maton api '/instantly/api/v2/block-lists-entries/{entry_id}' -X DELETE
 maton api '/instantly/api/v2/email-verification/{email}'
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 If verification takes longer than 10 seconds, status will be `pending`. Poll this endpoint to check status.
 
@@ -482,7 +484,7 @@ Response fields:
 maton api '/instantly/api/v2/background-jobs/{job_id}'
 ```
 
-**Note:** `{job_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{job_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `data_fields` - Comma-separated fields (e.g., `success_count,failed_count,total_to_process`)

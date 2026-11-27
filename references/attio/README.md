@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.attio.com/v2/objects`
-- Gateway: `https://api.maton.ai/attio/v2/objects`
+- Upstream: `api.attio.com/v2/objects`
+- Gateway: `api.maton.ai/attio/v2/objects`
 
 ### Objects API
 
@@ -28,7 +28,7 @@ Returns all system-defined and custom objects in your workspace.
 maton api '/attio/v2/objects/{object}'
 ```
 
-**Note:** `{object}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{object}` stands for a real value; fill it in before sending the request.
 
 Get a specific object by slug (e.g., `people`, `companies`) or UUID.
 
@@ -40,7 +40,7 @@ Get a specific object by slug (e.g., `people`, `companies`) or UUID.
 maton api '/attio/v2/objects/{object}/attributes'
 ```
 
-**Note:** `{object}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{object}` stands for a real value; fill it in before sending the request.
 
 Returns all attributes for an object.
 
@@ -59,7 +59,7 @@ maton api -X POST '/attio/v2/objects/{object}/records/query' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{object}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{object}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `limit`: Maximum results (default 500)
@@ -73,7 +73,7 @@ JSON
 maton api '/attio/v2/objects/{object}/records/{record_id}'
 ```
 
-**Note:** `{object}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{object}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Record
 
@@ -90,7 +90,7 @@ maton api -X POST '/attio/v2/objects/{object}/records' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{object}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{object}` stands for a real value; fill it in before sending the request.
 
 **Note:** For `personal-name` type attributes (like `name` on people), you must include `full_name` along with `first_name` and `last_name`.
 
@@ -108,7 +108,7 @@ maton api -X PATCH '/attio/v2/objects/{object}/records/{record_id}' -H 'Content-
 JSON
 ```
 
-**Note:** `{object}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{object}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Record
 
@@ -116,7 +116,7 @@ JSON
 maton api '/attio/v2/objects/{object}/records/{record_id}' -X DELETE
 ```
 
-**Note:** `{object}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{object}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 ### Tasks API
 
@@ -141,7 +141,7 @@ maton api '/attio/v2/tasks?limit=50'
 maton api '/attio/v2/tasks/{task_id}'
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -179,7 +179,7 @@ maton api -X PATCH '/attio/v2/tasks/{task_id}' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -187,7 +187,7 @@ JSON
 maton api '/attio/v2/tasks/{task_id}' -X DELETE
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 ### Workspace Members API
 
@@ -203,7 +203,7 @@ maton api '/attio/v2/workspace_members'
 maton api '/attio/v2/workspace_members/{workspace_member_id}'
 ```
 
-**Note:** `{workspace_member_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_member_id}` stands for a real value; fill it in before sending the request.
 
 ### Self API
 
@@ -238,7 +238,7 @@ maton api -X POST '/attio/v2/comments' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{workspace_member_id}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_member_id}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 **Request body:** `format` (required), `content` (required), `author` (required)
 
@@ -265,7 +265,7 @@ maton api -X POST '/attio/v2/comments' -H 'Content-Type: application/json' --inp
 JSON
 ```
 
-**Note:** `{workspace_member_id}` and `{thread_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_member_id}` and `{thread_id}` stand for real values; fill each of them in before sending the request.
 
 ### Lists API
 
@@ -281,7 +281,7 @@ maton api '/attio/v2/lists'
 maton api '/attio/v2/lists/{list_id}'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 ### List Entries API
 
@@ -298,7 +298,7 @@ maton api -X POST '/attio/v2/lists/{list}/entries/query' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{list}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list}` stands for a real value; fill it in before sending the request.
 
 Request body:
 - `limit`: Maximum results (default 500)
@@ -320,7 +320,7 @@ maton api -X POST '/attio/v2/lists/{list}/entries' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{list}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 #### Get List Entry
 
@@ -328,7 +328,7 @@ JSON
 maton api '/attio/v2/lists/{list}/entries/{entry_id}'
 ```
 
-**Note:** `{list}` and `{entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list}` and `{entry_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update List Entry
 
@@ -344,7 +344,7 @@ maton api -X PATCH '/attio/v2/lists/{list}/entries/{entry_id}' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{list}` and `{entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list}` and `{entry_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete List Entry
 
@@ -352,7 +352,7 @@ JSON
 maton api '/attio/v2/lists/{list}/entries/{entry_id}' -X DELETE
 ```
 
-**Note:** `{list}` and `{entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list}` and `{entry_id}` stand for real values; fill each of them in before sending the request.
 
 ### Notes API
 
@@ -374,7 +374,7 @@ maton api '/attio/v2/notes?limit=50'
 maton api '/attio/v2/notes/{note_id}'
 ```
 
-**Note:** `{note_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{note_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Note
 
@@ -396,7 +396,7 @@ maton api -X POST '/attio/v2/notes' -H 'Content-Type: application/json' --input 
 JSON
 ```
 
-**Note:** `{record_id}` and `{workspace_member_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{record_id}` and `{workspace_member_id}` stand for real values; fill each of them in before sending the request.
 
 Required parameters: `format`, `content`, `parent_object`, `parent_record_id`
 
@@ -406,7 +406,7 @@ Required parameters: `format`, `content`, `parent_object`, `parent_record_id`
 maton api '/attio/v2/notes/{note_id}' -X DELETE
 ```
 
-**Note:** `{note_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{note_id}` stands for a real value; fill it in before sending the request.
 
 ### Meetings API
 
@@ -428,7 +428,7 @@ Uses cursor-based pagination.
 maton api '/attio/v2/meetings/{meeting_id}'
 ```
 
-**Note:** `{meeting_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting_id}` stands for a real value; fill it in before sending the request.
 
 ### Call Recordings API
 
@@ -438,7 +438,7 @@ maton api '/attio/v2/meetings/{meeting_id}'
 maton api '/attio/v2/meetings/{meeting_id}/call_recordings?limit=50'
 ```
 
-**Note:** `{meeting_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit`: Maximum results (default 50, max 200)
@@ -450,7 +450,7 @@ maton api '/attio/v2/meetings/{meeting_id}/call_recordings?limit=50'
 maton api '/attio/v2/meetings/{meeting_id}/call_recordings/{call_recording_id}'
 ```
 
-**Note:** `{meeting_id}` and `{call_recording_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{meeting_id}` and `{call_recording_id}` stand for real values; fill each of them in before sending the request.
 
 ### Pagination
 
@@ -474,7 +474,7 @@ maton api '/attio/v2/meetings?limit=50'
 maton api '/attio/v2/meetings?limit=50&cursor={next_cursor}'
 ```
 
-**Note:** `{next_cursor}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{next_cursor}` stands for a real value; fill it in before sending the request.
 
 Response includes `pagination.next_cursor` when more results exist.
 

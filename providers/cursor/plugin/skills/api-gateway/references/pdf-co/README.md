@@ -6,7 +6,7 @@
 
 > **Privacy — document contents are processed by a third party.** PDF.co is an external service. Everything you pass to it leaves the user's environment and is processed on PDF.co's infrastructure: the `url` you supply is **fetched by PDF.co**, and raw HTML, uploaded files, and extracted text are all handled server-side by them.
 > - Tell the user their document will be sent to PDF.co (a third-party processor) and get approval before submitting anything non-trivial. Documents here are often invoices, contracts, or statements containing PII and financial data.
-> - **Never submit privileged or regulated material** — legal/client documents (see [clio](../clio/README.md)), health records, or credentials — to this service.
+> - **Never submit privileged or regulated material** — legal/client documents (see Clio), health records, or credentials — to this service.
 > - Any `url` you pass must be one the user provided or approved. PDF.co will retrieve it, so never pass an internal/private URL, a pre-signed link, or a URL that embeds a token or secret.
 > - **PDF passwords are credentials.** `password`, `userPassword`, and `ownerPassword` are transmitted to PDF.co. Only send a password the user explicitly supplied for that document; never log or reuse it, and never guess or brute-force one.
 > - Output links returned by PDF.co are publicly reachable URLs hosted by PDF.co. Treat them as unlisted-but-public, and do not share them for sensitive documents.
@@ -16,8 +16,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.pdf.co/v1/pdf/info`
-- Gateway: `https://api.maton.ai/pdf-co/v1/pdf/info`
+- Upstream: `api.pdf.co/v1/pdf/info`
+- Gateway: `api.maton.ai/pdf-co/v1/pdf/info`
 
 ### Information API
 
@@ -233,7 +233,8 @@ JSON
 #### Delete Pages
 
 ```bash
-maton api -X POST '/pdf-co/v1/pdf/edit/delete-pages' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /pdf-co/v1/pdf/edit/delete-pages \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "url": "https://example.com/document.pdf",
   "pages": "2,4,6"
@@ -266,7 +267,8 @@ JSON
 #### Search and Replace Text
 
 ```bash
-maton api -X POST '/pdf-co/v1/pdf/edit/replace-text' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /pdf-co/v1/pdf/edit/replace-text \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "url": "https://example.com/document.pdf",
   "searchString": "old text",
@@ -278,7 +280,8 @@ JSON
 #### Search and Delete Text
 
 ```bash
-maton api -X POST '/pdf-co/v1/pdf/edit/delete-text' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /pdf-co/v1/pdf/edit/delete-text \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "url": "https://example.com/document.pdf",
   "searchString": "text to remove"
@@ -303,7 +306,8 @@ JSON
 #### Remove Password
 
 ```bash
-maton api -X POST '/pdf-co/v1/pdf/security/remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /pdf-co/v1/pdf/security/remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "url": "https://example.com/document.pdf",
   "password": "currentpassword"

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{subdomain}.chargebee.com/api/v2/customers`
-- Gateway: `https://api.maton.ai/chargebee/api/v2/customers`
+- Upstream: `{subdomain}.chargebee.com/api/v2/customers`
+- Gateway: `api.maton.ai/chargebee/api/v2/customers`
 
 ### Customers API
 
@@ -26,7 +26,7 @@ maton api '/chargebee/api/v2/customers?limit=10'
 maton api '/chargebee/api/v2/customers/{customerId}'
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 #### Create Customer
 
@@ -44,7 +44,7 @@ first_name=Jane
 BODY
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 ### Subscriptions API
 
@@ -60,7 +60,7 @@ maton api '/chargebee/api/v2/subscriptions?limit=10'
 maton api '/chargebee/api/v2/subscriptions/{subscriptionId}'
 ```
 
-**Note:** `{subscriptionId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscriptionId}` stands for a real value; fill it in before sending the request.
 
 #### Create Subscription
 
@@ -78,7 +78,7 @@ end_of_term=true
 BODY
 ```
 
-**Note:** `{subscriptionId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscriptionId}` stands for a real value; fill it in before sending the request.
 
 ### Item Prices API
 
@@ -94,7 +94,7 @@ maton api '/chargebee/api/v2/item_prices?limit=10'
 maton api '/chargebee/api/v2/item_prices/{itemPriceId}'
 ```
 
-**Note:** `{itemPriceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemPriceId}` stands for a real value; fill it in before sending the request.
 
 ### Items API
 
@@ -110,7 +110,7 @@ maton api '/chargebee/api/v2/items?limit=10'
 maton api '/chargebee/api/v2/items/{itemId}'
 ```
 
-**Note:** `{itemId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{itemId}` stands for a real value; fill it in before sending the request.
 
 ### Plans API
 
@@ -126,7 +126,7 @@ maton api '/chargebee/api/v2/plans?limit=10'
 maton api '/chargebee/api/v2/plans/{planId}'
 ```
 
-**Note:** `{planId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{planId}` stands for a real value; fill it in before sending the request.
 
 ### Invoices API
 
@@ -142,7 +142,7 @@ maton api '/chargebee/api/v2/invoices?limit=10'
 maton api '/chargebee/api/v2/invoices/{invoiceId}'
 ```
 
-**Note:** `{invoiceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoiceId}` stands for a real value; fill it in before sending the request.
 
 #### Download Invoice PDF
 

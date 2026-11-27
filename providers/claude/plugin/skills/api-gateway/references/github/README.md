@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.github.com/user`
-- Gateway: `https://api.maton.ai/github/user`
+- Upstream: `api.github.com/user`
+- Gateway: `api.maton.ai/github/user`
 
 ### Users API
 
@@ -32,7 +32,7 @@ maton api '/github/user'
 maton api '/github/users/{username}'
 ```
 
-**Note:** `{username}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{username}` stands for a real value; fill it in before sending the request.
 
 #### List Users
 
@@ -40,7 +40,7 @@ maton api '/github/users/{username}'
 maton api '/github/users?since={user_id}&per_page=30'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Repositories API
 
@@ -70,7 +70,7 @@ Or with `maton api`:
 maton api '/github/orgs/{org}/repos?per_page=30'
 ```
 
-**Note:** `{org}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org}` stands for a real value; fill it in before sending the request.
 
 #### Get Repository
 
@@ -84,7 +84,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Create Repository (User)
 
@@ -123,7 +123,7 @@ maton api -X POST '/github/orgs/{org}/repos' -H 'Content-Type: application/json'
 JSON
 ```
 
-**Note:** `{org}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org}` stands for a real value; fill it in before sending the request.
 
 #### Update Repository
 
@@ -143,7 +143,7 @@ maton api -X PATCH '/github/repos/{owner}/{repo}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### List Repository Contents
 
@@ -151,7 +151,7 @@ JSON
 maton api '/github/repos/{owner}/{repo}/contents/{path}'
 ```
 
-**Note:** `{owner}`, `{repo}` and `{path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{path}` stand for real values; fill each of them in before sending the request.
 
 ### Repository Contents API
 
@@ -161,7 +161,7 @@ maton api '/github/repos/{owner}/{repo}/contents/{path}'
 maton api '/github/repos/{owner}/{repo}/contents/{path}?ref={branch}'
 ```
 
-**Note:** `{owner}`, `{repo}`, `{path}` and `{branch}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}`, `{path}` and `{branch}` stand for real values; fill each of them in before sending the request.
 
 #### Create or Update File
 
@@ -175,23 +175,24 @@ maton api -X PUT '/github/repos/{owner}/{repo}/contents/{path}' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{owner}`, `{repo}` and `{path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{path}` stand for real values; fill each of them in before sending the request.
 
 Note: `content` must be Base64 encoded.
 
 #### Delete File
 
 ```bash
-maton api '/github/repos/{owner}/{repo}/contents/{path}' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/github/repos/{owner}/{repo}/contents/{path}' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
-  "message": "Delete file",
+  "message": "Clean up an obsolete file",
   "sha": "{file_sha}",
   "branch": "main"
 }
 JSON
 ```
 
-**Note:** `{owner}`, `{repo}`, `{path}` and `{file_sha}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}`, `{path}` and `{file_sha}` stand for real values; fill each of them in before sending the request.
 
 ### Branches API
 
@@ -201,7 +202,7 @@ JSON
 maton api '/github/repos/{owner}/{repo}/branches?per_page=30'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Get Branch
 
@@ -209,7 +210,7 @@ maton api '/github/repos/{owner}/{repo}/branches?per_page=30'
 maton api '/github/repos/{owner}/{repo}/branches/{branch}'
 ```
 
-**Note:** `{owner}`, `{repo}` and `{branch}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{branch}` stand for real values; fill each of them in before sending the request.
 
 #### Rename Branch
 
@@ -221,7 +222,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/branches/{branch}/rename' -H 'Co
 JSON
 ```
 
-**Note:** `{owner}`, `{repo}` and `{branch}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{branch}` stand for real values; fill each of them in before sending the request.
 
 #### Merge Branches
 
@@ -235,7 +236,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/merges' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 ### Commits API
 
@@ -245,7 +246,7 @@ JSON
 maton api '/github/repos/{owner}/{repo}/commits?per_page=30'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:** `sha` (branch name or commit SHA), `path` (file path), `author`, `committer`, `since`, `until`, `per_page`, `page`
 
@@ -255,7 +256,7 @@ maton api '/github/repos/{owner}/{repo}/commits?per_page=30'
 maton api '/github/repos/{owner}/{repo}/commits/{ref}'
 ```
 
-**Note:** `{owner}`, `{repo}` and `{ref}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{ref}` stand for real values; fill each of them in before sending the request.
 
 #### Compare Two Commits
 
@@ -263,7 +264,7 @@ maton api '/github/repos/{owner}/{repo}/commits/{ref}'
 maton api '/github/repos/{owner}/{repo}/compare/{base}...{head}'
 ```
 
-**Note:** `{owner}`, `{repo}`, `{base}` and `{head}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}`, `{base}` and `{head}` stand for real values; fill each of them in before sending the request.
 
 ### Issues API
 
@@ -279,7 +280,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/issues?state=open&per_page=30'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:** `state` (open, closed, all), `labels`, `assignee`, `creator`, `mentioned`, `sort`, `direction`, `since`, `per_page`, `page`
 
@@ -295,7 +296,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/issues/{issue_number}'
 ```
 
-**Note:** `{issue_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{issue_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Create Issue
 
@@ -316,7 +317,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/issues' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Lock Issue
 
@@ -334,7 +335,7 @@ maton api -X PUT '/github/repos/{owner}/{repo}/issues/{issue_number}/lock' -H 'C
 JSON
 ```
 
-**Note:** `{issue_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{issue_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Unlock Issue
 
@@ -348,7 +349,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/issues/{issue_number}/lock' -X DELETE
 ```
 
-**Note:** `{issue_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{issue_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 ### Issue Comments API
 
@@ -364,7 +365,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/issues/{issue_number}/comments?per_page=30'
 ```
 
-**Note:** `{issue_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{issue_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Create Issue Comment
 
@@ -382,7 +383,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/issues/{issue_number}/comments' 
 JSON
 ```
 
-**Note:** `{issue_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{issue_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Update Issue Comment
 
@@ -394,7 +395,7 @@ maton api -X PATCH '/github/repos/{owner}/{repo}/issues/comments/{comment_id}' -
 JSON
 ```
 
-**Note:** `{owner}`, `{repo}` and `{comment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{comment_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Issue Comment
 
@@ -402,7 +403,7 @@ JSON
 maton api '/github/repos/{owner}/{repo}/issues/comments/{comment_id}' -X DELETE
 ```
 
-**Note:** `{owner}`, `{repo}` and `{comment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{comment_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update / Close Issue
 
@@ -421,7 +422,7 @@ maton api -X PATCH '/github/repos/{owner}/{repo}/issues/{issue_number}' -H 'Cont
 JSON
 ```
 
-**Note:** `{issue_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{issue_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 ### Labels API
 
@@ -437,7 +438,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/labels?per_page=30'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Create Label
 
@@ -457,7 +458,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/labels' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 ### Milestones API
 
@@ -467,7 +468,7 @@ JSON
 maton api '/github/repos/{owner}/{repo}/milestones?state=open&per_page=30'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Create Milestone
 
@@ -482,7 +483,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/milestones' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 ### Pull Requests API
 
@@ -498,7 +499,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/pulls?state=open&per_page=30'
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:** `state` (open, closed, all), `head`, `base`, `sort`, `direction`, `per_page`, `page`
 
@@ -514,7 +515,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/pulls/{pull_number}'
 ```
 
-**Note:** `{pull_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{pull_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Create Pull Request
 
@@ -536,7 +537,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/pulls' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Update Pull Request
 
@@ -555,7 +556,7 @@ maton api -X PATCH '/github/repos/{owner}/{repo}/pulls/{pull_number}' -H 'Conten
 JSON
 ```
 
-**Note:** `{pull_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{pull_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### List Pull Request Commits
 
@@ -563,7 +564,7 @@ JSON
 maton api '/github/repos/{owner}/{repo}/pulls/{pull_number}/commits?per_page=30'
 ```
 
-**Note:** `{owner}`, `{repo}` and `{pull_number}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{pull_number}` stand for real values; fill each of them in before sending the request.
 
 #### List Pull Request Files
 
@@ -577,7 +578,7 @@ Or with `maton api`:
 maton api '/github/repos/{owner}/{repo}/pulls/{pull_number}/files?per_page=30'
 ```
 
-**Note:** `{pull_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{pull_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 #### Check If Merged
 
@@ -585,7 +586,7 @@ maton api '/github/repos/{owner}/{repo}/pulls/{pull_number}/files?per_page=30'
 maton api '/github/repos/{owner}/{repo}/pulls/{pull_number}/merge'
 ```
 
-**Note:** `{owner}`, `{repo}` and `{pull_number}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{pull_number}` stand for real values; fill each of them in before sending the request.
 
 #### Create Pull Request Review
 
@@ -604,7 +605,7 @@ maton api -X POST '/github/repos/{owner}/{repo}/pulls/{pull_number}/reviews' -H 
 JSON
 ```
 
-**Note:** `{pull_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{pull_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 Events: `APPROVE`, `REQUEST_CHANGES`, `COMMENT`.
 
@@ -627,7 +628,7 @@ maton api -X PUT '/github/repos/{owner}/{repo}/pulls/{pull_number}/merge' -H 'Co
 JSON
 ```
 
-**Note:** `{pull_number}`, `{owner}` and `{repo}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{pull_number}`, `{owner}` and `{repo}` stand for real values; fill each of them in before sending the request.
 
 Merge methods: `merge`, `squash`, `rebase`.
 
@@ -639,7 +640,7 @@ Merge methods: `merge`, `squash`, `rebase`.
 maton api '/github/repos/{owner}/{repo}/pulls/{pull_number}/reviews?per_page=30'
 ```
 
-**Note:** `{owner}`, `{repo}` and `{pull_number}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{owner}`, `{repo}` and `{pull_number}` stand for real values; fill each of them in before sending the request.
 
 ### Search API
 
@@ -655,7 +656,7 @@ Or with `maton api`:
 maton api '/github/search/repositories?q={query}&per_page=30'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 Example queries:
 - `tetris+language:python` - Repositories with "tetris" in Python
@@ -673,7 +674,7 @@ Or with `maton api`:
 maton api '/github/search/issues?q={query}&per_page=30'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 Example queries:
 - `bug+is:open+is:issue` - Open issues containing "bug"
@@ -685,7 +686,7 @@ Example queries:
 maton api '/github/search/code?q={query}&per_page=30'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 Example queries:
 - `addClass+repo:facebook/react` - Search for "addClass" in a specific repo
@@ -695,11 +696,13 @@ Note: Code search may timeout (`408`) on broad queries. Always scope with `repo:
 
 #### Search Users
 
+> **Personal data.** User search enumerates GitHub accounts by name, email or other attributes and returns profile data. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
+
 ```bash
 maton api '/github/search/users?q={query}&per_page=30'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 ### Organizations API
 
@@ -717,7 +720,7 @@ Note: Requires `read:org` scope.
 maton api '/github/orgs/{org}'
 ```
 
-**Note:** `{org}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org}` stands for a real value; fill it in before sending the request.
 
 #### List Organization Members
 
@@ -725,7 +728,7 @@ maton api '/github/orgs/{org}'
 maton api '/github/orgs/{org}/members?per_page=30'
 ```
 
-**Note:** `{org}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org}` stands for a real value; fill it in before sending the request.
 
 ### Rate Limit
 

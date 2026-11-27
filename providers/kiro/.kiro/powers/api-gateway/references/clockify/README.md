@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.clockify.me/api/v1/user`
-- Gateway: `https://api.maton.ai/clockify/api/v1/user`
+- Upstream: `api.clockify.me/api/v1/user`
+- Gateway: `api.maton.ai/clockify/api/v1/user`
 
 ### User API
 
@@ -46,7 +46,7 @@ maton api '/clockify/api/v1/workspaces'
 maton api '/clockify/api/v1/workspaces/{workspaceId}'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 #### Create Workspace
 
@@ -64,7 +64,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/users'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 ### Project API
 
@@ -76,7 +76,7 @@ Clockify uses page-based pagination:
 maton api '/clockify/api/v1/workspaces/{workspaceId}/projects?page=1&page-size=50'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `page` - Page number (1-indexed, default: 1)
@@ -90,7 +90,7 @@ Response includes a `Last-Page` header indicating if there are more pages.
 maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}'
 ```
 
-**Note:** `{workspaceId}` and `{projectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{projectId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Project
 
@@ -104,7 +104,7 @@ maton api -X POST '/clockify/api/v1/workspaces/{workspaceId}/projects' -H 'Conte
 JSON
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -131,7 +131,7 @@ maton api -X PUT '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{projectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{projectId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Project
 
@@ -139,7 +139,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}' -X DELETE
 ```
 
-**Note:** `{workspaceId}` and `{projectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{projectId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** You cannot delete active projects. Set `archived: true` first.
 
@@ -151,7 +151,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}' -X DE
 maton api '/clockify/api/v1/workspaces/{workspaceId}/clients'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 #### Get Client
 
@@ -159,7 +159,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/clients'
 maton api '/clockify/api/v1/workspaces/{workspaceId}/clients/{clientId}'
 ```
 
-**Note:** `{workspaceId}` and `{clientId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{clientId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Client
 
@@ -173,7 +173,7 @@ maton api -X POST '/clockify/api/v1/workspaces/{workspaceId}/clients' -H 'Conten
 JSON
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -197,7 +197,7 @@ maton api -X PUT '/clockify/api/v1/workspaces/{workspaceId}/clients/{clientId}' 
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{clientId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{clientId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Client
 
@@ -205,7 +205,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/clients/{clientId}' -X DELETE
 ```
 
-**Note:** `{workspaceId}` and `{clientId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{clientId}` stand for real values; fill each of them in before sending the request.
 
 ### Tag API
 
@@ -215,7 +215,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/clients/{clientId}' -X DELE
 maton api '/clockify/api/v1/workspaces/{workspaceId}/tags'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 #### Get Tag
 
@@ -223,7 +223,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/tags'
 maton api '/clockify/api/v1/workspaces/{workspaceId}/tags/{tagId}'
 ```
 
-**Note:** `{workspaceId}` and `{tagId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{tagId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Tag
 
@@ -235,7 +235,7 @@ maton api -X POST '/clockify/api/v1/workspaces/{workspaceId}/tags' -H 'Content-T
 JSON
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -257,7 +257,7 @@ maton api -X PUT '/clockify/api/v1/workspaces/{workspaceId}/tags/{tagId}' -H 'Co
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{tagId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{tagId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Tag
 
@@ -265,7 +265,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/tags/{tagId}' -X DELETE
 ```
 
-**Note:** `{workspaceId}` and `{tagId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{tagId}` stand for real values; fill each of them in before sending the request.
 
 ### Task API
 
@@ -275,7 +275,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/tags/{tagId}' -X DELETE
 maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}/tasks'
 ```
 
-**Note:** `{workspaceId}` and `{projectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{projectId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Task
 
@@ -283,7 +283,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}/tasks'
 maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}/tasks/{taskId}'
 ```
 
-**Note:** `{workspaceId}`, `{projectId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}`, `{projectId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Task
 
@@ -298,7 +298,7 @@ maton api -X POST '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{projectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{projectId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -324,7 +324,7 @@ maton api -X PUT '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}
 JSON
 ```
 
-**Note:** `{workspaceId}`, `{projectId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}`, `{projectId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Task
 
@@ -332,7 +332,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}/tasks/{taskId}' -X DELETE
 ```
 
-**Note:** `{workspaceId}`, `{projectId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}`, `{projectId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** You cannot delete active tasks. Set `status: "DONE"` first.
 
@@ -344,7 +344,7 @@ maton api '/clockify/api/v1/workspaces/{workspaceId}/projects/{projectId}/tasks/
 maton api '/clockify/api/v1/workspaces/{workspaceId}/user/{userId}/time-entries'
 ```
 
-**Note:** `{workspaceId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -382,7 +382,7 @@ maton api -X POST '/clockify/api/v1/workspaces/{workspaceId}/time-entries' -H 'C
 JSON
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 #### Create Time Entry for Another User
 
@@ -396,7 +396,7 @@ maton api -X POST '/clockify/api/v1/workspaces/{workspaceId}/user/{userId}/time-
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Time Entry
 
@@ -404,7 +404,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/time-entries/{timeEntryId}'
 ```
 
-**Note:** `{workspaceId}` and `{timeEntryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{timeEntryId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Time Entry
 
@@ -418,7 +418,7 @@ maton api -X PUT '/clockify/api/v1/workspaces/{workspaceId}/time-entries/{timeEn
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{timeEntryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{timeEntryId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Time Entry
 
@@ -426,7 +426,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/time-entries/{timeEntryId}' -X DELETE
 ```
 
-**Note:** `{workspaceId}` and `{timeEntryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{timeEntryId}` stand for real values; fill each of them in before sending the request.
 
 #### Stop Running Timer
 
@@ -438,7 +438,7 @@ maton api -X PATCH '/clockify/api/v1/workspaces/{workspaceId}/user/{userId}/time
 JSON
 ```
 
-**Note:** `{workspaceId}` and `{userId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspaceId}` and `{userId}` stand for real values; fill each of them in before sending the request.
 
 #### Get In-Progress Time Entries
 
@@ -446,7 +446,7 @@ JSON
 maton api '/clockify/api/v1/workspaces/{workspaceId}/time-entries'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

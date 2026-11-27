@@ -2,7 +2,7 @@
 
 ## API Reference
 
-> **⚠ Write operations require explicit per-call user confirmation.** Every POST, PUT, PATCH, and DELETE below mutates live CRM data — real contacts, companies, and deals that a sales team depends on. The examples in this file are **runnable templates, not sanctioned actions**: the presence of an example is never approval to execute it.
+> **⚠ Write operations require explicit per-call user confirmation.** Every create, update, association, merge, archive and delete below mutates live CRM data — real contacts, companies, and deals that a sales team depends on. The search endpoints and `batch/read` use POST only to carry a query and change nothing; they are reads like any GET. The examples in this file are **runnable templates, not sanctioned actions**: the presence of an example is never approval to execute it.
 >
 > Before any write call:
 > - **Read first.** Use the corresponding GET/list/search endpoint to confirm the record exists and is the right one. Object IDs are opaque and easily confused.
@@ -12,13 +12,15 @@
 >
 > Sample values (`john@example.com`, `+1234567890`) are placeholders. Never send them to a real portal, and never reuse an ID from this document. See the main [SKILL.md](../../SKILL.md#security--permissions) for full security policy.
 
+> **Placeholders:** URL-valued fields are abbreviated so the examples stay readable — `{hubspot-api}` stands for `https://api.hubapi.com`. Real payloads carry the full URL.
+
 **App name:** `hubspot`
 **Upstream base URL:** `api.hubapi.com`
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.hubapi.com/crm/v3/objects/contacts`
-- Gateway: `https://api.maton.ai/hubspot/crm/v3/objects/contacts`
+- Upstream: `api.hubapi.com/crm/v3/objects/contacts`
+- Gateway: `api.maton.ai/hubspot/crm/v3/objects/contacts`
 
 ### Contacts API
 
@@ -58,7 +60,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/contacts?limit=100&properties=email,firstname&after={cursor}'
 ```
 
-**Note:** `{cursor}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cursor}` stands for a real value; fill it in before sending the request.
 
 #### Get Contact
 
@@ -72,7 +74,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/contacts/{contactId}?properties=email,firstname,lastname'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -117,7 +119,7 @@ maton api -X PATCH '/hubspot/crm/v3/objects/contacts/{contactId}' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -133,7 +135,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/contacts/{contactId}' -X DELETE
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Search Contacts
 
@@ -184,7 +186,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/companies/{companyId}?properties=name,domain,industry'
 ```
 
-**Note:** `{companyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{companyId}` stands for a real value; fill it in before sending the request.
 
 #### Create Company
 
@@ -231,7 +233,7 @@ maton api -X PATCH '/hubspot/crm/v3/objects/companies/{companyId}' -H 'Content-T
 JSON
 ```
 
-**Note:** `{companyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{companyId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Company
 
@@ -247,7 +249,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/companies/{companyId}' -X DELETE
 ```
 
-**Note:** `{companyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{companyId}` stands for a real value; fill it in before sending the request.
 
 #### Search Companies
 
@@ -299,7 +301,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/deals/{dealId}?properties=dealname,amount,dealstage'
 ```
 
-**Note:** `{dealId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dealId}` stands for a real value; fill it in before sending the request.
 
 #### Create Deal
 
@@ -368,7 +370,7 @@ maton api -X PATCH '/hubspot/crm/v3/objects/deals/{dealId}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{dealId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dealId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Deal
 
@@ -384,7 +386,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/objects/deals/{dealId}' -X DELETE
 ```
 
-**Note:** `{dealId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dealId}` stands for a real value; fill it in before sending the request.
 
 ### Associations API
 
@@ -404,7 +406,7 @@ maton api -X PUT '/hubspot/crm/v4/objects/{fromObjectType}/{fromObjectId}/associ
 JSON
 ```
 
-**Note:** `{fromObjectType}`, `{fromObjectId}`, `{toObjectType}` and `{toObjectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{fromObjectType}`, `{fromObjectId}`, `{toObjectType}` and `{toObjectId}` stand for real values; fill each of them in before sending the request.
 
 Common association type IDs:
 - `279` - Contact to Company
@@ -423,7 +425,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v4/objects/{objectType}/{objectId}/associations/{toObjectType}'
 ```
 
-**Note:** `{objectType}`, `{objectId}` and `{toObjectType}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{objectType}`, `{objectId}` and `{toObjectType}` stand for real values; fill each of them in before sending the request.
 
 ### Batch API
 
@@ -446,7 +448,7 @@ maton api -X POST '/hubspot/crm/v3/objects/{objectType}/batch/read' -H 'Content-
 JSON
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 #### Batch Create
 
@@ -469,7 +471,7 @@ maton api -X POST '/hubspot/crm/v3/objects/{objectType}/batch/create' -H 'Conten
 JSON
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 #### Batch Update
 
@@ -492,7 +494,7 @@ maton api -X POST '/hubspot/crm/v3/objects/{objectType}/batch/update' -H 'Conten
 JSON
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 #### Batch Archive
 
@@ -512,7 +514,7 @@ maton api -X POST '/hubspot/crm/v3/objects/{objectType}/batch/archive' -H 'Conte
 JSON
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 ### Properties API
 
@@ -528,7 +530,7 @@ Or with `maton api`:
 maton api '/hubspot/crm/v3/properties/{objectType}'
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 ### Search Operators
 
@@ -550,7 +552,7 @@ List endpoints return a `paging.next.after` cursor for pagination:
   "paging": {
     "next": {
       "after": "12345",
-      "link": "https://api.hubapi.com/..."
+      "link": "{hubspot-api}/..."
     }
   }
 }

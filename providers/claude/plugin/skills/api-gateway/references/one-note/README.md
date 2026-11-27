@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/me/onenote/notebooks`
-- Gateway: `https://api.maton.ai/one-note/v1.0/me/onenote/notebooks`
+- Upstream: `graph.microsoft.com/v1.0/me/onenote/notebooks`
+- Gateway: `api.maton.ai/one-note/v1.0/me/onenote/notebooks`
 
 ### Notebooks API
 
@@ -58,7 +58,7 @@ maton api '/one-note/v1.0/me/onenote/notebooks?$expand=sections,sectionGroups'
 maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}'
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -66,7 +66,7 @@ maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}'
 maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}'
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Notebook
 
@@ -94,7 +94,7 @@ JSON
 maton api -X POST '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/copyNotebook'
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -106,7 +106,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/copyNoteboo
 JSON
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 > **Note:** Copy operations are asynchronous. The response includes a status URL to check progress.
 
@@ -158,7 +158,7 @@ maton api '/one-note/v1.0/me/onenote/sections'
 maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sections'
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -166,7 +166,7 @@ maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sections'
 maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sections'
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Section
 
@@ -174,7 +174,7 @@ maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sections'
 maton api '/one-note/v1.0/me/onenote/sections/{section_id}'
 ```
 
-**Note:** `{section_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{section_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Section
 
@@ -186,7 +186,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sections' -
 JSON
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -198,7 +198,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sections' -
 JSON
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 ### Section Groups API
 
@@ -222,7 +222,7 @@ maton api '/one-note/v1.0/me/onenote/sectionGroups'
 maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sectionGroups'
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Section Group
 
@@ -230,7 +230,7 @@ maton api '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sectionGroups'
 maton api '/one-note/v1.0/me/onenote/sectionGroups/{section_group_id}'
 ```
 
-**Note:** `{section_group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{section_group_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Section Group
 
@@ -242,7 +242,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sectionGrou
 JSON
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -254,7 +254,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/notebooks/{notebook_id}/sectionGrou
 JSON
 ```
 
-**Note:** `{notebook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{notebook_id}` stands for a real value; fill it in before sending the request.
 
 ### Pages API
 
@@ -291,7 +291,7 @@ maton api '/one-note/v1.0/me/onenote/pages'
 maton api '/one-note/v1.0/me/onenote/sections/{section_id}/pages'
 ```
 
-**Note:** `{section_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{section_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Page
 
@@ -299,7 +299,7 @@ maton api '/one-note/v1.0/me/onenote/sections/{section_id}/pages'
 maton api '/one-note/v1.0/me/onenote/pages/{page_id}'
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Page Content
 
@@ -309,7 +309,7 @@ Returns the HTML content of a page:
 maton api '/one-note/v1.0/me/onenote/pages/{page_id}/content'
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -317,7 +317,7 @@ maton api '/one-note/v1.0/me/onenote/pages/{page_id}/content'
 maton api '/one-note/v1.0/me/onenote/pages/{page_id}/content'
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Page
 
@@ -337,7 +337,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/sections/{section_id}/pages' -H 'Co
 BODY
 ```
 
-**Note:** `{section_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{section_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -360,7 +360,7 @@ maton api -X POST '/one-note/v1.0/me/onenote/sections/{section_id}/pages' -H 'Co
 BODY
 ```
 
-**Note:** `{section_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{section_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Page Content
 
@@ -378,7 +378,7 @@ maton api -X PATCH '/one-note/v1.0/me/onenote/pages/{page_id}/content' -H 'Conte
 JSON
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 **Actions:**
 - `append` - Add content at the end of target
@@ -400,7 +400,7 @@ maton api -X PATCH '/one-note/v1.0/me/onenote/pages/{page_id}/content' -H 'Conte
 JSON
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 ### OData Query parameters
 

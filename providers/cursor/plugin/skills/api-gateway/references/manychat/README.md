@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.manychat.com/fb/page/getInfo`
-- Gateway: `https://api.maton.ai/manychat/fb/page/getInfo`
+- Upstream: `api.manychat.com/fb/page/getInfo`
+- Gateway: `api.maton.ai/manychat/fb/page/getInfo`
 
 ### Page API
 
@@ -249,6 +249,8 @@ JSON
 **Note:** Rate limit - 10 queries per second
 
 #### Get Subscriber Info
+
+> **Personal data.** Subscriber records carry full names, phone numbers, email addresses, profile pictures, and custom-field values, and the search endpoints look people up by them. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
 
 ```bash
 maton api '/manychat/fb/subscriber/getInfo?subscriber_id=123456789'
@@ -538,7 +540,7 @@ JSON
 
 ### Resources
 
-- [ManyChat API Documentation](https://api.manychat.com/swagger)
+- ManyChat API Documentation: `api.manychat.com/swagger`
 - [API Key Generation](https://help.manychat.com/hc/en-us/articles/14959510331420)
 - [Dev Program](https://help.manychat.com/hc/en-us/articles/14281269835548)
 - [Maton CLI Manual](https://cli.maton.ai/manual)

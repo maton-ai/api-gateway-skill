@@ -9,10 +9,20 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://sheets.googleapis.com/v4/spreadsheets`
-- Gateway: `https://api.maton.ai/google-sheets/v4/spreadsheets`
+- Upstream: `sheets.googleapis.com/v4/spreadsheets`
+- Gateway: `api.maton.ai/google-sheets/v4/spreadsheets`
 
 ### Spreadsheets API
+
+#### List Spreadsheets
+
+Lists the user's spreadsheets through Google Drive's `files.list`, on this connection. Takes `files.list`'s parameters (`q`, `orderBy`, `pageSize`, `pageToken`, `fields`, `corpora`, `driveId`, `includeItemsFromAllDrives`, `supportsAllDrives`) and returns Drive's response; the gateway always limits results to this app's file type and leaves out trashed files.
+
+With the `https://www.googleapis.com/auth/drive.readonly` scope it lists all the user's spreadsheets. With only `drive.file` (included by default) it lists just the spreadsheets created or opened through Maton, and the response carries a `maton_hint` field (and an `X-Maton-Hint` header) saying so; with neither scope it returns a `403` naming `drive.readonly`. To list everything, add `drive.readonly` when creating the connection, or with `maton connection reauthorize {connection_id} --scopes` listing the connection's current scopes plus `drive.readonly`. Other Drive endpoints are refused here; use a `google-drive` connection for them.
+
+```bash
+maton api "/google-sheets/drive/v3/files?q=name%20contains%20'Budget'&orderBy=modifiedTime%20desc&pageSize=20&fields=nextPageToken,files(id,name,modifiedTime)"
+```
 
 #### Get Spreadsheet Metadata
 
@@ -26,7 +36,7 @@ Or with `maton api`:
 maton api '/google-sheets/v4/spreadsheets/{spreadsheetId}'
 ```
 
-**Note:** `{spreadsheetId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spreadsheetId}` stands for a real value; fill it in before sending the request.
 
 #### Create Spreadsheet
 
@@ -63,7 +73,7 @@ maton api -X POST '/google-sheets/v4/spreadsheets/{spreadsheetId}:batchUpdate' -
 JSON
 ```
 
-**Note:** `{spreadsheetId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spreadsheetId}` stands for a real value; fill it in before sending the request.
 
 ### Spreadsheet Values API
 
@@ -79,7 +89,7 @@ Or with `maton api`:
 maton api '/google-sheets/v4/spreadsheets/{spreadsheetId}/values/{range}'
 ```
 
-**Note:** `{spreadsheetId}` and `{range}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{spreadsheetId}` and `{range}` stand for real values; fill each of them in before sending the request.
 
 #### Get Multiple Ranges
 
@@ -93,7 +103,7 @@ Or with `maton api`:
 maton api '/google-sheets/v4/spreadsheets/{spreadsheetId}/values:batchGet?ranges=Sheet1!A1:B10&ranges=Sheet2!A1:C5'
 ```
 
-**Note:** `{spreadsheetId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spreadsheetId}` stands for a real value; fill it in before sending the request.
 
 #### Update Values
 
@@ -114,7 +124,7 @@ maton api -X PUT '/google-sheets/v4/spreadsheets/{spreadsheetId}/values/{range}?
 JSON
 ```
 
-**Note:** `{spreadsheetId}` and `{range}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{spreadsheetId}` and `{range}` stand for real values; fill each of them in before sending the request.
 
 #### Append Values
 
@@ -135,7 +145,7 @@ maton api -X POST '/google-sheets/v4/spreadsheets/{spreadsheetId}/values/{range}
 JSON
 ```
 
-**Note:** `{spreadsheetId}` and `{range}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{spreadsheetId}` and `{range}` stand for real values; fill each of them in before sending the request.
 
 #### Batch Update Values
 
@@ -157,7 +167,7 @@ maton api -X POST '/google-sheets/v4/spreadsheets/{spreadsheetId}/values:batchUp
 JSON
 ```
 
-**Note:** `{spreadsheetId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spreadsheetId}` stands for a real value; fill it in before sending the request.
 
 #### Clear Values
 
@@ -171,7 +181,7 @@ Or with `maton api`:
 maton api -X POST '/google-sheets/v4/spreadsheets/{spreadsheetId}/values/{range}:clear'
 ```
 
-**Note:** `{spreadsheetId}` and `{range}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{spreadsheetId}` and `{range}` stand for real values; fill each of them in before sending the request.
 
 ### Common Batch Update Requests
 

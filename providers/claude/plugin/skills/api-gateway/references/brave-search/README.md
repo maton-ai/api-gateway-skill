@@ -4,13 +4,15 @@
 
 > **Safety:** All write operations (POST, PUT, PATCH, DELETE) require explicit user confirmation before execution. Verify the target resource and intended effect with the user first. See the main [SKILL.md](../../SKILL.md#security--permissions) for full security policy.
 
+> **Search queries leave the user’s environment.** Every Brave Search call in this reference sends what it is given (search terms, suggestion prefixes, place lookups) through Maton to Brave, a third party. Use only what the user asked to search for, and do not add personal or sensitive details (names, email addresses, account numbers, internal hostnames, credentials) to a query unless the user is deliberately searching for them.
+
 **App name:** `brave-search`
 **Upstream base URL:** `api.search.brave.com`
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.search.brave.com/res/v1/web/search`
-- Gateway: `https://api.maton.ai/brave-search/res/v1/web/search`
+- Upstream: `api.search.brave.com/res/v1/web/search`
+- Gateway: `api.maton.ai/brave-search/res/v1/web/search`
 
 ### Web Search API
 
@@ -18,7 +20,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 maton api '/brave-search/res/v1/web/search?q={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `q` (string, required): Search query (1-400 characters, max 50 words)
@@ -74,7 +76,7 @@ maton api '/brave-search/res/v1/web/search?q=machine+learning&count=10&freshness
 maton api '/brave-search/res/v1/images/search?q={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `q` (string, required): Search query
@@ -116,7 +118,7 @@ maton api '/brave-search/res/v1/images/search?q=sunset&count=5'
 maton api '/brave-search/res/v1/news/search?q={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `q` (string, required): Search query
@@ -159,7 +161,7 @@ maton api '/brave-search/res/v1/news/search?q=technology&count=5&freshness=pd'
 maton api '/brave-search/res/v1/videos/search?q={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `q` (string, required): Search query
@@ -201,7 +203,7 @@ maton api '/brave-search/res/v1/videos/search?q=tutorial&count=5'
 maton api '/brave-search/res/v1/local/pois?ids={poi_ids}'
 ```
 
-**Note:** `{poi_ids}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{poi_ids}` stands for a real value; fill it in before sending the request.
 
 Get details about local points of interest by their IDs (obtained from web search results).
 
@@ -236,7 +238,7 @@ maton api '/brave-search/res/v1/local/pois?ids=poi_123,poi_456'
 maton api '/brave-search/res/v1/local/descriptions?ids={poi_ids}'
 ```
 
-**Note:** `{poi_ids}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{poi_ids}` stands for a real value; fill it in before sending the request.
 
 Get detailed descriptions for local points of interest.
 
@@ -269,7 +271,7 @@ maton api '/brave-search/res/v1/local/descriptions?ids=poi_123'
 maton api '/brave-search/res/v1/suggest/search?q={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 Get search suggestions as users type.
 
@@ -312,7 +314,7 @@ maton api '/brave-search/res/v1/suggest/search?q=how+to&count=5&rich=true'
 maton api '/brave-search/res/v1/spellcheck/search?q={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 Check spelling and get corrections.
 
@@ -352,7 +354,7 @@ First, perform a web search with `summary=1` to get a summarizer key, then use t
 maton api '/brave-search/res/v1/web/search?q={query}&summary=1'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 #### Fetch Summary
 
@@ -360,7 +362,7 @@ maton api '/brave-search/res/v1/web/search?q={query}&summary=1'
 maton api '/brave-search/res/v1/summarizer/search?key={summarizer_key}'
 ```
 
-**Note:** `{summarizer_key}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{summarizer_key}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `entity_info` (boolean, optional): Include entity details
@@ -399,7 +401,7 @@ maton api '/brave-search/res/v1/summarizer/followups?key={key}'  # Follow-up sug
 maton api '/brave-search/res/v1/summarizer/entity_info?key={key}'  # Entity information
 ```
 
-**Note:** `{key}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{key}` stands for a real value; fill it in before sending the request.
 
 ### Response Format
 
@@ -476,7 +478,7 @@ maton api '/brave-search/res/v1/web/search?q=restaurants+near+me&count=10' -H 'x
 - Maximum 10 pages (offset 0-9)
 - Privacy-focused search engine
 - Results include web, news, videos, discussions, FAQ, infobox
-- Authentication is handled by the gateway. Upstream, Brave Search uses an API key rather than OAuth, but that key belongs to the Maton connection and is injected server-side: do not build an `Authorization` header, do not ask the user for a Brave Search key, and never place one in a request, a script, or a trigger destination. Requests carry the Maton credential only, exactly like every other app in this gateway.
+- Authentication is handled by the gateway. Upstream, Brave Search uses an API key rather than OAuth, but that key belongs to the Maton connection and is injected server-side: do not build an `Authorization` header, never request a Brave Search key, and never place one in a request, a script, or a trigger destination. Requests carry the Maton credential only, exactly like every other app in this gateway.
 - Some endpoints require additional subscription plans
 
 ### Resources

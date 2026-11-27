@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.infusionsoft.com/crm/rest/v2/oauth/connect/userinfo`
-- Gateway: `https://api.maton.ai/keap/crm/rest/v2/oauth/connect/userinfo`
+- Upstream: `api.infusionsoft.com/crm/rest/v2/oauth/connect/userinfo`
+- Gateway: `api.maton.ai/keap/crm/rest/v2/oauth/connect/userinfo`
 
 ### User Info API
 
@@ -69,7 +69,7 @@ maton api '/keap/crm/rest/v2/contacts'
 maton api '/keap/crm/rest/v2/contacts/{contact_id}'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -107,7 +107,7 @@ maton api -X PATCH '/keap/crm/rest/v2/contacts/{contact_id}' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -115,7 +115,7 @@ JSON
 maton api '/keap/crm/rest/v2/contacts/{contact_id}' -X DELETE
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 on success.
 
@@ -125,7 +125,7 @@ Returns 204 on success.
 maton api '/keap/crm/rest/v2/contacts/{contact_id}/notes'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact Note
 
@@ -138,7 +138,7 @@ maton api -X POST '/keap/crm/rest/v2/contacts/{contact_id}/notes' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 ### Company API
 
@@ -154,7 +154,7 @@ maton api '/keap/crm/rest/v2/companies'
 maton api '/keap/crm/rest/v2/companies/{company_id}'
 ```
 
-**Note:** `{company_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{company_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Company
 
@@ -178,7 +178,7 @@ maton api -X PATCH '/keap/crm/rest/v2/companies/{company_id}' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{company_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{company_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Company
 
@@ -186,7 +186,7 @@ JSON
 maton api '/keap/crm/rest/v2/companies/{company_id}' -X DELETE
 ```
 
-**Note:** `{company_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{company_id}` stands for a real value; fill it in before sending the request.
 
 ### Tag API
 
@@ -219,7 +219,7 @@ maton api '/keap/crm/rest/v2/tags'
 maton api '/keap/crm/rest/v2/tags/{tag_id}'
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Tag
 
@@ -242,7 +242,7 @@ maton api -X PATCH '/keap/crm/rest/v2/tags/{tag_id}' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Tag
 
@@ -250,7 +250,7 @@ JSON
 maton api '/keap/crm/rest/v2/tags/{tag_id}' -X DELETE
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### List Contacts with Tag
 
@@ -258,7 +258,7 @@ maton api '/keap/crm/rest/v2/tags/{tag_id}' -X DELETE
 maton api '/keap/crm/rest/v2/tags/{tag_id}/contacts'
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Apply Tags to Contacts
 
@@ -270,7 +270,7 @@ maton api -X POST '/keap/crm/rest/v2/tags/{tag_id}/contacts:applyTags' -H 'Conte
 JSON
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Remove Tags from Contacts
 
@@ -282,7 +282,7 @@ maton api -X POST '/keap/crm/rest/v2/tags/{tag_id}/contacts:removeTags' -H 'Cont
 JSON
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 ### Tag Category API
 
@@ -322,7 +322,7 @@ maton api '/keap/crm/rest/v2/tasks?filter=completed==false'
 maton api '/keap/crm/rest/v2/tasks/{task_id}'
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -347,7 +347,7 @@ maton api -X PATCH '/keap/crm/rest/v2/tasks/{task_id}' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -355,7 +355,7 @@ JSON
 maton api '/keap/crm/rest/v2/tasks/{task_id}' -X DELETE
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 ### Opportunity API
 
@@ -371,7 +371,7 @@ maton api '/keap/crm/rest/v2/opportunities'
 maton api '/keap/crm/rest/v2/opportunities/{opportunity_id}'
 ```
 
-**Note:** `{opportunity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{opportunity_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Opportunity
 
@@ -396,7 +396,7 @@ maton api -X PATCH '/keap/crm/rest/v2/opportunities/{opportunity_id}' -H 'Conten
 JSON
 ```
 
-**Note:** `{opportunity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{opportunity_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Opportunity
 
@@ -404,7 +404,7 @@ JSON
 maton api '/keap/crm/rest/v2/opportunities/{opportunity_id}' -X DELETE
 ```
 
-**Note:** `{opportunity_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{opportunity_id}` stands for a real value; fill it in before sending the request.
 
 #### List Opportunity Stages
 
@@ -426,7 +426,7 @@ maton api '/keap/crm/rest/v2/orders'
 maton api '/keap/crm/rest/v2/orders/{order_id}'
 ```
 
-**Note:** `{order_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{order_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Order
 
@@ -451,7 +451,7 @@ maton api -X POST '/keap/crm/rest/v2/orders/{order_id}/items' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{order_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{order_id}` stands for a real value; fill it in before sending the request.
 
 ### Product API
 
@@ -467,7 +467,7 @@ maton api '/keap/crm/rest/v2/products'
 maton api '/keap/crm/rest/v2/products/{product_id}'
 ```
 
-**Note:** `{product_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{product_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Product
 
@@ -495,7 +495,7 @@ maton api '/keap/crm/rest/v2/campaigns'
 maton api '/keap/crm/rest/v2/campaigns/{campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### List Campaign Sequences
 
@@ -503,7 +503,7 @@ maton api '/keap/crm/rest/v2/campaigns/{campaign_id}'
 maton api '/keap/crm/rest/v2/campaigns/{campaign_id}/sequences'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Contacts to Campaign Sequence
 
@@ -517,7 +517,7 @@ maton api -X POST '/keap/crm/rest/v2/campaigns/{campaign_id}/sequences/{sequence
 EOF
 ```
 
-**Note:** `{campaign_id}` and `{sequence_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{campaign_id}` and `{sequence_id}` stand for real values; fill each of them in before sending the request.
 
 #### Remove Contacts from Sequence
 
@@ -529,7 +529,7 @@ maton api -X POST '/keap/crm/rest/v2/campaigns/{campaign_id}/sequences/{sequence
 JSON
 ```
 
-**Note:** `{campaign_id}` and `{sequence_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{campaign_id}` and `{sequence_id}` stand for real values; fill each of them in before sending the request.
 
 ### Email API
 
@@ -545,9 +545,11 @@ maton api '/keap/crm/rest/v2/emails'
 maton api '/keap/crm/rest/v2/emails/{email_id}'
 ```
 
-**Note:** `{email_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Email
+
+Outbound messaging: this delivers email from the connected account to the contacts named in the payload and cannot be recalled. Confirm the recipients and the rendered content with the user before calling it. Adding contacts to a campaign sequence is also a messaging action — the sequence keeps sending on its own schedule after the call returns.
 
 ```bash
 maton api -X POST '/keap/crm/rest/v2/emails:send' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -573,7 +575,7 @@ maton api '/keap/crm/rest/v2/users'
 maton api '/keap/crm/rest/v2/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Subscription API
 
@@ -589,7 +591,7 @@ maton api '/keap/crm/rest/v2/subscriptions'
 maton api '/keap/crm/rest/v2/subscriptions/{subscription_id}'
 ```
 
-**Note:** `{subscription_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscription_id}` stands for a real value; fill it in before sending the request.
 
 ### Affiliate API
 
@@ -605,7 +607,7 @@ maton api '/keap/crm/rest/v2/affiliates'
 maton api '/keap/crm/rest/v2/affiliates/{affiliate_id}'
 ```
 
-**Note:** `{affiliate_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{affiliate_id}` stands for a real value; fill it in before sending the request.
 
 ### Automation API
 
@@ -621,7 +623,7 @@ maton api '/keap/crm/rest/v2/automations'
 maton api '/keap/crm/rest/v2/automations/{automation_id}'
 ```
 
-**Note:** `{automation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{automation_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

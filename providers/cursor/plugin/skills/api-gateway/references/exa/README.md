@@ -18,8 +18,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.exa.ai/search`
-- Gateway: `https://api.maton.ai/exa/search`
+- Upstream: `api.exa.ai/search`
+- Gateway: `api.maton.ai/exa/search`
 
 ### Search API
 
@@ -339,7 +339,7 @@ Models: `exa-research-fast`, `exa-research` (default), `exa-research-pro`
 maton api '/exa/research/v1/{researchId}'
 ```
 
-**Note:** `{researchId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{researchId}` stands for a real value; fill it in before sending the request.
 
 Optional query params: `events=true`, `stream=true`
 

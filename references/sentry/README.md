@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{subdomain}.sentry.io/api/0/organizations/`
-- Gateway: `https://api.maton.ai/sentry/api/0/organizations/`
+- Upstream: `{subdomain}.sentry.io/api/0/organizations/`
+- Gateway: `api.maton.ai/sentry/api/0/organizations/`
 
 **Important:** Sentry API uses version `0` prefix in all paths.
 
@@ -28,7 +28,7 @@ maton api '/sentry/api/0/organizations/'
 maton api '/sentry/api/0/organizations/{organization_slug}/'
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Update Organization
 
@@ -40,7 +40,7 @@ maton api -X PUT '/sentry/api/0/organizations/{organization_slug}/' -H 'Content-
 JSON
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### List Organization Projects
 
@@ -48,7 +48,7 @@ JSON
 maton api '/sentry/api/0/organizations/{organization_slug}/projects/'
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### List Organization Members
 
@@ -56,7 +56,7 @@ maton api '/sentry/api/0/organizations/{organization_slug}/projects/'
 maton api '/sentry/api/0/organizations/{organization_slug}/members/'
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Retrieve Project
 
@@ -64,7 +64,7 @@ maton api '/sentry/api/0/organizations/{organization_slug}/members/'
 maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/'
 ```
 
-**Note:** `{organization_slug}` and `{project_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{project_slug}` stand for real values; fill each of them in before sending the request.
 
 ### Project API
 
@@ -79,7 +79,7 @@ maton api -X PUT '/sentry/api/0/projects/{organization_slug}/{project_slug}/' -H
 JSON
 ```
 
-**Note:** `{organization_slug}` and `{project_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{project_slug}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Project
 
@@ -87,7 +87,7 @@ JSON
 maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/' -X DELETE
 ```
 
-**Note:** `{organization_slug}` and `{project_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{project_slug}` stand for real values; fill each of them in before sending the request.
 
 #### Create New Project
 
@@ -100,7 +100,7 @@ maton api -X POST '/sentry/api/0/teams/{organization_slug}/{team_slug}/projects/
 JSON
 ```
 
-**Note:** `{organization_slug}` and `{team_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{team_slug}` stand for real values; fill each of them in before sending the request.
 
 ### Issue API
 
@@ -110,7 +110,7 @@ JSON
 maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/issues/'
 ```
 
-**Note:** `{organization_slug}` and `{project_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{project_slug}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `statsPeriod` - Stats period: `24h`, `14d`, or empty
@@ -124,7 +124,7 @@ maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/issues/'
 maton api '/sentry/api/0/organizations/{organization_slug}/issues/'
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Retrieve Issue
 
@@ -132,7 +132,7 @@ maton api '/sentry/api/0/organizations/{organization_slug}/issues/'
 maton api '/sentry/api/0/issues/{issue_id}/'
 ```
 
-**Note:** `{issue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{issue_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Issue
 
@@ -146,7 +146,7 @@ maton api -X PUT '/sentry/api/0/issues/{issue_id}/' \
 EOF
 ```
 
-**Note:** `{issue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{issue_id}` stands for a real value; fill it in before sending the request.
 
 Status values: `resolved`, `unresolved`, `ignored`
 
@@ -158,7 +158,7 @@ Status values: `resolved`, `unresolved`, `ignored`
 maton api '/sentry/api/0/issues/{issue_id}/' -X DELETE
 ```
 
-**Note:** `{issue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{issue_id}` stands for a real value; fill it in before sending the request.
 
 #### List Issue Events
 
@@ -166,7 +166,7 @@ maton api '/sentry/api/0/issues/{issue_id}/' -X DELETE
 maton api '/sentry/api/0/issues/{issue_id}/events/'
 ```
 
-**Note:** `{issue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{issue_id}` stands for a real value; fill it in before sending the request.
 
 #### List Issue Hashes
 
@@ -174,7 +174,7 @@ maton api '/sentry/api/0/issues/{issue_id}/events/'
 maton api '/sentry/api/0/issues/{issue_id}/hashes/'
 ```
 
-**Note:** `{issue_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{issue_id}` stands for a real value; fill it in before sending the request.
 
 ### Event API
 
@@ -184,7 +184,7 @@ maton api '/sentry/api/0/issues/{issue_id}/hashes/'
 maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/events/'
 ```
 
-**Note:** `{organization_slug}` and `{project_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{project_slug}` stand for real values; fill each of them in before sending the request.
 
 #### Retrieve Event
 
@@ -192,7 +192,7 @@ maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/events/'
 maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/events/{event_id}/'
 ```
 
-**Note:** `{organization_slug}`, `{project_slug}` and `{event_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}`, `{project_slug}` and `{event_id}` stand for real values; fill each of them in before sending the request.
 
 ### Team API
 
@@ -202,7 +202,7 @@ maton api '/sentry/api/0/projects/{organization_slug}/{project_slug}/events/{eve
 maton api '/sentry/api/0/organizations/{organization_slug}/teams/'
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Create Team
 
@@ -217,7 +217,7 @@ maton api -X POST '/sentry/api/0/organizations/{organization_slug}/teams/' \
 EOF
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Retrieve Team
 
@@ -225,7 +225,7 @@ EOF
 maton api '/sentry/api/0/teams/{organization_slug}/{team_slug}/'
 ```
 
-**Note:** `{organization_slug}` and `{team_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{team_slug}` stand for real values; fill each of them in before sending the request.
 
 #### Update Team
 
@@ -237,7 +237,7 @@ maton api -X PUT '/sentry/api/0/teams/{organization_slug}/{team_slug}/' -H 'Cont
 JSON
 ```
 
-**Note:** `{organization_slug}` and `{team_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{team_slug}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Team
 
@@ -245,7 +245,7 @@ JSON
 maton api '/sentry/api/0/teams/{organization_slug}/{team_slug}/' -X DELETE
 ```
 
-**Note:** `{organization_slug}` and `{team_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{team_slug}` stand for real values; fill each of them in before sending the request.
 
 #### List Team Projects
 
@@ -253,7 +253,7 @@ maton api '/sentry/api/0/teams/{organization_slug}/{team_slug}/' -X DELETE
 maton api '/sentry/api/0/teams/{organization_slug}/{team_slug}/projects/'
 ```
 
-**Note:** `{organization_slug}` and `{team_slug}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{team_slug}` stand for real values; fill each of them in before sending the request.
 
 ### Release API
 
@@ -263,7 +263,7 @@ maton api '/sentry/api/0/teams/{organization_slug}/{team_slug}/projects/'
 maton api '/sentry/api/0/organizations/{organization_slug}/releases/'
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Create Release
 
@@ -278,7 +278,7 @@ maton api -X POST '/sentry/api/0/organizations/{organization_slug}/releases/' \
 EOF
 ```
 
-**Note:** `{organization_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organization_slug}` stands for a real value; fill it in before sending the request.
 
 #### Retrieve Release
 
@@ -286,7 +286,7 @@ EOF
 maton api '/sentry/api/0/organizations/{organization_slug}/releases/{version}/'
 ```
 
-**Note:** `{organization_slug}` and `{version}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{version}` stand for real values; fill each of them in before sending the request.
 
 #### Update Release
 
@@ -304,7 +304,7 @@ maton api -X PUT '/sentry/api/0/organizations/{organization_slug}/releases/{vers
 JSON
 ```
 
-**Note:** `{organization_slug}` and `{version}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{version}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Release
 
@@ -312,7 +312,7 @@ JSON
 maton api '/sentry/api/0/organizations/{organization_slug}/releases/{version}/' -X DELETE
 ```
 
-**Note:** `{organization_slug}` and `{version}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{version}` stand for real values; fill each of them in before sending the request.
 
 #### List Release Deploys
 
@@ -320,7 +320,7 @@ maton api '/sentry/api/0/organizations/{organization_slug}/releases/{version}/' 
 maton api '/sentry/api/0/organizations/{organization_slug}/releases/{version}/deploys/'
 ```
 
-**Note:** `{organization_slug}` and `{version}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{version}` stand for real values; fill each of them in before sending the request.
 
 #### Create Deploy
 
@@ -334,7 +334,7 @@ maton api -X POST '/sentry/api/0/organizations/{organization_slug}/releases/{ver
 EOF
 ```
 
-**Note:** `{organization_slug}` and `{version}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{organization_slug}` and `{version}` stand for real values; fill each of them in before sending the request.
 
 ### Notes
 

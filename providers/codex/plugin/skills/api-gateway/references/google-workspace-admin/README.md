@@ -9,7 +9,7 @@
 > - **Confirm the human, not the identifier.** Resolve the user first and show their full name and primary email before any change. `{userKey}` accepts an email, an alias, or an opaque ID, so a near-miss silently targets the wrong employee.
 > - **Role assignment and group membership are privilege changes.** Adding someone to an admin role or a privileged group grants standing access to everyone's data. Never do it as a convenience step, never infer it from a request like "give them access", and state exactly what the role grants before asking for approval.
 > - **Deletion and suspension are disruptive and, for deletion, effectively irreversible** — Google's recovery window is short and does not restore everything. Prefer suspension over deletion, and require the user to name the account explicitly.
-> - **Password resets and 2SV changes are credential operations.** Never generate or set a password and never disable two-step verification unless the user asked for that specific account; deliver any secret to the user directly and never echo it into shared output.
+> - **Password resets and 2SV changes are credential operations.** Never reset an existing account's password and never disable two-step verification unless the user asked for that specific account. Creating a user is the one case where Google requires an initial `password` in the request: it must come from the user, never from you, and it must be paired with `changePasswordAtNextLogin: true`. Deliver any secret to the user directly and never echo it into shared output or into a transcript.
 > - **Never act across users in bulk.** No looping over a list to change settings, no org-unit-wide edits, and no "apply to everyone" — each affected account needs its own approval.
 > - **Reads are sensitive too.** Listing users, groups, org units, and audit logs exposes the organization's staff directory and activity. Retrieve the narrowest scope the task needs rather than enumerating the tenant.
 
@@ -18,8 +18,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://admin.googleapis.com/admin/directory/v1/users`
-- Gateway: `https://api.maton.ai/google-workspace-admin/admin/directory/v1/users`
+- Upstream: `admin.googleapis.com/admin/directory/v1/users`
+- Gateway: `api.maton.ai/google-workspace-admin/admin/directory/v1/users`
 
 ### Users API
 
@@ -76,11 +76,13 @@ maton api '/google-workspace-admin/admin/directory/v1/users?customer=my_customer
 maton api '/google-workspace-admin/admin/directory/v1/users/{userKey}'
 ```
 
-**Note:** `{userKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userKey}` stands for a real value; fill it in before sending the request.
 
 `userKey` can be the user's primary email or unique user ID.
 
 #### Create User
+
+> **⚠** Creating a user requires an initial `password`, which is the one credential value that appears in a request body here. Ask the user for it, substitute it at call time, and never invent one or reuse a value from documentation — a password you chose is a credential you now know. Keep `changePasswordAtNextLogin` true so it cannot outlive the handover, and do not print the request body back.
 
 ```bash
 maton api -X POST '/google-workspace-admin/admin/directory/v1/users' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -90,7 +92,7 @@ maton api -X POST '/google-workspace-admin/admin/directory/v1/users' -H 'Content
     "givenName": "Jane",
     "familyName": "Smith"
   },
-  "password": "temporaryPassword123!",
+  "password": "{initial-password-supplied-by-the-user}",
   "changePasswordAtNextLogin": true,
   "orgUnitPath": "/Engineering"
 }
@@ -112,7 +114,7 @@ maton api -X PUT '/google-workspace-admin/admin/directory/v1/users/{userKey}' -H
 JSON
 ```
 
-**Note:** `{userKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userKey}` stands for a real value; fill it in before sending the request.
 
 #### Patch User (partial update)
 
@@ -124,7 +126,7 @@ maton api -X PATCH '/google-workspace-admin/admin/directory/v1/users/{userKey}' 
 JSON
 ```
 
-**Note:** `{userKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userKey}` stands for a real value; fill it in before sending the request.
 
 #### Delete User
 
@@ -132,7 +134,7 @@ JSON
 maton api '/google-workspace-admin/admin/directory/v1/users/{userKey}' -X DELETE
 ```
 
-**Note:** `{userKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userKey}` stands for a real value; fill it in before sending the request.
 
 #### Make User Admin
 
@@ -144,7 +146,7 @@ maton api -X POST '/google-workspace-admin/admin/directory/v1/users/{userKey}/ma
 JSON
 ```
 
-**Note:** `{userKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userKey}` stands for a real value; fill it in before sending the request.
 
 ### Groups API
 
@@ -166,7 +168,7 @@ maton api '/google-workspace-admin/admin/directory/v1/groups?customer=my_custome
 maton api '/google-workspace-admin/admin/directory/v1/groups/{groupKey}'
 ```
 
-**Note:** `{groupKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupKey}` stands for a real value; fill it in before sending the request.
 
 `groupKey` can be the group's email or unique ID.
 
@@ -193,7 +195,7 @@ maton api -X PUT '/google-workspace-admin/admin/directory/v1/groups/{groupKey}' 
 JSON
 ```
 
-**Note:** `{groupKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupKey}` stands for a real value; fill it in before sending the request.
 
 #### Delete Group
 
@@ -201,7 +203,7 @@ JSON
 maton api '/google-workspace-admin/admin/directory/v1/groups/{groupKey}' -X DELETE
 ```
 
-**Note:** `{groupKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupKey}` stands for a real value; fill it in before sending the request.
 
 ### Group Members API
 
@@ -211,7 +213,7 @@ maton api '/google-workspace-admin/admin/directory/v1/groups/{groupKey}' -X DELE
 maton api '/google-workspace-admin/admin/directory/v1/groups/{groupKey}/members'
 ```
 
-**Note:** `{groupKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupKey}` stands for a real value; fill it in before sending the request.
 
 #### Add Member
 
@@ -224,7 +226,7 @@ maton api -X POST '/google-workspace-admin/admin/directory/v1/groups/{groupKey}/
 JSON
 ```
 
-**Note:** `{groupKey}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{groupKey}` stands for a real value; fill it in before sending the request.
 
 Roles: `OWNER`, `MANAGER`, `MEMBER`
 
@@ -238,7 +240,7 @@ maton api -X PATCH '/google-workspace-admin/admin/directory/v1/groups/{groupKey}
 JSON
 ```
 
-**Note:** `{groupKey}` and `{memberKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{groupKey}` and `{memberKey}` stand for real values; fill each of them in before sending the request.
 
 #### Remove Member
 
@@ -246,7 +248,7 @@ JSON
 maton api '/google-workspace-admin/admin/directory/v1/groups/{groupKey}/members/{memberKey}' -X DELETE
 ```
 
-**Note:** `{groupKey}` and `{memberKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{groupKey}` and `{memberKey}` stand for real values; fill each of them in before sending the request.
 
 ### Organizational Units API
 
@@ -266,7 +268,7 @@ maton api '/google-workspace-admin/admin/directory/v1/customer/my_customer/orgun
 maton api '/google-workspace-admin/admin/directory/v1/customer/my_customer/orgunits/{orgUnitPath}'
 ```
 
-**Note:** `{orgUnitPath}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgUnitPath}` stands for a real value; fill it in before sending the request.
 
 #### Create Org Unit
 
@@ -290,7 +292,7 @@ maton api -X PUT '/google-workspace-admin/admin/directory/v1/customer/my_custome
 JSON
 ```
 
-**Note:** `{orgUnitPath}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgUnitPath}` stands for a real value; fill it in before sending the request.
 
 #### Delete Org Unit
 
@@ -298,7 +300,7 @@ JSON
 maton api '/google-workspace-admin/admin/directory/v1/customer/my_customer/orgunits/{orgUnitPath}' -X DELETE
 ```
 
-**Note:** `{orgUnitPath}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgUnitPath}` stands for a real value; fill it in before sending the request.
 
 ### Domains API
 
@@ -314,7 +316,7 @@ maton api '/google-workspace-admin/admin/directory/v1/customer/my_customer/domai
 maton api '/google-workspace-admin/admin/directory/v1/customer/my_customer/domains/{domainName}'
 ```
 
-**Note:** `{domainName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{domainName}` stands for a real value; fill it in before sending the request.
 
 ### Roles API
 

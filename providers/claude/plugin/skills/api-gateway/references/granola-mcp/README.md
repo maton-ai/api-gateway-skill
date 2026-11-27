@@ -14,7 +14,7 @@
 **App name:** `granola`
 **Upstream base URL:** `mcp.granola.ai` (MCP server)
 
-This app is reached over MCP so there is no upstream REST path to rewrite. Each MCP tool is a `POST` to the app name followed by the tool name; the arguments go in the JSON body. The MCP credentials are stored in the Maton connection, and the gateway injects them so requests never carry them. For example: `https://api.maton.ai/granola/query_granola_meetings`
+This app is reached over MCP so there is no upstream REST path to rewrite. Each MCP tool is a `POST` to the app name followed by the tool name; the arguments go in the JSON body. The MCP credentials are stored in the Maton connection, and the gateway injects them so requests never carry them. For example: `api.maton.ai/granola/query_granola_meetings`
 
 All MCP tools use `POST` method:
 

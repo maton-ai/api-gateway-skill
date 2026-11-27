@@ -19,8 +19,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.stripe.com/v1/balance`
-- Gateway: `https://api.maton.ai/stripe/v1/balance`
+- Upstream: `api.stripe.com/v1/balance`
+- Gateway: `api.maton.ai/stripe/v1/balance`
 
 ### Events API
 
@@ -134,7 +134,7 @@ Or with `maton api`:
 maton api '/stripe/v1/customers/{customer_id}'
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Customer
 
@@ -164,7 +164,7 @@ name=Jane%20Doe&email=jane@example.com
 BODY
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Customer
 
@@ -178,7 +178,7 @@ Or with `maton api`:
 maton api '/stripe/v1/customers/{customer_id}' -X DELETE
 ```
 
-**Note:** `{customer_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
 
 ### Products API
 
@@ -233,7 +233,7 @@ Or with `maton api`:
 maton api '/stripe/v1/products/{product_id}'
 ```
 
-**Note:** `{product_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{product_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Product
 
@@ -263,7 +263,7 @@ name=Updated%20Plan&active=true
 BODY
 ```
 
-**Note:** `{product_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{product_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Product
 
@@ -277,7 +277,7 @@ Or with `maton api`:
 maton api '/stripe/v1/products/{product_id}' -X DELETE
 ```
 
-**Note:** `{product_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{product_id}` stands for a real value; fill it in before sending the request.
 
 ### Prices API
 
@@ -337,7 +337,7 @@ Or with `maton api`:
 maton api '/stripe/v1/prices/{price_id}'
 ```
 
-**Note:** `{price_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{price_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Price
 
@@ -367,7 +367,7 @@ active=false
 BODY
 ```
 
-**Note:** `{price_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{price_id}` stands for a real value; fill it in before sending the request.
 
 ### Subscriptions API
 
@@ -433,7 +433,7 @@ Or with `maton api`:
 maton api '/stripe/v1/subscriptions/{subscription_id}'
 ```
 
-**Note:** `{subscription_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscription_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Subscription
 
@@ -463,7 +463,7 @@ items[0][id]=si_XXX&items[0][price]=price_YYY
 BODY
 ```
 
-**Note:** `{subscription_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscription_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Subscription
 
@@ -477,7 +477,7 @@ Or with `maton api`:
 maton api '/stripe/v1/subscriptions/{subscription_id}' -X DELETE
 ```
 
-**Note:** `{subscription_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscription_id}` stands for a real value; fill it in before sending the request.
 
 ### Invoices API
 
@@ -535,7 +535,7 @@ Or with `maton api`:
 maton api '/stripe/v1/invoices/{invoice_id}'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Invoice
 
@@ -563,7 +563,7 @@ Or with `maton api`:
 maton api -X POST '/stripe/v1/invoices/{invoice_id}/finalize'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Pay Invoice
 
@@ -577,7 +577,7 @@ Or with `maton api`:
 maton api -X POST '/stripe/v1/invoices/{invoice_id}/pay'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 #### Void Invoice
 
@@ -591,7 +591,7 @@ Or with `maton api`:
 maton api -X POST '/stripe/v1/invoices/{invoice_id}/void'
 ```
 
-**Note:** `{invoice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoice_id}` stands for a real value; fill it in before sending the request.
 
 ### Charges API
 
@@ -652,7 +652,7 @@ Or with `maton api`:
 maton api '/stripe/v1/charges/{charge_id}'
 ```
 
-**Note:** `{charge_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{charge_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Charge
 
@@ -713,7 +713,7 @@ Or with `maton api`:
 maton api '/stripe/v1/payment_intents/{payment_intent_id}'
 ```
 
-**Note:** `{payment_intent_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_intent_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Payment Intent
 
@@ -741,7 +741,7 @@ Or with `maton api`:
 maton api -X POST '/stripe/v1/payment_intents/{payment_intent_id}/confirm'
 ```
 
-**Note:** `{payment_intent_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_intent_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Payment Intent
 
@@ -755,7 +755,7 @@ Or with `maton api`:
 maton api -X POST '/stripe/v1/payment_intents/{payment_intent_id}/cancel'
 ```
 
-**Note:** `{payment_intent_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_intent_id}` stands for a real value; fill it in before sending the request.
 
 ### Payment Methods API
 
@@ -783,7 +783,7 @@ Or with `maton api`:
 maton api '/stripe/v1/payment_methods/{payment_method_id}'
 ```
 
-**Note:** `{payment_method_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_method_id}` stands for a real value; fill it in before sending the request.
 
 #### Attach Payment Method
 
@@ -799,7 +799,7 @@ customer=cus_XXX
 BODY
 ```
 
-**Note:** `{payment_method_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_method_id}` stands for a real value; fill it in before sending the request.
 
 #### Detach Payment Method
 
@@ -813,7 +813,7 @@ Or with `maton api`:
 maton api -X POST '/stripe/v1/payment_methods/{payment_method_id}/detach'
 ```
 
-**Note:** `{payment_method_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{payment_method_id}` stands for a real value; fill it in before sending the request.
 
 ### Coupons API
 
@@ -841,7 +841,7 @@ Or with `maton api`:
 maton api '/stripe/v1/coupons/{coupon_id}'
 ```
 
-**Note:** `{coupon_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{coupon_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Coupon
 
@@ -869,7 +869,7 @@ Or with `maton api`:
 maton api '/stripe/v1/coupons/{coupon_id}' -X DELETE
 ```
 
-**Note:** `{coupon_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{coupon_id}` stands for a real value; fill it in before sending the request.
 
 ### Refunds API
 
@@ -897,7 +897,7 @@ Or with `maton api`:
 maton api '/stripe/v1/refunds/{refund_id}'
 ```
 
-**Note:** `{refund_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{refund_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Refund
 

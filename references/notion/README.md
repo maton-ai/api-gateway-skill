@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.notion.com/v1/search`
-- Gateway: `https://api.maton.ai/notion/v1/search`
+- Upstream: `api.notion.com/v1/search`
+- Gateway: `api.maton.ai/notion/v1/search`
 
 **Important:** All requests require `Notion-Version` header.
 
@@ -74,7 +74,7 @@ Or with `maton api`:
 maton api '/notion/v1/data_sources/{dataSourceId}' -H 'Notion-Version: 2025-09-03'
 ```
 
-**Note:** `{dataSourceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dataSourceId}` stands for a real value; fill it in before sending the request.
 
 #### Query Data Sources
 
@@ -102,7 +102,7 @@ maton api -X POST '/notion/v1/data_sources/{dataSourceId}/query' -H 'Notion-Vers
 JSON
 ```
 
-**Note:** `{dataSourceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dataSourceId}` stands for a real value; fill it in before sending the request.
 
 #### Update Data Source
 
@@ -124,7 +124,7 @@ maton api -X PATCH '/notion/v1/data_sources/{dataSourceId}' -H 'Notion-Version: 
 JSON
 ```
 
-**Note:** `{dataSourceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dataSourceId}` stands for a real value; fill it in before sending the request.
 
 ### Databases API
 
@@ -140,7 +140,7 @@ Or with `maton api`:
 maton api '/notion/v1/databases/{databaseId}' -H 'Notion-Version: 2025-09-03'
 ```
 
-**Note:** `{databaseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{databaseId}` stands for a real value; fill it in before sending the request.
 
 #### Create Database
 
@@ -178,7 +178,7 @@ Or with `maton api`:
 maton api '/notion/v1/pages/{pageId}' -H 'Notion-Version: 2025-09-03'
 ```
 
-**Note:** `{pageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{pageId}` stands for a real value; fill it in before sending the request.
 
 #### Create Page
 
@@ -238,7 +238,7 @@ maton api -X PATCH '/notion/v1/pages/{pageId}' -H 'Notion-Version: 2025-09-03' -
 JSON
 ```
 
-**Note:** `{pageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{pageId}` stands for a real value; fill it in before sending the request.
 
 #### Update Page Icon
 
@@ -262,7 +262,7 @@ JSON
 maton notion page update {pageId} --icon https://example.com/icon.png
 ```
 
-**Note:** `{pageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{pageId}` stands for a real value; fill it in before sending the request.
 
 #### Archive Page
 
@@ -280,7 +280,7 @@ maton api -X PATCH '/notion/v1/pages/{pageId}' -H 'Notion-Version: 2025-09-03' -
 JSON
 ```
 
-**Note:** `{pageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{pageId}` stands for a real value; fill it in before sending the request.
 
 ### Blocks API
 
@@ -296,7 +296,7 @@ Or with `maton api`:
 maton api '/notion/v1/blocks/{blockId}/children' -H 'Notion-Version: 2025-09-03'
 ```
 
-**Note:** `{blockId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{blockId}` stands for a real value; fill it in before sending the request.
 
 #### Get Block
 
@@ -305,7 +305,7 @@ maton api '/notion/v1/blocks/{blockId}' \
   -H 'Notion-Version: 2025-09-03'
 ```
 
-**Note:** `{blockId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{blockId}` stands for a real value; fill it in before sending the request.
 
 #### Append Block Children
 
@@ -332,7 +332,7 @@ maton api -X PATCH '/notion/v1/blocks/{blockId}/children' -H 'Notion-Version: 20
 JSON
 ```
 
-**Note:** `{blockId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{blockId}` stands for a real value; fill it in before sending the request.
 
 #### Update Block
 
@@ -349,7 +349,7 @@ maton api -X PATCH '/notion/v1/blocks/{blockId}' \
 EOF
 ```
 
-**Note:** `{blockId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{blockId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Block
 
@@ -360,10 +360,10 @@ maton notion block delete {blockId}
 Or with `maton api`:
 
 ```bash
-maton api '/notion/v1/blocks/{blockId}' -X DELETE -H 'Notion-Version: 2025-09-03'
+maton api '/notion/v1/blocks/{blockId}' -H 'Notion-Version: 2025-09-03' -X DELETE
 ```
 
-**Note:** `{blockId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{blockId}` stands for a real value; fill it in before sending the request.
 
 ### Users API
 
@@ -386,7 +386,7 @@ maton api '/notion/v1/users/{userId}' \
   -H 'Notion-Version: 2025-09-03'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 #### Get Current User
 

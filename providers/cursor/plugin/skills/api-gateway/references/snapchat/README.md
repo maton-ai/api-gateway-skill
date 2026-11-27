@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://adsapi.snapchat.com/v1/me`
-- Gateway: `https://api.maton.ai/snapchat/v1/me`
+- Upstream: `adsapi.snapchat.com/v1/me`
+- Gateway: `api.maton.ai/snapchat/v1/me`
 
 ### User Info API
 
@@ -67,7 +67,7 @@ maton api '/snapchat/v1/me/organizations'
 maton api '/snapchat/v1/organizations/{organizationId}'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### List Ad Accounts
 
@@ -75,7 +75,7 @@ maton api '/snapchat/v1/organizations/{organizationId}'
 maton api '/snapchat/v1/organizations/{organizationId}/adaccounts'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### List Funding Sources
 
@@ -83,7 +83,7 @@ maton api '/snapchat/v1/organizations/{organizationId}/adaccounts'
 maton api '/snapchat/v1/organizations/{organizationId}/fundingsources'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### List Organization Members
 
@@ -91,7 +91,7 @@ maton api '/snapchat/v1/organizations/{organizationId}/fundingsources'
 maton api '/snapchat/v1/organizations/{organizationId}/members'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### List Organization Roles
 
@@ -99,7 +99,7 @@ maton api '/snapchat/v1/organizations/{organizationId}/members'
 maton api '/snapchat/v1/organizations/{organizationId}/roles'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### List Product Catalogs
 
@@ -107,7 +107,7 @@ maton api '/snapchat/v1/organizations/{organizationId}/roles'
 maton api '/snapchat/v1/organizations/{organizationId}/catalogs'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 ### Ad Accounts API
 
@@ -117,7 +117,7 @@ maton api '/snapchat/v1/organizations/{organizationId}/catalogs'
 maton api '/snapchat/v1/adaccounts/{adAccountId}'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -147,7 +147,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}'
 maton api '/snapchat/v1/adaccounts/{adAccountId}/roles'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### List Pixels
 
@@ -155,7 +155,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/roles'
 maton api '/snapchat/v1/adaccounts/{adAccountId}/pixels'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### List Segments
 
@@ -163,7 +163,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/pixels'
 maton api '/snapchat/v1/adaccounts/{adAccountId}/segments'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 ### Campaigns API
 
@@ -175,7 +175,7 @@ The Snapchat API uses cursor-based pagination with the `limit` parameter (50-100
 maton api '/snapchat/v1/adaccounts/{adAccountId}/campaigns?limit=50'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -194,7 +194,7 @@ To get the next page, use the `next_link` URL (replace host with gateway):
 maton api '/snapchat/v1/adaccounts/{adAccountId}/campaigns?cursor=...'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Number of results (50-1000)
@@ -205,7 +205,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/campaigns?cursor=...'
 maton api '/snapchat/v1/campaigns/{campaignId}'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign
 
@@ -222,7 +222,7 @@ maton api -X POST '/snapchat/v1/adaccounts/{adAccountId}/campaigns' -H 'Content-
 JSON
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Update Campaign
 
@@ -238,7 +238,7 @@ maton api -X PUT '/snapchat/v1/adaccounts/{adAccountId}/campaigns' -H 'Content-T
 JSON
 ```
 
-**Note:** `{adAccountId}` and `{campaignId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Campaign
 
@@ -246,7 +246,7 @@ JSON
 maton api '/snapchat/v1/campaigns/{campaignId}' -X DELETE
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 ### Ad Squads API
 
@@ -258,7 +258,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/adsquads'
 maton api '/snapchat/v1/campaigns/{campaignId}/adsquads'
 ```
 
-**Note:** `{adAccountId}` and `{campaignId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Ad Squad
 
@@ -266,7 +266,7 @@ maton api '/snapchat/v1/campaigns/{campaignId}/adsquads'
 maton api '/snapchat/v1/adsquads/{adSquadId}'
 ```
 
-**Note:** `{adSquadId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adSquadId}` stands for a real value; fill it in before sending the request.
 
 #### Create Ad Squad
 
@@ -291,7 +291,7 @@ maton api -X POST '/snapchat/v1/campaigns/{campaignId}/adsquads' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Update Ad Squad
 
@@ -306,7 +306,7 @@ maton api -X PUT '/snapchat/v1/campaigns/{campaignId}/adsquads' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{campaignId}` and `{adSquadId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{campaignId}` and `{adSquadId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Ad Squad
 
@@ -314,7 +314,7 @@ JSON
 maton api '/snapchat/v1/adsquads/{adSquadId}' -X DELETE
 ```
 
-**Note:** `{adSquadId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adSquadId}` stands for a real value; fill it in before sending the request.
 
 ### Ads API
 
@@ -326,7 +326,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/ads'
 maton api '/snapchat/v1/adsquads/{adSquadId}/ads'
 ```
 
-**Note:** `{adAccountId}` and `{adSquadId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{adSquadId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Ad
 
@@ -334,7 +334,7 @@ maton api '/snapchat/v1/adsquads/{adSquadId}/ads'
 maton api '/snapchat/v1/ads/{adId}'
 ```
 
-**Note:** `{adId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adId}` stands for a real value; fill it in before sending the request.
 
 #### Create Ad
 
@@ -352,7 +352,7 @@ maton api -X POST '/snapchat/v1/adsquads/{adSquadId}/ads' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{adSquadId}` and `{creativeId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adSquadId}` and `{creativeId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Ad
 
@@ -367,7 +367,7 @@ maton api -X PUT '/snapchat/v1/adsquads/{adSquadId}/ads' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{adSquadId}` and `{adId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adSquadId}` and `{adId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Ad
 
@@ -375,7 +375,7 @@ JSON
 maton api '/snapchat/v1/ads/{adId}' -X DELETE
 ```
 
-**Note:** `{adId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adId}` stands for a real value; fill it in before sending the request.
 
 ### Creatives API
 
@@ -389,7 +389,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/creatives?sort=updated_at-desc'
 maton api '/snapchat/v1/adaccounts/{adAccountId}/media?sort=created_at-desc'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 Supported values: `updated_at-desc`, `created_at-desc`
 
@@ -399,7 +399,7 @@ Supported values: `updated_at-desc`, `created_at-desc`
 maton api '/snapchat/v1/creatives/{creativeId}'
 ```
 
-**Note:** `{creativeId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{creativeId}` stands for a real value; fill it in before sending the request.
 
 #### Create Creative
 
@@ -419,7 +419,7 @@ maton api -X POST '/snapchat/v1/adaccounts/{adAccountId}/creatives' -H 'Content-
 JSON
 ```
 
-**Note:** `{adAccountId}` and `{mediaId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{mediaId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Creative
 
@@ -434,7 +434,7 @@ maton api -X PUT '/snapchat/v1/adaccounts/{adAccountId}/creatives' -H 'Content-T
 JSON
 ```
 
-**Note:** `{adAccountId}` and `{creativeId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{creativeId}` stand for real values; fill each of them in before sending the request.
 
 ### Media API
 
@@ -444,7 +444,7 @@ JSON
 maton api '/snapchat/v1/adaccounts/{adAccountId}/media'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Get Media
 
@@ -452,7 +452,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/media'
 maton api '/snapchat/v1/media/{mediaId}'
 ```
 
-**Note:** `{mediaId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{mediaId}` stands for a real value; fill it in before sending the request.
 
 ### Pixels API
 
@@ -462,7 +462,7 @@ maton api '/snapchat/v1/media/{mediaId}'
 maton api '/snapchat/v1/pixels/{pixelId}'
 ```
 
-**Note:** `{pixelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{pixelId}` stands for a real value; fill it in before sending the request.
 
 ### Audience Segments API
 
@@ -472,7 +472,7 @@ maton api '/snapchat/v1/pixels/{pixelId}'
 maton api '/snapchat/v1/segments/{segmentId}'
 ```
 
-**Note:** `{segmentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{segmentId}` stands for a real value; fill it in before sending the request.
 
 ### Stats API
 
@@ -482,7 +482,7 @@ maton api '/snapchat/v1/segments/{segmentId}'
 maton api '/snapchat/v1/adaccounts/{adAccountId}/stats?granularity=DAY&start_time=2026-02-01&end_time=2026-02-14'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `granularity` - `HOUR`, `DAY`, `LIFETIME`
@@ -495,7 +495,7 @@ maton api '/snapchat/v1/adaccounts/{adAccountId}/stats?granularity=DAY&start_tim
 maton api '/snapchat/v1/campaigns/{campaignId}/stats?granularity=DAY&start_time=2026-02-01&end_time=2026-02-14'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 ### Targeting API
 
@@ -511,7 +511,7 @@ maton api '/snapchat/v1/targeting/geo/country'
 maton api '/snapchat/v1/targeting/geo/{countryCode}/region'
 ```
 
-**Note:** `{countryCode}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{countryCode}` stands for a real value; fill it in before sending the request.
 
 Example: `GET /v1/targeting/geo/us/region`
 

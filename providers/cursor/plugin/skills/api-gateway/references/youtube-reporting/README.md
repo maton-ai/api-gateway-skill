@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://youtubereporting.googleapis.com/v1/reportTypes`
-- Gateway: `https://api.maton.ai/youtube-reporting/v1/reportTypes`
+- Upstream: `youtubereporting.googleapis.com/v1/reportTypes`
+- Gateway: `api.maton.ai/youtube-reporting/v1/reportTypes`
 
 ### Report Types API
 
@@ -25,7 +25,7 @@ With pagination:
 maton api '/youtube-reporting/v1/reportTypes?pageSize=10&pageToken={nextPageToken}'
 ```
 
-**Note:** `{nextPageToken}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{nextPageToken}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -134,7 +134,7 @@ maton api '/youtube-reporting/v1/jobs?includeSystemManaged=true'
 maton api '/youtube-reporting/v1/jobs/{jobId}'
 ```
 
-**Note:** `{jobId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{jobId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -180,7 +180,7 @@ JSON
 maton api '/youtube-reporting/v1/jobs/{jobId}' -X DELETE
 ```
 
-**Note:** `{jobId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{jobId}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -188,7 +188,7 @@ maton api '/youtube-reporting/v1/jobs/{jobId}' -X DELETE
 maton api '/youtube-reporting/v1/jobs/{job_id}' -X DELETE
 ```
 
-**Note:** `{job_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{job_id}` stands for a real value; fill it in before sending the request.
 
 Returns empty response on success.
 
@@ -198,7 +198,7 @@ Returns empty response on success.
 maton api '/youtube-reporting/v1/jobs/{jobId}/reports'
 ```
 
-**Note:** `{jobId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{jobId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -216,7 +216,7 @@ maton api '/youtube-reporting/v1/jobs/{jobId}/reports'
 maton api '/youtube-reporting/v1/jobs/{job_id}/reports'
 ```
 
-**Note:** `{job_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{job_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -247,7 +247,7 @@ With date filters:
 maton api '/youtube-reporting/v1/jobs/{jobId}/reports?startTimeAtOrAfter=2025-04-01T00:00:00Z&startTimeBefore=2025-05-01T00:00:00Z'
 ```
 
-**Note:** `{jobId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{jobId}` stands for a real value; fill it in before sending the request.
 
 #### Get Report
 
@@ -255,7 +255,7 @@ maton api '/youtube-reporting/v1/jobs/{jobId}/reports?startTimeAtOrAfter=2025-04
 maton api '/youtube-reporting/v1/jobs/{jobId}/reports/{reportId}'
 ```
 
-**Note:** `{jobId}` and `{reportId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{jobId}` and `{reportId}` stand for real values; fill each of them in before sending the request.
 
 #### Download Report
 
@@ -268,7 +268,7 @@ Reports provide a `downloadUrl` pointing at `https://youtubereporting.googleapis
 maton api '/youtube-reporting/v1/media/{resourceName}'
 ```
 
-**Note:** `{resourceName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{resourceName}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

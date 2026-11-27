@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.googleapis.com/youtube/v3/search`
-- Gateway: `https://api.maton.ai/youtube/youtube/v3/search`
+- Upstream: `www.googleapis.com/youtube/v3/search`
+- Gateway: `api.maton.ai/youtube/youtube/v3/search`
 
 ### Search API
 
@@ -54,7 +54,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/videos?part=snippet,statistics,contentDetails&id={videoId}'
 ```
 
-**Note:** `{videoId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{videoId}` stands for a real value; fill it in before sending the request.
 
 **Parts available:**
 - `snippet` - Title, description, thumbnails, channel info
@@ -87,7 +87,7 @@ Or with `maton api`:
 maton api -X POST '/youtube/youtube/v3/videos/rate?id={videoId}&rating=like'
 ```
 
-**Note:** `{videoId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{videoId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Rating values are `like`, `dislike`, `none`.
 
@@ -129,7 +129,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/channels?part=snippet,statistics,contentDetails&id={channelId}'
 ```
 
-**Note:** `{channelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channelId}` stands for a real value; fill it in before sending the request.
 
 #### Get My Channel
 
@@ -211,9 +211,11 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/playlists?part=snippet,contentDetails&id={playlistId}'
 ```
 
-**Note:** `{playlistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{playlistId}` stands for a real value; fill it in before sending the request.
 
 #### Create Playlist
+
+`defaultLanguage` in the example is illustrative; set it to the language of the playlist's content or the user's locale, and ask when unclear.
 
 ```bash
 maton youtube playlist create --title 'My New Playlist' --description 'A collection of videos' --privacy private
@@ -261,7 +263,7 @@ maton api -X PUT '/youtube/youtube/v3/playlists?part=snippet,status' -H 'Content
 JSON
 ```
 
-**Note:** `{playlistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{playlistId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Playlist
 
@@ -275,7 +277,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/playlists?id={playlistId}' -X DELETE
 ```
 
-**Note:** `{playlistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{playlistId}` stands for a real value; fill it in before sending the request.
 
 ### Playlist Items API
 
@@ -291,7 +293,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId={playlistId}&maxResults=50'
 ```
 
-**Note:** `{playlistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{playlistId}` stands for a real value; fill it in before sending the request.
 
 #### Add Video to Playlist
 
@@ -316,7 +318,7 @@ maton api -X POST '/youtube/youtube/v3/playlistItems?part=snippet' -H 'Content-T
 JSON
 ```
 
-**Note:** `{playlistId}` and `{videoId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{playlistId}` and `{videoId}` stand for real values; fill each of them in before sending the request.
 
 #### Remove from Playlist
 
@@ -330,7 +332,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/playlistItems?id={playlistItemId}' -X DELETE
 ```
 
-**Note:** `{playlistItemId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{playlistItemId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The argument is the **playlistItem ID** (from `maton youtube playlist items {playlistId}`), not the video ID.
 
@@ -360,7 +362,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/subscriptions?part=snippet&mine=true&forChannelId={channelId}'
 ```
 
-**Note:** `{channelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channelId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The response is empty when no subscription exists.
 
@@ -385,7 +387,7 @@ maton api -X POST '/youtube/youtube/v3/subscriptions?part=snippet' -H 'Content-T
 JSON
 ```
 
-**Note:** `{channelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channelId}` stands for a real value; fill it in before sending the request.
 
 #### Unsubscribe
 
@@ -399,7 +401,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/subscriptions?id={subscriptionId}' -X DELETE
 ```
 
-**Note:** `{subscriptionId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscriptionId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The argument is the **subscription ID** (from `maton youtube subscription list`), not the channel ID.
 
@@ -417,7 +419,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/commentThreads?part=snippet,replies&videoId={videoId}&order=time&maxResults=100'
 ```
 
-**Note:** `{videoId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{videoId}` stands for a real value; fill it in before sending the request.
 
 #### Add Comment to Video
 
@@ -442,7 +444,7 @@ maton api -X POST '/youtube/youtube/v3/commentThreads?part=snippet' -H 'Content-
 JSON
 ```
 
-**Note:** `{videoId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{videoId}` stands for a real value; fill it in before sending the request.
 
 #### Reply to Comment
 
@@ -463,7 +465,7 @@ maton api -X POST '/youtube/youtube/v3/comments?part=snippet' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{commentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{commentId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Comment
 
@@ -477,7 +479,7 @@ Or with `maton api`:
 maton api '/youtube/youtube/v3/comments?id={commentId}' -X DELETE
 ```
 
-**Note:** `{commentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{commentId}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 
@@ -487,7 +489,7 @@ YouTube uses cursor-based pagination via `pageToken`. The CLI automatically pagi
 maton youtube playlist items {playlistId} --paginate
 ```
 
-**Note:** `{playlistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{playlistId}` stands for a real value; fill it in before sending the request.
 
 ### Examples
 

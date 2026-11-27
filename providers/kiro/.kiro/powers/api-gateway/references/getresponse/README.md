@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.getresponse.com/v3/accounts`
-- Gateway: `https://api.maton.ai/getresponse/v3/accounts`
+- Upstream: `api.getresponse.com/v3/accounts`
+- Gateway: `api.maton.ai/getresponse/v3/accounts`
 
 ### Account API
 
@@ -44,7 +44,7 @@ maton api '/getresponse/v3/campaigns'
 maton api '/getresponse/v3/campaigns/{campaignId}'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign
 
@@ -75,7 +75,7 @@ maton api '/getresponse/v3/contacts?page=1&perPage=100'
 maton api '/getresponse/v3/contacts/{contactId}'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -99,6 +99,8 @@ JSON
 
 #### Update Contact
 
+GetResponse updates through `POST` to the contact path — there is no `PUT` or `PATCH` here. Judge the call by what it does rather than its method: this is a write and needs the same confirmation as any other.
+
 ```bash
 maton api -X POST '/getresponse/v3/contacts/{contactId}' -H 'Content-Type: application/json' --input - <<'JSON'
 {
@@ -113,7 +115,7 @@ maton api -X POST '/getresponse/v3/contacts/{contactId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -121,7 +123,7 @@ JSON
 maton api '/getresponse/v3/contacts/{contactId}' -X DELETE
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Get Contact Activities
 
@@ -129,7 +131,7 @@ maton api '/getresponse/v3/contacts/{contactId}' -X DELETE
 maton api '/getresponse/v3/contacts/{contactId}/activities'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### Custom Fields API
 
@@ -145,7 +147,7 @@ maton api '/getresponse/v3/custom-fields'
 maton api '/getresponse/v3/custom-fields/{customFieldId}'
 ```
 
-**Note:** `{customFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customFieldId}` stands for a real value; fill it in before sending the request.
 
 #### Create Custom Field
 
@@ -218,7 +220,7 @@ maton api '/getresponse/v3/tags'
 maton api '/getresponse/v3/tags/{tagId}'
 ```
 
-**Note:** `{tagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tagId}` stands for a real value; fill it in before sending the request.
 
 #### Create Tag
 
@@ -240,7 +242,7 @@ maton api -X POST '/getresponse/v3/tags/{tagId}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{tagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tagId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Tag
 
@@ -248,7 +250,7 @@ JSON
 maton api '/getresponse/v3/tags/{tagId}' -X DELETE
 ```
 
-**Note:** `{tagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tagId}` stands for a real value; fill it in before sending the request.
 
 #### Assign Tags to Contact
 
@@ -263,7 +265,7 @@ maton api -X POST '/getresponse/v3/contacts/{contactId}/tags' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### Autoresponders API
 
@@ -279,7 +281,7 @@ maton api '/getresponse/v3/autoresponders'
 maton api '/getresponse/v3/autoresponders/{autoresponderId}'
 ```
 
-**Note:** `{autoresponderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{autoresponderId}` stands for a real value; fill it in before sending the request.
 
 #### Create Autoresponder
 
@@ -312,7 +314,7 @@ maton api -X POST '/getresponse/v3/autoresponders/{autoresponderId}' -H 'Content
 JSON
 ```
 
-**Note:** `{autoresponderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{autoresponderId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Autoresponder
 
@@ -320,7 +322,7 @@ JSON
 maton api '/getresponse/v3/autoresponders/{autoresponderId}' -X DELETE
 ```
 
-**Note:** `{autoresponderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{autoresponderId}` stands for a real value; fill it in before sending the request.
 
 #### Get Autoresponder Statistics
 
@@ -328,7 +330,7 @@ maton api '/getresponse/v3/autoresponders/{autoresponderId}' -X DELETE
 maton api '/getresponse/v3/autoresponders/{autoresponderId}/statistics'
 ```
 
-**Note:** `{autoresponderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{autoresponderId}` stands for a real value; fill it in before sending the request.
 
 #### Get All Autoresponder Statistics
 
@@ -350,7 +352,7 @@ maton api '/getresponse/v3/from-fields'
 maton api '/getresponse/v3/from-fields/{fromFieldId}'
 ```
 
-**Note:** `{fromFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fromFieldId}` stands for a real value; fill it in before sending the request.
 
 ### Transactional Emails API
 
@@ -386,7 +388,7 @@ JSON
 maton api '/getresponse/v3/transactional-emails/{transactionalEmailId}'
 ```
 
-**Note:** `{transactionalEmailId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{transactionalEmailId}` stands for a real value; fill it in before sending the request.
 
 #### Get Transactional Email Statistics
 
@@ -430,7 +432,7 @@ JSON
 maton api '/getresponse/v3/imports/{importId}'
 ```
 
-**Note:** `{importId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{importId}` stands for a real value; fill it in before sending the request.
 
 ### Workflows API
 
@@ -446,7 +448,7 @@ maton api '/getresponse/v3/workflow'
 maton api '/getresponse/v3/workflow/{workflowId}'
 ```
 
-**Note:** `{workflowId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflowId}` stands for a real value; fill it in before sending the request.
 
 #### Update Workflow
 
@@ -458,7 +460,7 @@ maton api -X POST '/getresponse/v3/workflow/{workflowId}' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{workflowId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflowId}` stands for a real value; fill it in before sending the request.
 
 ### Segments API
 
@@ -487,7 +489,7 @@ JSON
 maton api '/getresponse/v3/search-contacts/{searchContactId}'
 ```
 
-**Note:** `{searchContactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{searchContactId}` stands for a real value; fill it in before sending the request.
 
 #### Update Segment
 
@@ -499,7 +501,7 @@ maton api -X POST '/getresponse/v3/search-contacts/{searchContactId}' -H 'Conten
 JSON
 ```
 
-**Note:** `{searchContactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{searchContactId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Segment
 
@@ -507,7 +509,7 @@ JSON
 maton api '/getresponse/v3/search-contacts/{searchContactId}' -X DELETE
 ```
 
-**Note:** `{searchContactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{searchContactId}` stands for a real value; fill it in before sending the request.
 
 #### Get Contacts from Segment
 
@@ -515,7 +517,7 @@ maton api '/getresponse/v3/search-contacts/{searchContactId}' -X DELETE
 maton api '/getresponse/v3/search-contacts/{searchContactId}/contacts'
 ```
 
-**Note:** `{searchContactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{searchContactId}` stands for a real value; fill it in before sending the request.
 
 #### Search Contacts Without Saving
 
@@ -543,7 +545,7 @@ maton api '/getresponse/v3/forms'
 maton api '/getresponse/v3/forms/{formId}'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 ### Webforms API
 
@@ -559,7 +561,7 @@ maton api '/getresponse/v3/webforms'
 maton api '/getresponse/v3/webforms/{webformId}'
 ```
 
-**Note:** `{webformId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{webformId}` stands for a real value; fill it in before sending the request.
 
 ### SMS Messages API
 
@@ -591,7 +593,7 @@ JSON
 maton api '/getresponse/v3/sms/{smsId}'
 ```
 
-**Note:** `{smsId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{smsId}` stands for a real value; fill it in before sending the request.
 
 #### Get SMS Statistics
 
@@ -599,7 +601,7 @@ maton api '/getresponse/v3/sms/{smsId}'
 maton api '/getresponse/v3/statistics/sms/{smsId}'
 ```
 
-**Note:** `{smsId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{smsId}` stands for a real value; fill it in before sending the request.
 
 ### Shops API
 
@@ -627,7 +629,7 @@ JSON
 maton api '/getresponse/v3/shops/{shopId}'
 ```
 
-**Note:** `{shopId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shopId}` stands for a real value; fill it in before sending the request.
 
 #### List Products
 
@@ -635,7 +637,7 @@ maton api '/getresponse/v3/shops/{shopId}'
 maton api '/getresponse/v3/shops/{shopId}/products'
 ```
 
-**Note:** `{shopId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shopId}` stands for a real value; fill it in before sending the request.
 
 #### Create Product
 
@@ -655,7 +657,7 @@ maton api -X POST '/getresponse/v3/shops/{shopId}/products' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{shopId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shopId}` stands for a real value; fill it in before sending the request.
 
 #### List Orders
 
@@ -663,7 +665,7 @@ JSON
 maton api '/getresponse/v3/shops/{shopId}/orders'
 ```
 
-**Note:** `{shopId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shopId}` stands for a real value; fill it in before sending the request.
 
 #### Create Order
 
@@ -678,7 +680,7 @@ maton api -X POST '/getresponse/v3/shops/{shopId}/orders' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{shopId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{shopId}` stands for a real value; fill it in before sending the request.
 
 ### Webinars API
 
@@ -694,7 +696,7 @@ maton api '/getresponse/v3/webinars'
 maton api '/getresponse/v3/webinars/{webinarId}'
 ```
 
-**Note:** `{webinarId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{webinarId}` stands for a real value; fill it in before sending the request.
 
 ### Landing Pages API
 
@@ -710,7 +712,7 @@ maton api '/getresponse/v3/lps'
 maton api '/getresponse/v3/lps/{lpsId}'
 ```
 
-**Note:** `{lpsId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{lpsId}` stands for a real value; fill it in before sending the request.
 
 #### Get Landing Page Statistics
 
@@ -718,7 +720,7 @@ maton api '/getresponse/v3/lps/{lpsId}'
 maton api '/getresponse/v3/statistics/lps/{lpsId}/performance'
 ```
 
-**Note:** `{lpsId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{lpsId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.xero.com/api.xro/2.0/Contacts`
-- Gateway: `https://api.maton.ai/xero/api.xro/2.0/Contacts`
+- Upstream: `api.xero.com/api.xro/2.0/Contacts`
+- Gateway: `api.maton.ai/xero/api.xro/2.0/Contacts`
 
 ### Contacts API
 
@@ -26,7 +26,7 @@ maton api '/xero/api.xro/2.0/Contacts'
 maton api '/xero/api.xro/2.0/Contacts/{contactId}'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -56,7 +56,7 @@ maton api '/xero/api.xro/2.0/Invoices'
 maton api '/xero/api.xro/2.0/Invoices/{invoiceId}'
 ```
 
-**Note:** `{invoiceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{invoiceId}` stands for a real value; fill it in before sending the request.
 
 #### Create Invoice
 

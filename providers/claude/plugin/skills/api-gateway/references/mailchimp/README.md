@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{dc}.api.mailchimp.com/3.0/lists`
-- Gateway: `https://api.maton.ai/mailchimp/3.0/lists`
+- Upstream: `{dc}.api.mailchimp.com/3.0/lists`
+- Gateway: `api.maton.ai/mailchimp/3.0/lists`
 
 ### Audiences API
 
@@ -55,9 +55,11 @@ maton api '/mailchimp/3.0/lists'
 maton api '/mailchimp/3.0/lists/{list_id}'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Create List
+
+`campaign_defaults.language` sets the audience's default campaign locale. `en` in the example below is illustrative — set it to the audience's own locale, and ask when the user has not said which.
 
 ```bash
 maton api -X POST '/mailchimp/3.0/lists' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -94,7 +96,7 @@ maton api -X PATCH '/mailchimp/3.0/lists/{list_id}' -H 'Content-Type: applicatio
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete List
 
@@ -102,7 +104,7 @@ JSON
 maton api '/mailchimp/3.0/lists/{list_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Get List Members
 
@@ -110,7 +112,7 @@ maton api '/mailchimp/3.0/lists/{list_id}' -X DELETE
 maton api '/mailchimp/3.0/lists/{list_id}/members'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `status` - Filter by subscription status (subscribed, unsubscribed, cleaned, pending, transactional)
@@ -150,7 +152,7 @@ maton api '/mailchimp/3.0/lists/{list_id}/members?status=subscribed&count=50'
 maton api '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}'
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 **Note:** The `subscriber_hash` is the MD5 hash of the lowercase email address.
 
@@ -170,7 +172,7 @@ maton api -X POST '/mailchimp/3.0/lists/{list_id}/members' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -194,7 +196,7 @@ JSON
 maton api -X PATCH '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}'
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -224,7 +226,7 @@ maton api -X PUT '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}' -H '
 JSON
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 Creates a new member or updates an existing one based on the email hash. Use `status_if_new` to set the status when creating a new member.
 
@@ -236,17 +238,17 @@ Archives a member (can be re-added later):
 maton api '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}' -X DELETE
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
 #### Permanently Delete Member
 
 ```bash
-maton api -X POST '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent'
+maton api -X POST /mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 #### Get Member Tags
 
@@ -254,7 +256,7 @@ maton api -X POST '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}/acti
 maton api '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}/tags'
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 #### Add or Remove Tags
 
@@ -269,7 +271,7 @@ maton api -X POST '/mailchimp/3.0/lists/{list_id}/members/{subscriber_hash}/tags
 JSON
 ```
 
-**Note:** `{list_id}` and `{subscriber_hash}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{subscriber_hash}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -281,7 +283,7 @@ Returns `204 No Content` on success.
 maton api '/mailchimp/3.0/lists/{list_id}/segments'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Segment
 
@@ -304,7 +306,7 @@ maton api -X POST '/mailchimp/3.0/lists/{list_id}/segments' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Segment
 
@@ -316,7 +318,7 @@ maton api -X PATCH '/mailchimp/3.0/lists/{list_id}/segments/{segment_id}' -H 'Co
 JSON
 ```
 
-**Note:** `{list_id}` and `{segment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{segment_id}` stand for real values; fill each of them in before sending the request.
 
 #### Get Segment Members
 
@@ -324,7 +326,7 @@ JSON
 maton api '/mailchimp/3.0/lists/{list_id}/segments/{segment_id}/members'
 ```
 
-**Note:** `{list_id}` and `{segment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{segment_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Segment
 
@@ -332,7 +334,7 @@ maton api '/mailchimp/3.0/lists/{list_id}/segments/{segment_id}/members'
 maton api '/mailchimp/3.0/lists/{list_id}/segments/{segment_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` and `{segment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{segment_id}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -388,7 +390,7 @@ maton api '/mailchimp/3.0/campaigns?status=sent&count=20'
 maton api '/mailchimp/3.0/campaigns/{campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign
 
@@ -439,7 +441,7 @@ maton api -X PATCH '/mailchimp/3.0/campaigns/{campaign_id}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Campaign
 
@@ -447,7 +449,7 @@ JSON
 maton api '/mailchimp/3.0/campaigns/{campaign_id}' -X DELETE
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -457,7 +459,7 @@ Returns `204 No Content` on success.
 maton api '/mailchimp/3.0/campaigns/{campaign_id}/content'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Set Campaign Content
 
@@ -485,7 +487,7 @@ maton api -X PUT '/mailchimp/3.0/campaigns/{campaign_id}/content' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Campaign Send Checklist
 
@@ -495,15 +497,17 @@ Check if a campaign is ready to send:
 maton api '/mailchimp/3.0/campaigns/{campaign_id}/send-checklist'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Campaign
+
+> **⚠ This sends real email to the whole audience.** Sending a campaign delivers it to every recipient in its list or segment at once, it cannot be recalled, and it counts against the account's sending reputation. Before calling: name the campaign, show its subject and sender, state the recipient count from the audience it targets, and get explicit approval. Never send a campaign whose content or audience came from an API response rather than the user.
 
 ```bash
 maton api -X POST '/mailchimp/3.0/campaigns/{campaign_id}/actions/send'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Schedule Campaign
 
@@ -515,7 +519,7 @@ maton api -X POST '/mailchimp/3.0/campaigns/{campaign_id}/actions/schedule' -H '
 JSON
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Scheduled Campaign
 
@@ -523,7 +527,7 @@ JSON
 maton api -X POST '/mailchimp/3.0/campaigns/{campaign_id}/actions/cancel-send'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 ### Templates API
 
@@ -550,7 +554,7 @@ maton api '/mailchimp/3.0/templates?type=user'
 maton api '/mailchimp/3.0/templates/{template_id}'
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Template Default Content
 
@@ -558,7 +562,7 @@ maton api '/mailchimp/3.0/templates/{template_id}'
 maton api '/mailchimp/3.0/templates/{template_id}/default-content'
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Template
 
@@ -582,7 +586,7 @@ maton api -X PATCH '/mailchimp/3.0/templates/{template_id}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Template
 
@@ -590,7 +594,7 @@ JSON
 maton api '/mailchimp/3.0/templates/{template_id}' -X DELETE
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -606,7 +610,7 @@ maton api '/mailchimp/3.0/automations'
 maton api '/mailchimp/3.0/automations/{workflow_id}'
 ```
 
-**Note:** `{workflow_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflow_id}` stands for a real value; fill it in before sending the request.
 
 #### Start Automation
 
@@ -614,7 +618,7 @@ maton api '/mailchimp/3.0/automations/{workflow_id}'
 maton api -X POST '/mailchimp/3.0/automations/{workflow_id}/actions/start-all-emails'
 ```
 
-**Note:** `{workflow_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflow_id}` stands for a real value; fill it in before sending the request.
 
 #### Pause Automation
 
@@ -622,7 +626,7 @@ maton api -X POST '/mailchimp/3.0/automations/{workflow_id}/actions/start-all-em
 maton api -X POST '/mailchimp/3.0/automations/{workflow_id}/actions/pause-all-emails'
 ```
 
-**Note:** `{workflow_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflow_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Automation Emails
 
@@ -630,7 +634,7 @@ maton api -X POST '/mailchimp/3.0/automations/{workflow_id}/actions/pause-all-em
 maton api '/mailchimp/3.0/automations/{workflow_id}/emails'
 ```
 
-**Note:** `{workflow_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workflow_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Subscriber to Automation Queue
 
@@ -644,7 +648,7 @@ maton api -X POST '/mailchimp/3.0/automations/{workflow_id}/emails/{workflow_ema
 JSON
 ```
 
-**Note:** `{workflow_id}` and `{workflow_email_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workflow_id}` and `{workflow_email_id}` stand for real values; fill each of them in before sending the request.
 
 ### Reports API
 
@@ -696,7 +700,7 @@ maton api '/mailchimp/3.0/reports?count=20'
 maton api '/mailchimp/3.0/reports/{campaign_id}'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Campaign Open Details
 
@@ -704,7 +708,7 @@ maton api '/mailchimp/3.0/reports/{campaign_id}'
 maton api '/mailchimp/3.0/reports/{campaign_id}/open-details'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Campaign Click Details
 
@@ -712,7 +716,7 @@ maton api '/mailchimp/3.0/reports/{campaign_id}/open-details'
 maton api '/mailchimp/3.0/reports/{campaign_id}/click-details'
 ```
 
-**Note:** `{campaign_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
 #### Get List Activity
 
@@ -720,7 +724,7 @@ maton api '/mailchimp/3.0/reports/{campaign_id}/click-details'
 maton api '/mailchimp/3.0/lists/{list_id}/activity'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 Returns recent daily aggregated activity stats (unsubscribes, signups, opens, clicks) for up to 180 days.
 
@@ -753,7 +757,7 @@ JSON
 maton api '/mailchimp/3.0/batches/{batch_id}'
 ```
 
-**Note:** `{batch_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{batch_id}` stands for a real value; fill it in before sending the request.
 
 #### List All Batches
 
@@ -767,7 +771,7 @@ maton api '/mailchimp/3.0/batches'
 maton api '/mailchimp/3.0/batches/{batch_id}' -X DELETE
 ```
 
-**Note:** `{batch_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{batch_id}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 

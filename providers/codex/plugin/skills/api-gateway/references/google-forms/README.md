@@ -9,10 +9,20 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://forms.googleapis.com/v1/forms`
-- Gateway: `https://api.maton.ai/google-forms/v1/forms`
+- Upstream: `forms.googleapis.com/v1/forms`
+- Gateway: `api.maton.ai/google-forms/v1/forms`
 
 ### Forms API
+
+#### List Forms
+
+Lists the user's forms through Google Drive's `files.list`, on this connection. Takes `files.list`'s parameters (`q`, `orderBy`, `pageSize`, `pageToken`, `fields`, `corpora`, `driveId`, `includeItemsFromAllDrives`, `supportsAllDrives`) and returns Drive's response; the gateway always limits results to this app's file type and leaves out trashed files.
+
+Needs the `https://www.googleapis.com/auth/drive.readonly` scope (a `403` names it otherwise): add it when creating the connection, or with `maton connection reauthorize {connection_id} --scopes` listing the connection's current scopes plus `drive.readonly`. Other Drive endpoints are refused here; use a `google-drive` connection for them.
+
+```bash
+maton api "/google-forms/drive/v3/files?q=name%20contains%20'Survey'&orderBy=modifiedTime%20desc&pageSize=20&fields=nextPageToken,files(id,name,modifiedTime)"
+```
 
 #### Get Form
 
@@ -20,7 +30,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 maton api '/google-forms/v1/forms/{formId}'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Create Form
 
@@ -59,7 +69,7 @@ maton api -X POST '/google-forms/v1/forms/{formId}:batchUpdate' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### List Responses
 
@@ -67,7 +77,7 @@ JSON
 maton api '/google-forms/v1/forms/{formId}/responses'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Get Response
 
@@ -75,7 +85,7 @@ maton api '/google-forms/v1/forms/{formId}/responses'
 maton api '/google-forms/v1/forms/{formId}/responses/{responseId}'
 ```
 
-**Note:** `{formId}` and `{responseId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}` and `{responseId}` stand for real values; fill each of them in before sending the request.
 
 ### Common Requests for batchUpdate
 

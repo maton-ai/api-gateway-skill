@@ -4,13 +4,20 @@
 
 > **Safety:** All write operations (POST, PUT, PATCH, DELETE) require explicit user confirmation before execution. Verify the target resource and intended effect with the user first. See the main [SKILL.md](../../SKILL.md#security--permissions) for full security policy.
 
+> **Privacy — people, calls, texts and notes are personal data about real people.** A Follow Up Boss account holds home buyers' and sellers' names, email addresses, phone numbers, addresses, price ranges, and the agents' notes, call logs and text message logs about them. This is personal data under GDPR/CCPA, and the leads are third parties who gave their details to the user's brokerage, not to an agent.
+> - The sample values below (`Jane Doe`, `jane@example.com`, `555-555-0100`) are **placeholders**. Never send them to a live account, and never invent contact details to fill a required field — ask the user.
+> - Retrieve only the records the task needs. Filter server-side (`personId`, `email`, `phone`, `stage`, `assignedUserId`) rather than paging through the whole database, and do not export the people list.
+> - Return the narrowest answer that satisfies the request; don't print full person records, call logs or text threads when the user asked one question.
+> - **Never forward Follow Up Boss contact data to a third-party host** — not to a trigger destination, external webhook, spreadsheet service, or enrichment API — without explicit user approval for that specific transfer.
+> - Confirm the exact person by name or email (not just a numeric ID) before any write, and never bulk-update records without per-record approval.
+
 **App name:** `follow-up-boss`
 **Upstream base URL:** `api.followupboss.com`
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.followupboss.com/v1/people`
-- Gateway: `https://api.maton.ai/follow-up-boss/v1/people`
+- Upstream: `api.followupboss.com/v1/people`
+- Gateway: `api.maton.ai/follow-up-boss/v1/people`
 
 ### Identity
 
@@ -81,7 +88,7 @@ maton api '/follow-up-boss/v1/people?limit=5&sort=-created&stage=Lead'
     "limit": 5,
     "total": 42,
     "next": "{cursor}",
-    "nextLink": "https://api.followupboss.com/v1/people?limit=5&next={cursor}"
+    "nextLink": ".../v1/people?limit=5&next={cursor}"
   },
   "people": [
     {
@@ -109,7 +116,7 @@ maton api '/follow-up-boss/v1/people?limit=5&sort=-created&stage=Lead'
 maton api '/follow-up-boss/v1/people/{person_id}'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request.
 
 #### Check for a Duplicate
 
@@ -117,7 +124,7 @@ maton api '/follow-up-boss/v1/people/{person_id}'
 maton api '/follow-up-boss/v1/people/checkDuplicate?email={email}'
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request. Also accepts `phone`. Returns `{"found": true}` or `{"found": false}`; it creates nothing.
+**Note:** `{email}` stands for a real value; fill it in before sending the request. Also accepts `phone`. Returns `{"found": true}` or `{"found": false}`; it creates nothing.
 
 #### Create Person
 
@@ -150,7 +157,7 @@ maton api -X PUT '/follow-up-boss/v1/people/{person_id}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request. For array fields (`emails`, `phones`, `tags`), read the person first and send the full intended list.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request. For array fields (`emails`, `phones`, `tags`), read the person first and send the full intended list.
 
 ### Events (Sending In Leads)
 
@@ -184,7 +191,7 @@ JSON
 maton api '/follow-up-boss/v1/events?personId={person_id}&limit=10'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request. `GET /v1/events` has its own, lower rate limit (the `events` context in the `X-RateLimit-*` headers).
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request. `GET /v1/events` has its own, lower rate limit (the `events` context in the `X-RateLimit-*` headers).
 
 ### Deals
 
@@ -202,7 +209,7 @@ maton api '/follow-up-boss/v1/deals?limit=10'
 maton api '/follow-up-boss/v1/deals?pipelineId={pipeline_id}&limit=5'
 ```
 
-**Note:** `{pipeline_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{pipeline_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Deal
 
@@ -210,7 +217,7 @@ maton api '/follow-up-boss/v1/deals?pipelineId={pipeline_id}&limit=5'
 maton api '/follow-up-boss/v1/deals/{deal_id}'
 ```
 
-**Note:** `{deal_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deal_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Deal
 
@@ -243,7 +250,7 @@ maton api '/follow-up-boss/v1/pipelines'
 maton api '/follow-up-boss/v1/pipelines/{pipeline_id}'
 ```
 
-**Note:** `{pipeline_id}` is a placeholder. Replace it with a real value before sending the request. Each pipeline lists its deal `stages`.
+**Note:** `{pipeline_id}` stands for a real value; fill it in before sending the request. Each pipeline lists its deal `stages`.
 
 #### List Person Stages
 
@@ -269,7 +276,7 @@ maton api '/follow-up-boss/v1/tasks?limit=10'
 maton api '/follow-up-boss/v1/tasks?personId={person_id}&limit=5'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Task
 
@@ -277,7 +284,7 @@ maton api '/follow-up-boss/v1/tasks?personId={person_id}&limit=5'
 maton api '/follow-up-boss/v1/tasks/{task_id}'
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -305,7 +312,7 @@ maton api -X PUT '/follow-up-boss/v1/tasks/{task_id}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 
@@ -315,7 +322,7 @@ JSON
 maton api '/follow-up-boss/v1/notes?personId={person_id}&limit=10'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Note
 
@@ -323,7 +330,7 @@ maton api '/follow-up-boss/v1/notes?personId={person_id}&limit=10'
 maton api '/follow-up-boss/v1/notes/{note_id}'
 ```
 
-**Note:** `{note_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{note_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Note
 
@@ -346,7 +353,7 @@ JSON
 maton api '/follow-up-boss/v1/calls?personId={person_id}&limit=10'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request. Call logs carry phone numbers, durations, outcomes and notes.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request. Call logs carry phone numbers, durations, outcomes and notes.
 
 ### Text Messages
 
@@ -356,7 +363,7 @@ maton api '/follow-up-boss/v1/calls?personId={person_id}&limit=10'
 maton api '/follow-up-boss/v1/textMessages?personId={person_id}&limit=10'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request.
 
 A filter is required: without one of `personId`, `threadId`, `phone`, `toNumber`, `fromNumber`, `sharedInboxId`, `groupTextId`, `participants`, or an ID list, the request returns `400`. The response collection key is `textmessages` (lowercase). `POST /v1/textMessages` only records a text on the timeline; it never sends an SMS.
 
@@ -376,7 +383,7 @@ maton api '/follow-up-boss/v1/appointments?limit=10'
 maton api '/follow-up-boss/v1/appointments?personId={person_id}&limit=5'
 ```
 
-**Note:** `{person_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{person_id}` stands for a real value; fill it in before sending the request.
 
 #### List Appointment Types and Outcomes
 
@@ -417,7 +424,7 @@ maton api '/follow-up-boss/v1/users?limit=10'
 maton api '/follow-up-boss/v1/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Other Read Endpoints
 
@@ -447,7 +454,7 @@ maton api '/follow-up-boss/v1/people?limit=100'
 maton api '/follow-up-boss/v1/people?limit=100&next={cursor}'
 ```
 
-**Note:** `{cursor}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cursor}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

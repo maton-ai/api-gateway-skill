@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://analyticsdata.googleapis.com/v1beta/properties/{propertyId}:runReport`
-- Gateway: `https://api.maton.ai/google-analytics-data/v1beta/properties/{propertyId}:runReport`
+- Upstream: `analyticsdata.googleapis.com/v1beta/properties/{propertyId}:runReport`
+- Gateway: `api.maton.ai/google-analytics-data/v1beta/properties/{propertyId}:runReport`
 
 ### Reports API
 
@@ -28,7 +28,7 @@ maton api -X POST '/google-analytics-data/v1beta/properties/{propertyId}:runRepo
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### Run Realtime Report
 
@@ -43,7 +43,7 @@ maton api -X POST '/google-analytics-data/v1beta/properties/{propertyId}:runReal
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### Batch Run Reports
 
@@ -68,7 +68,7 @@ maton api -X POST '/google-analytics-data/v1beta/properties/{propertyId}:batchRu
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 ### Metadata API
 
@@ -76,7 +76,7 @@ EOF
 maton api '/google-analytics-data/v1beta/properties/{propertyId}/metadata'
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 ### Common Report Examples
 

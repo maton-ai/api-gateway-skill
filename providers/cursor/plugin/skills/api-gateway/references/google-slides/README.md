@@ -9,10 +9,20 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://slides.googleapis.com/v1/presentations`
-- Gateway: `https://api.maton.ai/google-slides/v1/presentations`
+- Upstream: `slides.googleapis.com/v1/presentations`
+- Gateway: `api.maton.ai/google-slides/v1/presentations`
 
 ### Presentations API
+
+#### List Presentations
+
+Lists the user's presentations through Google Drive's `files.list`, on this connection. Takes `files.list`'s parameters (`q`, `orderBy`, `pageSize`, `pageToken`, `fields`, `corpora`, `driveId`, `includeItemsFromAllDrives`, `supportsAllDrives`) and returns Drive's response; the gateway always limits results to this app's file type and leaves out trashed files.
+
+Needs the `https://www.googleapis.com/auth/drive.readonly` scope (a `403` names it otherwise): add it when creating the connection, or with `maton connection reauthorize {connection_id} --scopes` listing the connection's current scopes plus `drive.readonly`. Other Drive endpoints are refused here; use a `google-drive` connection for them.
+
+```bash
+maton api "/google-slides/drive/v3/files?q=name%20contains%20'Review'&orderBy=modifiedTime%20desc&pageSize=20&fields=nextPageToken,files(id,name,modifiedTime)"
+```
 
 #### Create Presentation
 
@@ -30,7 +40,7 @@ JSON
 maton api '/google-slides/v1/presentations/{presentationId}'
 ```
 
-**Note:** `{presentationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{presentationId}` stands for a real value; fill it in before sending the request.
 
 ### Pages API
 
@@ -40,7 +50,7 @@ maton api '/google-slides/v1/presentations/{presentationId}'
 maton api '/google-slides/v1/presentations/{presentationId}/pages/{pageId}'
 ```
 
-**Note:** `{presentationId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Page Thumbnail
 
@@ -48,7 +58,7 @@ maton api '/google-slides/v1/presentations/{presentationId}/pages/{pageId}'
 maton api '/google-slides/v1/presentations/{presentationId}/pages/{pageId}/thumbnail'
 ```
 
-**Note:** `{presentationId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 With custom size:
 
@@ -56,7 +66,7 @@ With custom size:
 maton api '/google-slides/v1/presentations/{presentationId}/pages/{pageId}/thumbnail?thumbnailProperties.mimeType=PNG&thumbnailProperties.thumbnailSize=LARGE'
 ```
 
-**Note:** `{presentationId}` and `{pageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{pageId}` stand for real values; fill each of them in before sending the request.
 
 ### Batch Updates API
 
@@ -70,7 +80,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{presentationId}` stands for a real value; fill it in before sending the request.
 
 #### Create Slide
 
@@ -91,7 +101,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{presentationId}` stands for a real value; fill it in before sending the request.
 
 Available predefined layouts:
 - `BLANK`
@@ -122,7 +132,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` and `{shapeId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{shapeId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Text
 
@@ -143,7 +153,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` and `{shapeId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{shapeId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Shape
 
@@ -176,7 +186,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` and `{slideId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{slideId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Image
 
@@ -209,7 +219,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` and `{slideId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{slideId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Object
 
@@ -227,7 +237,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` and `{objectId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{objectId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Text Style
 
@@ -258,7 +268,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` and `{shapeId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{presentationId}` and `{shapeId}` stand for real values; fill each of them in before sending the request.
 
 #### Replace All Text
 
@@ -280,7 +290,7 @@ maton api -X POST '/google-slides/v1/presentations/{presentationId}:batchUpdate'
 JSON
 ```
 
-**Note:** `{presentationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{presentationId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

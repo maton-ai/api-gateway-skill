@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://rest.clicksend.com/v3/account`
-- Gateway: `https://api.maton.ai/clicksend/v3/account`
+- Upstream: `rest.clicksend.com/v3/account`
+- Gateway: `api.maton.ai/clicksend/v3/account`
 
 ### Account API
 
@@ -123,7 +123,7 @@ maton api '/clicksend/v3/sms/receipts'
 maton api -X PUT '/clicksend/v3/sms/{message_id}/cancel'
 ```
 
-**Note:** `{message_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{message_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel All Scheduled SMS
 
@@ -171,7 +171,7 @@ maton api -X POST '/clicksend/v3/sms/templates' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{name}` stands for a real value; fill it in before sending the request.
 
 #### Update Template
 
@@ -184,7 +184,7 @@ maton api -X PUT '/clicksend/v3/sms/templates/{template_id}' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Template
 
@@ -192,7 +192,7 @@ JSON
 maton api '/clicksend/v3/sms/templates/{template_id}' -X DELETE
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 ### MMS API
 
@@ -308,7 +308,7 @@ JSON
 maton api -X PUT '/clicksend/v3/voice/{message_id}/cancel'
 ```
 
-**Note:** `{message_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{message_id}` stands for a real value; fill it in before sending the request.
 
 ### Contact Lists API
 
@@ -348,7 +348,7 @@ maton api '/clicksend/v3/lists'
 maton api '/clicksend/v3/lists/{list_id}'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Create List
 
@@ -370,7 +370,7 @@ maton api -X PUT '/clicksend/v3/lists/{list_id}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete List
 
@@ -378,17 +378,19 @@ JSON
 maton api '/clicksend/v3/lists/{list_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Remove Duplicates
 
 ```bash
-maton api -X PUT '/clicksend/v3/lists/{list_id}/remove-duplicates'
+maton api -X PUT /clicksend/v3/lists/{list_id}/remove-duplicates
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 ### Contacts API
+
+> **Personal data.** Contact records carry phone numbers, names, email addresses, and postal details. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
 
 #### List Contacts in List
 
@@ -396,7 +398,7 @@ maton api -X PUT '/clicksend/v3/lists/{list_id}/remove-duplicates'
 maton api '/clicksend/v3/lists/{list_id}/contacts'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -412,7 +414,7 @@ maton api '/clicksend/v3/lists/{list_id}/contacts'
 maton api '/clicksend/v3/lists/{list_id}/contacts/{contact_id}'
 ```
 
-**Note:** `{list_id}` and `{contact_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{contact_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -451,7 +453,7 @@ maton api -X POST '/clicksend/v3/lists/{list_id}/contacts' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 **Contact Fields:**
 
@@ -478,7 +480,7 @@ maton api -X PUT '/clicksend/v3/lists/{list_id}/contacts/{contact_id}' -H 'Conte
 JSON
 ```
 
-**Note:** `{list_id}` and `{contact_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{contact_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Contact
 
@@ -486,7 +488,7 @@ JSON
 maton api '/clicksend/v3/lists/{list_id}/contacts/{contact_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` and `{contact_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{list_id}` and `{contact_id}` stand for real values; fill each of them in before sending the request.
 
 #### Copy Contact to Another List
 
@@ -494,7 +496,7 @@ maton api '/clicksend/v3/lists/{list_id}/contacts/{contact_id}' -X DELETE
 maton api -X PUT '/clicksend/v3/lists/{from_list_id}/contacts/{contact_id}/copy/{to_list_id}'
 ```
 
-**Note:** `{from_list_id}`, `{contact_id}` and `{to_list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{from_list_id}`, `{contact_id}` and `{to_list_id}` stand for real values; fill each of them in before sending the request.
 
 #### Transfer Contact to Another List
 
@@ -502,7 +504,7 @@ maton api -X PUT '/clicksend/v3/lists/{from_list_id}/contacts/{contact_id}/copy/
 maton api -X PUT '/clicksend/v3/lists/{from_list_id}/contacts/{contact_id}/transfer/{to_list_id}'
 ```
 
-**Note:** `{from_list_id}`, `{contact_id}` and `{to_list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{from_list_id}`, `{contact_id}` and `{to_list_id}` stand for real values; fill each of them in before sending the request.
 
 ### Email Addresses API
 
@@ -530,7 +532,7 @@ JSON
 maton api '/clicksend/v3/email/addresses/{email_address_id}' -X DELETE
 ```
 
-**Note:** `{email_address_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email_address_id}` stands for a real value; fill it in before sending the request.
 
 ### Utility Endpoints API
 

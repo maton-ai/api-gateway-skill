@@ -9,10 +9,10 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.dropboxapi.com/2/users/get_current_account`
-- Gateway: `https://api.maton.ai/dropbox/2/users/get_current_account`
+- Upstream: `api.dropboxapi.com/2/users/get_current_account`
+- Gateway: `api.maton.ai/dropbox/2/users/get_current_account`
 
-**Important:** All Dropbox API v2 endpoints use HTTP POST. Most endpoints use JSON request bodies, but upload/download endpoints use binary content with parameters in the `Dropbox-API-Arg` header.
+**Important:** All Dropbox API v2 endpoints use HTTP POST — so the method never tells you whether a call reads or writes. Judge by the endpoint: `delete`, `delete_batch`, `move`, `move_batch`, `copy`, `upload`, `restore`, `add_tag`, `remove_tag`, and `create_folder` change the user's files and need explicit confirmation naming the exact path; `list_folder`, `get_metadata`, `search`, `download`, and `list_revisions` only read. Most endpoints use JSON request bodies, but upload/download endpoints use binary content with parameters in the `Dropbox-API-Arg` header.
 
 ### Users API
 
@@ -265,6 +265,8 @@ JSON
 ```
 
 #### Get Temporary Link
+
+> **The link works for anyone who has it.** `get_temporary_link` returns a URL that serves the file's contents without authentication for about four hours. Hand it to the user only, never place it in output that persists or in another app, and prefer downloading through the gateway when the bytes are all you need.
 
 ```bash
 maton api -X POST '/dropbox/2/files/get_temporary_link' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -686,7 +688,8 @@ Returns `null` on success.
 #### Remove Tag
 
 ```bash
-maton api -X POST '/dropbox/2/files/tags/remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /dropbox/2/files/tags/remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "path": "/document.pdf",
   "tag_text": "important"

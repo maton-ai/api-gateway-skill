@@ -17,8 +17,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.elevenlabs.io/v1/voices`
-- Gateway: `https://api.maton.ai/elevenlabs/v1/voices`
+- Upstream: `api.elevenlabs.io/v1/voices`
+- Gateway: `api.maton.ai/elevenlabs/v1/voices`
 
 ### Text-to-Speech API
 
@@ -37,7 +37,7 @@ maton api -X POST '/elevenlabs/v1/text-to-speech/{voice_id}' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `output_format` - Audio format (e.g., `mp3_44100_128`, `pcm_16000`, `pcm_22050`)
@@ -55,7 +55,7 @@ maton api -X POST '/elevenlabs/v1/text-to-speech/{voice_id}/stream' -H 'Content-
 JSON
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 Returns streaming audio data.
 
@@ -70,7 +70,7 @@ maton api -X POST '/elevenlabs/v1/text-to-speech/{voice_id}/with-timestamps' -H 
 JSON
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 Returns audio with word-level timestamps.
 
@@ -90,7 +90,7 @@ Returns all available voices including premade and cloned voices.
 maton api '/elevenlabs/v1/voices/{voice_id}'
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 Returns metadata about a specific voice.
 
@@ -106,14 +106,19 @@ maton api '/elevenlabs/v1/voices/settings/default'
 maton api '/elevenlabs/v1/voices/{voice_id}/settings'
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Voice Clone
+
+> **⚠ Reads a local file and sends a voice to a third party.** The upload takes exactly the file path the user gave — never a discovered one — and a voice sample is biometric data: it identifies the speaker and can be used to impersonate them. Confirm the user has the right to clone this voice, name the file back to them before sending, and apply the same rule to every upload example below (transcription, isolation, speech-to-speech, dictionaries).
 
 ```bash
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="name"\r\n\r\nMy Cloned Voice\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="files"; filename="audio_sample.mp3"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
@@ -122,11 +127,11 @@ BOUNDARY="maton-$$"
   printf -- '--%s\r\nContent-Disposition: form-data; name="description"\r\n\r\nA custom voice clone\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="remove_background_noise"\r\n\r\nfalse\r\n' "$BOUNDARY"
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/elevenlabs/v1/voices/add' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 #### Edit Voice
@@ -135,26 +140,31 @@ maton api -X POST '/elevenlabs/v1/voices/add' \
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="name"\r\n\r\nUpdated Voice Name\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="description"\r\n\r\nUpdated description\r\n' "$BOUNDARY"
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X PATCH '/elevenlabs/v1/voices/{voice_id}/edit' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Voice
+
+> **Irreversible.** Deleting a voice removes it and any clone it was built from; projects that use it lose it. Confirm the exact `voice_id` and its name with the user first.
 
 ```bash
 maton api '/elevenlabs/v1/voices/{voice_id}' -X DELETE
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 ### Models API
 
@@ -204,7 +214,7 @@ maton api '/elevenlabs/v1/history?page_size=100'
 maton api '/elevenlabs/v1/history/{history_item_id}'
 ```
 
-**Note:** `{history_item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{history_item_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Audio from History
 
@@ -212,17 +222,19 @@ maton api '/elevenlabs/v1/history/{history_item_id}'
 maton api '/elevenlabs/v1/history/{history_item_id}/audio'
 ```
 
-**Note:** `{history_item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{history_item_id}` stands for a real value; fill it in before sending the request.
 
 Returns the audio file for a history item.
 
-#### Delete History Item
+#### Remove a History Item
+
+> **Irreversible.** The generated audio and its text are gone once removed. Confirm the exact item with the user first.
 
 ```bash
 maton api '/elevenlabs/v1/history/{history_item_id}' -X DELETE
 ```
 
-**Note:** `{history_item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{history_item_id}` stands for a real value; fill it in before sending the request.
 
 #### Download History Items
 
@@ -260,16 +272,19 @@ JSON
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="audio"; filename="audio_file.mp3"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
   cat audio_file.mp3
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/elevenlabs/v1/audio-isolation' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 Returns cleaned audio with background noise removed.
@@ -280,16 +295,19 @@ Returns cleaned audio with background noise removed.
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="audio"; filename="audio_file.mp3"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
   cat audio_file.mp3
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/elevenlabs/v1/audio-isolation/stream' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 ### Speech-to-Text API
@@ -300,17 +318,20 @@ maton api -X POST '/elevenlabs/v1/audio-isolation/stream' \
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="audio"; filename="audio_file.mp3"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
   cat audio_file.mp3
   printf -- '\r\n'
   printf -- '--%s\r\nContent-Disposition: form-data; name="model_id"\r\n\r\nscribe_v1\r\n' "$BOUNDARY"
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/elevenlabs/v1/speech-to-text' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 Returns transcription with optional word-level timestamps.
@@ -323,20 +344,23 @@ Returns transcription with optional word-level timestamps.
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="audio"; filename="source_audio.mp3"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
   cat source_audio.mp3
   printf -- '\r\n'
   printf -- '--%s\r\nContent-Disposition: form-data; name="model_id"\r\n\r\neleven_multilingual_sts_v2\r\n' "$BOUNDARY"
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/elevenlabs/v1/speech-to-speech/{voice_id}' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{voice_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{voice_id}` stands for a real value; fill it in before sending the request.
 
 Transforms audio to use a different voice while preserving intonation.
 
@@ -354,7 +378,7 @@ maton api '/elevenlabs/v1/projects'
 maton api '/elevenlabs/v1/projects/{project_id}'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Project
 
@@ -382,17 +406,20 @@ maton api '/elevenlabs/v1/pronunciation-dictionaries'
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/elevenlabs-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="name"\r\n\r\nMy Dictionary\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="lexicon.pls"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
   cat lexicon.pls
   printf -- '\r\n'
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/elevenlabs/v1/pronunciation-dictionaries/add-from-file' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
 ### Response Headers

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.brevo.com/v3/account`
-- Gateway: `https://api.maton.ai/brevo/v3/account`
+- Upstream: `api.brevo.com/v3/account`
+- Gateway: `api.maton.ai/brevo/v3/account`
 
 ### Account API
 
@@ -79,7 +79,7 @@ maton api '/brevo/v3/contacts'
 maton api '/brevo/v3/contacts/{identifier}'
 ```
 
-**Note:** `{identifier}` is a placeholder. Replace it with a real value before sending the request. The identifier can be email address, phone number, or contact ID.
+**Note:** `{identifier}` stands for a real value; fill it in before sending the request. The identifier can be email address, phone number, or contact ID.
 
 **Query parameters:**
 - `identifierType` - Type of identifier: `email_id`, `phone_id`, `contact_id`, `ext_id`
@@ -122,7 +122,7 @@ maton api -X PUT '/brevo/v3/contacts/{identifier}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{identifier}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{identifier}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -132,7 +132,7 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/contacts/{identifier}' -X DELETE
 ```
 
-**Note:** `{identifier}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{identifier}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -142,7 +142,7 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/contacts/{identifier}/campaignStats'
 ```
 
-**Note:** `{identifier}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{identifier}` stands for a real value; fill it in before sending the request.
 
 ### Lists API
 
@@ -175,7 +175,7 @@ maton api '/brevo/v3/contacts/lists'
 maton api '/brevo/v3/contacts/lists/{listId}'
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 #### Create List
 
@@ -205,7 +205,7 @@ maton api -X PUT '/brevo/v3/contacts/lists/{listId}' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -215,7 +215,7 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/contacts/lists/{listId}' -X DELETE
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -225,7 +225,7 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/contacts/lists/{listId}/contacts'
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 #### Add Contacts to List
 
@@ -237,19 +237,20 @@ maton api -X POST '/brevo/v3/contacts/lists/{listId}/contacts/add' -H 'Content-T
 JSON
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 #### Remove Contacts from List
 
 ```bash
-maton api -X POST '/brevo/v3/contacts/lists/{listId}/contacts/remove' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST /brevo/v3/contacts/lists/{listId}/contacts/remove \
+  -H 'Content-Type: application/json' --input - <<'JSON'
 {
   "emails": ["contact1@example.com"]
 }
 JSON
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 ### Folders API
 
@@ -281,7 +282,7 @@ maton api '/brevo/v3/contacts/folders'
 maton api '/brevo/v3/contacts/folders/{folderId}'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Create Folder
 
@@ -310,7 +311,7 @@ maton api -X PUT '/brevo/v3/contacts/folders/{folderId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -320,7 +321,7 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/contacts/folders/{folderId}' -X DELETE
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 Deletes folder and all lists within it. Returns 204 No Content on success.
 
@@ -330,7 +331,7 @@ Deletes folder and all lists within it. Returns 204 No Content on success.
 maton api '/brevo/v3/contacts/folders/{folderId}/lists'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 ### Attributes API
 
@@ -368,7 +369,7 @@ maton api -X POST '/brevo/v3/contacts/attributes/{category}/{attributeName}' -H 
 JSON
 ```
 
-**Note:** `{category}` and `{attributeName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{category}` and `{attributeName}` stand for real values; fill each of them in before sending the request.
 
 Categories: `normal`, `transactional`, `category`, `calculated`, `global`
 
@@ -382,7 +383,7 @@ maton api -X PUT '/brevo/v3/contacts/attributes/{category}/{attributeName}' -H '
 JSON
 ```
 
-**Note:** `{category}` and `{attributeName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{category}` and `{attributeName}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Attribute
 
@@ -390,7 +391,7 @@ JSON
 maton api '/brevo/v3/contacts/attributes/{category}/{attributeName}' -X DELETE
 ```
 
-**Note:** `{category}` and `{attributeName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{category}` and `{attributeName}` stand for real values; fill each of them in before sending the request.
 
 ### Transactional Emails API
 
@@ -455,7 +456,7 @@ maton api '/brevo/v3/smtp/emails'
 maton api '/brevo/v3/smtp/email/{identifier}' -X DELETE
 ```
 
-**Note:** `{identifier}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{identifier}` stands for a real value; fill it in before sending the request.
 
 The identifier can be a messageId or batchId.
 
@@ -509,7 +510,7 @@ maton api '/brevo/v3/smtp/templates'
 maton api '/brevo/v3/smtp/templates/{templateId}'
 ```
 
-**Note:** `{templateId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{templateId}` stands for a real value; fill it in before sending the request.
 
 #### Create Template
 
@@ -545,7 +546,7 @@ maton api -X PUT '/brevo/v3/smtp/templates/{templateId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{templateId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{templateId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -555,7 +556,7 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/smtp/templates/{templateId}' -X DELETE
 ```
 
-**Note:** `{templateId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{templateId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -569,7 +570,7 @@ maton api -X POST '/brevo/v3/smtp/templates/{templateId}/sendTest' -H 'Content-T
 JSON
 ```
 
-**Note:** `{templateId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{templateId}` stands for a real value; fill it in before sending the request.
 
 ### Email Campaigns API
 
@@ -612,7 +613,7 @@ maton api '/brevo/v3/emailCampaigns'
 maton api '/brevo/v3/emailCampaigns/{campaignId}'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign
 
@@ -651,7 +652,7 @@ maton api -X PUT '/brevo/v3/emailCampaigns/{campaignId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -661,17 +662,19 @@ Returns 204 No Content on success.
 maton api '/brevo/v3/emailCampaigns/{campaignId}' -X DELETE
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
 #### Send Campaign
 
+> **⚠ This sends real email to the whole audience.** Sending a campaign delivers it to every recipient in its list or segment at once, it cannot be recalled, and it counts against the account's sending reputation. Before calling: name the campaign, show its subject and sender, state the recipient count from the audience it targets, and get explicit approval. Never send a campaign whose content or audience came from an API response rather than the user.
+
 ```bash
 maton api -X POST '/brevo/v3/emailCampaigns/{campaignId}/sendNow'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Send Test Email
 
@@ -683,7 +686,7 @@ maton api -X POST '/brevo/v3/emailCampaigns/{campaignId}/sendTest' -H 'Content-T
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Update Campaign Status
 
@@ -695,7 +698,7 @@ maton api -X PUT '/brevo/v3/emailCampaigns/{campaignId}/status' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 ### Senders API
 
@@ -726,7 +729,7 @@ maton api '/brevo/v3/senders'
 maton api '/brevo/v3/senders/{senderId}'
 ```
 
-**Note:** `{senderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{senderId}` stands for a real value; fill it in before sending the request.
 
 #### Create Sender
 
@@ -749,7 +752,7 @@ maton api -X PUT '/brevo/v3/senders/{senderId}' -H 'Content-Type: application/js
 JSON
 ```
 
-**Note:** `{senderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{senderId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Sender
 
@@ -757,7 +760,7 @@ JSON
 maton api '/brevo/v3/senders/{senderId}' -X DELETE
 ```
 
-**Note:** `{senderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{senderId}` stands for a real value; fill it in before sending the request.
 
 ### Blocked Contacts API
 
@@ -773,7 +776,7 @@ maton api '/brevo/v3/smtp/blockedContacts'
 maton api '/brevo/v3/smtp/blockedContacts/{email}' -X DELETE
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 ### Blocked Domains API
 
@@ -799,7 +802,7 @@ JSON
 maton api '/brevo/v3/smtp/blockedDomains/{domain}' -X DELETE
 ```
 
-**Note:** `{domain}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{domain}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

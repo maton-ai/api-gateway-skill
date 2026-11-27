@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.googleapis.com/drive/v3/files`
-- Gateway: `https://api.maton.ai/google-drive/drive/v3/files`
+- Upstream: `www.googleapis.com/drive/v3/files`
+- Gateway: `api.maton.ai/google-drive/drive/v3/files`
 
 ### Files API
 
@@ -74,7 +74,7 @@ Or with `maton api`:
 maton api '/google-drive/drive/v3/files?fields=files(id,name,mimeType,createdTime,modifiedTime,size)'
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 ### Get File Metadata
 
@@ -88,7 +88,7 @@ Or with `maton api`:
 maton api '/google-drive/drive/v3/files/{fileId}?fields=id,name,mimeType,size,createdTime'
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### Download File Content
 
@@ -102,7 +102,7 @@ Or with `maton api`:
 maton api '/google-drive/drive/v3/files/{fileId}?alt=media'
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### Export Google Docs (to PDF, DOCX, etc.)
 
@@ -116,7 +116,7 @@ Or with `maton api`:
 maton api '/google-drive/drive/v3/files/{fileId}/export?mimeType=application/pdf'
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### Create File (metadata only)
 
@@ -168,7 +168,7 @@ maton api -X PATCH '/google-drive/drive/v3/files/{fileId}' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### Move File to Folder
 
@@ -182,7 +182,7 @@ Or with `maton api`:
 maton api -X PATCH '/google-drive/drive/v3/files/{fileId}?addParents={newFolderId}&removeParents={oldFolderId}'
 ```
 
-**Note:** `{fileId}`, `{newFolderId}` and `{oldFolderId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{fileId}`, `{newFolderId}` and `{oldFolderId}` stand for real values; fill each of them in before sending the request.
 
 ### Delete File
 
@@ -196,7 +196,7 @@ Or with `maton api`:
 maton api '/google-drive/drive/v3/files/{fileId}' -X DELETE
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### Copy File
 
@@ -214,7 +214,7 @@ maton api -X POST '/google-drive/drive/v3/files/{fileId}/copy' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### Permissions API
 
@@ -236,7 +236,7 @@ maton api -X POST '/google-drive/drive/v3/files/{fileId}/permissions' -H 'Conten
 JSON
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 ### File Uploads API
 
@@ -264,7 +264,7 @@ maton api -X POST '/google-drive/upload/drive/v3/files?uploadType=media' \
   --input '{file_path}'  # <file content>
 ```
 
-**Note:** `{file_path}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_path}` stands for a real value; fill it in before sending the request.
 
 #### Multipart Upload (with metadata, up to 5MB)
 
@@ -314,7 +314,7 @@ JSON
 # Step 2: Upload content to that URI
 ```
 
-**Note:** `{file_size}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{file_size}` stands for a real value; fill it in before sending the request.
 
 **Note:** The CLI automatically resumes from the last persisted offset if interrupted — re-run the same command.
 
@@ -324,7 +324,7 @@ JSON
 maton google-drive file upload ./myfile.txt --parent {folderId}
 ```
 
-**Note:** `{folderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folderId}` stands for a real value; fill it in before sending the request.
 
 #### Update File Content
 
@@ -340,7 +340,7 @@ maton api -X PATCH '/google-drive/upload/drive/v3/files/{fileId}?uploadType=medi
   --input '{file_path}'  # <new file content>
 ```
 
-**Note:** `{fileId}` and `{file_path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{fileId}` and `{file_path}` stand for real values; fill each of them in before sending the request.
 
 ### Filtering
 

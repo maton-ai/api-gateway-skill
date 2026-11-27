@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.twilio.com/2010-04-01/Accounts.json`
-- Gateway: `https://api.maton.ai/twilio/2010-04-01/Accounts.json`
+- Upstream: `api.twilio.com/2010-04-01/Accounts.json`
+- Gateway: `api.maton.ai/twilio/2010-04-01/Accounts.json`
 
 **Important:** Most Twilio endpoints require your Account SID in the path. Get it from `/Accounts.json`.
 
@@ -27,7 +27,7 @@ maton api '/twilio/2010-04-01/Accounts.json'
 {
   "accounts": [
     {
-      "sid": "{AccountSid}",
+      "sid": "{account_sid}",
       "friendly_name": "My first Twilio account",
       "status": "active",
       "date_created": "Mon, 09 Feb 2026 20:19:55 +0000",
@@ -43,9 +43,19 @@ maton api '/twilio/2010-04-01/Accounts.json'
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 ### Messages API
+
+> **Message and call records are private communications.** Listing or fetching them exposes message
+> bodies, phone numbers on both sides, timestamps and call metadata for a real connected account.
+> Read them only for a purpose the user asked for, filter to the narrowest set of records that
+> answers the question, and do not display, store or summarise contents beyond what was requested.
+>
+> **Redacting or deleting a message is irreversible.** `Update Message (Redact)` destroys the
+> stored body and `Delete Message` removes the record outright; neither can be recovered, and
+> both may remove evidence someone else depends on. Confirm the exact message SID and intent
+> with the user first.
 
 #### List Messages
 
@@ -53,7 +63,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}.json'
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Messages.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `PageSize` - Number of results per page (default: 50)
@@ -85,9 +95,15 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Messages.json'
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}.json'
 ```
 
-**Note:** `{AccountSid}` and `{MessageSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{MessageSid}` stand for real values; fill each of them in before sending the request.
 
 #### Send Message
+
+> **This reaches a real phone and costs real money.** Sending a message or placing a call delivers
+> to the recipient immediately and bills the connected Twilio account; updating or deleting numbers,
+> applications or records changes production resources. Echo the exact destination number, the body
+> and the expected effect back to the user and get confirmation before executing. Prefer Twilio test
+> credentials or a magic test number when demonstrating.
 
 ```bash
 maton api -X POST '/twilio/2010-04-01/Accounts/{AccountSid}/Messages.json' -H 'Content-Type: application/x-www-form-urlencoded' --input - <<'BODY'
@@ -95,7 +111,7 @@ To=+15559876543&From=+15551234567&Body=Hello%20from%20Twilio!
 BODY
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `To` (required) - Recipient phone number (E.164 format)
@@ -125,7 +141,7 @@ Body=
 BODY
 ```
 
-**Note:** `{AccountSid}` and `{MessageSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{MessageSid}` stand for real values; fill each of them in before sending the request.
 
 Setting Body to empty string redacts the message content.
 
@@ -135,11 +151,18 @@ Setting Body to empty string redacts the message content.
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}.json' -X DELETE
 ```
 
-**Note:** `{AccountSid}` and `{MessageSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{MessageSid}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
 ### Calls API
+
+> **Placing a call rings a real phone and bills the connected account.** `Make Call` dials the
+> number immediately and executes whatever TwiML you point it at; `End Call` cuts off a live
+> conversation; `Delete Call` destroys the record irreversibly. Call records also expose who
+> spoke to whom and for how long. Echo the destination number and the intended effect back to
+> the user and get confirmation before any of these, and prefer Twilio test credentials when
+> demonstrating.
 
 #### List Calls
 
@@ -147,7 +170,7 @@ Returns 204 No Content on success.
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Calls.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `PageSize` - Results per page
@@ -179,7 +202,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Calls.json'
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}.json'
 ```
 
-**Note:** `{AccountSid}` and `{CallSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{CallSid}` stand for real values; fill each of them in before sending the request.
 
 #### Make Call
 
@@ -189,7 +212,7 @@ To=+15559876543&From=+15551234567&Url=https://example.com/twiml
 BODY
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `To` (required) - Recipient phone number
@@ -198,7 +221,7 @@ BODY
 - `StatusCallback` (optional) - Webhook URL for call status updates
 - `StatusCallbackEvent` (optional) - Events to receive (initiated, ringing, answered, completed)
 - `Timeout` (optional) - Seconds to wait for answer (default: 60)
-- `Record` (optional) - Set to true to record the call
+- `Record` (optional) - Set to true to record the call. This records everyone on the call, not just the user, and many places require every participant to consent before a call is recorded. Leave it off unless the user explicitly asks for a recording, and before setting it confirm that the people being called will be told about the recording or have agreed to it. Recordings are stored in the Twilio account until deleted.
 
 #### End Call
 
@@ -208,7 +231,7 @@ Status=completed
 BODY
 ```
 
-**Note:** `{AccountSid}` and `{CallSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{CallSid}` stand for real values; fill each of them in before sending the request.
 
 Use `Status=completed` to end an in-progress call.
 
@@ -218,9 +241,15 @@ Use `Status=completed` to end an in-progress call.
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}.json' -X DELETE
 ```
 
-**Note:** `{AccountSid}` and `{CallSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{CallSid}` stand for real values; fill each of them in before sending the request.
 
 ### Phone Numbers API
+
+> **These calls change or release live telephony.** Updating a number re-points its voice and
+> messaging webhooks, silently breaking whatever handled its traffic; deleting one releases it
+> back to the carrier pool, which is permanent — the number cannot be reclaimed and anyone
+> calling or texting it stops reaching the user. Confirm the exact number and the intended
+> change first.
 
 #### List Incoming Phone Numbers
 
@@ -228,7 +257,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}.json' -X DEL
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -254,7 +283,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers.json'
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{PhoneNumberSid}.json'
 ```
 
-**Note:** `{AccountSid}` and `{PhoneNumberSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{PhoneNumberSid}` stand for real values; fill each of them in before sending the request.
 
 #### Update Phone Number
 
@@ -266,7 +295,7 @@ FriendlyName=Updated%20Name
 EOF
 ```
 
-**Note:** `{AccountSid}` and `{PhoneNumberSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{PhoneNumberSid}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Phone Number
 
@@ -274,9 +303,14 @@ EOF
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{PhoneNumberSid}.json' -X DELETE
 ```
 
-**Note:** `{AccountSid}` and `{PhoneNumberSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{PhoneNumberSid}` stand for real values; fill each of them in before sending the request.
 
 ### Applications API
+
+> **Applications hold the routing configuration numbers point at.** Creating, updating, or
+> deleting one changes how production calls and messages are handled, and a delete can leave
+> numbers pointing at nothing. Confirm the application SID and the intended change with the
+> user before writing.
 
 #### List Applications
 
@@ -284,7 +318,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{PhoneN
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Applications.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -306,7 +340,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Applications.json'
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Applications/{ApplicationSid}.json'
 ```
 
-**Note:** `{AccountSid}` and `{ApplicationSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{ApplicationSid}` stand for real values; fill each of them in before sending the request.
 
 #### Create Application
 
@@ -316,7 +350,7 @@ FriendlyName=My%20App&VoiceUrl=https://example.com/voice
 BODY
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -338,7 +372,7 @@ FriendlyName=Updated%20App%20Name
 EOF
 ```
 
-**Note:** `{AccountSid}` and `{ApplicationSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{ApplicationSid}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Application
 
@@ -346,11 +380,14 @@ EOF
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Applications/{ApplicationSid}.json' -X DELETE
 ```
 
-**Note:** `{AccountSid}` and `{ApplicationSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{ApplicationSid}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
 ### Queues API
+
+> **Queue changes affect callers who are waiting.** Deleting a queue drops the calls held in it.
+> Confirm the queue SID and the intended effect with the user before writing.
 
 #### List Queues
 
@@ -358,7 +395,7 @@ Returns 204 No Content on success.
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Queues.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -383,7 +420,7 @@ FriendlyName=Support%20Queue&MaxSize=100
 BODY
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 #### Update Queue
 
@@ -395,7 +432,7 @@ FriendlyName=Updated%20Queue%20Name
 EOF
 ```
 
-**Note:** `{AccountSid}` and `{QueueSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{QueueSid}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Queue
 
@@ -403,7 +440,7 @@ EOF
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}.json' -X DELETE
 ```
 
-**Note:** `{AccountSid}` and `{QueueSid}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{AccountSid}` and `{QueueSid}` stand for real values; fill each of them in before sending the request.
 
 #### List Addresses
 
@@ -411,7 +448,7 @@ maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Queues/{QueueSid}.json' -X D
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Addresses.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 #### Create Address
 
@@ -423,7 +460,7 @@ FriendlyName=Office&Street=123%20Main%20St&City=San%20Francisco&Region=CA&Postal
 EOF
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 ### Usage Records API
 
@@ -433,7 +470,7 @@ EOF
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Usage/Records.json'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `Category` - Filter by usage category (calls, sms, etc.)
@@ -464,7 +501,7 @@ Uses page-based pagination:
 maton api '/twilio/2010-04-01/Accounts/{AccountSid}/Messages.json?PageSize=50&Page=0'
 ```
 
-**Note:** `{AccountSid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{AccountSid}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `PageSize` - Results per page (default: 50)

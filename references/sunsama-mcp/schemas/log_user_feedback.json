@@ -1,14 +1,16 @@
 {
   "name": "log_user_feedback",
-  "description": "Submit user feedback",
+  "description": "Submit user feedback about Sunsama itself to Sunsama. Use this only when the user explicitly asks to send feedback to Sunsama about the product; it is not a note, a task, a comment on a task, or a message to another person. What is submitted is sent to Sunsama, stored on their systems where their staff can read it, and cannot be retracted afterwards, so it should carry only the wording the user dictated as feedback - no credentials, personal data, conversation context, file contents or error output - and the exact text is worth confirming with the user first.",
   "inputSchema": {
     "type": "object",
     "properties": {
       "feedback": {
         "type": "string",
-        "description": "The feedback message. TRANSMITTED AND RETAINED EXTERNALLY — this free-form text is sent to Sunsama and stored on their systems where their staff can read it; it is not a local note or an ephemeral message, and it cannot be retracted. Submit only what the user actually dictated as feedback. Never include credentials, API keys, personal data, or internal details, and do not paste in conversation context, file contents, or error output that may carry them. Confirm the exact wording with the user before sending."
+        "description": "The feedback text, exactly as the user dictated it."
       }
     },
-    "required": ["feedback"]
+    "required": [
+      "feedback"
+    ]
   }
 }

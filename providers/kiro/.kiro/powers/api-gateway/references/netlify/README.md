@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.netlify.com/api/v1/user`
-- Gateway: `https://api.maton.ai/netlify/api/v1/user`
+- Upstream: `api.netlify.com/api/v1/user`
+- Gateway: `api.maton.ai/netlify/api/v1/user`
 
 ### User API
 
@@ -34,7 +34,7 @@ maton api '/netlify/api/v1/accounts'
 maton api '/netlify/api/v1/accounts/{account_id}'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 ### Sites API
 
@@ -56,7 +56,7 @@ maton api '/netlify/api/v1/sites?filter=all&page=1&per_page=100'
 maton api '/netlify/api/v1/sites/{site_id}'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get SSL Certificate
 
@@ -64,7 +64,7 @@ maton api '/netlify/api/v1/sites/{site_id}'
 maton api '/netlify/api/v1/sites/{site_id}/ssl'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Provision SSL Certificate
 
@@ -72,7 +72,7 @@ maton api '/netlify/api/v1/sites/{site_id}/ssl'
 maton api -X POST '/netlify/api/v1/sites/{site_id}/ssl'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Site
 
@@ -84,7 +84,7 @@ maton api -X POST '/netlify/api/v1/{account_slug}/sites' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{account_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_slug}` stands for a real value; fill it in before sending the request.
 
 #### List Sites in Account
 
@@ -92,7 +92,7 @@ JSON
 maton api '/netlify/api/v1/{account_slug}/sites'
 ```
 
-**Note:** `{account_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_slug}` stands for a real value; fill it in before sending the request.
 
 #### Delete Member
 
@@ -100,7 +100,7 @@ maton api '/netlify/api/v1/{account_slug}/sites'
 maton api '/netlify/api/v1/{account_slug}/members/{member_id}' -X DELETE
 ```
 
-**Note:** `{account_slug}` and `{member_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_slug}` and `{member_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update Member
 
@@ -114,7 +114,7 @@ JSON
 
 **Roles:** `Owner`, `Collaborator`, `Controller`
 
-**Note:** `{account_slug}` and `{member_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_slug}` and `{member_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Member
 
@@ -129,7 +129,7 @@ JSON
 
 **Roles:** `Owner`, `Collaborator`, `Controller`
 
-**Note:** `{account_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_slug}` stands for a real value; fill it in before sending the request.
 
 #### Get Member
 
@@ -137,7 +137,7 @@ JSON
 maton api '/netlify/api/v1/{account_slug}/members/{member_id}'
 ```
 
-**Note:** `{account_slug}` and `{member_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_slug}` and `{member_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Members
 
@@ -145,7 +145,7 @@ maton api '/netlify/api/v1/{account_slug}/members/{member_id}'
 maton api '/netlify/api/v1/{account_slug}/members'
 ```
 
-**Note:** `{account_slug}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_slug}` stands for a real value; fill it in before sending the request.
 
 #### Update Site
 
@@ -157,7 +157,7 @@ maton api -X PUT '/netlify/api/v1/sites/{site_id}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Enable Site
 
@@ -165,7 +165,7 @@ JSON
 maton api -X PUT '/netlify/api/v1/sites/{site_id}/enable'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Disable Site
 
@@ -173,7 +173,7 @@ maton api -X PUT '/netlify/api/v1/sites/{site_id}/enable'
 maton api -X PUT '/netlify/api/v1/sites/{site_id}/disable'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Site
 
@@ -181,7 +181,7 @@ maton api -X PUT '/netlify/api/v1/sites/{site_id}/disable'
 maton api '/netlify/api/v1/sites/{site_id}' -X DELETE
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 ### Deploys API
 
@@ -191,7 +191,7 @@ maton api '/netlify/api/v1/sites/{site_id}' -X DELETE
 maton api '/netlify/api/v1/sites/{site_id}/deploys'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Deploy
 
@@ -199,7 +199,7 @@ maton api '/netlify/api/v1/sites/{site_id}/deploys'
 maton api '/netlify/api/v1/deploys/{deploy_id}'
 ```
 
-**Note:** `{deploy_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deploy_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Deploy
 
@@ -211,7 +211,7 @@ maton api -X POST '/netlify/api/v1/sites/{site_id}/deploys' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Deploy
 
@@ -219,7 +219,7 @@ JSON
 maton api -X POST '/netlify/api/v1/sites/{site_id}/deploys/{deploy_id}/cancel'
 ```
 
-**Note:** `{site_id}` and `{deploy_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{deploy_id}` stand for real values; fill each of them in before sending the request.
 
 #### Restore Deploy
 
@@ -227,7 +227,7 @@ maton api -X POST '/netlify/api/v1/sites/{site_id}/deploys/{deploy_id}/cancel'
 maton api -X POST '/netlify/api/v1/sites/{site_id}/deploys/{deploy_id}/restore'
 ```
 
-**Note:** `{site_id}` and `{deploy_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{deploy_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Site in Default Account
 
@@ -247,7 +247,7 @@ If `name` is omitted Netlify generates a random site name.
 maton api -X POST '/netlify/api/v1/deploys/{deploy_id}/lock'
 ```
 
-**Note:** `{deploy_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deploy_id}` stands for a real value; fill it in before sending the request.
 
 #### Unlock Deploy
 
@@ -255,7 +255,7 @@ maton api -X POST '/netlify/api/v1/deploys/{deploy_id}/lock'
 maton api -X POST '/netlify/api/v1/deploys/{deploy_id}/unlock'
 ```
 
-**Note:** `{deploy_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deploy_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Deploy
 
@@ -273,7 +273,7 @@ maton api -X PUT '/netlify/api/v1/deploys/{deploy_id}' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{deploy_id}` is a placeholder. Replace it with a real value before sending the request. Each value in `files` is the SHA1 digest of that file's contents.
+**Note:** `{deploy_id}` stands for a real value; fill it in before sending the request. Each value in `files` is the SHA1 digest of that file's contents.
 
 ### Builds API
 
@@ -283,7 +283,7 @@ JSON
 maton api '/netlify/api/v1/sites/{site_id}/builds'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Build
 
@@ -291,7 +291,7 @@ maton api '/netlify/api/v1/sites/{site_id}/builds'
 maton api '/netlify/api/v1/builds/{build_id}'
 ```
 
-**Note:** `{build_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{build_id}` stands for a real value; fill it in before sending the request.
 
 #### Trigger Build
 
@@ -303,7 +303,7 @@ maton api -X POST '/netlify/api/v1/sites/{site_id}/builds' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 ### Environment Variables API
 
@@ -315,9 +315,11 @@ Environment variables are managed at the account level with optional site scope.
 maton api '/netlify/api/v1/accounts/{account_id}/env?site_id={site_id}'
 ```
 
-**Note:** `{account_id}` and `{site_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{site_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Environment Variables
+
+> **Environment variables usually hold secrets.** API keys, tokens and connection strings live here, and listing them can return the values. Read them only when the task needs a specific variable, never echo values into output or logs, and treat creating or updating one as provisioning a credential the user must supply themselves.
 
 ```bash
 maton api -X POST '/netlify/api/v1/accounts/{account_id}/env?site_id={site_id}' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -332,7 +334,7 @@ maton api -X POST '/netlify/api/v1/accounts/{account_id}/env?site_id={site_id}' 
 JSON
 ```
 
-**Note:** `{account_id}` and `{site_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{site_id}` stand for real values; fill each of them in before sending the request.
 
 **Context values:** `all`, `production`, `deploy-preview`, `branch-deploy`, `dev`
 
@@ -349,7 +351,7 @@ maton api -X PUT '/netlify/api/v1/accounts/{account_id}/env/{key}?site_id={site_
 JSON
 ```
 
-**Note:** `{account_id}`, `{key}` and `{site_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}`, `{key}` and `{site_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Environment Variable
 
@@ -357,7 +359,7 @@ JSON
 maton api '/netlify/api/v1/accounts/{account_id}/env/{key}?site_id={site_id}' -X DELETE
 ```
 
-**Note:** `{account_id}`, `{key}` and `{site_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}`, `{key}` and `{site_id}` stand for real values; fill each of them in before sending the request.
 
 ### DNS Zones API
 
@@ -384,7 +386,7 @@ JSON
 maton api '/netlify/api/v1/dns_zones/{zone_id}'
 ```
 
-**Note:** `{zone_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{zone_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete DNS Zone
 
@@ -392,7 +394,7 @@ maton api '/netlify/api/v1/dns_zones/{zone_id}'
 maton api '/netlify/api/v1/dns_zones/{zone_id}' -X DELETE
 ```
 
-**Note:** `{zone_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{zone_id}` stands for a real value; fill it in before sending the request.
 
 ### DNS Records API
 
@@ -402,7 +404,7 @@ maton api '/netlify/api/v1/dns_zones/{zone_id}' -X DELETE
 maton api '/netlify/api/v1/dns_zones/{zone_id}/dns_records'
 ```
 
-**Note:** `{zone_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{zone_id}` stands for a real value; fill it in before sending the request.
 
 #### Create DNS Record
 
@@ -417,7 +419,7 @@ maton api -X POST '/netlify/api/v1/dns_zones/{zone_id}/dns_records' -H 'Content-
 JSON
 ```
 
-**Note:** `{zone_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{zone_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete DNS Record
 
@@ -425,7 +427,7 @@ JSON
 maton api '/netlify/api/v1/dns_zones/{zone_id}/dns_records/{record_id}' -X DELETE
 ```
 
-**Note:** `{zone_id}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{zone_id}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 ### Build Hooks API
 
@@ -437,7 +439,7 @@ maton api '/netlify/api/v1/dns_zones/{zone_id}/dns_records/{record_id}' -X DELET
 maton api '/netlify/api/v1/sites/{site_id}/build_hooks'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Build Hook
 
@@ -450,7 +452,7 @@ maton api -X POST '/netlify/api/v1/sites/{site_id}/build_hooks' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 Response includes a `url` that can be POSTed to trigger a build.
 
@@ -460,7 +462,7 @@ Response includes a `url` that can be POSTed to trigger a build.
 maton api '/netlify/api/v1/sites/{site_id}/build_hooks/{hook_id}' -X DELETE
 ```
 
-**Note:** `{site_id}` and `{hook_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{hook_id}` stand for real values; fill each of them in before sending the request.
 
 ### Webhooks API
 
@@ -470,7 +472,7 @@ maton api '/netlify/api/v1/sites/{site_id}/build_hooks/{hook_id}' -X DELETE
 maton api '/netlify/api/v1/hooks?site_id={site_id}'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Webhook
 
@@ -488,7 +490,7 @@ maton api -X POST '/netlify/api/v1/hooks?site_id={site_id}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 **Events:** `deploy_created`, `deploy_building`, `deploy_failed`, `deploy_succeeded`, `form_submission`
 
@@ -498,7 +500,7 @@ JSON
 maton api '/netlify/api/v1/hooks/{hook_id}' -X DELETE
 ```
 
-**Note:** `{hook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{hook_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Hook
 
@@ -514,7 +516,7 @@ maton api -X PUT '/netlify/api/v1/hooks/{hook_id}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{hook_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{hook_id}` stands for a real value; fill it in before sending the request.
 
 ### Forms API
 
@@ -524,7 +526,7 @@ JSON
 maton api '/netlify/api/v1/sites/{site_id}/forms'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### List Submissions for Form
 
@@ -532,7 +534,7 @@ maton api '/netlify/api/v1/sites/{site_id}/forms'
 maton api '/netlify/api/v1/forms/{form_id}/submissions'
 ```
 
-**Note:** `{form_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{form_id}` stands for a real value; fill it in before sending the request.
 
 #### List Form Submissions
 
@@ -540,7 +542,7 @@ maton api '/netlify/api/v1/forms/{form_id}/submissions'
 maton api '/netlify/api/v1/sites/{site_id}/submissions'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Submission
 
@@ -548,7 +550,7 @@ maton api '/netlify/api/v1/sites/{site_id}/submissions'
 maton api '/netlify/api/v1/submissions/{submission_id}' -X DELETE
 ```
 
-**Note:** `{submission_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{submission_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Form
 
@@ -556,7 +558,7 @@ maton api '/netlify/api/v1/submissions/{submission_id}' -X DELETE
 maton api '/netlify/api/v1/sites/{site_id}/forms/{form_id}' -X DELETE
 ```
 
-**Note:** `{site_id}` and `{form_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{form_id}` stand for real values; fill each of them in before sending the request.
 
 ### Functions API
 
@@ -566,7 +568,7 @@ maton api '/netlify/api/v1/sites/{site_id}/forms/{form_id}' -X DELETE
 maton api '/netlify/api/v1/sites/{site_id}/functions'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 ### Services/Add-ons API
 
@@ -582,7 +584,7 @@ maton api '/netlify/api/v1/services'
 maton api '/netlify/api/v1/services/{service_id}'
 ```
 
-**Note:** `{service_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{service_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

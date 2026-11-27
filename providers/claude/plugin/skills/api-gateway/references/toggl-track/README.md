@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.track.toggl.com/api/v9/me`
-- Gateway: `https://api.maton.ai/toggl-track/api/v9/me`
+- Upstream: `api.track.toggl.com/api/v9/me`
+- Gateway: `api.maton.ai/toggl-track/api/v9/me`
 
 ### User Info API
 
@@ -45,7 +45,7 @@ maton api '/toggl-track/api/v9/me/workspaces'
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 #### List Workspace Users
 
@@ -53,7 +53,7 @@ maton api '/toggl-track/api/v9/workspaces/{workspace_id}'
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/users'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 ### Time Entries API
 
@@ -83,7 +83,7 @@ Returns `null` if no time entry is currently running.
 maton api '/toggl-track/api/v9/me/time_entries/{time_entry_id}'
 ```
 
-**Note:** `{time_entry_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{time_entry_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Time Entry
 
@@ -101,7 +101,7 @@ maton api -X POST '/toggl-track/api/v9/workspaces/{workspace_id}/time_entries' -
 JSON
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Set `duration` to `-1` to start a running timer. The `created_with` field is required.
 
@@ -134,7 +134,7 @@ maton api -X PUT '/toggl-track/api/v9/workspaces/{workspace_id}/time_entries/{ti
 JSON
 ```
 
-**Note:** `{workspace_id}` and `{time_entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{time_entry_id}` stand for real values; fill each of them in before sending the request.
 
 #### Stop Time Entry
 
@@ -142,7 +142,7 @@ JSON
 maton api -X PATCH '/toggl-track/api/v9/workspaces/{workspace_id}/time_entries/{time_entry_id}/stop'
 ```
 
-**Note:** `{workspace_id}` and `{time_entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{time_entry_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Time Entry
 
@@ -150,7 +150,7 @@ maton api -X PATCH '/toggl-track/api/v9/workspaces/{workspace_id}/time_entries/{
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/time_entries/{time_entry_id}' -X DELETE
 ```
 
-**Note:** `{workspace_id}` and `{time_entry_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{time_entry_id}` stand for real values; fill each of them in before sending the request.
 
 ### Projects API
 
@@ -160,7 +160,7 @@ maton api '/toggl-track/api/v9/workspaces/{workspace_id}/time_entries/{time_entr
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/projects'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `active` (boolean) - Filter by active status
@@ -175,7 +175,7 @@ maton api '/toggl-track/api/v9/workspaces/{workspace_id}/projects'
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/projects/{project_id}'
 ```
 
-**Note:** `{workspace_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Project
 
@@ -192,7 +192,7 @@ maton api -X POST '/toggl-track/api/v9/workspaces/{workspace_id}/projects' -H 'C
 JSON
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -220,7 +220,7 @@ maton api -X PUT '/toggl-track/api/v9/workspaces/{workspace_id}/projects/{projec
 JSON
 ```
 
-**Note:** `{workspace_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Project
 
@@ -228,7 +228,7 @@ JSON
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/projects/{project_id}' -X DELETE
 ```
 
-**Note:** `{workspace_id}` and `{project_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
 
 ### Clients API
 
@@ -238,7 +238,7 @@ maton api '/toggl-track/api/v9/workspaces/{workspace_id}/projects/{project_id}' 
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/clients'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `status` (string) - Filter: `active`, `archived`, or `both`
@@ -250,7 +250,7 @@ maton api '/toggl-track/api/v9/workspaces/{workspace_id}/clients'
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/clients/{client_id}'
 ```
 
-**Note:** `{workspace_id}` and `{client_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{client_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Client
 
@@ -263,7 +263,7 @@ maton api -X POST '/toggl-track/api/v9/workspaces/{workspace_id}/clients' -H 'Co
 JSON
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -287,7 +287,7 @@ maton api -X PUT '/toggl-track/api/v9/workspaces/{workspace_id}/clients/{client_
 JSON
 ```
 
-**Note:** `{workspace_id}` and `{client_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{client_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Client
 
@@ -295,7 +295,7 @@ JSON
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/clients/{client_id}' -X DELETE
 ```
 
-**Note:** `{workspace_id}` and `{client_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{client_id}` stand for real values; fill each of them in before sending the request.
 
 #### Archive Client
 
@@ -303,7 +303,7 @@ maton api '/toggl-track/api/v9/workspaces/{workspace_id}/clients/{client_id}' -X
 maton api -X POST '/toggl-track/api/v9/workspaces/{workspace_id}/clients/{client_id}/archive'
 ```
 
-**Note:** `{workspace_id}` and `{client_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{client_id}` stand for real values; fill each of them in before sending the request.
 
 #### Restore Client
 
@@ -315,7 +315,7 @@ maton api -X POST '/toggl-track/api/v9/workspaces/{workspace_id}/clients/{client
 JSON
 ```
 
-**Note:** `{workspace_id}` and `{client_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{client_id}` stand for real values; fill each of them in before sending the request.
 
 ### Tags API
 
@@ -325,7 +325,7 @@ JSON
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/tags'
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `page` (integer) - Page number
@@ -341,7 +341,7 @@ maton api -X POST '/toggl-track/api/v9/workspaces/{workspace_id}/tags' -H 'Conte
 JSON
 ```
 
-**Note:** `{workspace_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -364,7 +364,7 @@ maton api -X PUT '/toggl-track/api/v9/workspaces/{workspace_id}/tags/{tag_id}' -
 JSON
 ```
 
-**Note:** `{workspace_id}` and `{tag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{tag_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Tag
 
@@ -372,7 +372,7 @@ JSON
 maton api '/toggl-track/api/v9/workspaces/{workspace_id}/tags/{tag_id}' -X DELETE
 ```
 
-**Note:** `{workspace_id}` and `{tag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{workspace_id}` and `{tag_id}` stand for real values; fill each of them in before sending the request.
 
 ### Notes
 

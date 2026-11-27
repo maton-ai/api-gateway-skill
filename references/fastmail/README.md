@@ -17,8 +17,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.fastmail.com/jmap/session`
-- Gateway: `https://api.maton.ai/fastmail/jmap/session`
+- Upstream: `api.fastmail.com/jmap/session`
+- Gateway: `api.maton.ai/fastmail/jmap/session`
 
 **Important:** Fastmail uses [JMAP](https://jmap.io) (RFC 8620/8621), **not REST**. Nearly every operation is a single `POST` to `/fastmail/jmap/api/` carrying a batch of method calls. There are no per-resource REST paths.
 
@@ -65,7 +65,7 @@ Chain calls with back-references — prefix an argument with `#` and point at a 
 }
 ```
 
-The referenced value must match the target argument's type. `#ids` expects an **array**, so `"path": "/created/d1/id"` (a single string) fails with `invalidArguments ["ids"]`, and Fastmail rejects the wildcard form `"path": "/created/*/id"` with `invalidResultReference`. To act on objects you just created, use **creation IDs**: `/set` `create` keys can be referenced as `"#{creationId}"` anywhere an object ID is expected, both inside the same `create` map and from later method calls in the same request.
+The referenced value must match the target argument’s type. `#ids` expects an **array**, so `"path": "/created/d1/id"` (a single string) fails with `invalidArguments ["ids"]`, and Fastmail rejects the wildcard form `"path": "/created/*/id"` with `invalidResultReference`. To act on objects you just created, use **creation IDs**: `/set` `create` keys can be referenced as `"#{creationId}"` anywhere an object ID is expected, both inside the same `create` map and from later method calls in the same request.
 
 ```json
 {
@@ -110,7 +110,7 @@ Every method call needs an `accountId`. Read it from the session resource first.
 maton api '/fastmail/jmap/session'
 ```
 
-Use `primaryAccounts["urn:ietf:params:jmap:mail"]` as the `accountId`.
+Use `primaryAccounts["urn:ietf:params:jmap:mail"]` as the `accountId`. **Ignore the `apiUrl`, `uploadUrl`, `downloadUrl`, and `eventSourceUrl` fields in the response** — they point at Fastmail’s own hosts. Always call through the gateway host `api.maton.ai/fastmail/...` so the gateway injects the credential.
 
 The `capabilities` keys tell you which URIs are legal in `using`. The gateway supports five, freely combinable in one request:
 
@@ -136,7 +136,7 @@ Listing an unavailable capability fails the **entire request**, not the individu
 }
 ```
 
-Those six are blocked **at the gateway regardless of the API token's scopes** — verified with a full-access token. Widening the token will not enable them. Always read `capabilities` from the session response rather than assuming: a connection whose token has narrower scopes advertises fewer.
+Those six are blocked **at the gateway regardless of the API token’s scopes** — verified with a token holding every scope. Widening the token will not enable them. Always read `capabilities` from the session response rather than assuming: a connection whose token has narrower scopes advertises fewer.
 
 **Response (abridged):**
 
@@ -187,7 +187,7 @@ Those six are blocked **at the gateway regardless of the API token's scopes** �
 }
 ```
 
-**Ignore `apiUrl`, `uploadUrl`, `downloadUrl`, and `eventSourceUrl` in this response** — they point at Fastmail's own hosts. Always call through the gateway host `api.maton.ai/fastmail/...` so it injects the credential.
+**Ignore `apiUrl`, `uploadUrl`, `downloadUrl`, and `eventSourceUrl` in this response** — they point at Fastmail’s own hosts. Always call through the gateway host `api.maton.ai/fastmail/...` so it injects the credential.
 
 ### Common API
 
@@ -199,7 +199,7 @@ maton api -X POST '/fastmail/jmap/upload/{accountId}/' \
   --input '{file_path}'  # <binary data>
 ```
 
-**Note:** `{accountId}` and `{file_path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{file_path}` stand for real values; fill each of them in before sending the request.
 
 Returns `{ "blobId": "...", "type": "...", "size": 32, "expires": "..." }`. Unreferenced blobs expire in roughly 24 hours. Attach one to a draft via `bodyStructure`:
 
@@ -296,7 +296,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 Match mailboxes by `role` (`inbox`, `archive`, `drafts`, `sent`, `junk`, `trash`, `scheduled`), not by `name` — names are user-editable and localized. IDs are short opaque strings (`P-F`, `P3V`, `P2F`) that differ per account.
 
@@ -329,7 +329,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 Filter conditions: `inMailbox`, `inMailboxOtherThan`, `text`, `from`, `to`, `cc`, `bcc`, `subject`, `body`, `before`, `after`, `hasKeyword`, `notKeyword`, `hasAttachment`, `minSize`, `maxSize`. Combine with `{ "operator": "AND" | "OR" | "NOT", "conditions": [...] }`.
 
@@ -353,7 +353,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{emailId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{emailId}` stand for real values; fill each of them in before sending the request.
 
 `fetchTextBodyValues` populates `bodyValues` for `text/plain`; `fetchHTMLBodyValues` for `text/html`; `fetchAllBodyValues` for both. Without one of these, `textBody`/`htmlBody` carry part metadata only. Cap size with `maxBodyValueBytes`. Request arbitrary headers as properties, e.g. `"header:Message-ID"`.
 
@@ -369,7 +369,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{threadId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{threadId}` stand for real values; fill each of them in before sending the request.
 
 #### Search Snippets
 
@@ -387,7 +387,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{emailId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{emailId}` stand for real values; fill each of them in before sending the request.
 
 Matches come back wrapped in `<mark>` tags. Do not render snippet text as trusted HTML.
 
@@ -415,7 +415,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}`, `{emailId}`, `{targetMailboxId}` and `{sourceMailboxId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{emailId}`, `{targetMailboxId}` and `{sourceMailboxId}` stand for real values; fill each of them in before sending the request.
 
 `true` adds, `null` removes. Setting one `mailboxIds` key and clearing another **moves** the message. Standard keywords: `$seen`, `$flagged`, `$draft`, `$answered`, `$forwarded`. Fastmail also sets internal keywords (`$istrusted`, `$x-me-annot-2`) — prefer patch keys over replacing the whole `keywords` object so these survive.
 
@@ -436,7 +436,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 `m1` is a client-side creation ID; the real ID returns under `created.m1.id`. Reference it later in the same request as `"#m1"`.
 
@@ -455,7 +455,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{mailboxId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{mailboxId}` stand for real values; fill each of them in before sending the request.
 
 Without `onDestroyRemoveEmails`, destroying a non-empty mailbox fails with `mailboxHasEmail`. **With** it, every message inside is permanently deleted.
 
@@ -484,9 +484,9 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{draftsMailboxId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{draftsMailboxId}` stand for real values; fill each of them in before sending the request.
 
-Resolve `{draftsMailboxId}` from `Mailbox/get` by `role: "drafts"`. `keywords: { "$draft": true }` is required for Fastmail's UI to treat it as a draft. For HTML use `"type": "text/html"`; for both, a `multipart/alternative` `bodyStructure` with `subParts`.
+Resolve `{draftsMailboxId}` from `Mailbox/get` by `role: "drafts"`. `keywords: { "$draft": true }` is required for Fastmail’s UI to treat it as a draft. For HTML use `"type": "text/html"`; for both, a `multipart/alternative` `bodyStructure` with `subParts`.
 
 #### Get Identities
 
@@ -500,7 +500,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 Returns `id`, `email`, `name`, `replyTo`, `bcc`, signatures, and `saveSentToMailboxId`.
 
@@ -537,7 +537,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}`, `{draftEmailId}`, `{identityId}`, `{sentMailboxId}` and `{draftsMailboxId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{draftEmailId}`, `{identityId}`, `{sentMailboxId}` and `{draftsMailboxId}` stand for real values; fill each of them in before sending the request.
 
 `envelope` is optional — omit it and Fastmail derives recipients from `To`/`Cc`/`Bcc`. Add `"sendAt"` (UTC, ISO 8601) to schedule; `undoStatus` stays `pending` until then and the submission can be canceled with `destroy`. `maxDelayedSend` in the session response caps the lead time.
 
@@ -558,7 +558,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 Fastmail retains submission records only briefly, so an empty result does not mean nothing was sent — verify via the Sent mailbox.
 
@@ -574,7 +574,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{emailId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{emailId}` stand for real values; fill each of them in before sending the request.
 
 **Permanent — bypasses Trash.** To move to Trash instead, patch `mailboxIds` to the `trash` mailbox.
 
@@ -599,7 +599,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}`, `{blobId}` and `{mailboxId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}`, `{blobId}` and `{mailboxId}` stand for real values; fill each of them in before sending the request.
 
 The uploaded blob **must use CRLF (`\r\n`) line endings**, or import fails with `invalidEmail` / "Message contains bare newlines".
 
@@ -630,7 +630,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 Filter conditions: `text`, `name`, `email`, `inAddressBook`, plus `operator` composites.
 
@@ -655,7 +655,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{addressBookId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{addressBookId}` stand for real values; fill each of them in before sending the request.
 
 `emails`, `phones`, `organizations`, and `notes` are **maps of client-chosen keys**, not arrays. JSON-Pointer patch keys work on update, including nested paths (`organizations/o1/name`); `null` removes. Updates return metadata (`updated`, `cyrusimap.org:blobId`, `cyrusimap.org:size`) rather than `null`.
 
@@ -688,7 +688,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 `emailPrefix` is advisory — a random suffix is always appended (`news.tztmu@fastmail.com`), and some prefixes are reserved (`shop`, `store`, `admin`, `beta` all fail with `invalidProperties` / "Name is reserved"). Never assume the address; read `email` off `created`.
 
@@ -720,7 +720,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{state}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{state}` stand for real values; fill each of them in before sending the request.
 
 Returns `created`, `updated`, `destroyed`, `oldState`, `newState`, `hasMoreChanges`. Loop while `hasMoreChanges` is `true`, passing each `newState` as the next `sinceState`.
 
@@ -747,7 +747,7 @@ maton api -X POST '/fastmail/jmap/api/' \
 EOF
 ```
 
-**Note:** `{accountId}` and `{mailboxId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{mailboxId}` stand for real values; fill each of them in before sending the request.
 
 - `position` — zero-based offset; negative counts back from the end.
 - `limit` — page size, capped by `maxObjectsInGet` (4096).
@@ -765,13 +765,13 @@ EOF
 - **Creation IDs work for references, not `destroy`.** `"#id"` resolves in `create`/`update` arguments but `destroy: ["#id"]` returns `notFound`.
 - **Delta sync coverage varies.** `Email`, `Mailbox`, and `ContactCard` support `/changes`; `ContactCard/queryChanges` and all of `MaskedEmail` return `cannotCalculateChanges`. Check `canCalculateChanges` before relying on `/queryChanges`.
 - **A `/set` can be partially applied** — one entry in `created`, a sibling in `notCreated`, all under HTTP 200. Check both maps.
-- **Blob download does not work through the gateway.** Fastmail serves `downloadUrl` from `*.fastmailusercontent.com`, a different host than the proxied `api.fastmail.com`, so `/fastmail/jmap/download/...` returns a 302 to Fastmail's marketing site. Read content via `Email/get` with the `fetch*BodyValues` flags. Uploads do work.
+- **Blob download does not work through the gateway.** Fastmail serves `downloadUrl` from `*.fastmailusercontent.com`, a different host than the proxied `api.fastmail.com`, so `/fastmail/jmap/download/...` returns a 302 to Fastmail’s marketing site. Read content via `Email/get` with the `fetch*BodyValues` flags. Uploads do work.
 - **`Email/copy` is cross-account only.** Same `fromAccountId` and `accountId` fails with `invalidArguments`; to copy within an account, patch `mailboxIds` to add a second mailbox.
-- **Back-references must type-match**, and Fastmail rejects wildcard paths over a `/set` response's `created` map. Use creation IDs (`"#d1"`) to reference objects created earlier in the same request.
+- **Back-references must type-match**, and Fastmail rejects wildcard paths over a `/set` response’s `created` map. Use creation IDs (`"#d1"`) to reference objects created earlier in the same request.
 - **`Email/import` requires CRLF line endings** in the blob.
 - **`Email/set` `destroy` is permanent** and bypasses Trash.
 - IDs are opaque strings: mailboxes look like `P-F`, messages like `StnTNsQt8In7`, threads like `AaIdFJXZQhxc`, blobs like `G70efab6...`.
-- `receivedAt` is always UTC; `sentAt` preserves the sender's UTC offset.
+- `receivedAt` is always UTC; `sentAt` preserves the sender’s UTC offset.
 - Limits from the session response: 50 method calls per request, 4096 objects per `/get` or `/set`, 10 MB request body, 250 MB upload, 50 MB attachments per email, 10 concurrent requests.
 - Connections use a Fastmail **API token** (`"method": "API_KEY"`), created at Fastmail Settings → Privacy & Security → Integrations → API tokens. Grant only the scopes the task needs.
 
@@ -783,7 +783,7 @@ EOF
 |--------|---------|
 | 400 | Missing Fastmail connection, invalid app name in path, or an unrecognized capability URI in `using` |
 | 401 | Invalid, missing, or expired Maton credential |
-| 403 | Capability in `using` blocked by the gateway or not granted by the connection's API token |
+| 403 | Capability in `using` blocked by the gateway or not granted by the connection’s API token |
 | 405 | Wrong HTTP method (`GET` on `/jmap/api/`, which requires `POST`) |
 | 429 | Rate limited |
 | 4xx/5xx | Passthrough error from Fastmail API |

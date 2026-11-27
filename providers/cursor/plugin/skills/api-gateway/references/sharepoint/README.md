@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/sites/root`
-- Gateway: `https://api.maton.ai/sharepoint/v1.0/sites/root`
+- Upstream: `graph.microsoft.com/v1.0/sites/root`
+- Gateway: `api.maton.ai/sharepoint/v1.0/sites/root`
 
 ### Sites API
 
@@ -36,7 +36,7 @@ maton api '/sharepoint/v1.0/sites/root'
 maton api '/sharepoint/v1.0/sites/{site_id}'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 Site IDs follow the format: `{hostname},{site-guid},{web-guid}`
 
@@ -46,7 +46,7 @@ Site IDs follow the format: `{hostname},{site-guid},{web-guid}`
 maton api '/sharepoint/v1.0/sites/{hostname}:/{site-path}'
 ```
 
-**Note:** `{hostname}` and `{site-path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{hostname}` and `{site-path}` stand for real values; fill each of them in before sending the request.
 
 Example: `GET /sharepoint/v1.0/sites/contoso.sharepoint.com:/sites/marketing`
 
@@ -56,7 +56,7 @@ Example: `GET /sharepoint/v1.0/sites/contoso.sharepoint.com:/sites/marketing`
 maton api '/sharepoint/v1.0/sites/{hostname}:/'
 ```
 
-**Note:** `{hostname}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{hostname}` stands for a real value; fill it in before sending the request.
 
 #### Search Sites
 
@@ -64,7 +64,7 @@ maton api '/sharepoint/v1.0/sites/{hostname}:/'
 maton api '/sharepoint/v1.0/sites?search={query}'
 ```
 
-**Note:** `{query}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{query}` stands for a real value; fill it in before sending the request.
 
 #### List Subsites
 
@@ -72,7 +72,7 @@ maton api '/sharepoint/v1.0/sites?search={query}'
 maton api '/sharepoint/v1.0/sites/{site_id}/sites'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Site Columns
 
@@ -80,7 +80,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/sites'
 maton api '/sharepoint/v1.0/sites/{site_id}/columns'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Followed Sites
 
@@ -96,7 +96,7 @@ maton api '/sharepoint/v1.0/me/followedSites'
 maton api '/sharepoint/v1.0/sites/{site_id}/lists'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -118,7 +118,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/lists'
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}'
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Columns
 
@@ -126,7 +126,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}'
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/columns'
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Content Types
 
@@ -134,7 +134,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/columns'
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/contentTypes'
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 #### List Items
 
@@ -142,7 +142,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/contentTypes'
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items'
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 With field values (use `$expand=fields`):
 
@@ -150,7 +150,7 @@ With field values (use `$expand=fields`):
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items?$expand=fields'
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -175,7 +175,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items?$expand=fields
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items/{item_id}?$expand=fields'
 ```
 
-**Note:** `{site_id}`, `{list_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}`, `{list_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create List Item
 
@@ -191,7 +191,7 @@ maton api -X POST '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items' -H 'C
 JSON
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update List Item
 
@@ -203,7 +203,7 @@ maton api -X PATCH '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items/{item
 JSON
 ```
 
-**Note:** `{site_id}`, `{list_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}`, `{list_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete List Item
 
@@ -211,7 +211,7 @@ JSON
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items/{item_id}' -X DELETE
 ```
 
-**Note:** `{site_id}`, `{list_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}`, `{list_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -223,7 +223,7 @@ Returns `204 No Content` on success.
 maton api '/sharepoint/v1.0/sites/{site_id}/drives'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Default Drive
 
@@ -231,7 +231,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/drives'
 maton api '/sharepoint/v1.0/sites/{site_id}/drive'
 ```
 
-**Note:** `{site_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Drive by ID
 
@@ -239,7 +239,7 @@ maton api '/sharepoint/v1.0/sites/{site_id}/drive'
 maton api '/sharepoint/v1.0/drives/{drive_id}'
 ```
 
-**Note:** `{drive_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{drive_id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Drive IDs containing `!` (e.g., `b!abc123`) must be URL-encoded: `b%21abc123`
 
@@ -251,7 +251,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}'
 maton api '/sharepoint/v1.0/drives/{drive_id}/root/children'
 ```
 
-**Note:** `{drive_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{drive_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -279,7 +279,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}/root/children'
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}'
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 #### Get Item by Path
 
@@ -287,7 +287,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}'
 maton api '/sharepoint/v1.0/drives/{drive_id}/root:/{path}'
 ```
 
-**Note:** `{drive_id}` and `{path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{path}` stand for real values; fill each of them in before sending the request.
 
 Example: `GET /sharepoint/v1.0/drives/{drive_id}/root:/Reports/Q1.xlsx`
 
@@ -297,7 +297,7 @@ Example: `GET /sharepoint/v1.0/drives/{drive_id}/root:/Reports/Q1.xlsx`
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{folder_id}/children'
 ```
 
-**Note:** `{drive_id}` and `{folder_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{folder_id}` stand for real values; fill each of them in before sending the request.
 
 Or by path:
 
@@ -305,7 +305,7 @@ Or by path:
 maton api '/sharepoint/v1.0/drives/{drive_id}/root:/{folder_path}:/children'
 ```
 
-**Note:** `{drive_id}` and `{folder_path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{folder_path}` stand for real values; fill each of them in before sending the request.
 
 #### Download File
 
@@ -313,7 +313,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}/root:/{folder_path}:/children'
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/content'
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 Or by path:
 
@@ -321,9 +321,9 @@ Or by path:
 maton api '/sharepoint/v1.0/drives/{drive_id}/root:/{path}:/content'
 ```
 
-**Note:** `{drive_id}` and `{path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{path}` stand for real values; fill each of them in before sending the request.
 
-Returns a redirect to the download URL (follow redirects to get file content).
+Returns a `302` redirect to a short-lived, pre-authenticated download URL on Microsoft storage. Following it fetches the file directly from Microsoft, outside the Maton gateway: the URL carries its own access, so send no Maton credential or other header to it, and follow it only to the Microsoft host it points at.
 
 #### Upload File (Simple - up to 4MB)
 
@@ -332,7 +332,7 @@ maton api -X PUT '/sharepoint/v1.0/drives/{drive_id}/root:/{filename}:/content' 
   --input ./file.txt
 ```
 
-**Note:** `{drive_id}` and `{filename}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{filename}` stand for real values; fill each of them in before sending the request.
 
 Example:
 ```bash
@@ -341,7 +341,7 @@ File content here
 BODY
 ```
 
-**Note:** `{drive_id}` and `{file_path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{file_path}` stand for real values; fill each of them in before sending the request.
 
 #### Create Folder
 
@@ -355,7 +355,7 @@ maton api -X POST '/sharepoint/v1.0/drives/{drive_id}/root/children' -H 'Content
 JSON
 ```
 
-**Note:** `{drive_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{drive_id}` stands for a real value; fill it in before sending the request.
 
 Or in a specific folder:
 
@@ -363,7 +363,7 @@ Or in a specific folder:
 maton api -X POST '/sharepoint/v1.0/drives/{drive_id}/items/{parent_id}/children'
 ```
 
-**Note:** `{drive_id}` and `{parent_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{parent_id}` stand for real values; fill each of them in before sending the request.
 
 #### Rename/Move Item
 
@@ -375,7 +375,7 @@ maton api -X PATCH '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}' -H 'Cont
 JSON
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 To move to another folder:
 
@@ -389,7 +389,7 @@ maton api -X PATCH '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}' -H 'Cont
 JSON
 ```
 
-**Note:** `{drive_id}`, `{item_id}` and `{target_folder_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}`, `{item_id}` and `{target_folder_id}` stand for real values; fill each of them in before sending the request.
 
 #### Copy Item
 
@@ -401,7 +401,7 @@ maton api -X POST '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/copy' -H '
 JSON
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 This is an async operation - returns `202 Accepted` with a `Location` header for progress tracking.
 
@@ -411,7 +411,7 @@ This is an async operation - returns `202 Accepted` with a `Location` header for
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}' -X DELETE
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success. Deleted items go to the recycle bin.
 
@@ -421,7 +421,7 @@ Returns `204 No Content` on success. Deleted items go to the recycle bin.
 maton api "/sharepoint/v1.0/drives/{drive_id}/root/search(q='{query}')"
 ```
 
-**Note:** `{drive_id}` and `{query}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{query}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -442,7 +442,7 @@ maton api "/sharepoint/v1.0/drives/{drive_id}/root/search(q='{query}')"
 maton api '/sharepoint/v1.0/drives/{drive_id}/root/delta'
 ```
 
-**Note:** `{drive_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{drive_id}` stands for a real value; fill it in before sending the request.
 
 Returns changed items and a `@odata.deltaLink` for subsequent requests.
 
@@ -454,9 +454,11 @@ Returns changed items and a `@odata.deltaLink` for subsequent requests.
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/permissions'
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Sharing Link
+
+> **A sharing link widens access.** `scope: anonymous` makes the item readable by anyone holding the link, with no sign-in; `organization` opens it to every user in the tenant. Use the narrowest scope the user asked for, say plainly who will be able to open the item, and confirm before creating — an anonymous link cannot be un-shared for copies already made.
 
 ```bash
 maton api -X POST '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/createLink' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -467,7 +469,7 @@ maton api -X POST '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/createLink
 JSON
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 **Request body:**
 - `type`: `view`, `edit`, or `embed`
@@ -494,7 +496,7 @@ JSON
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/versions'
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -523,7 +525,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/versions'
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/versions/{version_id}'
 ```
 
-**Note:** `{drive_id}`, `{item_id}` and `{version_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}`, `{item_id}` and `{version_id}` stand for real values; fill each of them in before sending the request.
 
 #### Download Version Content
 
@@ -531,7 +533,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/versions/{version_
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/versions/{version_id}/content'
 ```
 
-**Note:** `{drive_id}`, `{item_id}` and `{version_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}`, `{item_id}` and `{version_id}` stand for real values; fill each of them in before sending the request.
 
 ### Thumbnails API
 
@@ -541,7 +543,7 @@ maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/versions/{version_
 maton api '/sharepoint/v1.0/drives/{drive_id}/items/{item_id}/thumbnails'
 ```
 
-**Note:** `{drive_id}` and `{item_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{drive_id}` and `{item_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -576,7 +578,7 @@ Example with multiple parameters:
 maton api '/sharepoint/v1.0/sites/{site_id}/lists/{list_id}/items?$expand=fields&$top=50&$orderby=createdDateTime%20desc'
 ```
 
-**Note:** `{site_id}` and `{list_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site_id}` and `{list_id}` stand for real values; fill each of them in before sending the request.
 
 ### Notes
 

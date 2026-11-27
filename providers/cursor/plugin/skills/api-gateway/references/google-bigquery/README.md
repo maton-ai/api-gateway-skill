@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://bigquery.googleapis.com/bigquery/v2/projects`
-- Gateway: `https://api.maton.ai/google-bigquery/bigquery/v2/projects`
+- Upstream: `bigquery.googleapis.com/bigquery/v2/projects`
+- Gateway: `api.maton.ai/google-bigquery/bigquery/v2/projects`
 
 ### Projects API
 
@@ -50,7 +50,7 @@ BigQuery uses token-based pagination. List responses include a `pageToken` when 
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets?maxResults=10&pageToken={token}'
 ```
 
-**Note:** `{projectId}` and `{token}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{token}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `maxResults` - Maximum number of results to return
@@ -73,7 +73,7 @@ Use the `nextPageToken` value as `pageToken` in subsequent requests.
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId}'
 ```
 
-**Note:** `{projectId}` and `{datasetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{datasetId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Dataset
 
@@ -90,7 +90,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/datasets' -
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -116,7 +116,7 @@ maton api -X PATCH '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{
 JSON
 ```
 
-**Note:** `{projectId}` and `{datasetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{datasetId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Dataset
 
@@ -124,7 +124,7 @@ JSON
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId}' -X DELETE
 ```
 
-**Note:** `{projectId}` and `{datasetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{datasetId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `deleteContents` - If true, delete all tables in the dataset (default: false)
@@ -137,7 +137,7 @@ maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables'
 ```
 
-**Note:** `{projectId}` and `{datasetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{datasetId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `maxResults` - Maximum number of results to return
@@ -149,7 +149,7 @@ maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}'
 ```
 
-**Note:** `{projectId}`, `{datasetId}` and `{tableId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}`, `{datasetId}` and `{tableId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Table
 
@@ -172,7 +172,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{d
 JSON
 ```
 
-**Note:** `{projectId}` and `{datasetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{datasetId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -206,7 +206,7 @@ maton api -X PATCH '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{
 JSON
 ```
 
-**Note:** `{projectId}`, `{datasetId}` and `{tableId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}`, `{datasetId}` and `{tableId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Table
 
@@ -214,7 +214,7 @@ JSON
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}' -X DELETE
 ```
 
-**Note:** `{projectId}`, `{datasetId}` and `{tableId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}`, `{datasetId}` and `{tableId}` stand for real values; fill each of them in before sending the request.
 
 ### Table Data API
 
@@ -226,7 +226,7 @@ Retrieve rows from a table.
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{datasetId}/tables/{tableId}/data'
 ```
 
-**Note:** `{projectId}`, `{datasetId}` and `{tableId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}`, `{datasetId}` and `{tableId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `maxResults` - Maximum number of results to return
@@ -266,7 +266,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/datasets/{d
 JSON
 ```
 
-**Note:** `{projectId}`, `{datasetId}` and `{tableId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}`, `{datasetId}` and `{tableId}` stand for real values; fill each of them in before sending the request.
 
 ### Queries API
 
@@ -277,14 +277,14 @@ Execute a SQL query and return results directly.
 ```bash
 maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/queries' -H 'Content-Type: application/json' --input - <<'JSON'
 {
-  "query": "SELECT * FROM `my_dataset.my_table` LIMIT 10",
+  "query": "SELECT * FROM my_dataset.my_table LIMIT 10",
   "useLegacySql": false,
   "maxResults": 100
 }
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `useLegacySql` - Use legacy SQL syntax (default: false for GoogleSQL)
@@ -327,7 +327,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/jobs' -H 'C
 {
   "configuration": {
     "query": {
-      "query": "SELECT * FROM `my_dataset.my_table`",
+      "query": "SELECT * FROM my_dataset.my_table",
       "useLegacySql": false,
       "destinationTable": {
         "projectId": "{projectId}",
@@ -341,7 +341,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/jobs' -H 'C
 JSON
 ```
 
-**Note:** `{projectId}` and `{datasetId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{datasetId}` stand for real values; fill each of them in before sending the request.
 
 #### List Jobs
 
@@ -349,7 +349,7 @@ JSON
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/jobs'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `maxResults` - Maximum number of results to return
@@ -386,7 +386,7 @@ maton api '/google-bigquery/bigquery/v2/projects/{projectId}/jobs'
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/jobs/{jobId}'
 ```
 
-**Note:** `{projectId}` and `{jobId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{jobId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `location` - Job location (e.g., "US", "EU")
@@ -399,7 +399,7 @@ Retrieve results from a completed query job.
 maton api '/google-bigquery/bigquery/v2/projects/{projectId}/queries/{jobId}'
 ```
 
-**Note:** `{projectId}` and `{jobId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{jobId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `location` - Job location
@@ -413,7 +413,7 @@ maton api '/google-bigquery/bigquery/v2/projects/{projectId}/queries/{jobId}'
 maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/jobs/{jobId}/cancel'
 ```
 
-**Note:** `{projectId}` and `{jobId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{jobId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `location` - Job location
@@ -433,7 +433,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/jobs/{jobId
 
 ```json
 {
-  "query": "SELECT * FROM `dataset.table` WHERE id = @id",
+  "query": "SELECT * FROM my_dataset.my_table WHERE id = @id",
   "useLegacySql": false,
   "queryParameters": [
     {
@@ -451,7 +451,7 @@ maton api -X POST '/google-bigquery/bigquery/v2/projects/{projectId}/jobs/{jobId
 
 ```json
 {
-  "query": "SELECT * FROM `source_dataset.source_table`",
+  "query": "SELECT * FROM source_dataset.source_table",
   "useLegacySql": false,
   "destinationTable": {
     "projectId": "my-project",

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.cognitoforms.com/api/forms`
-- Gateway: `https://api.maton.ai/cognito-forms/api/forms`
+- Upstream: `www.cognitoforms.com/api/forms`
+- Gateway: `api.maton.ai/cognito-forms/api/forms`
 
 ### Forms API
 
@@ -28,7 +28,7 @@ Returns all forms in the organization.
 maton api '/cognito-forms/api/forms/{formId}'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 ### Entries API
 
@@ -38,7 +38,7 @@ maton api '/cognito-forms/api/forms/{formId}'
 maton api '/cognito-forms/api/forms/{formId}/entries/{entryId}'
 ```
 
-**Note:** `{formId}` and `{entryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}` and `{entryId}` stand for real values; fill each of them in before sending the request.
 
 Returns a specific entry by ID or entry number.
 
@@ -48,7 +48,7 @@ Returns a specific entry by ID or entry number.
 maton api '/cognito-forms/api/forms/{formId}/entries'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Create Entry
 
@@ -65,7 +65,7 @@ maton api -X POST '/cognito-forms/api/forms/{formId}/entries' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 Field names match your form's field names. Complex fields like Name and Address use nested objects.
 
@@ -85,7 +85,7 @@ maton api -X PUT '/cognito-forms/api/forms/{formId}/entries/{entryId}' \
 EOF
 ```
 
-**Note:** `{formId}` and `{entryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}` and `{entryId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Entry (Partial)
 
@@ -101,7 +101,7 @@ maton api -X PATCH '/cognito-forms/api/forms/{formId}/entries/{entryId}' -H 'Con
 JSON
 ```
 
-**Note:** `{formId}` and `{entryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}` and `{entryId}` stand for real values; fill each of them in before sending the request.
 
 Updates an existing entry. Uses PATCH method (not PUT). Fails if the entry includes a paid order.
 
@@ -111,7 +111,7 @@ Updates an existing entry. Uses PATCH method (not PUT). Fails if the entry inclu
 maton api '/cognito-forms/api/forms/{formId}/entries/{entryId}' -X DELETE
 ```
 
-**Note:** `{formId}` and `{entryId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}` and `{entryId}` stand for real values; fill each of them in before sending the request.
 
 Deletes an entry. Requires Read/Write/Delete API scope.
 
@@ -131,7 +131,7 @@ maton api -X PUT '/cognito-forms/api/forms/{formId}/availability' \
 EOF
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 ### Documents API
 
@@ -141,7 +141,7 @@ EOF
 maton api '/cognito-forms/api/forms/{formId}/entries/{entryId}/documents/{templateNumber}'
 ```
 
-**Note:** `{formId}`, `{entryId}` and `{templateNumber}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}`, `{entryId}` and `{templateNumber}` stand for real values; fill each of them in before sending the request.
 
 Generates and returns a document from an entry using the specified template number.
 
@@ -164,7 +164,7 @@ Generates and returns a document from an entry using the specified template numb
 maton api '/cognito-forms/api/files/{fileId}'
 ```
 
-**Note:** `{fileId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fileId}` stands for a real value; fill it in before sending the request.
 
 Retrieves a file uploaded to a form entry.
 

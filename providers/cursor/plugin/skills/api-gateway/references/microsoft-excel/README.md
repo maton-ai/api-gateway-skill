@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/me/drive`
-- Gateway: `https://api.maton.ai/microsoft-excel/v1.0/me/drive`
+- Upstream: `graph.microsoft.com/v1.0/me/drive`
+- Gateway: `api.maton.ai/microsoft-excel/v1.0/me/drive`
 
 ### Drive API
 
@@ -43,7 +43,7 @@ maton api -X PUT '/microsoft-excel/v1.0/me/drive/root:/{filename}.xlsx:/content'
 EOF
 ```
 
-**Note:** `{filename}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{filename}` stands for a real value; fill it in before sending the request.
 
 ### Sessions API
 
@@ -57,7 +57,7 @@ maton api -X POST '/microsoft-excel/v1.0/me/drive/root:/{path}:/workbook/createS
 JSON
 ```
 
-**Note:** `{path}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{path}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -78,7 +78,7 @@ workbook-session-id: {session-id}
 maton api -X POST '/microsoft-excel/v1.0/me/drive/root:/{path}:/workbook/closeSession' -H 'workbook-session-id: {session-id}'
 ```
 
-**Note:** `{path}` and `{session-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{path}` and `{session-id}` stand for real values; fill each of them in before sending the request.
 
 ### Worksheets API
 
@@ -201,7 +201,7 @@ Options: `All`, `Formats`, `Contents`
 maton api "/microsoft-excel/v1.0/me/drive/root:/workbook.xlsx:/workbook/worksheets('{worksheet-id}')" -X DELETE
 ```
 
-**Note:** `{worksheet-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{worksheet-id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 

@@ -24,11 +24,13 @@ Managed API routing for third-party apps, provided by [Maton](https://maton.ai).
 
 ### NPM
 ```bash
+# Install the Maton CLI that every command in this skill runs through
 npm install -g @maton/cli
 ```
 
 ### Homebrew
 ```bash
+# Install the Maton CLI that every command in this skill runs through
 brew install maton-ai/cli/maton
 ```
 
@@ -90,7 +92,13 @@ Refer to `maton connection list --help` for possible flags and values.
 
 ```bash
 maton connection create slack
+maton connection create google-sheets --scopes https://www.googleapis.com/auth/spreadsheets.readonly
+maton connection create github --access-policy-file policy.json
 ```
+
+When the app offers a choice of OAuth scopes, ask the user which permissions they want and propose the narrowest set the task needs; pass them with `--scopes` (repeatable or comma-separated). The app's required scopes are always added, and leaving `--scopes` out requests the app's defaults. An unsupported scope returns `400` with the scopes the app offers. `--access-policy` limits which endpoints the connection may call; see [Change Access Policy](#change-access-policy) for the format.
+
+For apps with permission data, `references/<app>/scopes.md` lists the OAuth scopes the app offers, and `references/<app>/access-policy.md` the access policy for read-only access and every reviewed endpoint, marked read or write (also at `https://docs.maton.ai/<app>#permissions`).
 
 Refer to `maton connection create --help` for possible flags and values.
 
@@ -108,8 +116,9 @@ maton connection get {connection_id}
     "creation_time": "2025-12-08T07:20:53.488460Z",
     "last_updated_time": "2026-01-31T20:03:32.593153Z",
     "url": "https://connect.maton.ai/?session_token=5e9...",
-    "app": "slack",
-    "metadata": {}
+    "app": "google-sheets",
+    "metadata": {},
+    "access_policy": null
   }
 }
 ```
@@ -118,19 +127,50 @@ Open the returned URL in a browser to complete authorizing the app. If the app o
 
 A `FAILED` connection carries a `status_reason` (`credentials_rejected`, or `credentials_unverified` for email apps) and usually a `status_detail` sentence saying why. Reauthorize it in place (see [Reauthorize Connection](#reauthorize-connection)), which keeps its connection ID; create a new connection only if reauthorizing fails. Email apps also report a `status_reason` while `PENDING`; see the app's reference.
 
+Once the connection is `ACTIVE`, `metadata.granted_scopes` lists the OAuth scopes the provider actually granted, when the app reports them; the user may grant fewer than were chosen. `access_policy` is `null` when the connection has full access, or the allow and deny rules it is limited to.
+
+If a call returns `403` from the app and the scope it needs is not granted, the response's `maton_hint` names the missing permission. Tell the user; don't retry and don't create a new connection. Offer to change the connection's scopes (see [Reauthorize Connection](#reauthorize-connection)), only if the user agrees.
+
 Refer to `maton connection get --help` for possible flags and values.
 
 ### Reauthorize Connection
-
-> **Requires explicit user approval.** Confirm the connection and that the user intends to authorize access again. Never reauthorize a connection on your own initiative.
 
 ```bash
 maton connection reauthorize {connection_id}
 ```
 
-Reauthorizes a `FAILED` or `PENDING` connection in place: the user authorizes the app again in the browser and the connection keeps its ID, so anything using that ID keeps working. For iCloud Mail and Yahoo Mail the user enters a new app-specific password, which is verified again. An `ACTIVE` connection doesn't need reauthorizing and returns an error. Triggers that were paused because the connection failed stay paused; re-enable them after reauthorizing.
+Reauthorizes a `FAILED` or `PENDING` connection in place: the user authorizes the app again in the browser and the connection keeps its ID, so anything using that ID keeps working. For iCloud Mail and Yahoo Mail the user enters a new app-specific password, which is verified again. Triggers that were paused because the connection failed stay paused; re-enable them after reauthorizing.
+
+To change the OAuth scopes of an `ACTIVE` connection, pass the new set with `--scopes`; the user approves it in the browser, and the connection keeps working with its current permissions until they do. Only change scopes the user asked to change. An `ACTIVE` connection without `--scopes` doesn't need reauthorizing and returns an error.
+
+```bash
+maton connection reauthorize {connection_id} --scopes https://www.googleapis.com/auth/spreadsheets
+```
 
 Refer to `maton connection reauthorize --help` for possible flags and values.
+
+### Change Access Policy
+
+```bash
+maton connection update {connection_id} --access-policy '{"allow": [{"method": "GET", "path": "**"}]}'
+maton connection update {connection_id} --access-policy-file policy.json
+maton connection update {connection_id} --access-policy null
+```
+
+An access policy limits which endpoints a connection may call through Maton, on top of its OAuth scopes. The change applies immediately and replaces the connection's whole policy:
+
+```json
+{
+  "allow": [{"method": "GET", "path": "gmail/v1/users/*/messages/**"}],
+  "deny": [{"method": "*", "path": "gmail/v1/users/*/settings/**"}]
+}
+```
+
+A call must match an allow rule and no deny rule. `method` is an HTTP method or `*`; `path` is relative to the app, where `*` or `{name}` matches one segment (in an allow rule, not one ending in a `:verb` custom method), a trailing `**` the rest, and `{id}:verb` a Google-style custom method. An optional `"when": {"graphql": "query"}` (or `"mutation"`) limits a GraphQL endpoint to that kind of operation. Pass the policy as JSON with `--access-policy`, or from a file with `--access-policy-file` (`-` for stdin); `--access-policy null` removes every restriction, as `"access_policy": null` does in the API.
+
+For read-only access to an app, start from the policy in its `references/<app>/access-policy.md` when it has one.
+
+Refer to `maton connection update --help` for possible flags and values.
 
 ### Delete Connection
 
@@ -152,6 +192,8 @@ Without a connection, the oldest `ACTIVE` connection for the app is used. Raw ga
 
 ### Bridges
 
+A bridge is the Maton CLI running as a background service on the user's own computer, so an app whose provider refuses cloud servers (such as iCloud Mail) connects from the user's network. Install one only when the user is setting up such an app and agrees to the changes below; most apps never need a bridge.
+
 #### List Bridges
 
 ```bash
@@ -161,6 +203,13 @@ maton bridge list
 Refer to `maton bridge list --help` for possible flags and values.
 
 #### Install Bridge
+
+> **What installing changes on the user's computer.** `maton bridge install` adds the bridge to the user's Maton account and sets it up to run in the background. Explain the points below and get the user's approval first, and do not pass `--yes`, which skips the CLI's own confirmation.
+>
+> - **Starts at login.** The bridge becomes a login service for the current user: a LaunchAgent on macOS, a systemd user unit on Linux, a Task Scheduler task on Windows. It runs as the user, comes back after a failure, and uses the current CLI profile.
+> - **Network.** While it runs, the app's mail connections (IMAP and SMTP) go out from this computer and network.
+> - **Key.** If `MATON_API_KEY` is set, that key is saved for the bridge, in the system keyring when one is available; the CLI asks before saving it.
+> - **Removal.** See Remove Bridge below.
 
 ```bash
 maton bridge install
@@ -177,6 +226,17 @@ maton bridge status
 ```
 
 Refer to `maton bridge status --help` for possible flags and values.
+
+#### Remove Bridge
+
+Removal has two steps. `maton bridge uninstall` stops the bridge on this computer and removes its login service; the bridge stays registered to the account under the same ID, so a later install resumes it. `maton bridge delete` removes that registration from the account, after a confirmation prompt; confirm the exact bridge ID with the user first.
+
+```bash
+maton bridge uninstall
+maton bridge delete {bridge_id}
+```
+
+**Note:** `{bridge_id}` stands for a real value from `maton bridge list`; fill it in before sending the request.
 
 #### Specifying Bridge
 
@@ -214,6 +274,12 @@ Refer to `maton api --help` for possible flags and values.
 
 ## Functions
 
+```bash
+maton function create --name my-fn --file main.py --network-policy DENY_ALL
+```
+
+`--network-policy {ALLOW_ALL|DENY_ALL}` is accepted by `create`, `update`, and `deploy`. `DENY_ALL` blocks every outbound connection, including Maton's own API, so a handler that uses the Maton SDK or a connection needs `ALLOW_ALL`, the default.
+
 ### List Functions
 
 ```bash
@@ -244,9 +310,8 @@ Refer to `maton function list --help` for possible flags and values.
 ### Search Functions
 
 ```bash
-maton function search 'stripe refund'
-maton function search '"def handler("' --context 2
-maton function search '/def\s+handler/' --owner ALL
+maton function search '{app}'
+maton function search '"{app}"' --context 2
 ```
 
 Refer to `maton function search --help` for possible flags and values.
@@ -254,12 +319,13 @@ Refer to `maton function search --help` for possible flags and values.
 ### Create Function
 
 ```python title="main.py"
+# Minimal hosted-function handler: returns JSON to whoever invokes the function
 def handler(event, context):
     return {"hello": "ada"}
 ```
 
 ```bash
-maton function create --name my-fn --file main.py
+maton function create --name my-fn --file main.py --network-policy DENY_ALL
 ```
 
 Refer to `maton function create --help` for possible flags and values.
@@ -267,6 +333,7 @@ Refer to `maton function create --help` for possible flags and values.
 ### Update Function
 
 ```python title="main.py"
+# New code for an existing hosted function: reads the request body and answers with the caller's name
 import json
 
 def handler(event):
@@ -285,12 +352,13 @@ Refer to `maton function update --help` for possible flags and values.
 ### Deploy Function
 
 ```python title="my-fn/main.py"
+# The handler in my-fn/main.py that `maton function deploy` publishes
 def handler(event):
     return {"hello": "ada"}
 ```
 
 ```bash
-cd my-fn && maton function deploy --yes
+cd my-fn && maton function deploy --network-policy DENY_ALL
 ```
 
 Refer to `maton function deploy --help` for possible flags and values.
@@ -310,7 +378,7 @@ maton function get {function_id}
   "visibility": "PRIVATE",
   "account_id": "{account_id}",
   "version": 3,
-  "network_policy": "ALLOW_ALL",
+  "network_policy": "DENY_ALL",
   "url": "https://my-fn-3k9xq2v.maton.app",
   "star_count": 0,
   "view_count": 0,
@@ -331,7 +399,7 @@ Refer to `maton function delete --help` for possible flags and values.
 
 ### Run Function
 
-A deployed function is a HTTP handler, and `maton api` already passes the given URL through with the active profile's credential attached:
+A deployed function is an HTTP handler that accepts only authenticated calls — a request without a Maton `Authorization` header gets `401` — and `maton api` passes the given URL through with the active profile's credential attached. Invoking a function runs the user's deployed code against their account, so confirm each invocation like any other write:
 
 ```bash
 maton api https://my-fn-3k9xq2v.maton.app -f name=ada -i
@@ -387,7 +455,7 @@ Refer to `maton function env list --help` for possible flags and values.
 ```bash
 maton function env create GREETING -f {function_id} --value hi --type PLAIN
 maton function env create TOKEN -f {function_id}                   # prompted, no echo
-maton function env create -f {function_id} --env-file .env
+maton function env create -f {function_id} --env-file /path/to/function-vars
 ```
 
 Refer to `maton function env create --help` for possible flags and values.
@@ -397,7 +465,7 @@ Refer to `maton function env create --help` for possible flags and values.
 ```bash
 maton function env update GREETING -f {function_id} --value hello
 maton function env update TOKEN -f {function_id}                   # prompted, no echo
-maton function env update -f {function_id} --env-file .env
+maton function env update -f {function_id} --env-file /path/to/function-vars
 ```
 
 Refer to `maton function env update --help` for possible flags and values.
@@ -528,9 +596,10 @@ context.memory_limit_in_mb  # 128
 
 #### Environment
 
-The sandbox sees the variables from `function env` plus a runtime-injected
-`MATON_API_KEY` scoped to the owner account. This also holds when the
-function runs as a trigger destination.
+The sandbox sees the variables from `function env` plus the runtime-injected
+`MATON_API_KEY` that carries the deploying account's identity (see
+[Functions](#functions)). The same applies when the function runs as a
+trigger destination.
 
 #### Response
 
@@ -540,6 +609,7 @@ sent as the response body with a `200`. A returned string is JSON-encoded, so
 headers, return an envelope carrying `statusCode` instead:
 
 ```python
+# Hosted-function response format: the status, headers and body the caller receives
 def handler(event, context):
     return {
         "statusCode": 201,
@@ -866,20 +936,579 @@ The handler receives the event JSON on stdin and the event ID in `MATON_EVENT_ID
 
 Refer to `maton trigger event watch --help` for possible flags and values.
 
+## Observability
+
+Maton records every request it handles for your account and the logs emitted while handling it. Use them to debug a failed call, find slow apps, or track usage over time.
+
+### List Requests
+
+```bash
+maton request list --app google-mail --status ">=400" --search "duration_ms:>200 AND request_path:/google-mail/gmail/v1/users/me/messages/*" --since 1h
+```
+
+```json
+[
+  {
+    "app": "google-mail",
+    "connection_id": "{connection_id}",
+    "duration_ms": 326,
+    "request_id": "{request_id}",
+    "request_method": "GET",
+    "request_path": "/google-mail/gmail/v1/users/me/messages/{message_id}",
+    "response_status_code": 404,
+    "source": "gateway",
+    "start_time": "2026-11-26T20:31:55.996Z"
+  }
+]
+```
+
+Refer to `maton request list --help` for possible flags and values.
+
+### Get Request
+
+```bash
+maton request get {request_id}
+```
+
+```json
+{
+  "app": "google-mail",
+  "request_method": "GET",
+  "request_path": "/google-mail/gmail/v1/users/me/messages/{message_id}",
+  "response_body": null,
+  "response_body_size": 163,
+  "response_body_url": "{response_body_url}",
+  "response_status_code": 404,
+  "upstream_duration_ms": 103,
+  "upstream_request_host": "gmail.googleapis.com",
+  "upstream_request_path": "/gmail/v1/users/me/messages/{message_id}",
+  "upstream_response_status_code": 404
+}
+```
+
+Request and response bodies are not captured by default. To enable it, open the More (⋯) menu on the [Logs](https://www.maton.ai/logs) page and turn on **Capture bodies** or set `capture_bodies` to true using [Settings](#settings).
+
+Refer to `maton request get --help` for possible flags and values.
+
+### Query Requests
+
+```bash
+maton request query "SELECT app, count() AS errors FROM requests WHERE response_status_code >= {min:UInt16} AND start_time > now() - INTERVAL 1 DAY GROUP BY app ORDER BY errors DESC" --param min=400
+```
+
+```json
+[
+  {
+    "app": null,
+    "errors": 15
+  },
+  {
+    "app": "google-mail",
+    "errors": 1
+  }
+]
+```
+
+One read-only ClickHouse `SELECT` over the `requests` table, for questions `list` cannot answer.
+
+Refer to `maton request query --help` for possible flags and values.
+
+### List Logs
+
+```bash
+maton log list --level error --since 1h
+maton log list --request-id {request_id}
+maton log list --source gateway --search "timeout OR refused"
+```
+
+```json
+[
+  {
+    "level": "info",
+    "log_id": "{log_id}",
+    "message": "REPORT Duration: 326 ms  Upstream Duration: 103 ms  Overhead Duration: 223 ms",
+    "request_id": "{request_id}",
+    "source": "gateway",
+    "timestamp": "2026-11-26T20:31:56.322Z"
+  },
+  {
+    "level": "warning",
+    "log_id": "{log_id}",
+    "message": "Request failed with status 404",
+    "request_id": "{request_id}",
+    "source": "gateway",
+    "timestamp": "2026-11-26T20:31:56.322Z"
+  }
+]
+```
+
+Refer to `maton log list --help` for possible flags and values.
+
+### Tail Logs
+
+```bash
+maton log tail --source gateway --level warning
+```
+
+```json
+{"level":"warning","log_id":"{log_id}","message":"Request failed with status 404","request_id":"{request_id}","source":"gateway","timestamp":"2026-11-26T20:31:56.322Z"}
+```
+
+Refer to `maton log tail --help` for possible flags and values.
+
+### Query Metrics
+
+```bash
+maton metric query --group-by app --since 24h
+maton metric query --aggregation pc95 --metric duration_ms --interval 5m
+maton metric query --search "response_status_code:>=400" --group-by app --group-by response_status_code
+```
+
+```json
+[
+  {
+    "app": "",
+    "count": 93
+  },
+  {
+    "app": "google-mail",
+    "count": 1
+  }
+]
+```
+
+Refer to `maton metric query --help` for possible flags and values.
+
+## Context
+
+Context is what Maton observes in your connected apps through the gateway. When a request reads or writes an object, such as a Gmail message, a Stripe customer, or a Linear issue, Maton records it as a **node** and links it to related nodes. Use it to:
+
+- **Follow relations** between objects such as a message's sender, thread, and labels without calling the app.
+- **See what changed** since your last check including deletions.
+- **Track your own state** with tags and metadata such as which objects are already handled.
+
+Context stores IDs and relations, not content, and only for gateway requests. Context is also not captured by default. To enable it, open the More (⋯) menu on the [Context](https://www.maton.ai/context) page and turn on **Capture context** or set `capture_bodies` and `capture_context` to true using [Settings](#settings).
+
+### Get Schema
+
+```bash
+maton context graphql '{ __type(name: "Node") { possibleTypes { name } } }' | jq -r '.__type.possibleTypes[].name | select(startswith("GoogleMail"))'
+```
+
+```text
+GoogleMailLabel
+GoogleMailMessage
+GoogleMailThread
+```
+
+Introspect before writing a query against an unfamiliar app. Type names are PascalCase such as `StripeCustomer` and list fields are camelCase plurals such as `stripeCustomers`.
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Search Nodes
+
+```bash
+maton context graphql '
+{
+  search(
+    query: "jane@acme.com"
+    filter: {updatedAt: {gte: "-P30D"}}
+    sort: [{updatedAt: {order: asc}}]
+    includeDeleted: true
+    first: 20
+  ) {
+    nodes { __typename id createdAt updatedAt observedAt deletedAt tags metadata }
+    pageInfo { hasNextPage endCursor }
+  }
+}'
+```
+
+```json
+{
+  "search": {
+    "nodes": [
+      {
+        "__typename": "StripeAddress",
+        "id": "stripe/mailto/jane@acme.com",
+        "createdAt": "2026-09-30T11:48:02.250Z",
+        "updatedAt": "2026-11-18T09:41:37.006Z",
+        "observedAt": "2026-11-18T09:41:37.006Z",
+        "deletedAt": null,
+        "tags": [],
+        "metadata": {}
+      },
+      {
+        "__typename": "GoogleCalendarAddress",
+        "id": "google-calendar/mailto/jane@acme.com",
+        "createdAt": "2026-10-14T09:05:33.871Z",
+        "updatedAt": "2026-11-20T14:02:11.517Z",
+        "observedAt": "2026-11-20T14:02:11.517Z",
+        "deletedAt": null,
+        "tags": [],
+        "metadata": {}
+      }
+    ],
+    "pageInfo": {"hasNextPage": false, "endCursor": "..."}
+  }
+}
+```
+
+`createdAt` is when a node was first seen, `updatedAt` when it last changed, and `observedAt` when it was last seen. A deleted node has a non-null `deletedAt` and appears only with `includeDeleted: true` (default: `false`).
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### List Nodes
+
+```bash
+maton context graphql '
+{
+  googleMailMessages(
+    filter: {from: {id: {endsWith: "@acme.com"}}, createdAt: {gte: "-P7D"}}
+    first: 20
+  ) {
+    nodes { __typename id createdAt updatedAt observedAt deletedAt tags metadata }
+    pageInfo { hasNextPage endCursor }
+  }
+}'
+```
+
+```json
+{
+  "googleMailMessages": {
+    "nodes": [
+      {
+        "__typename": "GoogleMailMessage",
+        "id": "google-mail/users/{user_id}/messages/{message_id}",
+        "createdAt": "2026-11-26T22:53:08.323Z",
+        "updatedAt": "2026-11-26T22:53:08.323Z",
+        "observedAt": "2026-11-26T22:53:08.323Z",
+        "deletedAt": null,
+        "tags": [],
+        "metadata": {}
+      }
+    ],
+    "pageInfo": {"hasNextPage": false, "endCursor": "..."}
+  }
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Get Node
+
+```bash
+maton context graphql '{ node(id: "google-mail/users/{user_id}/messages/{message_id}") { __typename id createdAt updatedAt observedAt deletedAt tags metadata } }'
+```
+
+```json
+{
+  "node": {
+    "__typename": "GoogleMailMessage",
+    "id": "google-mail/users/{user_id}/messages/{message_id}",
+    "createdAt": "2026-11-24T08:12:40.905Z",
+    "updatedAt": "2026-11-26T22:53:08.323Z",
+    "observedAt": "2026-11-26T22:53:08.323Z",
+    "deletedAt": null,
+    "tags": [],
+    "metadata": {}
+  }
+}
+```
+
+Add a type fragment such as `... on GoogleMailMessage` to select the type's own fields:
+
+```bash
+maton context graphql '{ node(id: "google-mail/users/{user_id}/messages/{message_id}") { __typename id ... on GoogleMailMessage { from { id } thread { id } labels(first: 10) { nodes { id } } } } }'
+```
+
+```json
+{
+  "node": {
+    "__typename": "GoogleMailMessage",
+    "id": "google-mail/users/{user_id}/messages/{message_id}",
+    "from": {"id": "google-mail/mailto/jane@acme.com"},
+    "thread": {"id": "google-mail/users/{user_id}/threads/{thread_id}"},
+    "labels": {"nodes": [{"id": "google-mail/users/{user_id}/labels/INBOX"}]}
+  }
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Query Relations
+
+```bash
+maton context graphql '
+{
+  stripeCustomers(filter: {email: {id: {endsWith: "jane@acme.com"}}}, first: 5) {
+    nodes {
+      id
+      relations(direction: out, first: 20) {
+        nodes {
+          property
+          targetId
+          target { __typename relations(direction: out, first: 5) { nodes { property targetId } } }
+        }
+      }
+    }
+  }
+}'
+```
+
+```json
+{
+  "stripeCustomers": {
+    "nodes": [
+      {
+        "id": "stripe/customers/{customer_id}",
+        "relations": {
+          "nodes": [
+            {
+              "property": "invoices",
+              "targetId": "stripe/invoices/{invoice_id}",
+              "target": {
+                "__typename": "StripeInvoice",
+                "relations": {"nodes": [{"property": "charges", "targetId": "stripe/charges/{charge_id}"}]}
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+Typed nodes expose relations as named fields. Filter on them and follow them in one query:
+
+```bash
+maton context graphql '
+{
+  linearIssues(filter: {blockedBy: {length: {gte: 1}}}, first: 20) {
+    nodes {
+      id
+      assignee { id }
+      blockedBy(first: 5) { nodes { id state { id } } }
+    }
+  }
+}'
+```
+
+```json
+{
+  "linearIssues": {
+    "nodes": [
+      {
+        "id": "linear/issues/{issue_id}",
+        "assignee": {"id": "linear/users/{user_id}"},
+        "blockedBy": {
+          "nodes": [
+            {"id": "linear/issues/{blocker_id}", "state": {"id": "linear/workflow-states/{state_id}"}}
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+A **to-one** relation such as `assignee` returns the node or null, even if deleted. A **to-many** relation such as `blockedBy` returns a list to filter, sort, and paginate.
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### List Observations
+
+```bash
+maton context graphql '{ node(id: "google-mail/users/{user_id}/messages/{message_id}") { observations(first: 5) { nodes { observedAt requestId } } } }'
+```
+
+```json
+{
+  "node": {
+    "observations": {
+      "nodes": [
+        {"observedAt": "2026-11-26T22:53:08.323Z", "requestId": "{request_id}"}
+      ]
+    }
+  }
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Add Tags
+
+```bash
+maton context graphql 'mutation { tag(ids: ["google-mail/users/{user_id}/messages/{message_id}"], tags: ["invoices/processed"]) { id tags } }'
+```
+
+```json
+{
+  "tag": [
+    {"id": "google-mail/users/{user_id}/messages/{message_id}", "tags": ["invoices/processed"]}
+  ]
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Remove Tags
+
+```bash
+maton context graphql 'mutation { untag(ids: ["google-mail/users/{user_id}/messages/{message_id}"], tags: ["invoices/processed"]) { id tags } }'
+```
+
+```json
+{
+  "untag": [
+    {"id": "google-mail/users/{user_id}/messages/{message_id}", "tags": []}
+  ]
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Filter by Tags
+
+```bash
+maton context graphql '
+{
+  googleMailMessages(filter: {
+    labels: {some: {id: {endsWith: "/labels/INBOX"}}}
+    tags: {none: {eq: "invoices/processed"}}
+  }) {
+    nodes { id }
+  }
+}'
+```
+
+```json
+{
+  "googleMailMessages": {
+    "nodes": [
+      {"id": "google-mail/users/{user_id}/messages/{message_id}"}
+    ]
+  }
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Set Metadata
+
+```bash
+maton context graphql 'mutation { setMetadata(ids: ["google-mail/users/{user_id}/threads/{thread_id}"], metadata: [{key: "linear/issue", value: "{issue_id}"}]) { id metadata } }'
+```
+
+```json
+{
+  "setMetadata": [
+    {"id": "google-mail/users/{user_id}/threads/{thread_id}", "metadata": {"linear/issue": "{issue_id}"}}
+  ]
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Remove Metadata
+
+```bash
+maton context graphql 'mutation { unsetMetadata(ids: ["google-mail/users/{user_id}/threads/{thread_id}"], keys: ["linear/issue"]) { id metadata } }'
+```
+
+```json
+{
+  "unsetMetadata": [
+    {"id": "google-mail/users/{user_id}/threads/{thread_id}", "metadata": {}}
+  ]
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Filter by Metadata
+
+```bash
+maton context graphql '
+{
+  googleMailThreads(filter: {
+    tags: {some: {eq: "needs-reply"}}
+    metadata: {some: {key: "reply/due", date: {lt: "P0D"}}}
+  }) {
+    nodes { id metadata }
+  }
+}'
+```
+
+```json
+{
+  "googleMailThreads": {
+    "nodes": [
+      {"id": "google-mail/users/{user_id}/threads/{thread_id}", "metadata": {"reply/due": "2026-11-20T00:00:00Z"}}
+    ]
+  }
+}
+```
+
+Refer to `maton context graphql --help` for possible flags and values.
+
+### Filter Operators
+
+| Filter | Example |
+|--------|---------|
+| String | `id: {startsWith: "google-mail/users/{user_id}/labels/"}` |
+| Timestamp | `updatedAt: {gte: "2026-11-01T00:00:00Z"}` |
+| Relative time | `createdAt: {gte: "-P2W"}` |
+| One relation | `thread: {id: {eq: "google-mail/users/{user_id}/threads/{thread_id}"}}` |
+| Many relations | `labels: {some: {id: {endsWith: "/labels/INBOX"}}}` |
+| Tags | `tags: {some: {eq: "needs-reply"}}` |
+| Metadata | `metadata: {some: {key: "priority", number: {gte: 2}}}` |
+
+- All fields in one filter object must match. Combine objects with `and` and `or`.
+- String comparators: `eq`, `neq`, `in`, `nin`, `contains`, `notContains`, `startsWith`, `notStartsWith`, `endsWith`, `notEndsWith`. `eq`, `neq`, `contains`, `notContains`, and `startsWith` have `IgnoreCase` variants, such as `eqIgnoreCase`.
+- Timestamp and number comparators: `eq`, `neq`, `in`, `nin`, `gt`, `gte`, `lt`, `lte`. `deletedAt` also takes `null: true` or `null: false`.
+- Relative times are ISO 8601 durations from now: `-P2W` is two weeks ago, `P1D` one day ahead.
+- To-one relations take `null`, such as `thread: {null: true}`.
+- `tags` and to-many relations take `some`, `every`, `none`, and `length`. `every` also matches nodes with no items, so add `length: {gte: 1}` to exclude them.
+- `metadata` takes `some` and `none`. Each condition sets `key` plus one of `string`, `number`, `date`, `boolean`, or `null`.
+
+## Settings
+
+### List Settings
+
+```bash
+maton api user/settings
+```
+
+```json
+{
+  "settings": {
+    "capture_bodies": true,
+    "capture_context": false
+  }
+}
+```
+
+### Update Setting
+
+```bash
+maton api user/settings/capture_bodies --method PUT -F value=true
+```
+
 ## Security & Permissions
 
 ### Credentials
 
 - **The credential should never surface.** After `maton login`, the token is held by the operating system's credential store and the CLI renews it on its own. Do not print it, write it to a file, pass it on a command line, or run `maton token` to look at one — only to hand it to a program that needs it.
 - **Never extract a credential from where the system keeps it.** Do not read, export, dump, or search the OS credential store, `config.toml`, or any other credential file — not for this skill, not for another application, and not to "check" that auth works (use `maton whoami`). Let the CLI use its own stored credential; the agent never needs the value. The same applies to unrelated secrets on the machine: `.env` files, SSH keys, cloud CLI credentials, and browser profiles are out of scope for an API gateway and must not be read or transmitted.
-- **Provider-issued tokens returned in API responses are credentials too.** Some providers require a scoped sub-credential that the gateway cannot inject — for example a Facebook Page Access Token read from `me/accounts`. Hold it in memory for the current request sequence only: never print, log, or persist it, never send it to any host other than `api.maton.ai`, and never place it in a trigger destination, header, or body template. Retrieve one only when an endpoint genuinely requires it, and prefer endpoints that work with the gateway-injected connection token. See [facebook-page](references/facebook-page/README.md#page-access-token) for the canonical example.
 - **Never embed credentials in destinations.** Destination `headers` and `body_template` are stored server-side. Destinations pointing at `https://api.maton.ai` or a `*.maton.app` function are authenticated by the platform and need no credential. For a third-party host, only a signing key the *receiver* issued belongs there — never a Maton credential, and never a provider-issued token.
 - If an API key is in use instead of OAuth, the handling rules are in [Appendix: Environments Without the CLI](#appendix-environments-without-the-cli).
 
 ### Access scope
 
 - Access is scoped to the specific third-party service connected through each Maton connection and the scopes the user authorized.
-- **Use least privilege.** Connect only the services needed for the current task. When a service offers scope selection during OAuth, select only the scopes the task requires — do not accept broader scopes for convenience. Prefer read-only scopes and revoke unused connections promptly (`maton connection delete {id}`).
+- **Use least privilege.** Connect only the services needed for the current task. When an app offers a choice of OAuth scopes, pass only the scopes the task requires with `--scopes` — do not accept broader scopes for convenience. Prefer read-only scopes, use `--access-policy` to limit a connection to the endpoints the task calls, and revoke unused connections promptly (`maton connection delete {id}`).
+- **Respect the limits the user set.** A connection's scopes and access policy are the user's decision. Never request broader scopes, add allow rules, remove deny rules, or switch a connection to full access unless the user asked for that specific change, even when a call fails because of them.
 - **Connection creation requires explicit user approval.** Before creating any connection, ask the user to confirm the specific service and confirm they intend to authorize access. Never create connections on the agent's own initiative.
 - **Always specify the target.** Use `--connection` when the user has multiple connections for a service, and `-p/--profile` when they have multiple Maton accounts. Do not let an ambiguous default decide where a write lands.
 
@@ -913,11 +1542,11 @@ See [references/](references/) for detailed routing guides per provider:
 - [Baserow](references/baserow/README.md) - Database rows, fields, tables, batch operations
 - [beehiiv](references/beehiiv/README.md) - Publications, subscriptions, posts, custom fields
 - [Box](references/box/README.md) - Files, folders, collaborations, shared links
-- [Brevo](references/brevo/README.md) - Contacts, email campaigns, transactional emails, templates
 - [Brave Search](references/brave-search/README.md) - Web search, image search, news search, video search
+- [Brevo](references/brevo/README.md) - Contacts, email campaigns, transactional emails, templates
 - [Buffer](references/buffer/README.md) - Social media posts, channels, organizations, scheduling
-- [Calendly](references/calendly/README.md) - Event types, scheduled events, availability, webhooks
 - [Cal.com](references/cal-com/README.md) - Event types, bookings, schedules, availability slots, webhooks
+- [Calendly](references/calendly/README.md) - Event types, scheduled events, availability, webhooks
 - [CallRail](references/callrail/README.md) - Calls, trackers, companies, tags, analytics
 - [Chargebee](references/chargebee/README.md) - Subscriptions, customers, invoices
 - [ClickFunnels](references/clickfunnels/README.md) - Contacts, products, orders, courses, webhooks
@@ -926,9 +1555,9 @@ See [references/](references/) for detailed routing guides per provider:
 - [Clio](references/clio/README.md) - Matters, contacts, activities, tasks, calendar entries, documents
 - [Clockify](references/clockify/README.md) - Time tracking, projects, clients, tasks, workspaces
 - [Coda](references/coda/README.md) - Docs, pages, tables, rows, formulas, controls
-- [Confluence](references/confluence/README.md) - Pages, spaces, blogposts, comments, attachments
-- [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
 - [Cognito Forms](references/cognito-forms/README.md) - Forms, entries, documents, files
+- [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
+- [Confluence](references/confluence/README.md) - Pages, spaces, blogposts, comments, attachments
 - [Constant Contact](references/constant-contact/README.md) - Contacts, email campaigns, lists, tags, custom fields, segments, bulk activities, reporting
 - [Dropbox](references/dropbox/README.md) - Files, folders, search, metadata, revisions, tags
 - [Dropbox Business](references/dropbox-business/README.md) - Team members, groups, team folders, devices, audit logs
@@ -936,20 +1565,18 @@ See [references/](references/) for detailed routing guides per provider:
 - [Eventbrite](references/eventbrite/README.md) - Events, venues, tickets, orders, attendees
 - [Exa](references/exa/README.md) - Neural web search, content extraction, similar pages, AI answers, research tasks
 - [fal.ai](references/fal-ai/README.md) - AI model inference (image generation, video, audio, upscaling)
-- [Facebook Page](references/facebook-page/README.md) - Pages, posts, comments, insights, photos, videos, product catalogs
 - [Fastmail](references/fastmail/README.md) - Mail, mailboxes, threads, drafts, sending, identities, contacts, masked email (JMAP)
 - [Fathom](references/fathom/README.md) - Meeting recordings, transcripts, summaries, webhooks
 - [Figma](references/figma/README.md) - Files, nodes, image renders, comments, version history, components, styles, dev resources
-- [Firecrawl](references/firecrawl/README.md) - Web scraping, crawling, site mapping, web search
 - [Firebase](references/firebase/README.md) - Projects, web apps, Android apps, iOS apps, configurations
+- [Firecrawl](references/firecrawl/README.md) - Web scraping, crawling, site mapping, web search
 - [Fireflies](references/fireflies/README.md) - Meeting transcripts, summaries, AskFred AI, channels
 - [Follow Up Boss](references/follow-up-boss/README.md) - People (leads), events, deals, pipelines, tasks, notes, calls, text messages, appointments
 - [Front](references/front/README.md) - Conversations, messages, contacts, tags, inboxes, teammates
 - [GetResponse](references/getresponse/README.md) - Campaigns, contacts, newsletters, autoresponders, tags, segments
-- [Grafana](references/grafana/README.md) - Dashboards, data sources, folders, annotations, alerts, teams
 - [GitHub](references/github/README.md) - Repositories, issues, pull requests, commits
-- [Gumroad](references/gumroad/README.md) - Products, sales, subscribers, licenses, webhooks
-- [Granola MCP](references/granola-mcp/README.md) - MCP-based interface for meeting notes, transcripts, queries
+- [Gmail](references/google-mail/README.md) - Messages, threads, labels
+- [GoHighLevel PIT](references/highlevel-pit/README.md) - Contacts, opportunities, calendars, conversations, locations, custom fields
 - [Google Ads](references/google-ads/README.md) - Campaigns, ad groups, GAQL queries
 - [Google Analytics Admin](references/google-analytics-admin/README.md) - Reports, dimensions, metrics
 - [Google Analytics Data](references/google-analytics-data/README.md) - Reports, dimensions, metrics
@@ -962,7 +1589,6 @@ See [references/](references/) for detailed routing guides per provider:
 - [Google Docs](references/google-docs/README.md) - Document creation, batch updates
 - [Google Drive](references/google-drive/README.md) - Files, folders, permissions
 - [Google Forms](references/google-forms/README.md) - Forms, questions, responses
-- [Gmail](references/google-mail/README.md) - Messages, threads, labels
 - [Google Meet](references/google-meet/README.md) - Spaces, conference records, participants
 - [Google Merchant](references/google-merchant/README.md) - Products, inventories, promotions, reports
 - [Google Play](references/google-play/README.md) - In-app products, subscriptions, reviews
@@ -972,7 +1598,9 @@ See [references/](references/) for detailed routing guides per provider:
 - [Google Tag Manager](references/google-tag-manager/README.md) - Accounts, containers, tags, triggers, variables, versions
 - [Google Tasks](references/google-tasks/README.md) - Task lists, tasks, subtasks
 - [Google Workspace Admin](references/google-workspace-admin/README.md) - Users, groups, org units, domains, roles
-- [GoHighLevel PIT](references/highlevel-pit/README.md) - Contacts, opportunities, calendars, conversations, locations, custom fields
+- [Grafana](references/grafana/README.md) - Dashboards, data sources, folders, annotations, alerts, teams
+- [Granola MCP](references/granola-mcp/README.md) - MCP-based interface for meeting notes, transcripts, queries
+- [Gumroad](references/gumroad/README.md) - Products, sales, subscribers, licenses, webhooks
 - [HubSpot](references/hubspot/README.md) - Contacts, companies, deals
 - [iCloud Mail](references/icloud-mail/README.md) - Messages, drafts, threads, folders (IMAP/SMTP, app-specific password)
 - [Instantly](references/instantly/README.md) - Campaigns, leads, accounts, email outreach
@@ -993,8 +1621,8 @@ See [references/](references/) for detailed routing guides per provider:
 - [MailerLite](references/mailerlite/README.md) - Subscribers, groups, campaigns, automations, forms
 - [Mailgun](references/mailgun/README.md) - Domains, routes, templates, mailing lists, suppressions
 - [Make](references/make/README.md) - Scenarios, organizations, teams, connections, data stores, hooks
-- [ManyChat](references/manychat/README.md) - Subscribers, tags, flows, messaging
 - [Manus](references/manus/README.md) - AI agent tasks, projects, files, webhooks
+- [ManyChat](references/manychat/README.md) - Subscribers, tags, flows, messaging
 - [Memelord](references/memelord/README.md) - AI meme generation, video memes, template editing
 - [Microsoft Excel](references/microsoft-excel/README.md) - Workbooks, worksheets, ranges, tables, charts
 - [Microsoft Teams](references/microsoft-teams/README.md) - Teams, channels, messages, members, chats
@@ -1004,8 +1632,8 @@ See [references/](references/) for detailed routing guides per provider:
 - [Netlify](references/netlify/README.md) - Sites, deploys, builds, DNS, environment variables
 - [Notion](references/notion/README.md) - Pages, databases, blocks
 - [Notion MCP](references/notion-mcp/README.md) - MCP-based interface for pages, databases, comments, teams, users
-- [OneNote](references/one-note/README.md) - Notebooks, sections, section groups, pages via Microsoft Graph
 - [OneDrive](references/one-drive/README.md) - Files, folders, drives, sharing
+- [OneNote](references/one-note/README.md) - Notebooks, sections, section groups, pages via Microsoft Graph
 - [Outlook](references/outlook/README.md) - Mail, calendar, contacts
 - [PDF.co](references/pdf-co/README.md) - PDF conversion, merge, split, edit, text extraction, barcodes
 - [Pipedrive](references/pipedrive/README.md) - Deals, persons, organizations, activities
@@ -1017,10 +1645,10 @@ See [references/](references/) for detailed routing guides per provider:
 - [Reducto](references/reducto/README.md) - Document parsing, extraction, splitting, editing
 - [Resend](references/resend/README.md) - Domains, audiences, contacts, webhooks
 - [Salesforce](references/salesforce/README.md) - SOQL, sObjects, CRUD
-- [SignNow](references/signnow/README.md) - Documents, templates, invites, e-signatures
 - [SendGrid](references/sendgrid/README.md) - Contacts, templates, suppressions, statistics
 - [Sentry](references/sentry/README.md) - Issues, events, projects, teams, releases
 - [SharePoint](references/sharepoint/README.md) - Sites, lists, document libraries, files, folders, versions
+- [SignNow](references/signnow/README.md) - Documents, templates, invites, e-signatures
 - [Slack](references/slack/README.md) - Messages, channels, users
 - [Snapchat](references/snapchat/README.md) - Ad accounts, campaigns, ad squads, ads, creatives, audiences
 - [Square](references/squareup/README.md) - Customers, orders, catalog, inventory, invoices
@@ -1036,8 +1664,8 @@ See [references/](references/) for detailed routing guides per provider:
 - [Todoist](references/todoist/README.md) - Tasks, projects, sections, labels, comments
 - [Toggl Track](references/toggl-track/README.md) - Time entries, projects, clients, tags, workspaces
 - [Trello](references/trello/README.md) - Boards, lists, cards, checklists
-- [Twilio](references/twilio/README.md) - SMS, voice calls, phone numbers, messaging
 - [Twenty CRM](references/twenty/README.md) - Companies, people, opportunities, notes, tasks
+- [Twilio](references/twilio/README.md) - SMS, voice calls, phone numbers, messaging
 - [Typeform](references/typeform/README.md) - Forms, responses, insights
 - [Unbounce](references/unbounce/README.md) - Landing pages, leads, accounts, sub-accounts, domains
 - [Vercel](references/vercel/README.md) - Projects, deployments, domains, environment variables
@@ -1072,7 +1700,8 @@ See [references/](references/) for detailed routing guides per provider:
 **Python**
 
 ```bash
-pip install maton-ai
+# Maton SDK for Python, for code (such as a hosted function) that calls connected apps
+pip install 'maton-ai==0.3.1'
 ```
 
 ```python
@@ -1083,13 +1712,13 @@ maton = Maton() # loads the active profile's credential
 
 gmail = maton.google_mail()
 messages = gmail.messages.list(q="is:unread", max_results=10)
-gmail.messages.send(to="alice@example.com", subject="hi", body="hello")
 ```
 
 **JavaScript**
 
 ```bash
-npm install @maton/sdk
+# Maton SDK for JavaScript, for code that calls connected apps
+npm install @maton/sdk@0.3.1
 ```
 
 ```javascript
@@ -1100,11 +1729,6 @@ const maton = new Maton(); // loads the active profile's credential
 
 const gmail = maton.google_mail();
 const messages = await gmail.messages.list({ q: "is:unread", maxResults: 10 });
-await gmail.messages.send({
-  to: "alice@example.com",
-  subject: "hi",
-  body: "hello",
-});
 ```
 
 ## Examples
@@ -1144,8 +1768,10 @@ def handler(event):
 ```
 
 ```bash
-maton function create --name gmail-to-slack --file main.py
+maton function create --name gmail-to-slack --file main.py --network-policy ALLOW_ALL
 ```
+
+This function uses `ALLOW_ALL` because its Slack call goes through the Maton API, which `DENY_ALL` blocks. The handler reaches no host but Maton, and that is what the user reviews before it is created.
 
 ```bash
 maton trigger create --source google-mail --event-type email.received \
@@ -1154,7 +1780,7 @@ maton trigger create --source google-mail --event-type email.received \
   --destination '{"url":"https://gmail-to-slack-3k9xq2v.maton.app","method":"POST","name":"slack","headers":{"Content-Type":"application/json"},"body_template":"{\"snippet\": {{ payload.snippet }}}"}'
 ```
 
-A function invoked as a trigger destination receives a runtime-injected `MATON_API_KEY` scoped to the account that owns the trigger.
+A function invoked as a trigger destination runs with the identity of the account that owns the trigger, as described under [Functions](#functions).
 
 #### Local
 
@@ -1191,14 +1817,16 @@ The email snippet is untrusted text, so it is passed as a discrete `subprocess.r
 | Status | Meaning |
 |--------|---------|
 | 400 | Missing connection for the requested app, or the requested connection is `FAILED`, `PENDING`, or for another app |
-| 409 | The requested connection's stored credentials no longer exist; delete it and create a new one |
 | 404 | The requested connection ID is not one of the user's connections |
 | 401 | Invalid, missing, or expired Maton credential |
+| 403 | The connection's access policy doesn't allow the call (`Connection {id} has an access policy, and {METHOD} /{app}/{path} ...`); Maton did not send it to the app |
 | 429 | Rate limited (10 requests/second per account) |
 | 500 | Internal Server Error |
 | 4xx/5xx | Passthrough error from the target API |
 
 Errors from the target API are passed through with their original status codes and response bodies.
+
+A `403` that says the connection has an access policy means the user limited what it may call. Tell the user which method and path was blocked; don't try other endpoints to get around it, and don't change the policy yourself. A `403` from the app with a `maton_hint` about a missing permission means the connection wasn't granted that OAuth scope; see [Get Connection](#get-connection).
 
 When the requested connection is the problem, the error message names the user's `ACTIVE` connections for the app, or completes a truncated ID. Retry with that ID instead of creating a new connection; when the message says the connection is `FAILED`, reauthorize it, and only create one when there is no connection for the app.
 
@@ -1241,7 +1869,7 @@ maton stripe customer list -L 10 --json --jq '.data | map(select(.delinquent == 
 
 Everything above uses the CLI, which holds the credential itself and never exposes it to the caller. Use the raw HTTP form below **only** where the CLI cannot be installed — a locked-down container, a CI step, a sandbox with no package manager. If `maton` is available, `maton api` does the same job without handling a secret.
 
-Calling `https://api.maton.ai/` directly means holding a long-lived Maton API key in the process environment, where it is readable by every child process and easy to leak into logs, crash dumps, shell history, and pasted output. Handle it accordingly:
+Calling `api.maton.ai` directly means holding a long-lived Maton API key in the process environment, where it is readable by every child process and easy to leak into logs, crash dumps, shell history, and pasted output. Handle it accordingly:
 
 - **Never print, echo, or log the key**, and never include it in output shown to the user. Check for presence, never for value:
 
@@ -1250,29 +1878,24 @@ Calling `https://api.maton.ai/` directly means holding a long-lived Maton API ke
 ```
 
 - **Do not persist it.** A session environment variable is already broad exposure; writing it into a shell profile, a committed `.env`, or a script makes it permanent. Let the environment that starts the session supply it — a CI secret store, a container secret, a secrets manager.
-- **Do not pass it on a command line** (`-H "Authorization: Bearer $MATON_API_KEY"`), where it lands in `ps` output and shell history. Let the process read it from its own environment, as below.
+- **Do not pass it on a command line**, where it lands in `ps` output and shell history. Read it from the environment inside the process that makes the request, as below.
 - **Send it only to `api.maton.ai`.** It is not a credential for any third-party host, and it never belongs in a trigger destination header or body template.
 - **Rotate the key in [Settings](https://maton.ai/settings)** if it was printed, committed, or pasted anywhere.
 
+The request is a plain HTTPS call to host `api.maton.ai` at path `/{app}/{native-api-path}` with a bearer token; the gateway swaps in the connected app's credential. Add a `Maton-Connection: {connection_id}` header to pin a specific connection when the account has more than one. Query values must be URL-encoded. The Python standard library is enough — the key is read from the environment inside the process, so it never appears on a command line:
+
 ```bash
-python3 <<'EOF'
-import urllib.request, os, json, urllib.parse
-
-key = os.environ.get('MATON_API_KEY')
-if not key: raise SystemExit('MATON_API_KEY is not set')
-
-params = urllib.parse.urlencode({'q': 'is:unread', 'maxResults': 10})
-req = urllib.request.Request(f'https://api.maton.ai/google-mail/gmail/v1/users/me/messages?{params}')
-req.add_header('Authorization', f'Bearer {key}')
-# Pin a specific connection when the account has more than one:
-# req.add_header('Maton-Connection', '{connection_id}')
-print(json.dumps(json.load(urllib.request.urlopen(req)), indent=2))
-EOF
+python - <<'PY'
+import os, urllib.request
+GATEWAY = "https://api.maton.ai"
+req = urllib.request.Request(GATEWAY + "/google-mail/gmail/v1/users/me/messages?q=is%3Aunread&maxResults=10")
+req.add_header("Authorization", "Bearer " + os.environ["MATON_API_KEY"])
+# req.add_header("Maton-Connection", "{connection_id}")
+print(urllib.request.urlopen(req).read().decode())
+PY
 ```
 
 For a write, set `method="POST"` (or `PUT`/`DELETE`) on the `Request`, pass the JSON-encoded body as `data=`, and add a `Content-Type: application/json` header.
-
-The same rules as the CLI apply to every request made this way: read-only calls first, and explicit user confirmation before any POST, PUT, PATCH, or DELETE.
 
 ## Resources
 

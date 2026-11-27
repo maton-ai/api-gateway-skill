@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.facebook.com/v25.0/{phone_number_id}/messages`
-- Gateway: `https://api.maton.ai/whatsapp-business/v25.0/{phone_number_id}/messages`
+- Upstream: `graph.facebook.com/v25.0/{phone_number_id}/messages`
+- Gateway: `api.maton.ai/whatsapp-business/v25.0/{phone_number_id}/messages`
 
 ### Messages API
 
@@ -31,7 +31,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Template Message
 
@@ -61,7 +61,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Image Message
 
@@ -79,7 +79,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Document Message
 
@@ -98,7 +98,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Video Message
 
@@ -116,7 +116,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Audio Message
 
@@ -133,7 +133,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Location Message
 
@@ -153,7 +153,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Contact Message
 
@@ -179,7 +179,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Interactive Button Message
 
@@ -205,7 +205,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Send Interactive List Message
 
@@ -236,7 +236,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Mark Message as Read
 
@@ -250,31 +250,41 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/messages' -H 'Cont
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 ### Media API
 
 #### Upload Media
 
+> **The file leaves this machine.** This reads a local file and sends its full contents through the Maton gateway to Meta (WhatsApp Cloud API), where it is stored as media for your WhatsApp Business account and can then be sent to recipients. Upload only a file the user named, confirm the exact path and that its contents may be shared with Meta, and never pick up other files from the working directory.
+
 ```bash
+# The one file the user named and approved for upload; nothing else is read.
+FILE='{file_path}'
+[ -f "$FILE" ] || { printf 'not a regular file: %s\n' "$FILE" >&2; exit 1; }
+FILE_NAME="$(basename -- "$FILE")"
+
 # maton api sends a body verbatim but does not build a multipart envelope:
 # assemble it first, then hand the file to --input.
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/whatsapp-business-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
-  printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="file.jpg"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY"
-  cat file.jpg
+  printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="%s"\r\nContent-Type: application/octet-stream\r\n\r\n' "$BOUNDARY" "$FILE_NAME"
+  cat -- "$FILE"
   printf -- '\r\n'
   printf -- '--%s\r\nContent-Disposition: form-data; name="type"\r\n\r\nimage/jpeg\r\n' "$BOUNDARY"
   printf -- '--%s\r\nContent-Disposition: form-data; name="messaging_product"\r\n\r\nwhatsapp\r\n' "$BOUNDARY"
   printf -- '--%s--\r\n' "$BOUNDARY"
-} > /tmp/upload.body
+} > "$BODY"
 
 maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/media' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/upload.body
+  --input "$BODY"
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` and `{file_path}` stand for real values; fill each of them in before sending the request. `{file_path}` is the exact file the user confirmed.
 
 #### Get Media URL
 
@@ -282,7 +292,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/media' \
 maton api '/whatsapp-business/v25.0/{media_id}'
 ```
 
-**Note:** `{media_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{media_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Media
 
@@ -290,7 +300,7 @@ maton api '/whatsapp-business/v25.0/{media_id}'
 maton api '/whatsapp-business/v25.0/{media_id}' -X DELETE
 ```
 
-**Note:** `{media_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{media_id}` stands for a real value; fill it in before sending the request.
 
 ### Message Templates API
 
@@ -300,13 +310,15 @@ maton api '/whatsapp-business/v25.0/{media_id}' -X DELETE
 maton api '/whatsapp-business/v25.0/{whatsapp_business_account_id}/message_templates'
 ```
 
-**Note:** `{whatsapp_business_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsapp_business_account_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Number of templates to return
 - `status` - Filter by status: `APPROVED`, `PENDING`, `REJECTED`
 
 #### Create Template
+
+`language` is the locale this template is created for; a template is approved per language, so create it in the locale the recipients actually use. `en_US` below is an example.
 
 ```bash
 # `language` sets the locale this template is created for; use the one the user asked for.
@@ -334,7 +346,7 @@ maton api -X POST '/whatsapp-business/v25.0/{whatsapp_business_account_id}/messa
 JSON
 ```
 
-**Note:** `{whatsapp_business_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsapp_business_account_id}` stands for a real value; fill it in before sending the request.
 
 Template categories: `AUTHENTICATION`, `MARKETING`, `UTILITY`
 
@@ -344,7 +356,7 @@ Template categories: `AUTHENTICATION`, `MARKETING`, `UTILITY`
 maton api '/whatsapp-business/v25.0/{whatsapp_business_account_id}/message_templates?name=template_name' -X DELETE
 ```
 
-**Note:** `{whatsapp_business_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsapp_business_account_id}` stands for a real value; fill it in before sending the request.
 
 ### Phone Numbers API
 
@@ -354,7 +366,7 @@ maton api '/whatsapp-business/v25.0/{whatsapp_business_account_id}/message_templ
 maton api '/whatsapp-business/v25.0/{phone_number_id}'
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### List Phone Numbers
 
@@ -362,7 +374,7 @@ maton api '/whatsapp-business/v25.0/{phone_number_id}'
 maton api '/whatsapp-business/v25.0/{whatsapp_business_account_id}/phone_numbers'
 ```
 
-**Note:** `{whatsapp_business_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{whatsapp_business_account_id}` stands for a real value; fill it in before sending the request.
 
 ### Business Profile API
 
@@ -372,7 +384,7 @@ maton api '/whatsapp-business/v25.0/{whatsapp_business_account_id}/phone_numbers
 maton api '/whatsapp-business/v25.0/{phone_number_id}/whatsapp_business_profile?fields=about,address,description,email,profile_picture_url,websites,vertical'
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Business Profile
 
@@ -390,7 +402,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/whatsapp_business_
 JSON
 ```
 
-**Note:** `{phone_number_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{phone_number_id}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

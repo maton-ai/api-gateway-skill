@@ -6,9 +6,9 @@
 
 > **⚠ Backend administration, not just data access.** A Supabase connection reaches a live application backend with three distinct blast radiuses, and the admin routes below are far more powerful than ordinary record reads:
 >
-> - **Auth admin (`auth/v1/admin/*`) manages end-user accounts.** These routes enumerate, create, and delete the *application's users* — not the Maton user. Listing them exports an account roster with email addresses and identity metadata; creating one provisions a real login (and can set a password or mark an email confirmed, which is an authentication bypass if misused); deleting one destroys a person's account and whatever the app keys to it. Never enumerate users to "look around", never create an account the user did not ask for, and confirm deletions per user by email, not by UUID.
+> - **Auth admin (`auth/v1/admin/*`) manages end-user accounts.** These routes enumerate, create, and delete the *application’s users* — not the Maton user. Listing them exports an account roster with email addresses and identity metadata; creating one provisions a real login (and can set a password or mark an email confirmed, which is an authentication bypass if misused); deleting one destroys a person’s account and whatever the app keys to it. Never enumerate users to "look around", never create an account the user did not ask for, and confirm each deletion by showing the user both the email and the exact user UUID, and delete by that UUID.
 > - **Storage admin manages buckets, not just files.** Deleting a bucket removes everything in it. Creating or updating one with `public: true` exposes every object it holds to anyone with the URL — a permanent, silent disclosure. State the intended visibility and get explicit approval before creating or changing a bucket.
-> - **Database writes go through PostgREST against production tables.** A `PATCH` or `DELETE` without a filter applies to every matching row. Always include a filter that identifies the intended rows (see [PostgREST Filter Operators](#postgrest-filter-operators)), verify with a `GET` first, and never rely on the API's defaults to bound the change.
+> - **Database writes go through PostgREST against production tables.** A `PATCH` or `DELETE` without a filter applies to every matching row. Always include a filter that identifies the intended rows (see [PostgREST Filter Operators](#postgrest-filter-operators)), verify with a `GET` first, and never rely on the API’s defaults to bound the change.
 >
 > Which of these the connection can actually do depends on the key behind it: a service-role key bypasses Row Level Security entirely and can read and write every table regardless of policy. Assume that level of access unless the user says otherwise, and prefer reads until they confirm the specific write.
 
@@ -17,8 +17,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{project_ref}.supabase.co/rest/v1/`
-- Gateway: `https://api.maton.ai/supabase/rest/v1/`
+- Upstream: `{project_ref}.supabase.co/rest/v1/`
+- Gateway: `api.maton.ai/supabase/rest/v1/`
 
 Services:
 - `rest/v1` - PostgREST API (database tables)
@@ -41,7 +41,7 @@ Returns the OpenAPI specification describing all available tables and endpoints.
 maton api '/supabase/rest/v1/{table_name}'
 ```
 
-**Note:** `{table_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{table_name}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `select` - Columns to return (e.g., `select=id,name,email`)
@@ -59,7 +59,7 @@ maton api '/supabase/rest/v1/users?select=id,email&order=created_at.desc&limit=1
 maton api '/supabase/rest/v1/{table_name}?id=eq.{id}'
 ```
 
-**Note:** `{table_name}` and `{id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{table_name}` and `{id}` stand for real values; fill each of them in before sending the request.
 
 **Note:** `id=eq.{id}` is a PostgREST filter. See [PostgREST Filter Operators](#postgrest-filter-operators) for the full list and how to combine filters.
 
@@ -74,7 +74,7 @@ maton api -X POST '/supabase/rest/v1/{table_name}' \
 EOF
 ```
 
-**Note:** `{table_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{table_name}` stands for a real value; fill it in before sending the request.
 
 #### Update Record
 
@@ -87,7 +87,7 @@ maton api -X PATCH '/supabase/rest/v1/{table_name}?id=eq.{id}' \
 EOF
 ```
 
-**Note:** `{table_name}` and `{id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{table_name}` and `{id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Record
 
@@ -95,7 +95,7 @@ EOF
 maton api '/supabase/rest/v1/{table_name}?id=eq.{id}' -X DELETE
 ```
 
-**Note:** `{table_name}` and `{id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{table_name}` and `{id}` stand for real values; fill each of them in before sending the request.
 
 ### Auth API
 
@@ -160,7 +160,7 @@ maton api '/supabase/auth/v1/admin/users'
 maton api '/supabase/auth/v1/admin/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 #### Create User (Admin)
 
@@ -201,7 +201,7 @@ maton api -X PUT '/supabase/auth/v1/admin/users/{user_id}' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete User (Admin)
 
@@ -209,7 +209,7 @@ JSON
 maton api '/supabase/auth/v1/admin/users/{user_id}' -X DELETE
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Storage API
 
@@ -238,7 +238,7 @@ maton api '/supabase/storage/v1/bucket'
 maton api '/supabase/storage/v1/bucket/{bucket_id}'
 ```
 
-**Note:** `{bucket_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bucket_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Bucket
 
@@ -264,7 +264,7 @@ maton api -X PUT '/supabase/storage/v1/bucket/{bucket_id}' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{bucket_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bucket_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Bucket
 
@@ -272,7 +272,7 @@ JSON
 maton api '/supabase/storage/v1/bucket/{bucket_id}' -X DELETE
 ```
 
-**Note:** `{bucket_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bucket_id}` stands for a real value; fill it in before sending the request.
 
 #### List Objects
 
@@ -284,7 +284,7 @@ maton api -X POST '/supabase/storage/v1/object/list/{bucket_id}' \
 EOF
 ```
 
-**Note:** `{bucket_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{bucket_id}` stands for a real value; fill it in before sending the request.
 
 #### Upload Object
 
@@ -293,7 +293,7 @@ maton api -X POST '/supabase/storage/v1/object/{bucket_id}/{path}' \
   -H 'Content-Type: {mime_type}' --input ./{local_file}
 ```
 
-**Note:** `{bucket_id}`, `{path}`, `{mime_type}` and `{local_file}` are placeholders. Replace each of them with real values before sending the request. Pass the file with `--input`; do not paste its contents into a heredoc, which would add a trailing newline and corrupt binary data.
+**Note:** `{bucket_id}`, `{path}`, `{mime_type}` and `{local_file}` stand for real values; fill each of them in before sending the request. Pass the file with `--input`; do not paste its contents into a heredoc, which would add a trailing newline and corrupt binary data.
 
 #### Download Object
 
@@ -301,7 +301,7 @@ maton api -X POST '/supabase/storage/v1/object/{bucket_id}/{path}' \
 maton api '/supabase/storage/v1/object/{bucket_id}/{path}'
 ```
 
-**Note:** `{bucket_id}` and `{path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{bucket_id}` and `{path}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Object
 
@@ -309,7 +309,7 @@ maton api '/supabase/storage/v1/object/{bucket_id}/{path}'
 maton api '/supabase/storage/v1/object/{bucket_id}/{path}' -X DELETE
 ```
 
-**Note:** `{bucket_id}` and `{path}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{bucket_id}` and `{path}` stand for real values; fill each of them in before sending the request.
 
 ### PostgREST Filter Operators
 
@@ -330,7 +330,7 @@ maton api '/supabase/rest/v1/{table_name}?status=eq.active&age=gt.18'
 maton api '/supabase/rest/v1/{table_name}?or=(status.eq.active,status.eq.pending)'
 ```
 
-**Note:** `{table_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{table_name}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 
@@ -342,7 +342,7 @@ Paging parameters differ by service — PostgREST and GoTrue do not share a sche
 maton api '/supabase/rest/v1/{table_name}?limit=10&offset=20'
 ```
 
-**Note:** `{table_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{table_name}` stands for a real value; fill it in before sending the request.
 
 Or use the `Range` header:
 

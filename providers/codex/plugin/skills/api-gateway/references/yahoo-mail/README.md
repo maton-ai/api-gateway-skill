@@ -10,7 +10,7 @@
 Raw requests go to a single /commands endpoint, which takes the IMAP or SMTP commands as base64 in the request body. The app password is stored in the Maton connection, and the gateway logs in before the stream runs, so requests never carry it. For example:
 
 - Upstream: imap.mail.yahoo.com ← a1 SELECT INBOX
-- Gateway: https://api.maton.ai/yahoo-mail/commands ← {"commands": "<base64 of a1 SELECT INBOX>"}
+- Gateway: api.maton.ai/yahoo-mail/commands ← {"commands": "<base64 of a1 SELECT INBOX>"}
 
 **Note:** Prefer the `maton yahoo-mail` commands over calling /commands directly. Raw IMAP and SMTP are error-prone: you handle quoting, encoding and threading yourself without sanity checks. Use /commands only for gaps in the CLI following the [appendix](#appendix-raw-imap-and-smtp).
 
@@ -103,7 +103,7 @@ maton yahoo-mail message get {messageId} --headers
 maton yahoo-mail message get {messageId} --folder Sent --raw
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Prints the plaintext body without marking the message as read. `--headers` adds From/To/Cc/Subject/Date, `--html` prints the HTML part, and `--raw` prints the original source. `--json` adds the folder, flags, and `thread_id`.
 
@@ -123,7 +123,7 @@ maton yahoo-mail message reply {messageId} --body "Thanks!"
 maton yahoo-mail message reply {messageId} --body "Draft reply" --draft
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The reply goes to the original sender (or their `Reply-To` address, if set) and includes the threading headers and quoted original so mail apps keep the conversation together. `--draft` saves the reply to `Draft` instead of sending it and prints the draft ID.
 
@@ -134,7 +134,7 @@ maton yahoo-mail message reply-all {messageId} --body "Sounds good"
 maton yahoo-mail message reply-all {messageId} --body "Updated" --remove bob@example.com
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The reply goes to everyone in `To` and `Cc`, except the user's own address and any address passed with `--remove`. When replying to a message the user sent, it goes to that message's original recipients.
 
@@ -144,7 +144,7 @@ maton yahoo-mail message reply-all {messageId} --body "Updated" --remove bob@exa
 maton yahoo-mail message forward {messageId} --to dave@example.com --body "FYI"
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The original's header block and body are included. Its attachments are not re-attached; attach files with `-a`.
 
@@ -156,7 +156,7 @@ maton yahoo-mail message modify {messageId} --unread --flag
 maton yahoo-mail message modify {messageId} --move-to Archive
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** IMAP uses flags and folders rather than labels. The message keeps its ID; the output names the folder it is now in, which later commands need as `--folder`.
 
@@ -168,7 +168,7 @@ maton yahoo-mail message untrash {messageId}
 maton yahoo-mail message untrash {messageId} --to Archive
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 **Note:** `trash` moves the message to `Trash` where it stays until the provider empties it. `untrash` moves it back to `INBOX` or to `--to` if given.
 
@@ -192,7 +192,7 @@ maton yahoo-mail draft list
 maton yahoo-mail draft get {draftId}
 ```
 
-**Note:** `{draftId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{draftId}` stands for a real value; fill it in before sending the request.
 
 #### Send Draft
 
@@ -200,7 +200,7 @@ maton yahoo-mail draft get {draftId}
 maton yahoo-mail draft send {draftId}
 ```
 
-**Note:** `{draftId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{draftId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Sends the draft as saved, then deletes it from `Draft`. BCC recipients receive it but aren't shown in the delivered message's headers. Yahoo files its own copy in `Sent`, usually within seconds but sometimes up to 30 seconds later (forwards especially). The output has no ID (`--json` prints `{}`): to act on the sent message, find it with `message list --folder Sent --all --subject "…"`, and retry shortly if it isn't there yet.
 
@@ -210,7 +210,7 @@ maton yahoo-mail draft send {draftId}
 maton yahoo-mail draft delete {draftId}
 ```
 
-**Note:** `{draftId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{draftId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Permanently deletes the draft; it doesn't go to `Trash`.
 
@@ -223,7 +223,7 @@ maton yahoo-mail thread get {threadId}
 maton yahoo-mail thread get {threadId} --json
 ```
 
-**Note:** `{threadId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{threadId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Lists every message in the conversation across all folders including `Sent` and `Trash`, oldest first, as summaries; use `message get` for bodies.
 

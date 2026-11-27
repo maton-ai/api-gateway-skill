@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://acuityscheduling.com/api/v1/me`
-- Gateway: `https://api.maton.ai/acuity-scheduling/api/v1/me`
+- Upstream: `acuityscheduling.com/api/v1/me`
+- Gateway: `api.maton.ai/acuity-scheduling/api/v1/me`
 
 ### User Info API
 
@@ -91,7 +91,7 @@ maton api '/acuity-scheduling/api/v1/appointments?max=10&minDate=2026-02-01'
 maton api '/acuity-scheduling/api/v1/appointments/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Appointment
 
@@ -150,7 +150,7 @@ maton api -X PUT '/acuity-scheduling/api/v1/appointments/{id}' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Cancel Appointment
 
@@ -158,7 +158,7 @@ JSON
 maton api -X PUT '/acuity-scheduling/api/v1/appointments/{id}/cancel'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns the canceled appointment with `canceled: true`.
 
@@ -172,7 +172,7 @@ maton api -X PUT '/acuity-scheduling/api/v1/appointments/{id}/reschedule' -H 'Co
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 **Note:** The new datetime must be an available time slot.
 
@@ -333,7 +333,8 @@ JSON
 #### Delete Client
 
 ```bash
-maton api '/acuity-scheduling/api/v1/clients' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/acuity-scheduling/api/v1/clients' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
   "firstName": "John",
   "lastName": "Doe"
@@ -361,7 +362,7 @@ maton api '/acuity-scheduling/api/v1/blocks'
 maton api '/acuity-scheduling/api/v1/blocks/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Block
 
@@ -394,7 +395,7 @@ JSON
 maton api '/acuity-scheduling/api/v1/blocks/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 

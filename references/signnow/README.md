@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.signnow.com/user`
-- Gateway: `https://api.maton.ai/signnow/user`
+- Upstream: `api.signnow.com/user`
+- Gateway: `api.maton.ai/signnow/user`
 
 ### User API
 
@@ -72,15 +72,18 @@ Documents must be uploaded as multipart form data with a PDF file:
 
 ```bash
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/signnow-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="document.pdf"\r\nContent-Type: application/pdf\r\n\r\n' "$BOUNDARY"
   cat document.pdf
   printf -- '\r\n--%s--\r\n' "$BOUNDARY"
-} > /tmp/signnow-document.body
+} > "$BODY"
 
 maton api -X POST '/signnow/document' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
-  --input /tmp/signnow-document.body
+  --input "$BODY"
 ```
 
 **Response:**
@@ -96,7 +99,7 @@ maton api -X POST '/signnow/document' \
 maton api '/signnow/document/{document_id}'
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -129,7 +132,7 @@ maton api -X PUT '/signnow/document/{document_id}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -147,7 +150,7 @@ JSON
 maton api '/signnow/document/{document_id}/download?type=collapsed'
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 Returns the PDF file as binary data.
 
@@ -160,7 +163,7 @@ Returns the PDF file as binary data.
 maton api '/signnow/document/{document_id}/historyfull'
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -186,7 +189,7 @@ maton api -X POST '/signnow/document/{document_id}/move' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -216,7 +219,7 @@ Returns the merged PDF as binary data.
 maton api '/signnow/document/{document_id}' -X DELETE
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -255,7 +258,7 @@ maton api -X POST '/signnow/template/{template_id}/copy' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -280,7 +283,7 @@ maton api -X POST '/signnow/document/{document_id}/invite' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{document_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{document_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -351,7 +354,7 @@ maton api '/signnow/folder'
 maton api '/signnow/folder/{folder_id}'
 ```
 
-**Note:** `{folder_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{folder_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -422,7 +425,7 @@ JSON
 maton api '/signnow/event_subscription/{subscription_id}' -X DELETE
 ```
 
-**Note:** `{subscription_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{subscription_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json

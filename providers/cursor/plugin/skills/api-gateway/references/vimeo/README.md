@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.vimeo.com/me`
-- Gateway: `https://api.maton.ai/vimeo/me`
+- Upstream: `api.vimeo.com/me`
+- Gateway: `api.maton.ai/vimeo/me`
 
 ### User API
 
@@ -48,7 +48,7 @@ maton api '/vimeo/me'
 maton api '/vimeo/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 #### Get User Feed
 
@@ -97,7 +97,7 @@ maton api '/vimeo/me/videos'
 maton api '/vimeo/videos/{video_id}'
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Videos
 
@@ -123,7 +123,7 @@ maton api -X PATCH '/vimeo/videos/{video_id}' -H 'Content-Type: application/json
 JSON
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Video
 
@@ -131,7 +131,7 @@ JSON
 maton api '/vimeo/videos/{video_id}' -X DELETE
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -181,7 +181,7 @@ maton api -X PATCH '/vimeo/me/projects/{project_id}' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Folder
 
@@ -189,7 +189,7 @@ JSON
 maton api '/vimeo/me/projects/{project_id}' -X DELETE
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -199,7 +199,7 @@ Returns 204 No Content on success.
 maton api '/vimeo/me/projects/{project_id}/videos'
 ```
 
-**Note:** `{project_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Video to Folder
 
@@ -207,7 +207,7 @@ maton api '/vimeo/me/projects/{project_id}/videos'
 maton api -X PUT '/vimeo/me/projects/{project_id}/videos/{video_id}'
 ```
 
-**Note:** `{project_id}` and `{video_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{video_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -217,7 +217,7 @@ Returns 204 No Content on success.
 maton api '/vimeo/me/projects/{project_id}/videos/{video_id}' -X DELETE
 ```
 
-**Note:** `{project_id}` and `{video_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{project_id}` and `{video_id}` stand for real values; fill each of them in before sending the request.
 
 ### Album API
 
@@ -258,7 +258,7 @@ maton api -X PATCH '/vimeo/me/albums/{album_id}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{album_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{album_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Album
 
@@ -266,7 +266,7 @@ JSON
 maton api '/vimeo/me/albums/{album_id}' -X DELETE
 ```
 
-**Note:** `{album_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{album_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -276,7 +276,7 @@ Returns 204 No Content on success.
 maton api '/vimeo/me/albums/{album_id}/videos'
 ```
 
-**Note:** `{album_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{album_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Video to Album
 
@@ -284,7 +284,7 @@ maton api '/vimeo/me/albums/{album_id}/videos'
 maton api -X PUT '/vimeo/me/albums/{album_id}/videos/{video_id}'
 ```
 
-**Note:** `{album_id}` and `{video_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{album_id}` and `{video_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -294,7 +294,7 @@ Returns 204 No Content on success.
 maton api '/vimeo/me/albums/{album_id}/videos/{video_id}' -X DELETE
 ```
 
-**Note:** `{album_id}` and `{video_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{album_id}` and `{video_id}` stand for real values; fill each of them in before sending the request.
 
 ### Comments API
 
@@ -304,7 +304,7 @@ maton api '/vimeo/me/albums/{album_id}/videos/{video_id}' -X DELETE
 maton api '/vimeo/videos/{video_id}/comments'
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Comment
 
@@ -316,7 +316,7 @@ maton api -X POST '/vimeo/videos/{video_id}/comments' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -333,7 +333,7 @@ JSON
 maton api '/vimeo/videos/{video_id}/comments/{comment_id}' -X DELETE
 ```
 
-**Note:** `{video_id}` and `{comment_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{video_id}` and `{comment_id}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -351,7 +351,7 @@ maton api '/vimeo/me/likes'
 maton api -X PUT '/vimeo/me/likes/{video_id}'
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -361,7 +361,7 @@ Returns 204 No Content on success.
 maton api '/vimeo/me/likes/{video_id}' -X DELETE
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -379,7 +379,7 @@ maton api '/vimeo/me/watchlater'
 maton api -X PUT '/vimeo/me/watchlater/{video_id}'
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -389,7 +389,7 @@ Returns 204 No Content on success.
 maton api '/vimeo/me/watchlater/{video_id}' -X DELETE
 ```
 
-**Note:** `{video_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{video_id}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success.
 
@@ -413,7 +413,7 @@ maton api '/vimeo/me/following'
 maton api -X PUT '/vimeo/me/following/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 #### Unfollow User
 
@@ -421,7 +421,7 @@ maton api -X PUT '/vimeo/me/following/{user_id}'
 maton api '/vimeo/me/following/{user_id}' -X DELETE
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 ### Channels API
 
@@ -437,7 +437,7 @@ maton api '/vimeo/channels'
 maton api '/vimeo/channels/{channel_id}'
 ```
 
-**Note:** `{channel_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channel_id}` stands for a real value; fill it in before sending the request.
 
 ### Categories API
 
@@ -465,7 +465,7 @@ maton api '/vimeo/categories'
 maton api '/vimeo/categories/{category}/videos'
 ```
 
-**Note:** `{category}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{category}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 

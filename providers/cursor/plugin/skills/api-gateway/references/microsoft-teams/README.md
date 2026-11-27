@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/me/joinedTeams`
-- Gateway: `https://api.maton.ai/microsoft-teams/v1.0/me/joinedTeams`
+- Upstream: `graph.microsoft.com/v1.0/me/joinedTeams`
+- Gateway: `api.maton.ai/microsoft-teams/v1.0/me/joinedTeams`
 
 ### Teams API
 
@@ -55,7 +55,7 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/teams/{team-id}'
 ```
 
-**Note:** `{team-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team-id}` stands for a real value; fill it in before sending the request.
 
 ### Channels API
 
@@ -71,7 +71,7 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels'
 ```
 
-**Note:** `{team-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team-id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -104,7 +104,7 @@ Or with `maton api`:
 maton api "/microsoft-teams/v1.0/teams/{team-id}/channels?\$filter=membershipType%20eq%20'private'"
 ```
 
-**Note:** `{team-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team-id}` stands for a real value; fill it in before sending the request.
 
 #### Get Channel
 
@@ -118,7 +118,7 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}'
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Channel
 
@@ -132,7 +132,7 @@ maton api -X POST '/microsoft-teams/v1.0/teams/{team-id}/channels' -H 'Content-T
 JSON
 ```
 
-**Note:** `{team-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team-id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -156,7 +156,7 @@ maton api -X PATCH '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}'
 JSON
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Returns `204 No Content` on success. The default "General" channel cannot be updated.
 
@@ -166,7 +166,7 @@ JSON
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}' -X DELETE
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Returns `204 No Content` on success.
 
@@ -174,11 +174,13 @@ maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}' -X DELET
 
 #### List Channel Members
 
+> **Personal data.** Member listings return names, email addresses, user ids and tenant ids. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
+
 ```bash
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/members'
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -201,6 +203,8 @@ maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/members'
 
 #### List Channel Messages
 
+> **Messages are the conversation itself.** Channel and chat messages routinely contain confidential business, HR, legal and personal content. Read only the channel or chat the user named, summarise rather than quoting, and do not relay message content into another app or a trigger destination unless the user has approved that specific transfer.
+
 ```bash
 maton microsoft-teams message list --team {team-id} --channel {channel-id}
 ```
@@ -211,7 +215,7 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/messages'
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 #### Send Message
 
@@ -231,9 +235,10 @@ maton api -X POST '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/m
 JSON
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
-**Response:**
+**Response:** (`locale` is whatever Microsoft Graph recorded for the message — it is returned here,
+not a value this skill sends or pins.)
 ```json
 {
   "id": "1771359569239",
@@ -280,7 +285,7 @@ maton api -X POST '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/m
 JSON
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 #### Reply to Message
 
@@ -300,7 +305,7 @@ maton api -X POST '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/m
 JSON
 ```
 
-**Note:** `{team-id}`, `{channel-id}` and `{message-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}`, `{channel-id}` and `{message-id}` stand for real values; fill each of them in before sending the request.
 
 #### List Message Replies
 
@@ -308,7 +313,7 @@ JSON
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/messages/{message-id}/replies'
 ```
 
-**Note:** `{team-id}`, `{channel-id}` and `{message-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}`, `{channel-id}` and `{message-id}` stand for real values; fill each of them in before sending the request.
 
 #### Edit Message
 
@@ -322,11 +327,16 @@ maton api -X PATCH '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/
 JSON
 ```
 
-**Note:** `{team-id}`, `{channel-id}` and `{message-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}`, `{channel-id}` and `{message-id}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Returns `204 No Content` on success.
 
 ### Team Members API
+
+> **Membership lists are directory data.** These calls return names, email addresses, and user
+> ids for real people, and adding or removing a member changes who can read a team's history.
+> Read only what the user's request needs rather than enumerating the organisation, and confirm
+> the team and the person before any membership change.
 
 #### List Members
 
@@ -340,7 +350,7 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/teams/{team-id}/members'
 ```
 
-**Note:** `{team-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team-id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -402,7 +412,7 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/users/{user-id}/presence'
 ```
 
-**Note:** `{user-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user-id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Returns presence information for a specific user by their ID.
 
@@ -414,7 +424,7 @@ maton api '/microsoft-teams/v1.0/users/{user-id}/presence'
 maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/tabs'
 ```
 
-**Note:** `{team-id}` and `{channel-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{team-id}` and `{channel-id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -443,7 +453,7 @@ maton api '/microsoft-teams/v1.0/teams/{team-id}/channels/{channel-id}/tabs'
 maton api '/microsoft-teams/v1.0/teams/{team-id}/installedApps'
 ```
 
-**Note:** `{team-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{team-id}` stands for a real value; fill it in before sending the request.
 
 ### Online Meetings API
 
@@ -497,7 +507,7 @@ JSON
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}'
 ```
 
-**Note:** `{meeting-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting-id}` stands for a real value; fill it in before sending the request.
 
 #### Find Meeting by Join URL
 
@@ -505,7 +515,7 @@ maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}'
 maton api '/microsoft-teams/v1.0/me/onlineMeetings?$filter=JoinWebUrl%20eq%20%27{encoded-join-url}%27'
 ```
 
-**Note:** `{encoded-join-url}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{encoded-join-url}` stands for a real value; fill it in before sending the request.
 
 **Note:** Microsoft Graph requires a filter to query meetings. You cannot list all meetings without filtering by `JoinWebUrl`.
 
@@ -523,7 +533,7 @@ maton api '/microsoft-teams/v1.0/me/calendar/events?$top=10'
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}' -X DELETE
 ```
 
-**Note:** `{meeting-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting-id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Returns `204 No Content` on success.
 
@@ -549,11 +559,13 @@ JSON
 
 #### List Meeting Recordings
 
+> **Recordings, transcripts, attendance reports and presence are sensitive reads.** They contain what participants said, who attended, and whether people are at their desks. Read them only for the meeting or person the user named, summarise rather than quoting, and never forward them to another app or destination unless the user has approved that specific transfer.
+
 ```bash
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/recordings'
 ```
 
-**Note:** `{meeting-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting-id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Returns a list of recordings for a meeting (available after the meeting has ended and recording was enabled).
 
@@ -563,7 +575,7 @@ maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/recordings'
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/recordings/{recording-id}'
 ```
 
-**Note:** `{meeting-id}` and `{recording-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{meeting-id}` and `{recording-id}` stand for real values; fill each of them in before sending the request.
 
 #### List Meeting Transcripts
 
@@ -571,7 +583,7 @@ maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/recordings/{reco
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/transcripts'
 ```
 
-**Note:** `{meeting-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting-id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Returns a list of transcripts for a meeting (available after the meeting has ended and transcription was enabled).
 
@@ -581,7 +593,7 @@ maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/transcripts'
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/transcripts/{transcript-id}'
 ```
 
-**Note:** `{meeting-id}` and `{transcript-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{meeting-id}` and `{transcript-id}` stand for real values; fill each of them in before sending the request.
 
 #### List Attendance Reports
 
@@ -589,7 +601,7 @@ maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/transcripts/{tra
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/attendanceReports'
 ```
 
-**Note:** `{meeting-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{meeting-id}` stands for a real value; fill it in before sending the request.
 
 **Note:** Returns attendance reports for a meeting (available after the meeting has ended).
 
@@ -599,7 +611,7 @@ maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/attendanceReport
 maton api '/microsoft-teams/v1.0/me/onlineMeetings/{meeting-id}/attendanceReports/{report-id}'
 ```
 
-**Note:** `{meeting-id}` and `{report-id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{meeting-id}` and `{report-id}` stand for real values; fill each of them in before sending the request.
 
 ### Chats API
 
@@ -627,9 +639,13 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/chats/{chat-id}'
 ```
 
-**Note:** `{chat-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{chat-id}` stands for a real value; fill it in before sending the request.
 
 #### List Chat Messages
+
+> **Chat messages are private correspondence.** This returns the message bodies and senders of a
+> real conversation. Read it only for a purpose the user asked for, take the narrowest range
+> that answers the question, and do not store or summarise content beyond what was requested.
 
 ```bash
 maton microsoft-teams message list --chat {chat-id}
@@ -641,9 +657,9 @@ Or with `maton api`:
 maton api '/microsoft-teams/v1.0/chats/{chat-id}/messages'
 ```
 
-**Note:** `{chat-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{chat-id}` stands for a real value; fill it in before sending the request.
 
-#### Send Chat Message
+#### Post a Chat Message
 
 ```bash
 maton microsoft-teams message send --chat {chat-id} --text 'Hello'
@@ -661,7 +677,7 @@ maton api -X POST '/microsoft-teams/v1.0/chats/{chat-id}/messages' -H 'Content-T
 JSON
 ```
 
-**Note:** `{chat-id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{chat-id}` stands for a real value; fill it in before sending the request.
 
 ### OData Query parameters
 

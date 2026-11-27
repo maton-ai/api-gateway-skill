@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.atlassian.com/oauth/token/accessible-resources`
-- Gateway: `https://api.maton.ai/jira/oauth/token/accessible-resources`
+- Upstream: `api.atlassian.com/oauth/token/accessible-resources`
+- Gateway: `api.maton.ai/jira/oauth/token/accessible-resources`
 
 ### Getting Cloud ID
 
@@ -50,7 +50,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/project'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Get Project
 
@@ -64,7 +64,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/project/{projectKeyOrId}'
 ```
 
-**Note:** `{cloudId}` and `{projectKeyOrId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{projectKeyOrId}` stand for real values; fill each of them in before sending the request.
 
 ### Metadata API
 
@@ -74,7 +74,7 @@ maton api '/jira/ex/jira/{cloudId}/rest/api/3/project/{projectKeyOrId}'
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/field'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### List Issue Types
 
@@ -88,7 +88,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/issuetype'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### List Priorities
 
@@ -102,7 +102,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/priority'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### List Statuses
 
@@ -116,7 +116,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/status'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 ### Issues API
 
@@ -132,7 +132,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/search/jql?jql=project%3DKEY%20order%20by%20created%20DESC&maxResults=20&fields=summary,status,assignee,created,priority'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 **Note:** The old `/search` endpoint is deprecated. Use `/search/jql` with a bounded query.
 
@@ -148,7 +148,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}'
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 #### Create Issue
 
@@ -170,7 +170,7 @@ maton api -X POST '/jira/ex/jira/{cloudId}/rest/api/3/issue' -H 'Content-Type: a
 JSON
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Update Issue
 
@@ -190,7 +190,7 @@ maton api -X PUT '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}' -H 'C
 JSON
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Issue
 
@@ -204,7 +204,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}' -X DELETE
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 #### Assign Issue
 
@@ -222,7 +222,7 @@ maton api -X PUT '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}/assign
 JSON
 ```
 
-**Note:** `{cloudId}`, `{issueIdOrKey}` and `{accountId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}`, `{issueIdOrKey}` and `{accountId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Use `--unassign` (CLI) or `"accountId": null` (API) to clear the assignee.
 
@@ -240,7 +240,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}/transitions'
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 #### Transition Issue (change status)
 
@@ -258,7 +258,7 @@ maton api -X POST '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}/trans
 JSON
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 ### Comments API
 
@@ -274,7 +274,7 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}/comment'
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 #### Add Comment
 
@@ -296,7 +296,7 @@ maton api -X POST '/jira/ex/jira/{cloudId}/rest/api/3/issue/{issueIdOrKey}/comme
 JSON
 ```
 
-**Note:** `{cloudId}` and `{issueIdOrKey}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cloudId}` and `{issueIdOrKey}` stand for real values; fill each of them in before sending the request.
 
 ### Users API
 
@@ -312,9 +312,11 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/myself'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 #### Search Users
+
+> **Personal data.** User search looks people up by name or email and returns names, email addresses, avatars and account ids. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
 
 ```bash
 maton jira user search john --cloud-id {cloudId}
@@ -326,12 +328,12 @@ Or with `maton api`:
 maton api '/jira/ex/jira/{cloudId}/rest/api/3/user/search?query=john'
 ```
 
-**Note:** `{cloudId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cloudId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 
 - Always fetch cloud ID first using `/oauth/token/accessible-resources`
-- JQL queries must be bounded (e.g., `project=KEY`) - unbounded queries are rejected
+- JQL queries must be bounded (e.g., `project=KEY`) - a query with no bounding clause is rejected
 - Use URL encoding for JQL query parameters
 - Update, Delete, Transition, and Assign endpoints return HTTP 204 (No Content) on success
 - Agile API (`/rest/agile/1.0/...`) requires additional OAuth scopes beyond the basic Jira scopes

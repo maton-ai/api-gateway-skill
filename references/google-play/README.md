@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{packageName}/inappproducts`
-- Gateway: `https://api.maton.ai/google-play/androidpublisher/v3/applications/{packageName}/inappproducts`
+- Upstream: `androidpublisher.googleapis.com/androidpublisher/v3/applications/{packageName}/inappproducts`
+- Gateway: `api.maton.ai/google-play/androidpublisher/v3/applications/{packageName}/inappproducts`
 
 ### In-App Products API
 
@@ -20,7 +20,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/inappproducts'
 ```
 
-**Note:** `{packageName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{packageName}` stands for a real value; fill it in before sending the request.
 
 #### Get In-App Product
 
@@ -28,7 +28,7 @@ maton api '/google-play/androidpublisher/v3/applications/{packageName}/inappprod
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/inappproducts/{sku}'
 ```
 
-**Note:** `{packageName}` and `{sku}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{sku}` stand for real values; fill each of them in before sending the request.
 
 #### Create In-App Product
 
@@ -53,7 +53,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/i
 JSON
 ```
 
-**Note:** `{packageName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{packageName}` stands for a real value; fill it in before sending the request.
 
 #### Update In-App Product
 
@@ -72,7 +72,7 @@ maton api -X PUT '/google-play/androidpublisher/v3/applications/{packageName}/in
 JSON
 ```
 
-**Note:** `{packageName}` and `{sku}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{sku}` stand for real values; fill each of them in before sending the request.
 
 #### Delete In-App Product
 
@@ -80,7 +80,7 @@ JSON
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/inappproducts/{sku}' -X DELETE
 ```
 
-**Note:** `{packageName}` and `{sku}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{sku}` stand for real values; fill each of them in before sending the request.
 
 ### Subscriptions API
 
@@ -90,7 +90,7 @@ maton api '/google-play/androidpublisher/v3/applications/{packageName}/inappprod
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/subscriptions'
 ```
 
-**Note:** `{packageName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{packageName}` stands for a real value; fill it in before sending the request.
 
 #### Get Subscription
 
@@ -98,7 +98,7 @@ maton api '/google-play/androidpublisher/v3/applications/{packageName}/subscript
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/subscriptions/{productId}'
 ```
 
-**Note:** `{packageName}` and `{productId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{productId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Subscription
 
@@ -124,9 +124,11 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/s
 JSON
 ```
 
-**Note:** `{packageName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{packageName}` stands for a real value; fill it in before sending the request.
 
 ### Purchases API
+
+> **Purchase tokens are sensitive identifiers.** The `{token}` in these paths identifies one user's purchase and, with the connected account, lets you acknowledge, cancel, or refund it. Treat tokens as personal data: use only the one the user supplied, and never copy them into output or logs.
 
 #### Get Product Purchase
 
@@ -134,7 +136,7 @@ JSON
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/purchases/products/{productId}/tokens/{token}'
 ```
 
-**Note:** `{packageName}`, `{productId}` and `{token}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}`, `{productId}` and `{token}` stand for real values; fill each of them in before sending the request.
 
 #### Acknowledge Purchase
 
@@ -146,7 +148,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/p
 JSON
 ```
 
-**Note:** `{packageName}`, `{productId}` and `{token}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}`, `{productId}` and `{token}` stand for real values; fill each of them in before sending the request.
 
 #### Get Subscription Purchase
 
@@ -154,7 +156,7 @@ JSON
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/purchases/subscriptions/{subscriptionId}/tokens/{token}'
 ```
 
-**Note:** `{packageName}`, `{subscriptionId}` and `{token}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}`, `{subscriptionId}` and `{token}` stand for real values; fill each of them in before sending the request.
 
 #### Cancel Subscription
 
@@ -162,7 +164,7 @@ maton api '/google-play/androidpublisher/v3/applications/{packageName}/purchases
 maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/purchases/subscriptions/{subscriptionId}/tokens/{token}:cancel'
 ```
 
-**Note:** `{packageName}`, `{subscriptionId}` and `{token}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}`, `{subscriptionId}` and `{token}` stand for real values; fill each of them in before sending the request.
 
 #### Refund Subscription
 
@@ -170,7 +172,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/p
 maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/purchases/subscriptions/{subscriptionId}/tokens/{token}:refund'
 ```
 
-**Note:** `{packageName}`, `{subscriptionId}` and `{token}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}`, `{subscriptionId}` and `{token}` stand for real values; fill each of them in before sending the request.
 
 ### Reviews API
 
@@ -180,7 +182,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/p
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/reviews'
 ```
 
-**Note:** `{packageName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{packageName}` stands for a real value; fill it in before sending the request.
 
 #### Get Review
 
@@ -188,7 +190,7 @@ maton api '/google-play/androidpublisher/v3/applications/{packageName}/reviews'
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/reviews/{reviewId}'
 ```
 
-**Note:** `{packageName}` and `{reviewId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{reviewId}` stand for real values; fill each of them in before sending the request.
 
 #### Reply to Review
 
@@ -200,7 +202,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/r
 JSON
 ```
 
-**Note:** `{packageName}` and `{reviewId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{reviewId}` stand for real values; fill each of them in before sending the request.
 
 ### Edits API
 
@@ -210,7 +212,7 @@ JSON
 maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/edits'
 ```
 
-**Note:** `{packageName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{packageName}` stands for a real value; fill it in before sending the request.
 
 #### Get Edit
 
@@ -218,7 +220,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/e
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/edits/{editId}'
 ```
 
-**Note:** `{packageName}` and `{editId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{editId}` stand for real values; fill each of them in before sending the request.
 
 #### Commit Edit
 
@@ -226,7 +228,7 @@ maton api '/google-play/androidpublisher/v3/applications/{packageName}/edits/{ed
 maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/edits/{editId}:commit'
 ```
 
-**Note:** `{packageName}` and `{editId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{editId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Edit
 
@@ -234,7 +236,7 @@ maton api -X POST '/google-play/androidpublisher/v3/applications/{packageName}/e
 maton api '/google-play/androidpublisher/v3/applications/{packageName}/edits/{editId}' -X DELETE
 ```
 
-**Note:** `{packageName}` and `{editId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{packageName}` and `{editId}` stand for real values; fill each of them in before sending the request.
 
 ### Notes
 

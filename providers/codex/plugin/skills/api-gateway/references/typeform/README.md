@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.typeform.com/me`
-- Gateway: `https://api.maton.ai/typeform/me`
+- Upstream: `api.typeform.com/me`
+- Gateway: `api.maton.ai/typeform/me`
 
 ### User API
 
@@ -34,7 +34,7 @@ maton api '/typeform/forms?page_size=10'
 maton api '/typeform/forms/{formId}'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Create Form
 
@@ -63,7 +63,7 @@ maton api -X PUT '/typeform/forms/{formId}' \
 EOF
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Update Form (Partial - PATCH)
 
@@ -77,7 +77,7 @@ maton api -X PATCH '/typeform/forms/{formId}' \
 EOF
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Form
 
@@ -85,7 +85,7 @@ EOF
 maton api '/typeform/forms/{formId}' -X DELETE
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 ### Responses API
 
@@ -95,21 +95,21 @@ maton api '/typeform/forms/{formId}' -X DELETE
 maton api '/typeform/forms/{formId}/responses?page_size=25'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 With filters:
 ```bash
 maton api '/typeform/forms/{formId}/responses?since=2024-01-01T00:00:00Z&until=2024-12-31T23:59:59Z'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 Completed only:
 ```bash
 maton api '/typeform/forms/{formId}/responses?completed=true'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Response
 
@@ -117,7 +117,7 @@ maton api '/typeform/forms/{formId}/responses?completed=true'
 maton api '/typeform/forms/{formId}/responses?included_response_ids={responseId}' -X DELETE
 ```
 
-**Note:** `{formId}` and `{responseId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{formId}` and `{responseId}` stand for real values; fill each of them in before sending the request.
 
 ### Insights API
 
@@ -127,7 +127,7 @@ maton api '/typeform/forms/{formId}/responses?included_response_ids={responseId}
 maton api '/typeform/insights/{formId}/summary'
 ```
 
-**Note:** `{formId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{formId}` stands for a real value; fill it in before sending the request.
 
 ### Workspaces API
 
@@ -143,7 +143,7 @@ maton api '/typeform/workspaces'
 maton api '/typeform/workspaces/{workspaceId}'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 ### Themes API
 

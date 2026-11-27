@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://public-api.wordpress.com/rest/v1.1/me/settings`
-- Gateway: `https://api.maton.ai/wordpress/rest/v1.1/me/settings`
+- Upstream: `public-api.wordpress.com/rest/v1.1/me/settings`
+- Gateway: `api.maton.ai/wordpress/rest/v1.1/me/settings`
 
 **Important:** WordPress.com uses REST API v1.1. Site-specific endpoints use `/sites/{site_id_or_domain}/{resource}`. Sites can be identified by:
 - Numeric site ID (e.g., `252505333`)
@@ -24,7 +24,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 maton api '/wordpress/rest/v1.1/sites/{site_id_or_domain}'
 ```
 
-**Note:** `{site_id_or_domain}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site_id_or_domain}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -52,7 +52,7 @@ The site identifier can be either:
 maton api '/wordpress/rest/v1.1/sites/{site}/embeds'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 Returns available embed handlers for the site.
 
@@ -62,7 +62,7 @@ Returns available embed handlers for the site.
 maton api '/wordpress/rest/v1.1/sites/{site}/shortcodes'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 Returns shortcodes available on the site.
 
@@ -74,7 +74,7 @@ Returns shortcodes available on the site.
 maton api '/wordpress/rest/v1.1/sites/{site}/posts'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `number` - Number of posts to return (default: 20, max: 100)
@@ -129,7 +129,7 @@ maton api '/wordpress/rest/v1.1/sites/{site}/posts'
 maton api '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}'
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -174,7 +174,7 @@ maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/new' -H 'Content-Type
 JSON
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 - `title` - Post title (required)
@@ -212,17 +212,17 @@ maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}' -H 'Conten
 JSON
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 Uses the same parameters as Create Post.
 
 #### Delete Post
 
 ```bash
-maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/delete'
+maton api -X POST /wordpress/rest/v1.1/sites/{site}/posts/{post_id}/delete
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 Moves post to trash. Returns the deleted post with `status: "trash"`.
 
@@ -232,7 +232,7 @@ Moves post to trash. Returns the deleted post with `status: "trash"`.
 maton api '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/reblogs/mine'
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -251,7 +251,7 @@ maton api '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/reblogs/mine'
 maton api '/wordpress/rest/v1.1/sites/{site}/posts?type=page'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 #### Create Page
 
@@ -265,7 +265,7 @@ maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/new?type=page' -H 'Co
 JSON
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 #### Get Page Dropdown List
 
@@ -273,7 +273,7 @@ JSON
 maton api '/wordpress/rest/v1.1/sites/{site}/dropdown-pages/'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 Returns a simplified list of pages for dropdowns/menus.
 
@@ -283,7 +283,7 @@ Returns a simplified list of pages for dropdowns/menus.
 maton api '/wordpress/rest/v1.1/sites/{site}/page-templates'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 Returns available page templates for the site's theme.
 
@@ -295,7 +295,7 @@ Returns available page templates for the site's theme.
 maton api '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/likes'
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -315,15 +315,15 @@ maton api '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/likes'
 maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/likes/new'
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 #### Unlike Post
 
 ```bash
-maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/likes/mine/delete'
+maton api -X POST /wordpress/rest/v1.1/sites/{site}/posts/{post_id}/likes/mine/delete
 ```
 
-**Note:** `{site}` and `{post_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_id}` stand for real values; fill each of them in before sending the request.
 
 ### Post Types API
 
@@ -333,7 +333,7 @@ maton api -X POST '/wordpress/rest/v1.1/sites/{site}/posts/{post_id}/likes/mine/
 maton api '/wordpress/rest/v1.1/sites/{site}/post-types'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -362,7 +362,7 @@ maton api '/wordpress/rest/v1.1/sites/{site}/post-types'
 maton api '/wordpress/rest/v1.1/sites/{site}/post-counts/{post_type}'
 ```
 
-**Note:** `{site}` and `{post_type}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{post_type}` stand for real values; fill each of them in before sending the request.
 
 **Example:** `/sites/{site}/post-counts/post` or `/sites/{site}/post-counts/page`
 
@@ -386,7 +386,7 @@ maton api '/wordpress/rest/v1.1/sites/{site}/post-counts/{post_type}'
 maton api '/wordpress/rest/v1.1/sites/{site}/users'
 ```
 
-**Note:** `{site}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{site}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -465,7 +465,7 @@ maton api '/wordpress/rest/v1.1/sites/{site}/posts?number=20'
 maton api '/wordpress/rest/v1.1/sites/{site}/posts?number=20&page_handle={next_page}'
 ```
 
-**Note:** `{site}` and `{next_page}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{site}` and `{next_page}` stand for real values; fill each of them in before sending the request.
 
 Alternatively, use `offset` for simple pagination.
 

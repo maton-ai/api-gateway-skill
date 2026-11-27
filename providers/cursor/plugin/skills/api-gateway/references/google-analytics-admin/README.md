@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://analyticsadmin.googleapis.com/v1beta/accounts`
-- Gateway: `https://api.maton.ai/google-analytics-admin/v1beta/accounts`
+- Upstream: `analyticsadmin.googleapis.com/v1beta/accounts`
+- Gateway: `api.maton.ai/google-analytics-admin/v1beta/accounts`
 
 ### Accounts API
 
@@ -22,7 +22,7 @@ If there are multiple Google Analytics connections, specify which one to use so 
 maton api '/google-analytics-admin/v1beta/accounts' --connection {connection_id}
 ```
 
-**Note:** `{connection_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{connection_id}` stands for a real value; fill it in before sending the request.
 
 Refer to `maton api --help` for possible flags and values.
 
@@ -32,7 +32,7 @@ Refer to `maton api --help` for possible flags and values.
 maton api '/google-analytics-admin/v1beta/accounts/{accountId}'
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 ### Properties API
 
@@ -44,7 +44,7 @@ maton api '/google-analytics-admin/v1beta/properties?filter=parent:accounts/{acc
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}'
 ```
 
-**Note:** `{accountId}` and `{propertyId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{accountId}` and `{propertyId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Property
 
@@ -58,7 +58,7 @@ maton api -X PATCH '/google-analytics-admin/v1beta/properties/{propertyId}?updat
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### List Custom Metrics
 
@@ -66,7 +66,7 @@ EOF
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}/customMetrics'
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### Create Custom Metric
 
@@ -84,7 +84,7 @@ maton api -X POST '/google-analytics-admin/v1beta/properties/{propertyId}/custom
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### Create Property
 
@@ -102,7 +102,7 @@ maton api -X POST '/google-analytics-admin/v1beta/properties' \
 EOF
 ```
 
-**Note:** `{accountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{accountId}` stands for a real value; fill it in before sending the request.
 
 #### Get Property
 
@@ -110,7 +110,7 @@ EOF
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}'
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 ### Data Streams API
 
@@ -120,7 +120,7 @@ maton api '/google-analytics-admin/v1beta/properties/{propertyId}'
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}/dataStreams'
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### Get Data Stream
 
@@ -128,7 +128,7 @@ maton api '/google-analytics-admin/v1beta/properties/{propertyId}/dataStreams'
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}/dataStreams/{dataStreamId}'
 ```
 
-**Note:** `{propertyId}` and `{dataStreamId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{propertyId}` and `{dataStreamId}` stand for real values; fill each of them in before sending the request.
 
 #### List Measurement Protocol Secrets
 
@@ -136,7 +136,7 @@ maton api '/google-analytics-admin/v1beta/properties/{propertyId}/dataStreams/{d
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}/dataStreams/{dataStreamId}/measurementProtocolSecrets'
 ```
 
-**Note:** `{propertyId}` and `{dataStreamId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{propertyId}` and `{dataStreamId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Measurement Protocol Secret
 
@@ -150,7 +150,7 @@ maton api -X POST '/google-analytics-admin/v1beta/properties/{propertyId}/dataSt
 EOF
 ```
 
-**Note:** `{propertyId}` and `{dataStreamId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{propertyId}` and `{dataStreamId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Web Data Stream
 
@@ -168,7 +168,7 @@ maton api -X POST '/google-analytics-admin/v1beta/properties/{propertyId}/dataSt
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### List Custom Dimensions
 
@@ -176,7 +176,7 @@ EOF
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}/customDimensions'
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 ### Custom Dimension API
 
@@ -195,7 +195,7 @@ maton api -X POST '/google-analytics-admin/v1beta/properties/{propertyId}/custom
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### List Conversion Events
 
@@ -203,7 +203,7 @@ EOF
 maton api '/google-analytics-admin/v1beta/properties/{propertyId}/conversionEvents'
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 #### Create Conversion Event
 
@@ -217,7 +217,7 @@ maton api -X POST '/google-analytics-admin/v1beta/properties/{propertyId}/conver
 EOF
 ```
 
-**Note:** `{propertyId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{propertyId}` stands for a real value; fill it in before sending the request.
 
 ### Account Summaries API
 

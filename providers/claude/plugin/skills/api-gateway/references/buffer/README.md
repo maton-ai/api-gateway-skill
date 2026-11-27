@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.buffer.com/`
-- Gateway: `https://api.maton.ai/buffer/`
+- Upstream: `api.buffer.com`
+- Gateway: `api.maton.ai/buffer/`
 
 **Important:** Buffer is GraphQL-only so the path is always exactly `/buffer/` with a trailing slash.
 
@@ -37,7 +37,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### Get Channel
 
@@ -50,7 +50,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{channelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channelId}` stands for a real value; fill it in before sending the request.
 
 ### Posts API
 
@@ -65,7 +65,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{channelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channelId}` stands for a real value; fill it in before sending the request.
 
 #### Get Post
 
@@ -78,7 +78,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{postId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{postId}` stands for a real value; fill it in before sending the request.
 
 #### Create Post
 
@@ -98,7 +98,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{channelId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channelId}` stands for a real value; fill it in before sending the request.
 
 **Input:**
 - `channelId` (required): Target channel
@@ -126,7 +126,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 ### Response Format
 
@@ -179,7 +179,7 @@ maton api -X POST '/buffer/' -H 'Content-Type: application/json' --input - <<'JS
 JSON
 ```
 
-**Note:** `{channelId}` and `{endCursor}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{channelId}` and `{endCursor}` stand for real values; fill each of them in before sending the request.
 
 ### Review Requirements
 
@@ -279,6 +279,8 @@ JSON
 ### Key Types
 
 #### Account Fields
+
+> Account, organization and channel fields describe the user's identity and who else has access. Read them only to resolve the channel the task needs, and do not copy member lists or account details into output beyond what the user asked for.
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | ID | Account identifier |
@@ -377,7 +379,8 @@ JSON
 
 - Instagram, Facebook, Twitter/X, LinkedIn
 - Pinterest, TikTok, YouTube, Google Business
-- Mastodon, Threads, Bluesky, StartPage
+- Mastodon, Threads, Bluesky
+- Start Page — Buffer's own link-in-bio page product, which appears as a channel alongside the social networks
 
 ### Post Status Values
 

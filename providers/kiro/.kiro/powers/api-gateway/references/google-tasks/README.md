@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://tasks.googleapis.com/tasks/v1/users/@me/lists`
-- Gateway: `https://api.maton.ai/google-tasks/tasks/v1/users/@me/lists`
+- Upstream: `tasks.googleapis.com/tasks/v1/users/@me/lists`
+- Gateway: `api.maton.ai/google-tasks/tasks/v1/users/@me/lists`
 
 ### Task Lists API
 
@@ -43,7 +43,7 @@ Or with `maton api`:
 maton api '/google-tasks/tasks/v1/users/@me/lists/{tasklistId}'
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -51,7 +51,7 @@ Example:
 maton google-tasks tasklist get {tasklistId}
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 #### Create Task List
 
@@ -81,7 +81,7 @@ maton api -X PATCH '/google-tasks/tasks/v1/users/@me/lists/{tasklistId}' \
 EOF
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -105,7 +105,7 @@ maton api -X PUT '/google-tasks/tasks/v1/users/@me/lists/{tasklistId}' -H 'Conte
 JSON
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task List
 
@@ -113,7 +113,7 @@ JSON
 maton api '/google-tasks/tasks/v1/users/@me/lists/{tasklistId}' -X DELETE
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -121,7 +121,7 @@ Example:
 maton google-tasks tasklist delete {tasklistId}
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 ### Tasks API
 
@@ -131,7 +131,7 @@ maton google-tasks tasklist delete {tasklistId}
 maton api '/google-tasks/tasks/v1/lists/{tasklistId}/tasks'
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -139,14 +139,14 @@ Example:
 maton google-tasks task list -l {tasklistId}
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 With filters:
 ```bash
 maton api '/google-tasks/tasks/v1/lists/{tasklistId}/tasks?showCompleted=true&showHidden=true&maxResults=50'
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -159,7 +159,7 @@ With date filters:
 maton api '/google-tasks/tasks/v1/lists/{tasklistId}/tasks?dueMin=2026-01-01T00:00:00Z&dueMax=2026-12-31T23:59:59Z'
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `maxResults` - Maximum number of tasks to return (default: 20, max: 100)
@@ -181,7 +181,7 @@ Example:
 maton api '/google-tasks/tasks/v1/lists/{tasklistId}/tasks/{taskId}'
 ```
 
-**Note:** `{tasklistId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Example:
 
@@ -189,7 +189,7 @@ Example:
 maton google-tasks task get {taskId} -l {tasklistId}
 ```
 
-**Note:** `{taskId}` and `{tasklistId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}` and `{tasklistId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Task
 
@@ -203,7 +203,7 @@ maton api -X POST '/google-tasks/tasks/v1/lists/{tasklistId}/tasks' -H 'Content-
 JSON
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -222,7 +222,7 @@ maton api -X POST '/google-tasks/tasks/v1/lists/{tasklistId}/tasks?parent={paren
 EOF
 ```
 
-**Note:** `{tasklistId}` and `{parentTaskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}` and `{parentTaskId}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters (optional):**
 - `parent` - Parent task ID (for subtasks)
@@ -243,7 +243,7 @@ maton api -X PATCH '/google-tasks/tasks/v1/lists/{tasklistId}/tasks/{taskId}' \
 EOF
 ```
 
-**Note:** `{tasklistId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Example:
 
@@ -265,7 +265,7 @@ maton api -X PUT '/google-tasks/tasks/v1/lists/{tasklistId}/tasks/{taskId}' \
 EOF
 ```
 
-**Note:** `{tasklistId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Example:
 
@@ -279,7 +279,7 @@ maton google-tasks task update <taskId> -l <tasklistId> --title 'Replaced Task' 
 maton api '/google-tasks/tasks/v1/lists/{tasklistId}/tasks/{taskId}' -X DELETE
 ```
 
-**Note:** `{tasklistId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Example:
 
@@ -287,7 +287,7 @@ Example:
 maton google-tasks task delete {taskId} -l {tasklistId}
 ```
 
-**Note:** `{taskId}` and `{tasklistId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}` and `{tasklistId}` stand for real values; fill each of them in before sending the request.
 
 #### Move Task
 
@@ -295,7 +295,7 @@ maton google-tasks task delete {taskId} -l {tasklistId}
 maton api -X POST '/google-tasks/tasks/v1/lists/{tasklistId}/tasks/{taskId}/move?previous={previousTaskId}'
 ```
 
-**Note:** `{tasklistId}`, `{taskId}` and `{previousTaskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}`, `{taskId}` and `{previousTaskId}` stand for real values; fill each of them in before sending the request.
 
 Example:
 
@@ -303,14 +303,14 @@ Example:
 maton google-tasks task move {taskId} -l {tasklistId} --previous {siblingTaskId}
 ```
 
-**Note:** `{taskId}`, `{tasklistId}` and `{siblingTaskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{taskId}`, `{tasklistId}` and `{siblingTaskId}` stand for real values; fill each of them in before sending the request.
 
 Make subtask:
 ```bash
 maton api -X POST '/google-tasks/tasks/v1/lists/{tasklistId}/tasks/{taskId}/move?parent={parentTaskId}'
 ```
 
-**Note:** `{tasklistId}`, `{taskId}` and `{parentTaskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{tasklistId}`, `{taskId}` and `{parentTaskId}` stand for real values; fill each of them in before sending the request.
 
 Reposition a task within a task list or change its parent.
 
@@ -326,7 +326,7 @@ Or with `maton api`:
 maton api -X POST '/google-tasks/tasks/v1/lists/{tasklistId}/clear'
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Example:
 
@@ -334,7 +334,7 @@ Example:
 maton google-tasks tasklist clear {tasklistId}
 ```
 
-**Note:** `{tasklistId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tasklistId}` stands for a real value; fill it in before sending the request.
 
 Delete all completed tasks from a task list.
 

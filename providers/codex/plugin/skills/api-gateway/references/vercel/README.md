@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.vercel.com/v2/user`
-- Gateway: `https://api.maton.ai/vercel/v2/user`
+- Upstream: `api.vercel.com/v2/user`
+- Gateway: `api.maton.ai/vercel/v2/user`
 
 ### User API
 
@@ -110,7 +110,7 @@ maton api '/vercel/v9/projects?limit=20'
 maton api '/vercel/v9/projects/{projectId}'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -157,7 +157,7 @@ maton api -X PATCH '/vercel/v9/projects/{projectId}' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Project
 
@@ -165,7 +165,7 @@ JSON
 maton api '/vercel/v9/projects/{projectId}' -X DELETE
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 ### Deployments API
 
@@ -218,7 +218,7 @@ maton api '/vercel/v6/deployments?limit=20'
 maton api '/vercel/v13/deployments/{deploymentId}'
 ```
 
-**Note:** `{deploymentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deploymentId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -246,7 +246,7 @@ maton api '/vercel/v13/deployments/{deploymentId}'
 maton api '/vercel/v3/deployments/{deploymentId}/events'
 ```
 
-**Note:** `{deploymentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deploymentId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -270,7 +270,7 @@ maton api '/vercel/v3/deployments/{deploymentId}/events'
 maton api -X PATCH '/vercel/v12/deployments/{deploymentId}/cancel'
 ```
 
-**Note:** `{deploymentId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{deploymentId}` stands for a real value; fill it in before sending the request.
 
 ### Environment Variables API
 
@@ -280,7 +280,7 @@ maton api -X PATCH '/vercel/v12/deployments/{deploymentId}/cancel'
 maton api '/vercel/v10/projects/{projectId}/env'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -312,7 +312,7 @@ maton api -X POST '/vercel/v10/projects/{projectId}/env' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Update Environment Variable
 
@@ -324,7 +324,7 @@ maton api -X PATCH '/vercel/v10/projects/{projectId}/env/{envId}' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{projectId}` and `{envId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{envId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Environment Variable
 
@@ -332,7 +332,7 @@ JSON
 maton api '/vercel/v10/projects/{projectId}/env/{envId}' -X DELETE
 ```
 
-**Note:** `{projectId}` and `{envId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{projectId}` and `{envId}` stand for real values; fill each of them in before sending the request.
 
 ### Domains API
 
@@ -368,7 +368,7 @@ maton api '/vercel/v5/domains'
 maton api '/vercel/v5/domains/{domain}'
 ```
 
-**Note:** `{domain}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{domain}` stands for a real value; fill it in before sending the request.
 
 #### Add Domain
 
@@ -386,7 +386,7 @@ JSON
 maton api '/vercel/v6/domains/{domain}' -X DELETE
 ```
 
-**Note:** `{domain}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{domain}` stands for a real value; fill it in before sending the request.
 
 ### Remote Caching API
 
@@ -411,7 +411,7 @@ Cursor-based pagination:
 maton api '/vercel/v9/projects?limit=20&until={next}'
 ```
 
-**Note:** `{next}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{next}` stands for a real value; fill it in before sending the request.
 
 Parameters:
 - `limit` - Results per page (max varies by endpoint, typically 100)

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://recruit.zoho.com/recruit/v2/settings/modules`
-- Gateway: `https://api.maton.ai/zoho-recruit/recruit/v2/settings/modules`
+- Upstream: `recruit.zoho.com/recruit/v2/settings/modules`
+- Gateway: `api.maton.ai/zoho-recruit/recruit/v2/settings/modules`
 
 ### Modules API
 
@@ -30,7 +30,7 @@ Get metadata for a single module.
 maton api '/zoho-recruit/recruit/v2/settings/modules/{module_api_name}'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 ### Candidates API
 
@@ -93,7 +93,7 @@ maton api '/zoho-recruit/recruit/v2/Candidates?per_page=10'
 maton api '/zoho-recruit/recruit/v2/Candidates/{record_id}'
 ```
 
-**Note:** `{record_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{record_id}` stands for a real value; fill it in before sending the request.
 
 #### Search Candidates
 
@@ -101,7 +101,7 @@ maton api '/zoho-recruit/recruit/v2/Candidates/{record_id}'
 maton api '/zoho-recruit/recruit/v2/Candidates/search?criteria={criteria}'
 ```
 
-**Note:** `{criteria}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{criteria}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -189,7 +189,7 @@ maton api -X PUT '/zoho-recruit/recruit/v2/Candidates/{record_id}' -H 'Content-T
 JSON
 ```
 
-**Note:** `{record_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{record_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Candidates
 
@@ -197,7 +197,7 @@ JSON
 maton api '/zoho-recruit/recruit/v2/Candidates?ids={record_id1},{record_id2}' -X DELETE
 ```
 
-**Note:** `{record_id1}` and `{record_id2}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{record_id1}` and `{record_id2}` stand for real values; fill each of them in before sending the request.
 
 ### Job Openings API
 
@@ -244,7 +244,7 @@ maton api '/zoho-recruit/recruit/v2/Job_Openings?per_page=10'
 maton api '/zoho-recruit/recruit/v2/Job_Openings/{record_id}'
 ```
 
-**Note:** `{record_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{record_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Job Opening
 
@@ -279,7 +279,7 @@ maton api -X PUT '/zoho-recruit/recruit/v2/Job_Openings/{record_id}' -H 'Content
 JSON
 ```
 
-**Note:** `{record_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{record_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Job Openings
 
@@ -287,7 +287,7 @@ JSON
 maton api '/zoho-recruit/recruit/v2/Job_Openings?ids={record_id1},{record_id2}' -X DELETE
 ```
 
-**Note:** `{record_id1}` and `{record_id2}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{record_id1}` and `{record_id2}` stand for real values; fill each of them in before sending the request.
 
 ### Interviews API
 
@@ -309,7 +309,7 @@ maton api '/zoho-recruit/recruit/v2/Interviews?per_page=10'
 maton api '/zoho-recruit/recruit/v2/Interviews/{record_id}'
 ```
 
-**Note:** `{record_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{record_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Interview
 
@@ -361,7 +361,7 @@ All modules support the same CRUD operations. Replace `{module_api_name}` with a
 maton api '/zoho-recruit/recruit/v2/{module_api_name}?page=1&per_page=200'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 #### Get Record by ID
 
@@ -369,7 +369,7 @@ maton api '/zoho-recruit/recruit/v2/{module_api_name}?page=1&per_page=200'
 maton api '/zoho-recruit/recruit/v2/{module_api_name}/{record_id}'
 ```
 
-**Note:** `{module_api_name}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 #### Create Records
 
@@ -377,11 +377,17 @@ Maximum 100 records per request.
 
 ```bash
 maton api -X POST '/zoho-recruit/recruit/v2/{module_api_name}' -H 'Content-Type: application/json' --input - <<'JSON'
-{"data": [{"Field_Name": "value"}]}
+{
+  "data": [
+    {
+      "Field_Name": "value"
+    }
+  ]
+}
 JSON
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 #### Update Records
 
@@ -389,7 +395,13 @@ Update a single record by ID:
 
 ```bash
 maton api -X PUT '/zoho-recruit/recruit/v2/{module_api_name}/{record_id}' -H 'Content-Type: application/json' --input - <<'JSON'
-{"data": [{"Field_Name": "new_value"}]}
+{
+  "data": [
+    {
+      "Field_Name": "new_value"
+    }
+  ]
+}
 JSON
 ```
 
@@ -397,11 +409,18 @@ Update multiple records in one call (maximum 100), passing each `id` in the body
 
 ```bash
 maton api -X PUT '/zoho-recruit/recruit/v2/{module_api_name}' -H 'Content-Type: application/json' --input - <<'JSON'
-{"data": [{"id": "record_id", "Field_Name": "value"}]}
+{
+  "data": [
+    {
+      "id": "record_id",
+      "Field_Name": "value"
+    }
+  ]
+}
 JSON
 ```
 
-**Note:** `{module_api_name}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 `PUT` overwrites the fields you send, so retrieve the record first and confirm the exact before-and-after rather than assuming a field is empty.
 
@@ -411,7 +430,7 @@ JSON
 maton api '/zoho-recruit/recruit/v2/{module_api_name}?ids={id1},{id2}' -X DELETE
 ```
 
-**Note:** `{module_api_name}`, `{id1}` and `{id2}` are placeholders. Replace each of them with real values before sending the request. Maximum 100 records per request.
+**Note:** `{module_api_name}`, `{id1}` and `{id2}` stand for real values; fill each of them in before sending the request. Maximum 100 records per request.
 
 > **⚠ `DELETE ...?ids=` is a bulk, irreversible operation — the comma is the whole risk.** Every ID in that list is deleted in one call, and a record takes its notes, attachments, interview history, and application trail with it. Recovery depends on the account's recycle-bin retention and may not be possible. Two things make it easy to get wrong: the IDs are opaque numbers that say nothing about who they belong to, and `{module_api_name}` means the same URL shape deletes candidates, clients, or job openings depending on one path segment.
 >
@@ -425,7 +444,7 @@ maton api '/zoho-recruit/recruit/v2/{module_api_name}?ids={id1},{id2}' -X DELETE
 maton api '/zoho-recruit/recruit/v2/{module_api_name}/search'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Query parameters (one of `criteria`, `email`, `phone` or `word` required):**
 
@@ -457,7 +476,7 @@ maton api '/zoho-recruit/recruit/v2/{module_api_name}/search?word=keyword'
 maton api '/zoho-recruit/recruit/v2/Candidates/search?word=engineer'
 ```
 
-**Note:** `{module_api_name}` and `{criteria}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}` and `{criteria}` stand for real values; fill each of them in before sending the request.
 
 ### Available Modules
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://gmail.googleapis.com/gmail/v1/users/me/messages/send`
-- Gateway: `https://api.maton.ai/google-mail/gmail/v1/users/me/messages/send`
+- Upstream: `gmail.googleapis.com/gmail/v1/users/me/messages/send`
+- Gateway: `api.maton.ai/google-mail/gmail/v1/users/me/messages/send`
 
 ### User Info API
 
@@ -76,7 +76,7 @@ Or with `maton api`:
 maton api '/google-mail/gmail/v1/users/me/messages/{messageId}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date'
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Send Message
 
@@ -94,7 +94,7 @@ maton api -X POST '/google-mail/gmail/v1/users/me/messages/send' -H 'Content-Typ
 JSON
 ```
 
-**Note:** `{base64EncodedEmail}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{base64EncodedEmail}` stands for a real value; fill it in before sending the request.
 
 #### Reply to Message
 
@@ -102,7 +102,7 @@ JSON
 maton google-mail message reply {messageId} --body 'Thanks!'
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Forward Message
 
@@ -110,7 +110,7 @@ maton google-mail message reply {messageId} --body 'Thanks!'
 maton google-mail message forward {messageId} --to dave@example.com --body 'FYI'
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### List Labels
 
@@ -148,7 +148,7 @@ Or with `maton api`:
 maton api '/google-mail/gmail/v1/users/me/threads/{threadId}'
 ```
 
-**Note:** `{threadId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{threadId}` stands for a real value; fill it in before sending the request.
 
 #### Modify Message Labels
 
@@ -167,7 +167,7 @@ maton api -X POST '/google-mail/gmail/v1/users/me/messages/{messageId}/modify' -
 JSON
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 #### Trash Message
 
@@ -181,7 +181,7 @@ Or with `maton api`:
 maton api -X POST '/google-mail/gmail/v1/users/me/messages/{messageId}/trash'
 ```
 
-**Note:** `{messageId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{messageId}` stands for a real value; fill it in before sending the request.
 
 ### Drafts API
 
@@ -203,7 +203,7 @@ maton api -X POST '/google-mail/gmail/v1/users/me/drafts' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{base64EncodedEmail}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{base64EncodedEmail}` stands for a real value; fill it in before sending the request.
 
 #### Update Draft
 
@@ -217,7 +217,7 @@ maton api -X PUT '/google-mail/gmail/v1/users/me/drafts/{draftId}' -H 'Content-T
 JSON
 ```
 
-**Note:** `{draftId}` and `{base64EncodedEmail}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{draftId}` and `{base64EncodedEmail}` stand for real values; fill each of them in before sending the request.
 
 #### Send Draft
 
@@ -235,7 +235,7 @@ maton api -X POST '/google-mail/gmail/v1/users/me/drafts/send' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{draftId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{draftId}` stands for a real value; fill it in before sending the request.
 
 ### Filtering
 
@@ -266,7 +266,7 @@ For raw HTTP requests, pass the `nextPageToken` from the previous response as th
 
 ```bash
 # List unread messages with full headers resolved
-maton google-mail message list --hydrate
+maton google-mail message list --query 'is:unread' --hydrate
 
 # Filter with jq — e.g. only message IDs from a specific sender
 maton google-mail message list -L 20 --query 'from:boss@example.com' --json --jq '.messages[].id'

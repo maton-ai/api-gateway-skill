@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.linear.app/graphql`
-- Gateway: `https://api.maton.ai/linear/graphql`
+- Upstream: `api.linear.app/graphql`
+- Gateway: `api.maton.ai/linear/graphql`
 
 **Important:** Linear uses a GraphQL API. All operations are sent as POST requests with a JSON body containing the `query` field.
 
@@ -316,7 +316,7 @@ maton linear comment create --issue ABC-123 -b 'Looking into this'
 - Workflow state types: `backlog`, `unstarted`, `started`, `completed`, `canceled`
 - The GraphQL schema is introspectable at the `api.linear.app/graphql` endpoint
 - Use `searchIssues(term: "...")` for full-text search across issues
-- Some mutations (delete, create labels/projects) may require additional OAuth scopes. If you receive a scope error, contact Maton support at support@maton.ai with the specific operations/APIs you need and your use-case
+- Some mutations (delete, create labels/projects) may require additional OAuth scopes. If you receive a scope error, the connection wasn't granted that scope: tell the user, who can add it by reauthorizing the connection with `--scopes` (see Reauthorize Connection). If the app doesn't offer the scope, contact Maton support at support@maton.ai with the operations you need
 
 ### Resources
 

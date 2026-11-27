@@ -16,8 +16,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{instance}.salesforce.com/services/data/v63.0/sobjects`
-- Gateway: `https://api.maton.ai/salesforce/services/data/v63.0/sobjects`
+- Upstream: `{instance}.salesforce.com/services/data/v63.0/sobjects`
+- Gateway: `api.maton.ai/salesforce/services/data/v63.0/sobjects`
 
 ### Query API
 
@@ -59,7 +59,7 @@ Or with `maton api`:
 maton api '/salesforce/services/data/v63.0/search?q=FIND+{searchTerm}+IN+ALL+FIELDS+RETURNING+Contact(Id,Name)'
 ```
 
-**Note:** `{searchTerm}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{searchTerm}` stands for a real value; fill it in before sending the request.
 
 ### Records API
 
@@ -75,7 +75,7 @@ Or with `maton api`:
 maton api '/salesforce/services/data/v63.0/sobjects/{objectType}/{recordId}'
 ```
 
-**Note:** `{objectType}` and `{recordId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{objectType}` and `{recordId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Object
 
@@ -95,7 +95,7 @@ maton api -X POST '/salesforce/services/data/v63.0/sobjects/{objectType}' -H 'Co
 JSON
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 #### Update Object
 
@@ -113,7 +113,7 @@ maton api -X PATCH '/salesforce/services/data/v63.0/sobjects/{objectType}/{recor
 JSON
 ```
 
-**Note:** `{objectType}` and `{recordId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{objectType}` and `{recordId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Object
 
@@ -127,7 +127,7 @@ Or with `maton api`:
 maton api '/salesforce/services/data/v63.0/sobjects/{objectType}/{recordId}' -X DELETE
 ```
 
-**Note:** `{objectType}` and `{recordId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{objectType}` and `{recordId}` stand for real values; fill each of them in before sending the request.
 
 #### Get Updated Records
 
@@ -141,7 +141,7 @@ Or with `maton api`:
 maton api '/salesforce/services/data/v63.0/sobjects/{objectType}/updated/?start=2026-01-30T00:00:00Z&end=2026-02-01T00:00:00Z'
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 #### Get Deleted Records
 
@@ -155,7 +155,7 @@ Or with `maton api`:
 maton api '/salesforce/services/data/v63.0/sobjects/{objectType}/deleted/?start=2026-01-30T00:00:00Z&end=2026-02-01T00:00:00Z'
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 ### Object Metadata API
 
@@ -183,7 +183,7 @@ Or with `maton api`:
 maton api '/salesforce/services/data/v63.0/sobjects/{objectType}/describe'
 ```
 
-**Note:** `{objectType}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{objectType}` stands for a real value; fill it in before sending the request.
 
 ### Composite API
 

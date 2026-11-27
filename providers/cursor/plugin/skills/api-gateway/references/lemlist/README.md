@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.lemlist.com/api/team`
-- Gateway: `https://api.maton.ai/lemlist/api/team`
+- Upstream: `api.lemlist.com/api/team`
+- Gateway: `api.maton.ai/lemlist/api/team`
 
 ### Team API
 
@@ -64,7 +64,7 @@ Creates a new campaign with an empty sequence and default schedule automatically
 maton api '/lemlist/api/campaigns/{campaignId}'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Update Campaign
 
@@ -76,7 +76,7 @@ maton api -X PATCH '/lemlist/api/campaigns/{campaignId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 #### Pause Campaign
 
@@ -84,7 +84,7 @@ JSON
 maton api -X POST '/lemlist/api/campaigns/{campaignId}/pause'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 Pauses a running campaign.
 
@@ -96,7 +96,7 @@ Pauses a running campaign.
 maton api '/lemlist/api/campaigns/{campaignId}/sequences'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 Returns all sequences and steps for a campaign.
 
@@ -108,7 +108,7 @@ Returns all sequences and steps for a campaign.
 maton api '/lemlist/api/campaigns/{campaignId}/schedules'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 Returns all schedules associated with a campaign.
 
@@ -127,7 +127,7 @@ maton api -X POST '/lemlist/api/campaigns/{campaignId}/leads' -H 'Content-Type: 
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 Creates a new lead and adds it to the campaign. If the lead already exists, it will be inserted into the campaign.
 
@@ -137,7 +137,7 @@ Creates a new lead and adds it to the campaign. If the lead already exists, it w
 maton api '/lemlist/api/leads/{email}'
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 #### Update Lead in Campaign
 
@@ -150,7 +150,7 @@ maton api -X PATCH '/lemlist/api/campaigns/{campaignId}/leads/{email}' -H 'Conte
 JSON
 ```
 
-**Note:** `{campaignId}` and `{email}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{campaignId}` and `{email}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Lead from Campaign
 
@@ -158,7 +158,7 @@ JSON
 maton api '/lemlist/api/campaigns/{campaignId}/leads/{email}' -X DELETE
 ```
 
-**Note:** `{campaignId}` and `{email}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{campaignId}` and `{email}` stand for real values; fill each of them in before sending the request.
 
 ### Activities API
 
@@ -219,7 +219,7 @@ Weekdays: 0 = Sunday, 1 = Monday, ..., 6 = Saturday
 maton api '/lemlist/api/schedules/{scheduleId}'
 ```
 
-**Note:** `{scheduleId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{scheduleId}` stands for a real value; fill it in before sending the request.
 
 #### Update Schedule
 
@@ -233,7 +233,7 @@ maton api -X PATCH '/lemlist/api/schedules/{scheduleId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{scheduleId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{scheduleId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Schedule
 
@@ -241,7 +241,7 @@ JSON
 maton api '/lemlist/api/schedules/{scheduleId}' -X DELETE
 ```
 
-**Note:** `{scheduleId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{scheduleId}` stands for a real value; fill it in before sending the request.
 
 ### Companies API
 

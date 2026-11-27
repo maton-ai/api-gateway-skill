@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.callrail.com/v3/a.json`
-- Gateway: `https://api.maton.ai/callrail/v3/a.json`
+- Upstream: `api.callrail.com/v3/a.json`
+- Gateway: `api.maton.ai/callrail/v3/a.json`
 
 **Important:** All CallRail API endpoints end with `.json`. Account IDs start with `ACC`.
 
@@ -49,7 +49,7 @@ maton api '/callrail/v3/a.json'
 maton api '/callrail/v3/a/{account_id}.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 ### Companies API
 
@@ -59,7 +59,7 @@ maton api '/callrail/v3/a/{account_id}.json'
 maton api '/callrail/v3/a/{account_id}/companies.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -89,7 +89,7 @@ maton api '/callrail/v3/a/{account_id}/companies.json'
 maton api '/callrail/v3/a/{account_id}/companies/{company_id}.json'
 ```
 
-**Note:** `{account_id}` and `{company_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{company_id}` stand for real values; fill each of them in before sending the request.
 
 ### Calls API
 
@@ -99,7 +99,7 @@ maton api '/callrail/v3/a/{account_id}/companies/{company_id}.json'
 maton api '/callrail/v3/a/{account_id}/calls.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -149,7 +149,7 @@ maton api '/callrail/v3/a/{account_id}/calls.json'
 maton api '/callrail/v3/a/{account_id}/calls/{call_id}.json'
 ```
 
-**Note:** `{account_id}` and `{call_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{call_id}` stand for real values; fill each of them in before sending the request.
 
 #### Update Call
 
@@ -164,7 +164,7 @@ maton api -X PUT '/callrail/v3/a/{account_id}/calls/{call_id}.json' -H 'Content-
 JSON
 ```
 
-**Note:** `{account_id}` and `{call_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{call_id}` stand for real values; fill each of them in before sending the request.
 
 **Updatable Fields:**
 
@@ -184,7 +184,7 @@ JSON
 maton api '/callrail/v3/a/{account_id}/calls/summary.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -215,7 +215,7 @@ Get aggregated call statistics for a date range.
 maton api '/callrail/v3/a/{account_id}/calls/timeseries.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 Get call data over time for charts and graphs.
 
@@ -239,7 +239,7 @@ Get call data over time for charts and graphs.
 maton api '/callrail/v3/a/{account_id}/trackers.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -278,7 +278,7 @@ maton api '/callrail/v3/a/{account_id}/trackers.json'
 maton api '/callrail/v3/a/{account_id}/trackers/{tracker_id}.json'
 ```
 
-**Note:** `{account_id}` and `{tracker_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{tracker_id}` stand for real values; fill each of them in before sending the request.
 
 ### Tags API
 
@@ -288,7 +288,7 @@ maton api '/callrail/v3/a/{account_id}/trackers/{tracker_id}.json'
 maton api '/callrail/v3/a/{account_id}/tags.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -330,7 +330,7 @@ maton api -X POST '/callrail/v3/a/{account_id}/tags.json' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Tag Levels:**
 - `account` - Available to all companies in the account
@@ -349,7 +349,7 @@ maton api -X PUT '/callrail/v3/a/{account_id}/tags/{tag_id}.json' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{account_id}` and `{tag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{tag_id}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Tag
 
@@ -357,7 +357,7 @@ JSON
 maton api '/callrail/v3/a/{account_id}/tags/{tag_id}.json' -X DELETE
 ```
 
-**Note:** `{account_id}` and `{tag_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{tag_id}` stand for real values; fill each of them in before sending the request.
 
 ### Users API
 
@@ -367,7 +367,7 @@ maton api '/callrail/v3/a/{account_id}/tags/{tag_id}.json' -X DELETE
 maton api '/callrail/v3/a/{account_id}/users.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -399,7 +399,7 @@ maton api '/callrail/v3/a/{account_id}/users.json'
 maton api '/callrail/v3/a/{account_id}/users/{user_id}.json'
 ```
 
-**Note:** `{account_id}` and `{user_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{user_id}` stand for real values; fill each of them in before sending the request.
 
 ### Integrations API
 
@@ -409,7 +409,7 @@ maton api '/callrail/v3/a/{account_id}/users/{user_id}.json'
 maton api '/callrail/v3/a/{account_id}/integrations.json?company_id={company_id}'
 ```
 
-**Note:** `{account_id}` and `{company_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{account_id}` and `{company_id}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:** `company_id` (required)
 
@@ -421,7 +421,7 @@ maton api '/callrail/v3/a/{account_id}/integrations.json?company_id={company_id}
 maton api '/callrail/v3/a/{account_id}/notifications.json'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 ### ID Prefixes
 
@@ -440,7 +440,7 @@ maton api '/callrail/v3/a/{account_id}/calls.json?page=2&per_page=50'
 # Response includes page, per_page, total_pages, total_records
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 For calls endpoint, relative pagination is available via `relative_pagination=true`.
 

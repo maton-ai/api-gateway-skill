@@ -7,7 +7,7 @@
 **App name:** `sunsama`
 **Upstream base URL:** the Sunsama MCP server
 
-This app is reached over MCP so there is no upstream REST path to rewrite. Each MCP tool is a `POST` to the app name followed by the tool name; the arguments go in the JSON body. The MCP credentials are stored in the Maton connection, and the gateway injects them so requests never carry them. For example: `https://api.maton.ai/sunsama/search_tasks`
+This app is reached over MCP so there is no upstream REST path to rewrite. Each MCP tool is a `POST` to the app name followed by the tool name; the arguments go in the JSON body. The MCP credentials are stored in the Maton connection, and the gateway injects them so requests never carry them. For example: `api.maton.ai/sunsama/search_tasks`
 
 All MCP tools use `POST` method:
 
@@ -66,7 +66,7 @@ All MCP tools use `POST` method:
 
 ### Common Tools
 
-#### Search Tasks Tool
+#### Search Tasks
 
 Search for tasks by keyword:
 ```bash
@@ -90,7 +90,7 @@ JSON
 }
 ```
 
-#### Create Task Tool
+#### Create Task
 
 Create a new task scheduled for a specific day:
 ```bash
@@ -116,7 +116,7 @@ JSON
 }
 ```
 
-#### Get Backlog Tasks Tool
+#### Get Backlog Tasks
 
 List all tasks in the backlog:
 ```bash
@@ -138,7 +138,7 @@ JSON
 }
 ```
 
-#### Mark Task as Completed Tool
+#### Mark Task as Completed
 
 ```bash
 maton api -X POST '/sunsama/mark_task_as_completed' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -149,7 +149,7 @@ maton api -X POST '/sunsama/mark_task_as_completed' -H 'Content-Type: applicatio
 JSON
 ```
 
-#### Add Subtasks to Task Tool
+#### Add Subtasks to Task
 
 ```bash
 maton api -X POST '/sunsama/add_subtasks_to_task' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -164,7 +164,7 @@ maton api -X POST '/sunsama/add_subtasks_to_task' -H 'Content-Type: application/
 JSON
 ```
 
-#### Create Calendar Event Tool
+#### Create Calendar Event
 
 ```bash
 maton api -X POST '/sunsama/create_calendar_event' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -175,7 +175,7 @@ maton api -X POST '/sunsama/create_calendar_event' -H 'Content-Type: application
 JSON
 ```
 
-#### Move Task to Day Tool
+#### Move Task to Day
 
 Reschedule a task to a different day:
 ```bash
@@ -187,7 +187,7 @@ maton api -X POST '/sunsama/move_task_to_day' -H 'Content-Type: application/json
 JSON
 ```
 
-#### Timebox Task to Calendar Tool
+#### Timebox Task to Calendar
 
 Block time for a task on your calendar:
 ```bash
@@ -200,7 +200,7 @@ maton api -X POST '/sunsama/timebox_a_task_to_calendar' -H 'Content-Type: applic
 JSON
 ```
 
-#### Create Weekly Objective Tool
+#### Create Weekly Objective
 
 ```bash
 maton api -X POST '/sunsama/create_weekly_objective' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -211,7 +211,7 @@ maton api -X POST '/sunsama/create_weekly_objective' -H 'Content-Type: applicati
 JSON
 ```
 
-#### Create Braindump Task Tool
+#### Create Braindump Task
 
 Create a backlog task with a time bucket:
 ```bash
@@ -231,7 +231,7 @@ JSON
 - `"someday"`
 - `"never"`
 
-#### Start/Stop Task Timer Tools
+#### Start/Stop Task Timer
 
 ```bash
 maton api -X POST '/sunsama/start_task_timer' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -249,7 +249,7 @@ maton api -X POST '/sunsama/stop_task_timer' -H 'Content-Type: application/json'
 JSON
 ```
 
-#### Set Shutdown Time Tool
+#### Set Shutdown Time
 
 Set when your workday ends:
 ```bash

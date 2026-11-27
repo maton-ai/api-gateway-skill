@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.usemotion.com/v1/tasks`
-- Gateway: `https://api.maton.ai/motion/v1/tasks`
+- Upstream: `api.usemotion.com/v1/tasks`
+- Gateway: `api.maton.ai/motion/v1/tasks`
 
 ### Tasks API
 
@@ -41,7 +41,7 @@ maton api '/motion/v1/tasks?workspaceId=WORKSPACE_ID'
 maton api '/motion/v1/tasks/{taskId}'
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -113,7 +113,7 @@ maton api -X PATCH '/motion/v1/tasks/{taskId}' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -121,7 +121,7 @@ JSON
 maton api '/motion/v1/tasks/{taskId}' -X DELETE
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Move Task
 
@@ -133,7 +133,7 @@ maton api -X POST '/motion/v1/tasks/{taskId}/move' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### Unassign Task
 
@@ -141,7 +141,7 @@ JSON
 maton api -X POST '/motion/v1/tasks/{taskId}/unassign'
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 #### List Projects
 
@@ -149,7 +149,7 @@ maton api -X POST '/motion/v1/tasks/{taskId}/unassign'
 maton api '/motion/v1/projects?workspaceId={workspaceId}'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `workspaceId` (required, string) - Workspace ID
@@ -161,7 +161,7 @@ maton api '/motion/v1/projects?workspaceId={workspaceId}'
 maton api '/motion/v1/projects/{projectId}'
 ```
 
-**Note:** `{projectId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{projectId}` stands for a real value; fill it in before sending the request.
 
 #### Create Project
 
@@ -204,7 +204,7 @@ maton api '/motion/v1/workspaces'
 maton api '/motion/v1/users?workspaceId={workspaceId}'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `workspaceId` (string) - Workspace ID (required if no teamId)
@@ -224,7 +224,7 @@ maton api '/motion/v1/users/me'
 maton api '/motion/v1/comments?taskId={taskId}'
 ```
 
-**Note:** `{taskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{taskId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `taskId` (string, **required**) - Filter comments by task
@@ -253,7 +253,7 @@ JSON
 maton api '/motion/v1/recurring-tasks?workspaceId={workspaceId}'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `workspaceId` (string, **required**) - Filter by workspace
@@ -277,7 +277,7 @@ JSON
 maton api '/motion/v1/recurring-tasks/{recurringTaskId}' -X DELETE
 ```
 
-**Note:** `{recurringTaskId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{recurringTaskId}` stands for a real value; fill it in before sending the request.
 
 ### Schedules API
 
@@ -295,7 +295,7 @@ maton api '/motion/v1/schedules'
 maton api '/motion/v1/statuses?workspaceId={workspaceId}'
 ```
 
-**Note:** `{workspaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{workspaceId}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `workspaceId` (string, **required**) - Filter by workspace
@@ -325,7 +325,7 @@ JSON
 maton api '/motion/v1/custom-fields/{customFieldId}' -X DELETE
 ```
 
-**Note:** `{customFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customFieldId}` stands for a real value; fill it in before sending the request.
 
 #### Add Custom Field to Project
 
@@ -337,7 +337,7 @@ maton api -X POST '/motion/v1/custom-fields/{customFieldId}/project' -H 'Content
 JSON
 ```
 
-**Note:** `{customFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customFieldId}` stands for a real value; fill it in before sending the request.
 
 #### Add Custom Field to Task
 
@@ -349,7 +349,7 @@ maton api -X POST '/motion/v1/custom-fields/{customFieldId}/task' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{customFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customFieldId}` stands for a real value; fill it in before sending the request.
 
 #### Remove Custom Field from Project
 
@@ -357,7 +357,7 @@ JSON
 maton api '/motion/v1/custom-fields/{customFieldId}/project' -X DELETE
 ```
 
-**Note:** `{customFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customFieldId}` stands for a real value; fill it in before sending the request.
 
 #### Remove Custom Field from Task
 
@@ -365,7 +365,7 @@ maton api '/motion/v1/custom-fields/{customFieldId}/project' -X DELETE
 maton api '/motion/v1/custom-fields/{customFieldId}/task' -X DELETE
 ```
 
-**Note:** `{customFieldId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customFieldId}` stands for a real value; fill it in before sending the request.
 
 ### Notes
 

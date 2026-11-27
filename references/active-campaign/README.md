@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{account}.api-us1.com/api/3/contacts`
-- Gateway: `https://api.maton.ai/active-campaign/api/3/contacts`
+- Upstream: `{account}.api-us1.com/api/3/contacts`
+- Gateway: `api.maton.ai/active-campaign/api/3/contacts`
 
 ### Contacts API
 
@@ -53,7 +53,7 @@ maton api '/active-campaign/api/3/contacts'
 maton api '/active-campaign/api/3/contacts/{contactId}'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 Returns contact with related data including lists, tags, deals, and field values.
 
@@ -99,7 +99,7 @@ maton api -X PUT '/active-campaign/api/3/contacts/{contactId}' -H 'Content-Type:
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -107,7 +107,7 @@ JSON
 maton api '/active-campaign/api/3/contacts/{contactId}' -X DELETE
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 Returns 200 OK on success.
 
@@ -158,7 +158,7 @@ maton api '/active-campaign/api/3/tags'
 maton api '/active-campaign/api/3/tags/{tagId}'
 ```
 
-**Note:** `{tagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tagId}` stands for a real value; fill it in before sending the request.
 
 #### Create Tag
 
@@ -186,7 +186,7 @@ maton api -X PUT '/active-campaign/api/3/tags/{tagId}' -H 'Content-Type: applica
 JSON
 ```
 
-**Note:** `{tagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tagId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Tag
 
@@ -194,7 +194,7 @@ JSON
 maton api '/active-campaign/api/3/tags/{tagId}' -X DELETE
 ```
 
-**Note:** `{tagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tagId}` stands for a real value; fill it in before sending the request.
 
 ### Contact Tags API
 
@@ -217,7 +217,7 @@ JSON
 maton api '/active-campaign/api/3/contactTags/{contactTagId}' -X DELETE
 ```
 
-**Note:** `{contactTagId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactTagId}` stands for a real value; fill it in before sending the request.
 
 #### Get Contact's Tags
 
@@ -225,7 +225,7 @@ maton api '/active-campaign/api/3/contactTags/{contactTagId}' -X DELETE
 maton api '/active-campaign/api/3/contacts/{contactId}/contactTags'
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### Lists API
 
@@ -258,7 +258,7 @@ maton api '/active-campaign/api/3/lists'
 maton api '/active-campaign/api/3/lists/{listId}'
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 #### Create List
 
@@ -287,7 +287,7 @@ maton api -X PUT '/active-campaign/api/3/lists/{listId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 #### Delete List
 
@@ -295,7 +295,7 @@ JSON
 maton api '/active-campaign/api/3/lists/{listId}' -X DELETE
 ```
 
-**Note:** `{listId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{listId}` stands for a real value; fill it in before sending the request.
 
 ### Contact Lists API
 
@@ -354,7 +354,7 @@ maton api '/active-campaign/api/3/deals'
 maton api '/active-campaign/api/3/deals/{dealId}'
 ```
 
-**Note:** `{dealId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dealId}` stands for a real value; fill it in before sending the request.
 
 #### Create Deal
 
@@ -386,7 +386,7 @@ maton api -X PUT '/active-campaign/api/3/deals/{dealId}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{dealId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dealId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Deal
 
@@ -394,7 +394,7 @@ JSON
 maton api '/active-campaign/api/3/deals/{dealId}' -X DELETE
 ```
 
-**Note:** `{dealId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{dealId}` stands for a real value; fill it in before sending the request.
 
 ### Deal Stages & Pipelines API
 
@@ -469,7 +469,7 @@ maton api '/active-campaign/api/3/automations'
 maton api '/active-campaign/api/3/automations/{automationId}'
 ```
 
-**Note:** `{automationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{automationId}` stands for a real value; fill it in before sending the request.
 
 ### Campaigns API
 
@@ -502,7 +502,7 @@ maton api '/active-campaign/api/3/campaigns'
 maton api '/active-campaign/api/3/campaigns/{campaignId}'
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 ### Users API
 
@@ -533,7 +533,7 @@ maton api '/active-campaign/api/3/users'
 maton api '/active-campaign/api/3/users/{userId}'
 ```
 
-**Note:** `{userId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{userId}` stands for a real value; fill it in before sending the request.
 
 ### Accounts API
 
@@ -591,7 +591,7 @@ maton api -X PUT '/active-campaign/api/3/fieldValues/{fieldValueId}' -H 'Content
 JSON
 ```
 
-**Note:** `{fieldValueId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{fieldValueId}` stands for a real value; fill it in before sending the request.
 
 ### Notes API
 

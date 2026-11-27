@@ -15,8 +15,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.podio.com/org/`
-- Gateway: `https://api.maton.ai/podio/org/`
+- Upstream: `api.podio.com/org/`
+- Gateway: `api.maton.ai/podio/org/`
 
 **Important:** Many Podio endpoints use trailing slashes.
 
@@ -59,7 +59,7 @@ maton api '/podio/org/'
 maton api '/podio/org/{org_id}'
 ```
 
-**Note:** `{org_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org_id}` stands for a real value; fill it in before sending the request.
 
 ### Spaces
 
@@ -71,7 +71,7 @@ maton api '/podio/org/{org_id}'
 maton api '/podio/space/{space_id}'
 ```
 
-**Note:** `{space_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{space_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -97,7 +97,7 @@ maton api '/podio/space/{space_id}'
 maton api '/podio/space/org/{org_id}/'
 ```
 
-**Note:** `{org_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Space
 
@@ -135,7 +135,7 @@ maton api -X POST '/podio/org/{org_id}/space/' \
 EOF
 ```
 
-**Note:** `{org_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{org_id}` stands for a real value; fill it in before sending the request.
 
 ### Applications API
 
@@ -145,7 +145,7 @@ EOF
 maton api '/podio/app/space/{space_id}/'
 ```
 
-**Note:** `{space_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{space_id}` stands for a real value; fill it in before sending the request.
 
 Optional query parameters:
 - `include_inactive` - Include inactive apps (default: false)
@@ -156,7 +156,7 @@ Optional query parameters:
 maton api '/podio/app/{app_id}'
 ```
 
-**Note:** `{app_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{app_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -179,13 +179,13 @@ maton api '/podio/app/{app_id}'
 #### Get Item
 
 ```bash
-maton api '/podio/item/{item_id}'
+maton api '/podio/item/{item_id}?mark_as_viewed=false'
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 Optional query parameters:
-- `mark_as_viewed` - Mark notifications as viewed (default: true)
+- `mark_as_viewed` - Mark the item's notifications as viewed (Podio's default: true). A plain GET therefore changes the user's notification state, so reads pass `mark_as_viewed=false`; leave it out only when the user asked to clear those notifications.
 
 **Response:**
 ```json
@@ -228,7 +228,7 @@ maton api -X POST '/podio/item/app/{app_id}/filter/' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{app_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{app_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -263,7 +263,7 @@ maton api -X POST '/podio/item/app/{app_id}/' -H 'Content-Type: application/json
 JSON
 ```
 
-**Note:** `{app_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{app_id}` stands for a real value; fill it in before sending the request.
 
 Optional query parameters:
 - `hook` - Execute hooks (default: true)
@@ -290,7 +290,7 @@ maton api -X PUT '/podio/item/{item_id}' -H 'Content-Type: application/json' --i
 JSON
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 Optional query parameters:
 - `hook` - Execute hooks (default: true)
@@ -310,7 +310,7 @@ Optional query parameters:
 maton api '/podio/item/{item_id}' -X DELETE
 ```
 
-**Note:** `{item_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{item_id}` stands for a real value; fill it in before sending the request.
 
 Optional query parameters:
 - `hook` - Execute hooks (default: true)
@@ -332,7 +332,7 @@ maton api '/podio/task/?space={space_id}'
 maton api '/podio/task/?app={app_id}&completed=false'
 ```
 
-**Note:** `{org_id}`, `{space_id}` and `{app_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{org_id}`, `{space_id}` and `{app_id}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 - `org` - Filter by organization ID (required if no other filter)
@@ -353,7 +353,7 @@ maton api '/podio/task/?app={app_id}&completed=false'
 maton api '/podio/task/{task_id}'
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -381,7 +381,7 @@ maton api '/podio/task/{task_id}'
 maton api -X POST '/podio/task/{task_id}/complete'
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -389,7 +389,7 @@ maton api -X POST '/podio/task/{task_id}/complete'
 maton api '/podio/task/{task_id}' -X DELETE
 ```
 
-**Note:** `{task_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{task_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -429,7 +429,7 @@ Optional query parameters:
 maton api '/podio/comment/{type}/{id}/'
 ```
 
-**Note:** `{type}` and `{id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{type}` and `{id}` stand for real values; fill each of them in before sending the request.
 
 Where `{type}` is: item, task, status, etc.
 
@@ -468,7 +468,7 @@ maton api -X POST '/podio/comment/{type}/{id}' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{type}` and `{id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{type}` and `{id}` stand for real values; fill each of them in before sending the request.
 
 Optional query parameters:
 - `alert_invite` - Auto-invite mentioned users (default: false)

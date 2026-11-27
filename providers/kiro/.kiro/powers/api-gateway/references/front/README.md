@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api2.frontapp.com/me`
-- Gateway: `https://api.maton.ai/front/me`
+- Upstream: `api2.frontapp.com/me`
+- Gateway: `api.maton.ai/front/me`
 
 ### User Info API
 
@@ -63,7 +63,7 @@ maton api '/front/teammates'
 maton api '/front/teammates/{teammate_id}'
 ```
 
-**Note:** `{teammate_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{teammate_id}` stands for a real value; fill it in before sending the request.
 
 ### Teams API
 
@@ -122,7 +122,7 @@ maton api '/front/inboxes'
 maton api '/front/inboxes/{inbox_id}'
 ```
 
-**Note:** `{inbox_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{inbox_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Inbox
 
@@ -167,7 +167,7 @@ maton api '/front/channels'
 maton api '/front/channels/{channel_id}'
 ```
 
-**Note:** `{channel_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channel_id}` stands for a real value; fill it in before sending the request.
 
 ### Conversations API
 
@@ -212,7 +212,7 @@ maton api '/front/conversations'
 maton api '/front/conversations/{conversation_id}'
 ```
 
-**Note:** `{conversation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversation_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Conversation
 
@@ -227,7 +227,7 @@ maton api -X PATCH '/front/conversations/{conversation_id}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{conversation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversation_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Assignee
 
@@ -239,7 +239,7 @@ maton api -X PUT '/front/conversations/{conversation_id}/assignee' \
 EOF
 ```
 
-**Note:** `{conversation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversation_id}` stands for a real value; fill it in before sending the request.
 
 ### Messages API
 
@@ -249,7 +249,7 @@ EOF
 maton api '/front/messages/{message_id}'
 ```
 
-**Note:** `{message_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{message_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -285,7 +285,7 @@ maton api -X POST '/front/conversations/{conversation_id}/messages' -H 'Content-
 JSON
 ```
 
-**Note:** `{conversation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversation_id}` stands for a real value; fill it in before sending the request.
 
 #### Send New Message
 
@@ -300,7 +300,7 @@ maton api -X POST '/front/channels/{channel_id}/messages' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{channel_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{channel_id}` stands for a real value; fill it in before sending the request.
 
 ### Contacts API
 
@@ -340,7 +340,7 @@ maton api '/front/contacts'
 maton api '/front/contacts/{contact_id}'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Contact
 
@@ -367,7 +367,7 @@ maton api -X PATCH '/front/contacts/{contact_id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Contact
 
@@ -375,7 +375,7 @@ JSON
 maton api '/front/contacts/{contact_id}' -X DELETE
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 ### Tags API
 
@@ -408,7 +408,7 @@ maton api '/front/tags'
 maton api '/front/tags/{tag_id}'
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Tag
 
@@ -433,7 +433,7 @@ maton api -X PATCH '/front/tags/{tag_id}' -H 'Content-Type: application/json' --
 JSON
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Tag
 
@@ -441,7 +441,7 @@ JSON
 maton api '/front/tags/{tag_id}' -X DELETE
 ```
 
-**Note:** `{tag_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{tag_id}` stands for a real value; fill it in before sending the request.
 
 ### Accounts API
 
@@ -457,7 +457,7 @@ maton api '/front/accounts'
 maton api '/front/accounts/{account_id}'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Account
 
@@ -482,7 +482,7 @@ maton api -X PATCH '/front/accounts/{account_id}' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 ### Comments API
 
@@ -492,7 +492,7 @@ JSON
 maton api '/front/conversations/{conversation_id}/comments'
 ```
 
-**Note:** `{conversation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversation_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Comment
 
@@ -505,7 +505,7 @@ maton api -X POST '/front/conversations/{conversation_id}/comments' -H 'Content-
 JSON
 ```
 
-**Note:** `{conversation_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conversation_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 
@@ -515,7 +515,7 @@ Cursor-based pagination:
 maton api '/front/contacts?page_token={token}'
 ```
 
-**Note:** `{token}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{token}` stands for a real value; fill it in before sending the request.
 
 Response includes:
 ```json

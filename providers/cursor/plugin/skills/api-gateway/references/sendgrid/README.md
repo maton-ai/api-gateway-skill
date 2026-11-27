@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.sendgrid.com/v3/mail/send`
-- Gateway: `https://api.maton.ai/sendgrid/v3/mail/send`
+- Upstream: `api.sendgrid.com/v3/mail/send`
+- Gateway: `api.maton.ai/sendgrid/v3/mail/send`
 
 All SendGrid API endpoints follow this pattern:
 
@@ -164,7 +164,7 @@ JSON
 maton api '/sendgrid/v3/marketing/contacts/imports/{job_id}'
 ```
 
-**Note:** `{job_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{job_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -192,7 +192,7 @@ maton api '/sendgrid/v3/marketing/contacts?ids=contact_id_1,contact_id_2' -X DEL
 maton api '/sendgrid/v3/marketing/contacts/{contact_id}'
 ```
 
-**Note:** `{contact_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contact_id}` stands for a real value; fill it in before sending the request.
 
 #### Get Contact by Email
 
@@ -250,7 +250,7 @@ JSON
 maton api '/sendgrid/v3/marketing/lists/{list_id}'
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Update List
 
@@ -262,7 +262,7 @@ maton api -X PATCH '/sendgrid/v3/marketing/lists/{list_id}' -H 'Content-Type: ap
 JSON
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete List
 
@@ -270,7 +270,7 @@ JSON
 maton api '/sendgrid/v3/marketing/lists/{list_id}' -X DELETE
 ```
 
-**Note:** `{list_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{list_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Contacts to List
 
@@ -310,7 +310,7 @@ JSON
 maton api '/sendgrid/v3/marketing/segments/{segment_id}'
 ```
 
-**Note:** `{segment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Segment
 
@@ -318,7 +318,7 @@ maton api '/sendgrid/v3/marketing/segments/{segment_id}'
 maton api '/sendgrid/v3/marketing/segments/{segment_id}' -X DELETE
 ```
 
-**Note:** `{segment_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
 
 ### Templates API
 
@@ -361,7 +361,7 @@ JSON
 maton api '/sendgrid/v3/templates/{template_id}'
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Template
 
@@ -373,7 +373,7 @@ maton api -X PATCH '/sendgrid/v3/templates/{template_id}' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Template
 
@@ -381,7 +381,7 @@ JSON
 maton api '/sendgrid/v3/templates/{template_id}' -X DELETE
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 #### Create Template Version
 
@@ -396,7 +396,7 @@ maton api -X POST '/sendgrid/v3/templates/{template_id}/versions' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{template_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{template_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -462,7 +462,7 @@ JSON
 maton api '/sendgrid/v3/senders/{sender_id}'
 ```
 
-**Note:** `{sender_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sender_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Sender
 
@@ -474,7 +474,7 @@ maton api -X PATCH '/sendgrid/v3/senders/{sender_id}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{sender_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sender_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Sender
 
@@ -482,7 +482,7 @@ JSON
 maton api '/sendgrid/v3/senders/{sender_id}' -X DELETE
 ```
 
-**Note:** `{sender_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sender_id}` stands for a real value; fill it in before sending the request.
 
 ### Suppressions API
 
@@ -496,14 +496,15 @@ maton api '/sendgrid/v3/suppression/bounces'
 maton api '/sendgrid/v3/suppression/bounces/{email}'
 
 # Delete bounces
-maton api '/sendgrid/v3/suppression/bounces' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/sendgrid/v3/suppression/bounces' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
   "emails": ["bounce@example.com"]
 }
 JSON
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 #### Blocks
 
@@ -515,14 +516,15 @@ maton api '/sendgrid/v3/suppression/blocks'
 maton api '/sendgrid/v3/suppression/blocks/{email}'
 
 # Delete blocks
-maton api '/sendgrid/v3/suppression/blocks' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/sendgrid/v3/suppression/blocks' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
   "emails": ["blocked@example.com"]
 }
 JSON
 ```
 
-**Note:** `{email}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{email}` stands for a real value; fill it in before sending the request.
 
 #### Invalid Emails
 
@@ -531,7 +533,8 @@ JSON
 maton api '/sendgrid/v3/suppression/invalid_emails'
 
 # Delete invalid emails
-maton api '/sendgrid/v3/suppression/invalid_emails' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/sendgrid/v3/suppression/invalid_emails' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
   "emails": ["invalid@example.com"]
 }
@@ -545,7 +548,8 @@ JSON
 maton api '/sendgrid/v3/suppression/spam_reports'
 
 # Delete spam reports
-maton api '/sendgrid/v3/suppression/spam_reports' -X DELETE -H 'Content-Type: application/json' --input - <<'JSON'
+maton api '/sendgrid/v3/suppression/spam_reports' -H 'Content-Type: application/json' -X DELETE \
+  --input - <<'JSON'
 {
   "emails": ["spam@example.com"]
 }
@@ -601,7 +605,7 @@ JSON
 maton api '/sendgrid/v3/asm/groups/{group_id}'
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 #### Update Group
 
@@ -613,7 +617,7 @@ maton api -X PATCH '/sendgrid/v3/asm/groups/{group_id}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Group
 
@@ -621,7 +625,7 @@ JSON
 maton api '/sendgrid/v3/asm/groups/{group_id}' -X DELETE
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 #### Add Suppressions to Group
 
@@ -633,7 +637,7 @@ maton api -X POST '/sendgrid/v3/asm/groups/{group_id}/suppressions' -H 'Content-
 JSON
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 #### List Suppressions in Group
 
@@ -641,7 +645,7 @@ JSON
 maton api '/sendgrid/v3/asm/groups/{group_id}/suppressions'
 ```
 
-**Note:** `{group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{group_id}` stands for a real value; fill it in before sending the request.
 
 ### Statistics API
 
@@ -707,7 +711,7 @@ maton api '/sendgrid/v3/browsers/stats?start_date=2026-02-01'
 
 ### API Keys
 
-> **Credential management.** API key operations create, modify, or delete long-lived SendGrid credentials that persist independently of the Maton OAuth session. A created key can be used outside this integration. Only invoke when the user explicitly requests API key management. Never log or display created key values.
+> **These endpoints mint and revoke long-lived credentials.** A SendGrid API key persists independently of the Maton connection and works outside the gateway, anywhere, until it is deleted. Only call these endpoints when the user explicitly asks for API key management. Creating a key is an access grant the user must ask for by name, with the narrowest `scopes` the task needs. SendGrid returns the key value once, in the create response, and never again: the create example below prints only the key's ID, name and scopes, and the value is shown to the user a single time only if they ask for it, never repeated, logged, or written to a file. Deleting a key breaks whatever integration uses it — name the key first.
 
 #### List API Keys
 
@@ -730,7 +734,8 @@ maton api '/sendgrid/v3/api_keys'
 #### Create API Key
 
 ```bash
-maton api -X POST '/sendgrid/v3/api_keys' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST '/sendgrid/v3/api_keys' -H 'Content-Type: application/json' \
+  --jq '{api_key_id, name, scopes}' --input - <<'JSON'
 {
   "name": "New API Key",
   "scopes": ["mail.send", "alerts.read"]
@@ -738,13 +743,15 @@ maton api -X POST '/sendgrid/v3/api_keys' -H 'Content-Type: application/json' --
 JSON
 ```
 
+The response also carries the secret `api_key`. `--jq` keeps it out of the output; drop the filter only when the user has asked to see the value, and show it to them once.
+
 #### Get API Key by ID
 
 ```bash
 maton api '/sendgrid/v3/api_keys/{api_key_id}'
 ```
 
-**Note:** `{api_key_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{api_key_id}` stands for a real value; fill it in before sending the request.
 
 #### Update API Key
 
@@ -756,7 +763,7 @@ maton api -X PATCH '/sendgrid/v3/api_keys/{api_key_id}' -H 'Content-Type: applic
 JSON
 ```
 
-**Note:** `{api_key_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{api_key_id}` stands for a real value; fill it in before sending the request.
 
 #### Delete API Key
 
@@ -764,7 +771,7 @@ JSON
 maton api '/sendgrid/v3/api_keys/{api_key_id}' -X DELETE
 ```
 
-**Note:** `{api_key_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{api_key_id}` stands for a real value; fill it in before sending the request.
 
 ### Pagination
 
@@ -774,7 +781,7 @@ SendGrid uses token-based pagination for marketing endpoints:
 maton api '/sendgrid/v3/marketing/lists?page_size=100&page_token={token}'
 ```
 
-**Note:** `{token}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{token}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json

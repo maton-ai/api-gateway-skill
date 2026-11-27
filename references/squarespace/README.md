@@ -4,13 +4,15 @@
 
 > **Safety:** All write operations (POST, PUT, PATCH, DELETE) require explicit user confirmation before execution. Verify the target resource and intended effect with the user first. See the main [SKILL.md](../../SKILL.md#security--permissions) for full security policy.
 
+> **Placeholders:** URL-valued fields are abbreviated so the examples stay readable — `{squarespace-api}` stands for `https://api.squarespace.com`. Real payloads carry the full URL.
+
 **App name:** `squarespace`
 **Upstream base URL:** `api.squarespace.com`
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.squarespace.com/1.0/commerce/inventory`
-- Gateway: `https://api.maton.ai/squarespace/1.0/commerce/inventory`
+- Upstream: `api.squarespace.com/1.0/commerce/inventory`
+- Gateway: `api.maton.ai/squarespace/1.0/commerce/inventory`
 
 **Important**: Squarespace sits behind Cloudflare, which blocks requests without `User-Agent`. The `maton` CLI sets one on every request, so `maton api` calls need no extra header. If you call the gateway over HTTP instead, make sure to send the `User-Agent` header.
 
@@ -51,7 +53,7 @@ maton api '/squarespace/1.0/commerce/inventory'
 maton api '/squarespace/1.0/commerce/inventory/{variantIds}'
 ```
 
-**Note:** `{variantIds}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{variantIds}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `{variantIds}`: Comma-separated variant IDs (max 50)
@@ -82,7 +84,7 @@ maton api '/squarespace/1.0/commerce/orders?modifiedAfter=2024-01-01T00:00:00Z&m
 maton api '/squarespace/1.0/commerce/orders?customerId={customerId}'
 ```
 
-**Note:** `{customerId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{customerId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Cannot combine cursor with date range parameters. Date filters must be used together.
 
@@ -128,7 +130,7 @@ maton api '/squarespace/1.0/commerce/orders?customerId={customerId}'
 maton api '/squarespace/1.0/commerce/orders/{orderId}'
 ```
 
-**Note:** `{orderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orderId}` stands for a real value; fill it in before sending the request.
 
 #### Create Order
 
@@ -177,7 +179,7 @@ maton api -X POST '/squarespace/1.0/commerce/orders/{orderId}/fulfillments' -H '
 JSON
 ```
 
-**Note:** `{orderId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orderId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success
 
@@ -257,7 +259,7 @@ maton api '/squarespace/v2/commerce/products?modifiedAfter=2024-01-01T00:00:00Z'
 maton api '/squarespace/v2/commerce/products/{productIds}'
 ```
 
-**Note:** `{productIds}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{productIds}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `{productIds}`: Comma-separated product IDs (max 50)
@@ -302,7 +304,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}' -H 'Content-Ty
 JSON
 ```
 
-**Note:** `{productId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{productId}` stands for a real value; fill it in before sending the request.
 
 Returns 200 OK with Product object
 
@@ -312,7 +314,7 @@ Returns 200 OK with Product object
 maton api '/squarespace/v2/commerce/products/{productId}' -X DELETE
 ```
 
-**Note:** `{productId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{productId}` stands for a real value; fill it in before sending the request.
 
 Returns 204 No Content on success
 
@@ -339,7 +341,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}/variants' -H 'C
 JSON
 ```
 
-**Note:** `{productId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{productId}` stands for a real value; fill it in before sending the request.
 
 **Note:** To use `attributes`, the product must first have matching `variantAttributes` set via Update Product (e.g., `"variantAttributes": ["Size"]`).
 
@@ -359,7 +361,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}/variants/{varia
 JSON
 ```
 
-**Note:** `{productId}` and `{variantId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{variantId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Stock and images cannot be updated via this endpoint.
 
@@ -371,7 +373,7 @@ Returns 200 OK with ProductVariant object
 maton api '/squarespace/v2/commerce/products/{productId}/variants/{variantId}' -X DELETE
 ```
 
-**Note:** `{productId}` and `{variantId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{variantId}` stand for real values; fill each of them in before sending the request.
 
 **Note:** Cannot delete the only variant of a product.
 
@@ -387,16 +389,19 @@ Returns 204 No Content on success
 
 ```bash
 BOUNDARY="maton-$$"
+umask 077
+BODY="$(mktemp "${TMPDIR:-/tmp}/squarespace-upload.XXXXXX")" || exit 1
+trap 'rm -f -- "$BODY"' EXIT HUP INT TERM
 {
   printf -- '--%s\r\nContent-Disposition: form-data; name="file"; filename="image.png"\r\nContent-Type: image/png\r\n\r\n' "$BOUNDARY"
   cat image.png
   printf -- '\r\n--%s--\r\n' "$BOUNDARY"
-} > /tmp/squarespace-image.body
+} > "$BODY"
 
 maton api -X POST '/squarespace/v2/commerce/products/{productId}/images' \
   -H "Content-Type: multipart/form-data; boundary=$BOUNDARY" \
   -H 'User-Agent: maton-squarespace-skill/1.2' \
-  --input /tmp/squarespace-image.body
+  --input "$BODY"
 ```
 
 **Response:**
@@ -418,7 +423,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}/images' \
 maton api '/squarespace/v2/commerce/products/{productId}/images/{imageId}/status'
 ```
 
-**Note:** `{productId}` and `{imageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{imageId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 
@@ -440,7 +445,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}/images/{imageId
 JSON
 ```
 
-**Note:** `{productId}` and `{imageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{imageId}` stand for real values; fill each of them in before sending the request.
 
 Returns 200 OK with ProductImage object
 
@@ -454,7 +459,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}/images/{imageId
 JSON
 ```
 
-**Note:** `{productId}` and `{imageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{imageId}` stand for real values; fill each of them in before sending the request.
 
 Use `null` for `afterImageId` to move image to the top.
 
@@ -470,7 +475,7 @@ maton api -X POST '/squarespace/v2/commerce/products/{productId}/variants/{varia
 JSON
 ```
 
-**Note:** `{productId}` and `{variantId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{variantId}` stand for real values; fill each of them in before sending the request.
 
 Use `null` for `imageId` to remove the image from the variant.
 
@@ -482,11 +487,13 @@ Returns 204 No Content
 maton api '/squarespace/v2/commerce/products/{productId}/images/{imageId}' -X DELETE
 ```
 
-**Note:** `{productId}` and `{imageId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{productId}` and `{imageId}` stand for real values; fill each of them in before sending the request.
 
 Returns 204 No Content
 
 ### Profiles API
+
+> **Personal data.** Profiles are the store's customers: names, email addresses, addresses and marketing status. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
 
 #### List All Profiles
 
@@ -551,12 +558,14 @@ Sort fields: `createdOn`, `id`, `email`, `lastName`
 maton api '/squarespace/1.0/profiles/{profileIds}'
 ```
 
-**Note:** `{profileIds}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{profileIds}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `{profileIds}`: Comma-separated profile IDs (max 50)
 
 ### Transactions API
+
+> **Personal data.** Transactions carry customer identity together with payment metadata. Read only what the task needs, extract the fields you will use rather than printing whole records, and do not copy this data into logs, files, other apps, or a trigger destination unless the user has approved that specific transfer.
 
 #### List All Transactions
 
@@ -609,7 +618,7 @@ maton api '/squarespace/1.0/commerce/transactions?modifiedAfter=2024-01-01T00:00
 maton api '/squarespace/1.0/commerce/transactions/{documentIds}'
 ```
 
-**Note:** `{documentIds}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{documentIds}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `{documentIds}`: Comma-separated document IDs (max 50)
@@ -623,7 +632,7 @@ Squarespace uses cursor-based pagination:
   "pagination": {
     "hasNextPage": true,
     "nextPageCursor": "cursor-value",
-    "nextPageUrl": "https://api.squarespace.com/..."
+    "nextPageUrl": "{squarespace-api}/..."
   }
 }
 ```

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://{instance}/api/org`
-- Gateway: `https://api.maton.ai/grafana/api/org`
+- Upstream: `{instance}/api/org`
+- Gateway: `api.maton.ai/grafana/api/org`
 
 ### Organization API
 
@@ -90,6 +90,10 @@ maton api '/grafana/api/search?type=dash-db'
 
 #### Search Service Accounts
 
+> Read-only inventory: this lists the service accounts and roles that exist so a task can identify who holds automation access. No example here creates, changes, or deletes a service account or token.
+>
+> **Documented is not the same as reachable.** This skill forwards any path and any HTTP method to the connected Grafana instance, so the service-account and token endpoints under `/api/serviceaccounts/` remain reachable even though no example uses them. Treat a write there as a privileged administrative change: do it only when the user asked for that specific change, and confirm the account and role first. Credential-creating calls such as minting a service-account token are the highest-risk operations on this instance — never issue one to "test" access.
+
 ```bash
 maton api '/grafana/api/serviceaccounts/search'
 ```
@@ -100,7 +104,7 @@ maton api '/grafana/api/serviceaccounts/search'
 maton api '/grafana/api/dashboards/uid/{uid}'
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -165,7 +169,7 @@ JSON
 maton api '/grafana/api/dashboards/uid/{uid}' -X DELETE
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -212,7 +216,7 @@ maton api '/grafana/api/folders'
 maton api '/grafana/api/folders/{uid}'
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 #### Create Folder
 
@@ -250,7 +254,7 @@ maton api -X PUT '/grafana/api/folders/{uid}' -H 'Content-Type: application/json
 JSON
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 #### Delete Folder
 
@@ -258,7 +262,7 @@ JSON
 maton api '/grafana/api/folders/{uid}' -X DELETE
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 ### Data Sources API
 
@@ -291,7 +295,7 @@ maton api '/grafana/api/datasources'
 maton api '/grafana/api/datasources/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Get Data Source by UID
 
@@ -299,7 +303,7 @@ maton api '/grafana/api/datasources/{id}'
 maton api '/grafana/api/datasources/uid/{uid}'
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 #### Get Data Source by Name
 
@@ -307,7 +311,7 @@ maton api '/grafana/api/datasources/uid/{uid}'
 maton api '/grafana/api/datasources/name/{name}'
 ```
 
-**Note:** `{name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{name}` stands for a real value; fill it in before sending the request.
 
 #### Create Data Source
 
@@ -336,7 +340,7 @@ maton api -X PUT '/grafana/api/datasources/{id}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Data Source
 
@@ -344,7 +348,7 @@ JSON
 maton api '/grafana/api/datasources/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Annotations API
 
@@ -395,7 +399,7 @@ maton api -X PUT '/grafana/api/annotations/{id}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Annotation
 
@@ -403,7 +407,7 @@ JSON
 maton api '/grafana/api/annotations/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Teams API
 
@@ -442,7 +446,7 @@ maton api '/grafana/api/teams/search'
 maton api '/grafana/api/teams/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Team
 
@@ -465,7 +469,7 @@ maton api -X PUT '/grafana/api/teams/{id}' -H 'Content-Type: application/json' -
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Team
 
@@ -473,11 +477,11 @@ JSON
 maton api '/grafana/api/teams/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Alert Rules API
 
-Only the read endpoints of the provisioning namespace are documented here. That namespace is write-capable in Grafana: a `POST`, `PUT`, or `DELETE` under `/api/v1/provisioning/` changes alerting configuration for the whole instance. Do not issue one unless the user has asked for that specific change and confirmed the rule and folder — it is an administrative change, not a dashboard edit.
+Only the read endpoints of the provisioning namespace are documented here, but the gateway forwards every path and method, so the write endpoints are reachable regardless — documenting only the reads does not restrict them. A `POST`, `PUT`, or `DELETE` under `/api/v1/provisioning/` changes alerting configuration for the **whole instance**: it can silence or delete the alerts an on-call rotation depends on, and there is no per-rule undo. Treat it as read-only unless the user has asked for that specific change and confirmed the rule, the folder, and the blast radius — it is an administrative change, not a dashboard edit.
 
 #### List Alert Rules
 
@@ -491,7 +495,7 @@ maton api '/grafana/api/v1/provisioning/alert-rules'
 maton api '/grafana/api/v1/provisioning/alert-rules/{uid}'
 ```
 
-**Note:** `{uid}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{uid}` stands for a real value; fill it in before sending the request.
 
 #### List Alert Rules by Folder
 

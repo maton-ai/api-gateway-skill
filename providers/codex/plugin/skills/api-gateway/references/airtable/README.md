@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.airtable.com/v0/meta/bases`
-- Gateway: `https://api.maton.ai/airtable/v0/meta/bases`
+- Upstream: `api.airtable.com/v0/meta/bases`
+- Gateway: `api.maton.ai/airtable/v0/meta/bases`
 
 ### Bases API
 
@@ -26,7 +26,7 @@ maton api '/airtable/v0/meta/bases'
 maton api '/airtable/v0/meta/bases/{baseId}/tables'
 ```
 
-**Note:** `{baseId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{baseId}` stands for a real value; fill it in before sending the request.
 
 ### Records API
 
@@ -36,21 +36,21 @@ maton api '/airtable/v0/meta/bases/{baseId}/tables'
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?maxRecords=100'
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 With view:
 ```bash
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?view=Grid%20view&maxRecords=100'
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 With filter formula:
 ```bash
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?filterByFormula=%7BStatus%7D%3D%27Active%27'
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request. The formula is `{Status}='Active'` URL-encoded — `maton api` does not encode for you, and an unencoded space returns `400`. `%7B`/`%7D` are Airtable's field-reference braces: replace `Status`, keep them.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request. The formula is `{Status}='Active'` URL-encoded — `maton api` does not encode for you, and an unencoded space returns `400`. `%7B`/`%7D` are Airtable's field-reference braces: replace `Status`, keep them.
 
 **Example:** `{Deal Stage}='Active'` (space becomes `%20`):
 ```bash
@@ -62,14 +62,14 @@ With field selection:
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?fields[]=Name&fields[]=Status&fields[]=Email'
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 With sorting:
 ```bash
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?sort[0][field]=Created&sort[0][direction]=desc'
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Get Record
 
@@ -77,7 +77,7 @@ maton api '/airtable/v0/{baseId}/{tableIdOrName}?sort[0][field]=Created&sort[0][
 maton api '/airtable/v0/{baseId}/{tableIdOrName}/{recordId}'
 ```
 
-**Note:** `{baseId}`, `{tableIdOrName}` and `{recordId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}`, `{tableIdOrName}` and `{recordId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Records
 
@@ -97,7 +97,7 @@ maton api -X POST '/airtable/v0/{baseId}/{tableIdOrName}' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Update Records (PATCH - partial update)
 
@@ -116,7 +116,7 @@ maton api -X PATCH '/airtable/v0/{baseId}/{tableIdOrName}' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Update Records (PUT - full replace)
 
@@ -136,7 +136,7 @@ maton api -X PUT '/airtable/v0/{baseId}/{tableIdOrName}' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Records
 
@@ -144,7 +144,7 @@ JSON
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?records[]=recXXXXX&records[]=recYYYYY' -X DELETE
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Pagination
 
@@ -166,7 +166,7 @@ Use offset for next page:
 maton api '/airtable/v0/{baseId}/{tableIdOrName}?pageSize=50&offset=itrXXXXXXXXXXX'
 ```
 
-**Note:** `{baseId}` and `{tableIdOrName}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{baseId}` and `{tableIdOrName}` stand for real values; fill each of them in before sending the request.
 
 ### Notes
 

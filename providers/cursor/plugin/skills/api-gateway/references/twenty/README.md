@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.twenty.com/rest/companies`
-- Gateway: `https://api.maton.ai/twenty/rest/companies`
+- Upstream: `api.twenty.com/rest/companies`
+- Gateway: `api.maton.ai/twenty/rest/companies`
 
 ### Companies API
 
@@ -57,7 +57,7 @@ maton api '/twenty/rest/companies?limit=20'
 maton api '/twenty/rest/companies/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Company
 
@@ -84,7 +84,7 @@ maton api -X PATCH '/twenty/rest/companies/{id}' -H 'Content-Type: application/j
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Company
 
@@ -92,7 +92,7 @@ JSON
 maton api '/twenty/rest/companies/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### People API
 
@@ -137,7 +137,7 @@ maton api '/twenty/rest/people?limit=20'
 maton api '/twenty/rest/people/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Person
 
@@ -167,7 +167,7 @@ maton api -X PATCH '/twenty/rest/people/{id}' -H 'Content-Type: application/json
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Person
 
@@ -175,7 +175,7 @@ JSON
 maton api '/twenty/rest/people/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Opportunities API
 
@@ -217,7 +217,7 @@ maton api '/twenty/rest/opportunities?limit=20'
 maton api '/twenty/rest/opportunities/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Opportunity
 
@@ -250,7 +250,7 @@ maton api -X PATCH '/twenty/rest/opportunities/{id}' -H 'Content-Type: applicati
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Opportunity
 
@@ -258,7 +258,7 @@ JSON
 maton api '/twenty/rest/opportunities/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Notes API
 
@@ -274,7 +274,7 @@ maton api '/twenty/rest/notes?limit=20'
 maton api '/twenty/rest/notes/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Note
 
@@ -297,7 +297,7 @@ maton api -X PATCH '/twenty/rest/notes/{id}' -H 'Content-Type: application/json'
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Note
 
@@ -305,7 +305,7 @@ JSON
 maton api '/twenty/rest/notes/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Tasks API
 
@@ -321,7 +321,7 @@ maton api '/twenty/rest/tasks?limit=20'
 maton api '/twenty/rest/tasks/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Task
 
@@ -346,7 +346,7 @@ maton api -X PATCH '/twenty/rest/tasks/{id}' -H 'Content-Type: application/json'
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task
 
@@ -354,7 +354,7 @@ JSON
 maton api '/twenty/rest/tasks/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Workspace Members API
 
@@ -381,7 +381,7 @@ Cursor-based pagination:
 maton api '/twenty/rest/companies?limit=20&starting_after={endCursor}'
 ```
 
-**Note:** `{endCursor}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{endCursor}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Max 60 (default: 60)

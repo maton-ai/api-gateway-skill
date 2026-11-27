@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://graph.microsoft.com/v1.0/me/todo/lists`
-- Gateway: `https://api.maton.ai/microsoft-to-do/v1.0/me/todo/lists`
+- Upstream: `graph.microsoft.com/v1.0/me/todo/lists`
+- Gateway: `api.maton.ai/microsoft-to-do/v1.0/me/todo/lists`
 
 **Important:** All Microsoft To Do endpoints use the Microsoft Graph API under the `/me/todo/` path.
 
@@ -43,7 +43,7 @@ maton api '/microsoft-to-do/v1.0/me/todo/lists'
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}'
 ```
 
-**Note:** `{todoTaskListId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{todoTaskListId}` stands for a real value; fill it in before sending the request.
 
 #### Create Task List
 
@@ -76,7 +76,7 @@ maton api -X PATCH '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}' -H 'Co
 JSON
 ```
 
-**Note:** `{todoTaskListId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{todoTaskListId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Task List
 
@@ -84,7 +84,7 @@ JSON
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}' -X DELETE
 ```
 
-**Note:** `{todoTaskListId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{todoTaskListId}` stands for a real value; fill it in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -96,7 +96,7 @@ Returns `204 No Content` on success.
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks'
 ```
 
-**Note:** `{todoTaskListId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{todoTaskListId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -126,9 +126,11 @@ maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks'
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{taskId}'
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Create Task
+
+`timeZone` values below (`Eastern Standard Time`) are examples — use the user's own time zone, and ask when they have not said.
 
 ```bash
 maton api -X POST '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -158,7 +160,7 @@ maton api -X POST '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks' -
 JSON
 ```
 
-**Note:** `{todoTaskListId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{todoTaskListId}` stands for a real value; fill it in before sending the request.
 
 **Task Fields:**
 
@@ -190,7 +192,7 @@ maton api -X PATCH '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{
 JSON
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Task
 
@@ -198,7 +200,7 @@ JSON
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{taskId}' -X DELETE
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -210,7 +212,7 @@ Returns `204 No Content` on success.
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{taskId}/checklistItems'
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -236,7 +238,7 @@ maton api -X POST '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{t
 JSON
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Checklist Item
 
@@ -248,7 +250,7 @@ maton api -X PATCH '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{
 JSON
 ```
 
-**Note:** `{todoTaskListId}`, `{taskId}` and `{checklistItemId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}`, `{taskId}` and `{checklistItemId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Checklist Item
 
@@ -256,7 +258,7 @@ JSON
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{taskId}/checklistItems/{checklistItemId}' -X DELETE
 ```
 
-**Note:** `{todoTaskListId}`, `{taskId}` and `{checklistItemId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}`, `{taskId}` and `{checklistItemId}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 
@@ -268,7 +270,7 @@ Returns `204 No Content` on success.
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{taskId}/linkedResources'
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 **Response:**
 ```json
@@ -298,7 +300,7 @@ maton api -X POST '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{t
 JSON
 ```
 
-**Note:** `{todoTaskListId}` and `{taskId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}` and `{taskId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Linked Resource
 
@@ -306,7 +308,7 @@ JSON
 maton api '/microsoft-to-do/v1.0/me/todo/lists/{todoTaskListId}/tasks/{taskId}/linkedResources/{linkedResourceId}' -X DELETE
 ```
 
-**Note:** `{todoTaskListId}`, `{taskId}` and `{linkedResourceId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{todoTaskListId}`, `{taskId}` and `{linkedResourceId}` stand for real values; fill each of them in before sending the request.
 
 Returns `204 No Content` on success.
 

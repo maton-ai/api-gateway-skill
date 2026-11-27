@@ -4,7 +4,7 @@
 >
 > Before attaching a destination to any Stripe trigger:
 > - Understand that **every matching payment event will be forwarded automatically and continuously** to that URL, PII included — this is an ongoing data flow, not a one-time read.
-> - Only use a destination the user explicitly approved for financial data, and prefer `https://api.maton.ai/` routes over third-party hosts. Never send payment events to an ad-hoc or test endpoint (e.g. a request-bin) with live data.
+> - Only use a destination the user explicitly approved for financial data, and prefer `api.maton.ai` routes over third-party hosts. Never send payment events to an ad-hoc or test endpoint (e.g. a request-bin) with live data.
 > - Use `body_template` to forward only the fields actually needed (e.g. amount and invoice ID) rather than relaying the whole payload. Do not include `receipt_url`, card details, or email addresses unless the downstream system requires them and the user approved it.
 > - Never place credentials in destination headers or body templates.
 

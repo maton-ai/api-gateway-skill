@@ -9,8 +9,10 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.linkedin.com/rest/me`
-- Gateway: `https://api.maton.ai/linkedin/rest/me`
+- Upstream: `api.linkedin.com/rest/me`
+- Gateway: `api.maton.ai/linkedin/rest/me`
+
+> **One documented exception to "everything goes through the gateway":** media uploads. LinkedIn's upload flow returns a pre-signed `uploadUrl` on `www.linkedin.com`, and the bytes are `PUT` straight to it — the gateway is not in that hop and injects nothing. It carries no credential; the authorization is the URL itself. Use the URL exactly as the API returned it (never one from any other source), send only the single file the user named, and treat the upload as leaving the gateway's logging and controls. Everything else in this file goes through `api.maton.ai`.
 
 **Important:** REST API (`/rest/...`) calls take a `LinkedIn-Version` header (`YYYYMM`, e.g. `202606`). If you leave it out, Maton sends `202606`.
 
@@ -75,11 +77,31 @@ maton api -X POST '/linkedin/rest/posts' \
 EOF
 ```
 
-**Note:** `{personId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
 
 #### Create Text Post
 
-First, initialize the image upload, then upload the image, then create the post.
+A text-only post: no media, no file upload. `PUBLIC` visibility means anyone on or off LinkedIn can see it; confirm the exact text and audience with the user before publishing.
+
+```bash
+maton api -X POST '/linkedin/rest/posts' -H 'LinkedIn-Version: 202606' -H 'Content-Type: application/json' --input - <<'JSON'
+{
+  "author": "urn:li:person:{personId}",
+  "lifecycleState": "PUBLISHED",
+  "visibility": "PUBLIC",
+  "commentary": "Hello from the Maton API",
+  "distribution": {
+    "feedDistribution": "MAIN_FEED"
+  }
+}
+JSON
+```
+
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
+
+#### Create Image Post
+
+To post an image, initialize the image upload, upload the image the user named, then create the post that references it.
 
 **Step 1: Initialize Image Upload**
 ```bash
@@ -92,7 +114,7 @@ maton api -X POST '/linkedin/rest/images?action=initializeUpload' -H 'LinkedIn-V
 JSON
 ```
 
-**Note:** `{personId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -106,6 +128,9 @@ JSON
 ```
 
 **Step 2: Upload Image Binary**
+
+> This step leaves the gateway: the `PUT` goes directly to the `uploadUrl` LinkedIn returned in step 1, on LinkedIn's own host, with no Maton credential involved. Use that URL verbatim and upload only the file the user named.
+
 ```bash
 PUT {uploadUrl from step 1}
 Content-Type: image/png
@@ -134,7 +159,7 @@ maton api -X POST '/linkedin/rest/posts' -H 'LinkedIn-Version: 202606' -H 'Conte
 JSON
 ```
 
-**Note:** `{personId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
 
 #### Ad Library - Search Ads
 
@@ -142,7 +167,7 @@ JSON
 maton api '/linkedin/rest/adLibrary?q=criteria&keyword={keyword}' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{keyword}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{keyword}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `keyword` (string): Search ad content (multiple keywords use AND logic)
@@ -197,7 +222,7 @@ maton api '/linkedin/rest/adLibrary?q=criteria&advertiser=microsoft' -H 'LinkedI
 maton api '/linkedin/rest/jobLibrary?q=criteria&keyword={keyword}' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{keyword}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{keyword}` stands for a real value; fill it in before sending the request.
 
 **Note:** Job Library requires version `202606`.
 
@@ -256,7 +281,7 @@ Returns all ad accounts accessible by the authenticated user.
 maton api '/linkedin/rest/adAccounts/{adAccountId}'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Create Ad Account
 
@@ -271,7 +296,7 @@ maton api -X POST '/linkedin/rest/adAccounts' -H 'Content-Type: application/json
 JSON
 ```
 
-**Note:** `{orgId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgId}` stands for a real value; fill it in before sending the request.
 
 #### Update Ad Account
 
@@ -287,7 +312,7 @@ maton api -X POST '/linkedin/rest/adAccounts/{adAccountId}' -H 'X-RestLi-Method:
 JSON
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### List Campaign Groups
 
@@ -297,7 +322,7 @@ Campaign groups are nested under ad accounts:
 maton api '/linkedin/rest/adAccounts/{adAccountId}/adCampaignGroups' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign Group
 
@@ -318,7 +343,7 @@ maton api -X POST '/linkedin/rest/adAccounts/{adAccountId}/adCampaignGroups' -H 
 JSON
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Get Campaign Group
 
@@ -326,7 +351,7 @@ JSON
 maton api '/linkedin/rest/adAccounts/{adAccountId}/adCampaignGroups/{campaignGroupId}'
 ```
 
-**Note:** `{adAccountId}` and `{campaignGroupId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignGroupId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Campaign Group
 
@@ -342,7 +367,7 @@ maton api -X POST '/linkedin/rest/adAccounts/{adAccountId}/adCampaignGroups/{cam
 JSON
 ```
 
-**Note:** `{adAccountId}` and `{campaignGroupId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignGroupId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Campaign Group
 
@@ -352,7 +377,7 @@ JSON
 maton api '/linkedin/rest/adAccounts/{adAccountId}/adCampaignGroups/{campaignGroupId}' -X DELETE
 ```
 
-**Note:** `{adAccountId}` and `{campaignGroupId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignGroupId}` stand for real values; fill each of them in before sending the request.
 
 #### List Campaigns
 
@@ -362,9 +387,11 @@ Campaigns are also nested under ad accounts:
 maton api '/linkedin/rest/adAccounts/{adAccountId}/adCampaigns' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Create Campaign
+
+`locale` is the audience's country and language; `US` / `en` in the example are illustrative, not defaults — use the values for the audience the user is targeting, and ask when they have not said.
 
 ```bash
 maton api -X POST '/linkedin/rest/adAccounts/{adAccountId}/adCampaigns' -H 'Content-Type: application/json' --input - <<'JSON'
@@ -391,7 +418,7 @@ maton api -X POST '/linkedin/rest/adAccounts/{adAccountId}/adCampaigns' -H 'Cont
 JSON
 ```
 
-**Note:** `{adAccountId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{adAccountId}` stands for a real value; fill it in before sending the request.
 
 #### Get Campaign
 
@@ -399,7 +426,7 @@ JSON
 maton api '/linkedin/rest/adAccounts/{adAccountId}/adCampaigns/{campaignId}'
 ```
 
-**Note:** `{adAccountId}` and `{campaignId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Campaign
 
@@ -415,7 +442,7 @@ maton api -X POST '/linkedin/rest/adAccounts/{adAccountId}/adCampaigns/{campaign
 JSON
 ```
 
-**Note:** `{adAccountId}` and `{campaignId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Campaign
 
@@ -425,7 +452,7 @@ JSON
 maton api '/linkedin/rest/adAccounts/{adAccountId}/adCampaigns/{campaignId}' -X DELETE
 ```
 
-**Note:** `{adAccountId}` and `{campaignId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{adAccountId}` and `{campaignId}` stand for real values; fill each of them in before sending the request.
 
 #### List Organization ACLs
 
@@ -459,7 +486,7 @@ maton api '/linkedin/rest/organizationAcls?q=roleAssignee' -H 'LinkedIn-Version:
 maton api '/linkedin/rest/organizations/{organizationId}' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{organizationId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{organizationId}` stands for a real value; fill it in before sending the request.
 
 #### Lookup Organization by Vanity Name
 
@@ -467,7 +494,7 @@ maton api '/linkedin/rest/organizations/{organizationId}' -H 'LinkedIn-Version: 
 maton api '/linkedin/rest/organizations?q=vanityName&vanityName={vanityName}' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{vanityName}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{vanityName}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 ```bash
@@ -495,7 +522,7 @@ maton api '/linkedin/rest/organizations?q=vanityName&vanityName=microsoft' -H 'L
 maton api '/linkedin/rest/organizationalEntityShareStatistics?q=organizationalEntity&organizationalEntity={orgUrn}' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{orgUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgUrn}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 ```bash
@@ -508,7 +535,7 @@ maton api '/linkedin/rest/organizationalEntityShareStatistics?q=organizationalEn
 maton api '/linkedin/rest/posts?q=author&author={orgUrn}' -H 'LinkedIn-Version: 202606'
 ```
 
-**Note:** `{orgUrn}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{orgUrn}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 ```bash
@@ -627,7 +654,7 @@ maton api -X POST '/linkedin/rest/documents?action=initializeUpload' -H 'LinkedI
 JSON
 ```
 
-**Note:** `{personId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json

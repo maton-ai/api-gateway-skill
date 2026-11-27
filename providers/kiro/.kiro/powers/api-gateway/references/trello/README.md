@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.trello.com/1/members/me`
-- Gateway: `https://api.maton.ai/trello/1/members/me`
+- Upstream: `api.trello.com/1/members/me`
+- Gateway: `api.maton.ai/trello/1/members/me`
 
 ### Members API
 
@@ -38,7 +38,7 @@ Or with `maton api`:
 maton api '/trello/1/members/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request. `me`, a username, or a member ID all work.
+**Note:** `{id}` stands for a real value; fill it in before sending the request. `me`, a username, or a member ID all work.
 
 #### Get Member's Boards
 
@@ -70,7 +70,7 @@ Or with `maton api`:
 maton api '/trello/1/boards/{id}?lists=open&cards=open'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `fields` - Comma-separated fields
@@ -114,7 +114,7 @@ maton api -X PUT '/trello/1/boards/{id}' -H 'Content-Type: application/json' --i
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Board
 
@@ -128,7 +128,7 @@ Or with `maton api`:
 maton api '/trello/1/boards/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Get Board Lists
 
@@ -142,7 +142,7 @@ Or with `maton api`:
 maton api '/trello/1/boards/{id}/lists?filter=open'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `filter` - Filter: `all`, `open`, `closed`, `none`
@@ -159,7 +159,7 @@ Or with `maton api`:
 maton api '/trello/1/boards/{id}/cards'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Get Board Members
 
@@ -173,7 +173,7 @@ Or with `maton api`:
 maton api '/trello/1/boards/{id}/members'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Lists API
 
@@ -189,7 +189,7 @@ Or with `maton api`:
 maton api '/trello/1/lists/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create List
 
@@ -209,7 +209,7 @@ maton api -X POST '/trello/1/lists' -H 'Content-Type: application/json' --input 
 JSON
 ```
 
-**Note:** `{boardId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{boardId}` stands for a real value; fill it in before sending the request.
 
 #### Update List
 
@@ -227,7 +227,7 @@ maton api -X PUT '/trello/1/lists/{id}' -H 'Content-Type: application/json' --in
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Archive List
 
@@ -245,7 +245,7 @@ maton api -X PUT '/trello/1/lists/{id}/closed' -H 'Content-Type: application/jso
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Get Cards in List
 
@@ -259,7 +259,7 @@ Or with `maton api`:
 maton api '/trello/1/lists/{id}/cards'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Move All Cards in List
 
@@ -278,7 +278,7 @@ maton api -X POST '/trello/1/lists/{id}/moveAllCards' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{id}`, `{targetListId}` and `{boardId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{id}`, `{targetListId}` and `{boardId}` stand for real values; fill each of them in before sending the request.
 
 ### Cards API
 
@@ -294,7 +294,7 @@ Or with `maton api`:
 maton api '/trello/1/cards/{id}?members=true&checklists=all'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `fields` - Comma-separated fields
@@ -324,7 +324,7 @@ maton api -X POST '/trello/1/cards' -H 'Content-Type: application/json' --input 
 JSON
 ```
 
-**Note:** `{listId}`, `{memberId}` and `{labelId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{listId}`, `{memberId}` and `{labelId}` stand for real values; fill each of them in before sending the request.
 
 #### Update Card
 
@@ -344,7 +344,7 @@ maton api -X PUT '/trello/1/cards/{id}' -H 'Content-Type: application/json' --in
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Move Card to List
 
@@ -363,7 +363,7 @@ maton api -X PUT '/trello/1/cards/{id}' -H 'Content-Type: application/json' --in
 JSON
 ```
 
-**Note:** `{id}` and `{newListId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{id}` and `{newListId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Card
 
@@ -377,7 +377,7 @@ Or with `maton api`:
 maton api '/trello/1/cards/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Add Comment to Card
 
@@ -395,7 +395,7 @@ maton api -X POST '/trello/1/cards/{id}/actions/comments' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Add Member to Card
 
@@ -413,7 +413,7 @@ maton api -X POST '/trello/1/cards/{id}/idMembers' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{id}` and `{memberId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{id}` and `{memberId}` stand for real values; fill each of them in before sending the request.
 
 #### Remove Member from Card
 
@@ -427,7 +427,7 @@ Or with `maton api`:
 maton api '/trello/1/cards/{id}/idMembers/{idMember}' -X DELETE
 ```
 
-**Note:** `{id}` and `{idMember}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{id}` and `{idMember}` stand for real values; fill each of them in before sending the request.
 
 #### Add Label to Card
 
@@ -445,7 +445,7 @@ maton api -X POST '/trello/1/cards/{id}/idLabels' -H 'Content-Type: application/
 JSON
 ```
 
-**Note:** `{id}` and `{labelId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{id}` and `{labelId}` stand for real values; fill each of them in before sending the request.
 
 ### Checklists API
 
@@ -461,7 +461,7 @@ Or with `maton api`:
 maton api '/trello/1/checklists/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Checklist
 
@@ -480,7 +480,7 @@ maton api -X POST '/trello/1/checklists' -H 'Content-Type: application/json' --i
 JSON
 ```
 
-**Note:** `{cardId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{cardId}` stands for a real value; fill it in before sending the request.
 
 #### Create Checklist Item
 
@@ -500,7 +500,7 @@ maton api -X POST '/trello/1/checklists/{id}/checkItems' -H 'Content-Type: appli
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Update Checklist Item
 
@@ -518,7 +518,7 @@ maton api -X PUT '/trello/1/cards/{cardId}/checkItem/{checkItemId}' -H 'Content-
 JSON
 ```
 
-**Note:** `{cardId}` and `{checkItemId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{cardId}` and `{checkItemId}` stand for real values; fill each of them in before sending the request.
 
 #### Delete Checklist
 
@@ -532,7 +532,7 @@ Or with `maton api`:
 maton api '/trello/1/checklists/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Labels API
 
@@ -548,7 +548,7 @@ Or with `maton api`:
 maton api '/trello/1/boards/{id}/labels'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Label
 
@@ -568,7 +568,7 @@ maton api -X POST '/trello/1/labels' -H 'Content-Type: application/json' --input
 JSON
 ```
 
-**Note:** `{boardId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{boardId}` stands for a real value; fill it in before sending the request.
 
 **Note:** Colors are `yellow`, `purple`, `blue`, `red`, `green`, `orange`, `black`, `sky`, `pink`, `lime`, or `null` (no color).
 
@@ -589,7 +589,7 @@ maton api -X PUT '/trello/1/labels/{id}' -H 'Content-Type: application/json' --i
 JSON
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Delete Label
 
@@ -603,7 +603,7 @@ Or with `maton api`:
 maton api '/trello/1/labels/{id}' -X DELETE
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 ### Search API
 

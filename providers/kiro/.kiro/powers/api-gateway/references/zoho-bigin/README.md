@@ -15,8 +15,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.zohoapis.com/bigin/v2/Contacts`
-- Gateway: `https://api.maton.ai/zoho-bigin/bigin/v2/Contacts`
+- Upstream: `www.zohoapis.com/bigin/v2/Contacts`
+- Gateway: `api.maton.ai/zoho-bigin/bigin/v2/Contacts`
 
 ### Records API
 
@@ -26,7 +26,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 maton api '/zoho-bigin/bigin/v2/{module_api_name}?fields={field1},{field2}'
 ```
 
-**Note:** `{module_api_name}`, `{field1}` and `{field2}` are placeholders. Replace each of them with real values before sending the request. `{module_api_name}` is one of `Contacts`, `Accounts`, `Products`, `Pipelines`, `Tasks`, `Events`, `Calls`, or a custom module's API name.
+**Note:** `{module_api_name}`, `{field1}` and `{field2}` stand for real values; fill each of them in before sending the request. `{module_api_name}` is one of `Contacts`, `Accounts`, `Products`, `Pipelines`, `Tasks`, `Events`, `Calls`, or a custom module's API name.
 
 **Query parameters:**
 
@@ -81,7 +81,7 @@ maton api '/zoho-bigin/bigin/v2/Accounts?fields=Account_Name,Website'
 maton api '/zoho-bigin/bigin/v2/{module_api_name}/{record_id}'
 ```
 
-**Note:** `{module_api_name}` and `{record_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}` and `{record_id}` stand for real values; fill each of them in before sending the request.
 
 **Example:**
 
@@ -89,7 +89,7 @@ maton api '/zoho-bigin/bigin/v2/{module_api_name}/{record_id}'
 maton api '/zoho-bigin/bigin/v2/Contacts/{id}'
 ```
 
-**Note:** `{id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{id}` stands for a real value; fill it in before sending the request.
 
 #### Create Records
 
@@ -105,7 +105,7 @@ maton api -X POST '/zoho-bigin/bigin/v2/{module_api_name}' -H 'Content-Type: app
 JSON
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Mandatory Fields by Module:**
 
@@ -189,7 +189,7 @@ maton api -X PUT '/zoho-bigin/bigin/v2/{module_api_name}' -H 'Content-Type: appl
 JSON
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Example:**
 
@@ -229,7 +229,7 @@ JSON
 maton api '/zoho-bigin/bigin/v2/{module_api_name}?ids={record_id1},{record_id2}' -X DELETE
 ```
 
-**Note:** `{module_api_name}`, `{record_id1}` and `{record_id2}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{module_api_name}`, `{record_id1}` and `{record_id2}` stand for real values; fill each of them in before sending the request.
 
 **Query parameters:**
 
@@ -266,7 +266,7 @@ maton api '/zoho-bigin/bigin/v2/Contacts?ids=7255024000000605002' -X DELETE
 maton api '/zoho-bigin/bigin/v2/{module_api_name}/search'
 ```
 
-**Note:** `{module_api_name}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{module_api_name}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 
@@ -295,7 +295,7 @@ maton api '/zoho-bigin/bigin/v2/Contacts/search?email=support@bigin.com'
 maton api '/zoho-bigin/bigin/v2/Contacts/search?criteria={criteria}'
 ```
 
-**Note:** `{criteria}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{criteria}` stands for a real value; fill it in before sending the request.
 
 ### Modules API
 

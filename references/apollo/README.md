@@ -16,8 +16,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.apollo.io/v1/mixed_people/api_search`
-- Gateway: `https://api.maton.ai/apollo/v1/mixed_people/api_search`
+- Upstream: `api.apollo.io/v1/mixed_people/api_search`
+- Gateway: `api.maton.ai/apollo/v1/mixed_people/api_search`
 
 ### People API
 
@@ -39,7 +39,7 @@ JSON
 maton api '/apollo/v1/people/{personId}'
 ```
 
-**Note:** `{personId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{personId}` stands for a real value; fill it in before sending the request.
 
 #### Enrich Person
 
@@ -124,7 +124,7 @@ maton api -X PUT '/apollo/v1/contacts/{contactId}' -H 'Content-Type: application
 JSON
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### Accounts API
 
@@ -173,7 +173,7 @@ maton api -X POST '/apollo/v1/emailer_campaigns/{campaignId}/add_contact_ids' -H
 JSON
 ```
 
-**Note:** `{campaignId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{campaignId}` stands for a real value; fill it in before sending the request.
 
 ### Email API
 
@@ -189,7 +189,7 @@ maton api -X POST '/apollo/v1/emailer_messages/search' \
 EOF
 ```
 
-**Note:** `{contactId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{contactId}` stands for a real value; fill it in before sending the request.
 
 ### Labels API
 

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://api.unbounce.com/accounts`
-- Gateway: `https://api.maton.ai/unbounce/accounts`
+- Upstream: `api.unbounce.com/accounts`
+- Gateway: `api.maton.ai/unbounce/accounts`
 
 ### Accounts API
 
@@ -48,7 +48,7 @@ maton api '/unbounce/accounts'
 maton api '/unbounce/accounts/{account_id}'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -67,7 +67,7 @@ maton api '/unbounce/accounts/{account_id}'
 maton api '/unbounce/accounts/{account_id}/pages'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 #### List Sub-Accounts
 
@@ -75,7 +75,7 @@ maton api '/unbounce/accounts/{account_id}/pages'
 maton api '/unbounce/accounts/{account_id}/sub_accounts'
 ```
 
-**Note:** `{account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{account_id}` stands for a real value; fill it in before sending the request.
 
 ### Sub-Accounts API
 
@@ -85,7 +85,7 @@ maton api '/unbounce/accounts/{account_id}/sub_accounts'
 maton api '/unbounce/sub_accounts/{sub_account_id}'
 ```
 
-**Note:** `{sub_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sub_account_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -106,7 +106,7 @@ maton api '/unbounce/sub_accounts/{sub_account_id}'
 maton api '/unbounce/sub_accounts/{sub_account_id}/pages'
 ```
 
-**Note:** `{sub_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sub_account_id}` stands for a real value; fill it in before sending the request.
 
 #### List Domains
 
@@ -114,7 +114,7 @@ maton api '/unbounce/sub_accounts/{sub_account_id}/pages'
 maton api '/unbounce/sub_accounts/{sub_account_id}/domains'
 ```
 
-**Note:** `{sub_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sub_account_id}` stands for a real value; fill it in before sending the request.
 
 #### List Page Groups
 
@@ -122,7 +122,7 @@ maton api '/unbounce/sub_accounts/{sub_account_id}/domains'
 maton api '/unbounce/sub_accounts/{sub_account_id}/page_groups'
 ```
 
-**Note:** `{sub_account_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{sub_account_id}` stands for a real value; fill it in before sending the request.
 
 #### List Pages
 
@@ -137,7 +137,7 @@ maton api '/unbounce/pages'
 - `offset` - Skip first N results
 - `sort_order` - `asc` or `desc`
 - `count` - When `true`, only return count in metadata
-- `from` - Start date, RFC 5322 format (e.g. `Sat, 01 Jan 2026 00:00:00 -0000`); query filters take RFC 5322 dates while response timestamps are ISO 8601
+- `from` - Start date, RFC 5322 format (e.g. `Sat, 01 Jan 2026 00:00:00 -0000`); this is the format the query filters take, while timestamps in responses are ISO 8601
 - `to` - End date, RFC 5322 format
 
 **Response:**
@@ -173,7 +173,7 @@ maton api '/unbounce/pages'
 maton api '/unbounce/pages/{page_id}'
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 Includes test statistics (A/B testing data):
 
@@ -203,7 +203,7 @@ Includes test statistics (A/B testing data):
 maton api '/unbounce/pages/{page_id}/form_fields'
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `include_sub_pages` - Include sub-page form fields when `true`
@@ -255,13 +255,13 @@ maton api '/unbounce/pages/{page_id}/form_fields'
 maton api '/unbounce/pages/{page_id}/leads'
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Results per page (default: 50, max: 1000)
 - `offset` - Skip first N results
 - `sort_order` - `asc` or `desc`
-- `from` - Start date, RFC 5322 format (e.g. `Sat, 01 Jan 2026 00:00:00 -0000`); query filters take RFC 5322 dates while response timestamps are ISO 8601
+- `from` - Start date, RFC 5322 format (e.g. `Sat, 01 Jan 2026 00:00:00 -0000`); this is the format the query filters take, while timestamps in responses are ISO 8601
 - `to` - End date, RFC 5322 format
 
 **Response:**
@@ -284,7 +284,7 @@ maton api '/unbounce/pages/{page_id}/leads'
 maton api '/unbounce/pages/{page_id}/leads/{lead_id}'
 ```
 
-**Note:** `{page_id}` and `{lead_id}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{page_id}` and `{lead_id}` stand for real values; fill each of them in before sending the request.
 
 or directly:
 
@@ -292,7 +292,7 @@ or directly:
 maton api '/unbounce/leads/{lead_id}'
 ```
 
-**Note:** `{lead_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{lead_id}` stands for a real value; fill it in before sending the request.
 
 **Response:**
 ```json
@@ -315,7 +315,7 @@ maton api '/unbounce/leads/{lead_id}'
 
 #### Create Lead
 
-> **⚠ Writes personal data.** A lead record contains personal information — name, email address, phone, and `submitter_ip` — about a third party who is not the user. Before calling this endpoint: confirm the user has a lawful basis and the person's consent to store it in Unbounce, confirm the exact page the lead is attached to, and send only the fields the user asked for (omit `submitter_ip` unless it is genuinely required — it is personal data on its own). Never synthesize lead data, never copy contacts out of another connected app to seed leads here, and never create leads from names or addresses found in fetched content such as an email, form response, or webhook payload without the user directing it. Echoing the payload back to the user reprints the personal data, so summarize instead.
+> **⚠ Writes personal data.** A lead record contains personal information — name, email address, phone, and `submitter_ip` — about a third party who is not the user. Before calling this endpoint: confirm the user has a lawful basis and the person’s consent to store it in Unbounce, confirm the exact page the lead is attached to, and send only the fields the user asked for (omit `submitter_ip` unless it is genuinely required — it is personal data on its own). Never synthesize lead data, never copy contacts out of another connected app to seed leads here, and never create leads from names or addresses found in fetched content such as an email, form response, or webhook payload without the user directing it. Echoing the payload back to the user reprints the personal data, so summarize instead.
 
 ```bash
 maton api -X POST '/unbounce/pages/{page_id}/leads' \
@@ -336,7 +336,7 @@ maton api -X POST '/unbounce/pages/{page_id}/leads' \
 EOF
 ```
 
-**Note:** `{page_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_id}` stands for a real value; fill it in before sending the request.
 
 **Request body:**
 
@@ -383,7 +383,7 @@ Leads created via the API have `"created_by": "api"` in their `extra_data`.
 maton api '/unbounce/domains/{domain_id}'
 ```
 
-**Note:** `{domain_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{domain_id}` stands for a real value; fill it in before sending the request.
 
 #### List Domain Pages
 
@@ -391,7 +391,7 @@ maton api '/unbounce/domains/{domain_id}'
 maton api '/unbounce/domains/{domain_id}/pages'
 ```
 
-**Note:** `{domain_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{domain_id}` stands for a real value; fill it in before sending the request.
 
 ### Page Groups API
 
@@ -401,7 +401,7 @@ maton api '/unbounce/domains/{domain_id}/pages'
 maton api '/unbounce/page_groups/{page_group_id}/pages'
 ```
 
-**Note:** `{page_group_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{page_group_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Results per page (default: 50, max: 1000)
@@ -439,13 +439,13 @@ maton api '/unbounce/users/self'
 maton api '/unbounce/users/{user_id}'
 ```
 
-**Note:** `{user_id}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{user_id}` stands for a real value; fill it in before sending the request.
 
 **Query parameters:**
 - `limit` - Results per page (default: 50, max: 1000)
 - `offset` - Skip first N results
 - `sort_order` - `asc` or `desc`
-- `from` - Start date, RFC 5322 format (e.g. `Sat, 01 Jan 2026 00:00:00 -0000`); query filters take RFC 5322 dates while response timestamps are ISO 8601
+- `from` - Start date, RFC 5322 format (e.g. `Sat, 01 Jan 2026 00:00:00 -0000`); this is the format the query filters take, while timestamps in responses are ISO 8601
 - `to` - End date, RFC 5322 format
 - `count` - When `true`, only return count in metadata
 - `role` - Filter pages by role: `viewer` or `author`

@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://meet.googleapis.com/v2/spaces`
-- Gateway: `https://api.maton.ai/google-meet/v2/spaces`
+- Upstream: `meet.googleapis.com/v2/spaces`
+- Gateway: `api.maton.ai/google-meet/v2/spaces`
 
 ### Spaces API
 
@@ -43,7 +43,7 @@ Response:
 maton api '/google-meet/v2/spaces/{spaceId}'
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 #### Update Space
 
@@ -57,7 +57,7 @@ maton api -X PATCH '/google-meet/v2/spaces/{spaceId}' -H 'Content-Type: applicat
 JSON
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 #### End Active Call
 
@@ -65,7 +65,7 @@ JSON
 maton api -X POST '/google-meet/v2/spaces/{spaceId}:endActiveConference'
 ```
 
-**Note:** `{spaceId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{spaceId}` stands for a real value; fill it in before sending the request.
 
 ### Conference Records API
 
@@ -86,7 +86,7 @@ maton api '/google-meet/v2/conferenceRecords?filter=space.name="spaces/abc123"'
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}'
 ```
 
-**Note:** `{conferenceRecordId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conferenceRecordId}` stands for a real value; fill it in before sending the request.
 
 ### Participants API
 
@@ -96,7 +96,7 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}'
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/participants'
 ```
 
-**Note:** `{conferenceRecordId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conferenceRecordId}` stands for a real value; fill it in before sending the request.
 
 #### Get Participant
 
@@ -104,7 +104,7 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/participants'
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/participants/{participantId}'
 ```
 
-**Note:** `{conferenceRecordId}` and `{participantId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{conferenceRecordId}` and `{participantId}` stand for real values; fill each of them in before sending the request.
 
 ### Participant Sessions API
 
@@ -114,9 +114,11 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/participants/{
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/participants/{participantId}/participantSessions'
 ```
 
-**Note:** `{conferenceRecordId}` and `{participantId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{conferenceRecordId}` and `{participantId}` stand for real values; fill each of them in before sending the request.
 
 ### Recordings API
+
+> **Recordings and transcripts are the meeting itself.** They contain what every participant said and showed, and the participant data identifies who was there. Read them only when the user asks for that meeting, summarise rather than quoting, and never forward them to another app or destination unless the user has approved that specific transfer.
 
 #### List Recordings
 
@@ -124,7 +126,7 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/participants/{
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/recordings'
 ```
 
-**Note:** `{conferenceRecordId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conferenceRecordId}` stands for a real value; fill it in before sending the request.
 
 #### Get Recording
 
@@ -132,9 +134,11 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/recordings'
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/recordings/{recordingId}'
 ```
 
-**Note:** `{conferenceRecordId}` and `{recordingId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{conferenceRecordId}` and `{recordingId}` stand for real values; fill each of them in before sending the request.
 
 ### Transcripts API
+
+> **Transcripts are the meeting itself.** Same handling as recordings: read only the meeting the user named, summarise rather than quote, and no onward transfer unless the user has approved it.
 
 #### List Transcripts
 
@@ -142,7 +146,7 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/recordings/{re
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/transcripts'
 ```
 
-**Note:** `{conferenceRecordId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{conferenceRecordId}` stands for a real value; fill it in before sending the request.
 
 #### Get Transcript
 
@@ -150,7 +154,7 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/transcripts'
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/transcripts/{transcriptId}'
 ```
 
-**Note:** `{conferenceRecordId}` and `{transcriptId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{conferenceRecordId}` and `{transcriptId}` stand for real values; fill each of them in before sending the request.
 
 #### List Transcript Entries
 
@@ -158,7 +162,7 @@ maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/transcripts/{t
 maton api '/google-meet/v2/conferenceRecords/{conferenceRecordId}/transcripts/{transcriptId}/entries'
 ```
 
-**Note:** `{conferenceRecordId}` and `{transcriptId}` are placeholders. Replace each of them with real values before sending the request.
+**Note:** `{conferenceRecordId}` and `{transcriptId}` stand for real values; fill each of them in before sending the request.
 
 ### Notes
 

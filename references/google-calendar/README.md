@@ -9,8 +9,8 @@
 
 Replace the upstream base URL with the app name. Everything after the base URL including query strings is kept as-is. Any account-specific part of the base URL and the API credentials are stored in the Maton connection, and the gateway injects both so requests never carry them. For example:
 
-- Upstream: `https://www.googleapis.com/calendar/v3/users/me/calendarList`
-- Gateway: `https://api.maton.ai/google-calendar/calendar/v3/users/me/calendarList`
+- Upstream: `www.googleapis.com/calendar/v3/users/me/calendarList`
+- Gateway: `api.maton.ai/google-calendar/calendar/v3/users/me/calendarList`
 
 ### Calendars API
 
@@ -38,7 +38,7 @@ Or with `maton api`:
 maton api '/google-calendar/calendar/v3/calendars/{calendarId}'
 ```
 
-**Note:** `{calendarId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{calendarId}` stands for a real value; fill it in before sending the request.
 
 ### Events API
 
@@ -72,7 +72,7 @@ Or with `maton api`:
 maton api '/google-calendar/calendar/v3/calendars/primary/events/{eventId}'
 ```
 
-**Note:** `{eventId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{eventId}` stands for a real value; fill it in before sending the request.
 
 #### Create Event
 
@@ -132,7 +132,7 @@ maton api -X PUT '/google-calendar/calendar/v3/calendars/primary/events/{eventId
 JSON
 ```
 
-**Note:** `{eventId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{eventId}` stands for a real value; fill it in before sending the request.
 
 #### Patch Event
 
@@ -150,7 +150,7 @@ maton api -X PATCH '/google-calendar/calendar/v3/calendars/primary/events/{event
 JSON
 ```
 
-**Note:** `{eventId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{eventId}` stands for a real value; fill it in before sending the request.
 
 #### Delete Event
 
@@ -164,7 +164,7 @@ Or with `maton api`:
 maton api '/google-calendar/calendar/v3/calendars/primary/events/{eventId}' -X DELETE
 ```
 
-**Note:** `{eventId}` is a placeholder. Replace it with a real value before sending the request.
+**Note:** `{eventId}` stands for a real value; fill it in before sending the request.
 
 #### Quick Add Event
 
