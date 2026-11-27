@@ -303,8 +303,8 @@ The Vimeo endpoints Maton has reviewed, each marked read or write, for building 
 | GET | `users/{id}/presets/{id}` | read | embed presets | Get a specific embed preset. |
 | PATCH | `users/{id}/presets/{id}` | write | embed presets | Edit an embed preset. |
 | GET | `users/{id}/presets/{id}/videos` | read | embed presets | Get all the videos that have been added to an embed preset. |
-| GET | `me/feed` | read | feed | Get all the videos in a user's feed. |
-| GET | `users/{id}/feed` | read | feed | Get all the videos in a user's feed. |
+| GET | `me/feed` | read | feed | Get all the videos in a user’s feed. |
+| GET | `users/{id}/feed` | read | feed | Get all the videos in a user’s feed. |
 | GET | `me/followers` | read | followers | Get all the followers of a user. |
 | GET | `users/{id}/followers` | read | followers | Get all the followers of a user. |
 | GET | `me/following` | read | following | Get all the users that a user is following. |
@@ -441,8 +441,8 @@ The Vimeo endpoints Maton has reviewed, each marked read or write, for building 
 | GET | `tags/{id}` | read | tags | Get a specific tag. |
 | GET | `tags/{id}/videos` | read | tags | Get all the videos with a specific tag. |
 | GET | `tutorial` | read | tutorial | Get started with the Vimeo API. |
-| GET | `users/{id}/uploads/{id}` | write | uploads | Get a user's upload attempt. Kept out of read: response includes the upload link that authorizes uploading. |
-| DELETE | `users/{id}/uploads/{id}` | write | uploads | Complete a user's streaming upload. |
+| GET | `users/{id}/uploads/{id}` | write | uploads | Get a user’s upload attempt. Kept out of read: response includes the upload link that authorizes uploading. |
+| DELETE | `users/{id}/uploads/{id}` | write | uploads | Complete a user’s streaming upload. |
 | GET | `me` | read | users | Get a user. |
 | PATCH | `me` | write | users | Edit a user. |
 | GET | `users` | read | users | Search for users. |
@@ -483,9 +483,9 @@ The Vimeo endpoints Maton has reviewed, each marked read or write, for building 
 | GET | `videos/{id}/presets/{id}` | read | videos | Check if an embed preset has been added to a video. |
 | PUT | `videos/{id}/presets/{id}` | write | videos | Add an embed preset to a video. |
 | DELETE | `videos/{id}/presets/{id}` | write | videos | Remove an embed preset from a video. |
-| GET | `videos/{id}/privacy/domains` | read | videos | Get all the domains on a video's whitelist. |
-| PUT | `videos/{id}/privacy/domains/{id}` | write | videos | Add a domain to a video's whitelist. |
-| DELETE | `videos/{id}/privacy/domains/{id}` | write | videos | Remove a domain from a video's whitelist. |
+| GET | `videos/{id}/privacy/domains` | read | videos | Get all the domains on a video’s whitelist. |
+| PUT | `videos/{id}/privacy/domains/{id}` | write | videos | Add a domain to a video’s whitelist. |
+| DELETE | `videos/{id}/privacy/domains/{id}` | write | videos | Remove a domain from a video’s whitelist. |
 | GET | `videos/{id}/privacy/users` | read | videos | Get all the users who can view a private video. |
 | PUT | `videos/{id}/privacy/users` | write | videos | Permit a list of users to view a private video. |
 | PUT | `videos/{id}/privacy/users/{id}` | write | videos | Permit a specific user to view a private video. |
@@ -505,13 +505,13 @@ The Vimeo endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `videos/{id}/versions` | write | videos | Add a version to a video. |
 | GET | `videos/{id}/videos` | read | videos | Get all the related videos of a video. |
 | GET | `me/watched/videos` | read | watch history | Get all the videos that a user has watched. |
-| DELETE | `me/watched/videos` | write | watch history | Delete a user's watch history. |
-| DELETE | `me/watched/videos/{id}` | write | watch history | Delete a specific video from a user's watch history. |
-| GET | `me/watchlater` | read | watch later | Get all the videos in a user's Watch Later queue. |
+| DELETE | `me/watched/videos` | write | watch history | Delete a user’s watch history. |
+| DELETE | `me/watched/videos/{id}` | write | watch history | Delete a specific video from a user’s watch history. |
+| GET | `me/watchlater` | read | watch later | Get all the videos in a user’s Watch Later queue. |
 | GET | `me/watchlater/{id}` | read | watch later | Check if a user has added a specific video to their Watch Later queue. |
-| PUT | `me/watchlater/{id}` | write | watch later | Add a video to a user's Watch Later queue. |
-| DELETE | `me/watchlater/{id}` | write | watch later | Remove a video from a user's Watch Later queue. |
-| GET | `users/{id}/watchlater` | read | watch later | Get all the videos in a user's Watch Later queue. |
+| PUT | `me/watchlater/{id}` | write | watch later | Add a video to a user’s Watch Later queue. |
+| DELETE | `me/watchlater/{id}` | write | watch later | Remove a video from a user’s Watch Later queue. |
+| GET | `users/{id}/watchlater` | read | watch later | Get all the videos in a user’s Watch Later queue. |
 | GET | `users/{id}/watchlater/{id}` | read | watch later | Check if a user has added a specific video to their Watch Later queue. |
-| PUT | `users/{id}/watchlater/{id}` | write | watch later | Add a video to a user's Watch Later queue. |
-| DELETE | `users/{id}/watchlater/{id}` | write | watch later | Remove a video from a user's Watch Later queue. |
+| PUT | `users/{id}/watchlater/{id}` | write | watch later | Add a video to a user’s Watch Later queue. |
+| DELETE | `users/{id}/watchlater/{id}` | write | watch later | Remove a video from a user’s Watch Later queue. |

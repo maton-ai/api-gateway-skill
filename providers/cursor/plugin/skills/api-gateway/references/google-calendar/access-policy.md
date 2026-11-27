@@ -44,13 +44,13 @@ The Google Calendar endpoints Maton has reviewed, each marked read or write, for
 | PUT | `calendar/v3/calendars/{id}/acl/{id}` | write | acl | Updates an access control rule. |
 | PATCH | `calendar/v3/calendars/{id}/acl/{id}` | write | acl | Updates an access control rule. |
 | DELETE | `calendar/v3/calendars/{id}/acl/{id}` | write | acl | Deletes an access control rule. |
-| GET | `calendar/v3/users/me/calendarList` | read | calendarList | Returns the calendars on the user's calendar list. |
-| POST | `calendar/v3/users/me/calendarList` | write | calendarList | Inserts an existing calendar into the user's calendar list. |
+| GET | `calendar/v3/users/me/calendarList` | read | calendarList | Returns the calendars on the user’s calendar list. |
+| POST | `calendar/v3/users/me/calendarList` | write | calendarList | Inserts an existing calendar into the user’s calendar list. |
 | POST | `calendar/v3/users/me/calendarList/watch` | write | calendarList | Watch for changes to CalendarList resources. |
-| GET | `calendar/v3/users/me/calendarList/{id}` | read | calendarList | Returns a calendar from the user's calendar list. |
-| PUT | `calendar/v3/users/me/calendarList/{id}` | write | calendarList | Updates an existing calendar on the user's calendar list. |
-| PATCH | `calendar/v3/users/me/calendarList/{id}` | write | calendarList | Updates an existing calendar on the user's calendar list. |
-| DELETE | `calendar/v3/users/me/calendarList/{id}` | write | calendarList | Removes a calendar from the user's calendar list. |
+| GET | `calendar/v3/users/me/calendarList/{id}` | read | calendarList | Returns a calendar from the user’s calendar list. |
+| PUT | `calendar/v3/users/me/calendarList/{id}` | write | calendarList | Updates an existing calendar on the user’s calendar list. |
+| PATCH | `calendar/v3/users/me/calendarList/{id}` | write | calendarList | Updates an existing calendar on the user’s calendar list. |
+| DELETE | `calendar/v3/users/me/calendarList/{id}` | write | calendarList | Removes a calendar from the user’s calendar list. |
 | POST | `calendar/v3/calendars` | write | calendars | Creates a secondary calendar. |
 | GET | `calendar/v3/calendars/{id}` | read | calendars | Returns metadata for a calendar. |
 | PUT | `calendar/v3/calendars/{id}` | write | calendars | Updates metadata for a calendar. |

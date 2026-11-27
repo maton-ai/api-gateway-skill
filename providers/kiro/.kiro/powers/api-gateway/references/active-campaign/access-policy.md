@@ -350,7 +350,7 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | DELETE | `api/3/accounts/{id}` | write | accounts | Delete an account. |
 | POST | `api/3/accounts/{id}/notes` | write | accounts | Create an account note. |
 | PUT | `api/3/accounts/{id}/notes/{id}` | write | accounts | Update an account note. |
-| GET | `api/3/activities` | read | activities | List a contact's activity history: recent events such as campaign emails sent, link clicks, list and automation changes, notes. |
+| GET | `api/3/activities` | read | activities | List a contact’s activity history: recent events such as campaign emails sent, link clicks, list and automation changes, notes. |
 | GET | `api/3/activities/{id}` | read | activities | Retrieve one activity entry. |
 | GET | `api/3/activityRecipients` | read | activityrecipients | List all activity recipients. |
 | GET | `api/3/activityRecipients/{id}` | read | activityrecipients | Retrieve an activity recipient. |
@@ -381,11 +381,11 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | GET | `api/3/ai/brand/{id}` | read | ai | Retrieve a brand kit. |
 | PATCH | `api/3/ai/brand/{id}` | write | ai | Update a brand kit. |
 | DELETE | `api/3/ai/brand/{id}` | write | ai | Delete a brand kit. |
-| GET | `api/3/ai/brand/{id}/brand-history` | read | ai | Retrieve a brand kit's website history. |
-| GET | `api/3/ai/brand/{id}/competitors` | read | ai | Retrieve a brand kit's competitors. |
+| GET | `api/3/ai/brand/{id}/brand-history` | read | ai | Retrieve a brand kit’s website history. |
+| GET | `api/3/ai/brand/{id}/competitors` | read | ai | Retrieve a brand kit’s competitors. |
 | PATCH | `api/3/ai/brand/{id}/primary` | write | ai | Set the default (primary) brand kit. |
-| GET | `api/3/ai/brand/{id}/tone` | read | ai | Retrieve a brand kit's tone. |
-| POST | `api/3/ai/brand/{id}/tone` | write | ai | Refresh a brand kit's tone. |
+| GET | `api/3/ai/brand/{id}/tone` | read | ai | Retrieve a brand kit’s tone. |
+| POST | `api/3/ai/brand/{id}/tone` | write | ai | Refresh a brand kit’s tone. |
 | POST | `api/3/ai/customization/account-instructions` | write | ai | Create the AI instruction of the account. |
 | PUT | `api/3/ai/customization/account-instructions` | write | ai | Update the AI instruction of the account. |
 | DELETE | `api/3/ai/customization/account-instructions` | write | ai | Delete the AI instruction of the account. |
@@ -396,14 +396,14 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | GET | `api/3/ai/ecom/revenueSummary` | read | ai | Retrieve an ecommerce revenue summary. |
 | GET | `api/3/ai/report_trends_activity` | read | ai | Retrieve contact trends for a list. |
 | GET | `api/3/audiences` | read | audiences | List Summaries for Saved Segments. |
-| GET | `api/3/audiences/{id}` | read | audiences | Retrieve a Saved Segment's Summary. |
+| GET | `api/3/audiences/{id}` | read | audiences | Retrieve a Saved Segment’s Summary. |
 | GET | `api/3/automations` | read | automations | List all automations. |
 | POST | `api/3/automations/bulk_edit` | write | automations | Bulk edit automations. |
 | GET | `api/3/automations/{id}` | read | automations | Retrieve an automation. |
-| GET | `api/3/automations/{id}/blocks` | read | automations | Retrieve an automation's blocks. |
+| GET | `api/3/automations/{id}/blocks` | read | automations | Retrieve an automation’s blocks. |
 | GET | `api/3/automations/{id}/contactAutomations` | read | automations | List all contacts in an automation. |
 | GET | `api/3/automations/{id}/contactAutomations/{id}/steps` | read | automations | Retrieve recorded steps for one contact automation run. |
-| GET | `api/3/automations/{id}/triggers` | read | automations | Retrieve an automation's start triggers. |
+| GET | `api/3/automations/{id}/triggers` | read | automations | Retrieve an automation’s start triggers. |
 | GET | `api/3/bounceLogs` | read | bouncelogs | List all bounce logs. |
 | GET | `api/3/brandings` | read | brandings | List all brandings. |
 | GET | `api/3/brandings/{id}` | read | brandings | Retrieve a branding. |
@@ -534,24 +534,24 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | DELETE | `api/3/contacts/{id}` | write | contacts | Delete a contact. |
 | GET | `api/3/contacts/{id}/accountContacts` | read | contacts | Retrieve a contacts account contacts. |
 | GET | `api/3/contacts/{id}/automationEntryCounts` | read | contacts | Retrieve a contacts automation entry counts. |
-| GET | `api/3/contacts/{id}/bounceLogs` | read | contacts | Retrieve a contact's bounce logs. |
+| GET | `api/3/contacts/{id}/bounceLogs` | read | contacts | Retrieve a contact’s bounce logs. |
 | GET | `api/3/contacts/{id}/contactAutomations` | read | contacts | List all automations the contact is in. |
-| GET | `api/3/contacts/{id}/contactData` | read | contacts | Retrieve a contact's data. |
-| GET | `api/3/contacts/{id}/contactDeals` | read | contacts | Retrieve a list of contact's deals. |
-| GET | `api/3/contacts/{id}/contactGoals` | read | contacts | Retrieve a contact's goals. |
-| GET | `api/3/contacts/{id}/contactLists` | read | contacts | Retrieve a contact's list memberships. |
-| GET | `api/3/contacts/{id}/contactLogs` | read | contacts | Retrieve a contact's logs. |
+| GET | `api/3/contacts/{id}/contactData` | read | contacts | Retrieve a contact’s data. |
+| GET | `api/3/contacts/{id}/contactDeals` | read | contacts | Retrieve a list of contact’s deals. |
+| GET | `api/3/contacts/{id}/contactGoals` | read | contacts | Retrieve a contact’s goals. |
+| GET | `api/3/contacts/{id}/contactLists` | read | contacts | Retrieve a contact’s list memberships. |
+| GET | `api/3/contacts/{id}/contactLogs` | read | contacts | Retrieve a contact’s logs. |
 | GET | `api/3/contacts/{id}/contactTags` | read | contacts | List the tags applied to a contact. |
-| GET | `api/3/contacts/{id}/deals` | read | contacts | Retrieve a contact's deals. |
-| GET | `api/3/contacts/{id}/fieldValues` | read | contacts | Retrieve a contact's field values. |
+| GET | `api/3/contacts/{id}/deals` | read | contacts | Retrieve a contact’s deals. |
+| GET | `api/3/contacts/{id}/fieldValues` | read | contacts | Retrieve a contact’s field values. |
 | GET | `api/3/contacts/{id}/geoIps` | read | contacts | Retrieve a contacts list of geo-ips. |
-| GET | `api/3/contacts/{id}/notes` | read | contacts | Retrieve a contact's notes. |
+| GET | `api/3/contacts/{id}/notes` | read | contacts | Retrieve a contact’s notes. |
 | POST | `api/3/contacts/{id}/notes` | write | contacts | Create a note on a contact. |
 | PUT | `api/3/contacts/{id}/notes/{id}` | write | contacts | Update a note on a contact. |
 | DELETE | `api/3/contacts/{id}/notes/{id}` | write | contacts | Delete a note from a contact. |
 | GET | `api/3/contacts/{id}/organization` | read | contacts | Retrieve a contacts organization. |
 | GET | `api/3/contacts/{id}/plusAppend` | read | contacts | Retrieve a contacts plus append. |
-| GET | `api/3/contacts/{id}/scoreValues` | read | contacts | Retrieve a contact's score value. |
+| GET | `api/3/contacts/{id}/scoreValues` | read | contacts | Retrieve a contact’s score value. |
 | POST | `api/3/contacts/{id}/tags` | write | contacts | Apply tags to a contact. |
 | DELETE | `api/3/contacts/{id}/tags` | write | contacts | Remove a tag from a contact by tag name. |
 | DELETE | `api/3/contacts/{id}/tags/{id}` | write | contacts | Remove a tag from a contact by tag id. |
@@ -577,20 +577,20 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | POST | `api/3/conversions/labels` | write | conversions | Create a conversion label. |
 | POST | `api/3/conversions/labels/bulkCreate` | write | conversions | Bulk-create conversion labels. |
 | DELETE | `api/3/conversions/labels/bulkDelete` | write | conversions | Bulk-delete conversion labels. |
-| PUT | `api/3/conversions/labels/target` | write | conversions | Set a conversion's target for a business goal. |
+| PUT | `api/3/conversions/labels/target` | write | conversions | Set a conversion’s target for a business goal. |
 | GET | `api/3/conversions/labels/{id}` | read | conversions | Retrieve a conversion label. |
 | PUT | `api/3/conversions/labels/{id}` | write | conversions | Update a conversion label. |
 | DELETE | `api/3/conversions/labels/{id}` | write | conversions | Delete a conversion label. |
-| DELETE | `api/3/conversions/labels/{id}/goal` | write | conversions | Disable a conversion label's business-goal target. |
+| DELETE | `api/3/conversions/labels/{id}/goal` | write | conversions | Disable a conversion label’s business-goal target. |
 | GET | `api/3/conversions/metrics` | read | conversions | List conversion metrics. |
 | GET | `api/3/conversions/{id}` | read | conversions | Retrieve a conversion. |
 | PUT | `api/3/conversions/{id}` | write | conversions | Update a conversion. |
 | PATCH | `api/3/conversions/{id}` | write | conversions | Update a conversion (PATCH). |
 | DELETE | `api/3/conversions/{id}` | write | conversions | Delete a conversion. |
-| GET | `api/3/conversions/{id}/data` | read | conversions | Retrieve a conversion's statistics. |
-| DELETE | `api/3/conversions/{id}/goal/{id}/labels/target` | write | conversions | Disable a conversion's target for a business goal. |
-| GET | `api/3/conversions/{id}/metrics` | read | conversions | Retrieve a conversion's metrics. |
-| GET | `api/3/conversions/{id}/trends` | read | conversions | Retrieve a conversion's daily trend data. |
+| GET | `api/3/conversions/{id}/data` | read | conversions | Retrieve a conversion’s statistics. |
+| DELETE | `api/3/conversions/{id}/goal/{id}/labels/target` | write | conversions | Disable a conversion’s target for a business goal. |
+| GET | `api/3/conversions/{id}/metrics` | read | conversions | Retrieve a conversion’s metrics. |
+| GET | `api/3/conversions/{id}/trends` | read | conversions | Retrieve a conversion’s daily trend data. |
 | GET | `api/3/customObjects/records/{id}` | read | customobjects | List records by schema. |
 | POST | `api/3/customObjects/records/{id}` | write | customobjects | Create or update record. |
 | GET | `api/3/customObjects/records/{id}/external/{id}` | read | customobjects | Get a record by external id. |
@@ -633,7 +633,7 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | GET | `api/3/deals/{id}` | read | deals | Retrieve a deal. |
 | PUT | `api/3/deals/{id}` | write | deals | Update a deal. |
 | DELETE | `api/3/deals/{id}` | write | deals | Delete a deal. |
-| GET | `api/3/deals/{id}/notes` | read | deals | Retrieve a deal's notes. |
+| GET | `api/3/deals/{id}/notes` | read | deals | Retrieve a deal’s notes. |
 | POST | `api/3/deals/{id}/notes` | write | deals | Create a deal note. |
 | PUT | `api/3/deals/{id}/notes/{id}` | write | deals | Update a deal note. |
 | GET | `api/3/dealStages` | read | dealstages | List all stages. |
@@ -682,8 +682,8 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | GET | `api/3/fieldOptions/{id}` | read | fieldoptions | Retrieve a field option. |
 | PUT | `api/3/fieldOptions/{id}` | write | fieldoptions | Update a field option. |
 | DELETE | `api/3/fieldOptions/{id}` | write | fieldoptions | Delete a field option. |
-| POST | `api/3/fieldRel/sync` | write | fieldrel | Sync a field's list relationships. |
-| POST | `api/3/fieldRel/syncExcept` | write | fieldrel | Sync a field's list relationships by exclusion. |
+| POST | `api/3/fieldRel/sync` | write | fieldrel | Sync a field’s list relationships. |
+| POST | `api/3/fieldRel/syncExcept` | write | fieldrel | Sync a field’s list relationships by exclusion. |
 | GET | `api/3/fieldRels` | read | fieldrels | List all custom field relationships to lists. |
 | POST | `api/3/fieldRels` | write | fieldrels | Create a custom field relationship to list(s). |
 | GET | `api/3/fieldRels/{id}` | read | fieldrels | Retrieve a custom field relationship to lists. |
@@ -699,7 +699,7 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | GET | `api/3/fieldValues/{id}` | read | fieldvalues | Retrieve a contact custom field value. |
 | PUT | `api/3/fieldValues/{id}` | write | fieldvalues | Update a custom field value for contact. |
 | DELETE | `api/3/fieldValues/{id}` | write | fieldvalues | Delete a contact custom field value. |
-| POST | `api/3/form/optin` | write | form | Create a form's opt-in email. |
+| POST | `api/3/form/optin` | write | form | Create a form’s opt-in email. |
 | GET | `api/3/forms` | read | forms | List all forms. |
 | POST | `api/3/forms` | write | forms | Create a form. |
 | GET | `api/3/forms/{id}` | read | forms | Retrieve a form. |
@@ -709,7 +709,7 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | PUT | `api/3/forms/{id}/blockPersonalEmailProviders` | write | forms | Block personal email addresses on a form. |
 | POST | `api/3/forms/{id}/blockedEmailDomains` | write | forms | Block email domains on a form. |
 | DELETE | `api/3/forms/{id}/blockedEmailDomains` | write | forms | Unblock an email domain on a form. |
-| GET | `api/3/forms/{id}/html` | read | forms | Retrieve a form's HTML. |
+| GET | `api/3/forms/{id}/html` | read | forms | Retrieve a form’s HTML. |
 | PUT | `api/3/forms/{id}/pause` | write | forms | Pause a form. |
 | PUT | `api/3/forms/{id}/resume` | write | forms | Resume a paused form. |
 | GET | `api/3/geoAddresses` | read | geoaddresses | List all geo addresses. |
@@ -805,7 +805,7 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | GET | `api/3/segmentsV2/{id}` | read | segmentsv2 | Retrieve a Segment. |
 | PUT | `api/3/segmentsV2/{id}` | write | segmentsv2 | Update a Segment. |
 | DELETE | `api/3/segmentsV2/{id}` | write | segmentsv2 | Delete a Segment by SegmentId including its historic versions. |
-| GET | `api/3/segmentsV2/{id}/createdDate/{id}` | read | segmentsv2 | Retrieve a Segment's Historic Definition. |
+| GET | `api/3/segmentsV2/{id}/createdDate/{id}` | read | segmentsv2 | Retrieve a Segment’s Historic Definition. |
 | PUT | `api/3/segmentsV2/{id}/createdDate/{id}` | write | segmentsv2 | Revert a Segment to a Historic Definition. |
 | GET | `api/3/segmentsV2/{id}/translate` | read | segmentsv2 | Translate a segment into human-readable text. |
 | GET | `api/3/settings/account` | read | settings | Retrieve account information. |
@@ -820,7 +820,7 @@ The ActiveCampaign endpoints Maton has reviewed, each marked read or write, for 
 | POST | `api/3/siteTrackingDomains` | write | sitetrackingdomains | Add a site tracking domain. |
 | DELETE | `api/3/siteTrackingDomains/{id}` | write | sitetrackingdomains | Remove a site tracking domain. |
 | GET | `api/3/sms` | read | sms | List automation SMS blocks. |
-| GET | `api/3/sms/10dlc/areacode` | read | sms | Get the account's saved or suggested 10DLC area code. |
+| GET | `api/3/sms/10dlc/areacode` | read | sms | Get the account’s saved or suggested 10DLC area code. |
 | GET | `api/3/sms/10dlc/areacodes` | read | sms | List available 10DLC area codes. |
 | GET | `api/3/sms/10dlc/brand` | read | sms | Get a brand form. |
 | POST | `api/3/sms/10dlc/brand` | write | sms | Create a brand form. |

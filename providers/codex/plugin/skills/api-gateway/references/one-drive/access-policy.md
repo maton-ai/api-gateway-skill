@@ -130,19 +130,19 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| GET | `v1.0/me` | read | user | Get the signed-in user's profile. |
+| GET | `v1.0/me` | read | user | Get the signed-in user’s profile. |
 | GET | `v1.0/me/drives` | read | drives | List the drives available to the signed-in user. |
 | GET | `v1.0/drives/{id}` | read | drives | Get a drive by ID. |
-| GET | `v1.0/users/{id}/drive` | read | drives | Get a user's OneDrive. |
-| GET | `v1.0/users/{id}/drives` | read | drives | List a user's drives. |
-| GET | `v1.0/groups/{id}/drive` | read | drives | Get a group's document library. |
-| GET | `v1.0/groups/{id}/drives` | read | drives | List a group's document libraries. |
-| GET | `v1.0/sites/{id}/drive` | read | drives | Get a site's default document library. |
-| GET | `v1.0/sites/{id}/drives` | read | drives | List a site's document libraries. |
-| GET | `v1.0/me/drive` | read | drives | Get the signed-in user's drive. |
-| GET | `v1.0/me/drive/root` | read | items | Get the root folder of the signed-in user's drive. |
-| GET | `v1.0/me/drive/root/children` | read | items | List the items in the root folder of the signed-in user's drive. |
-| GET | `v1.0/me/drive/root:/**` | read | items | Path-addressed reads in the signed-in user's drive: root:/path, root:/path:/children, :/content, :/versions, :/workbook/... (any GET). |
+| GET | `v1.0/users/{id}/drive` | read | drives | Get a user’s OneDrive. |
+| GET | `v1.0/users/{id}/drives` | read | drives | List a user’s drives. |
+| GET | `v1.0/groups/{id}/drive` | read | drives | Get a group’s document library. |
+| GET | `v1.0/groups/{id}/drives` | read | drives | List a group’s document libraries. |
+| GET | `v1.0/sites/{id}/drive` | read | drives | Get a site’s default document library. |
+| GET | `v1.0/sites/{id}/drives` | read | drives | List a site’s document libraries. |
+| GET | `v1.0/me/drive` | read | drives | Get the signed-in user’s drive. |
+| GET | `v1.0/me/drive/root` | read | items | Get the root folder of the signed-in user’s drive. |
+| GET | `v1.0/me/drive/root/children` | read | items | List the items in the root folder of the signed-in user’s drive. |
+| GET | `v1.0/me/drive/root:/**` | read | items | Path-addressed reads in the signed-in user’s drive: root:/path, root:/path:/children, :/content, :/versions, :/workbook/... (any GET). |
 | GET | `v1.0/me/drive/items/{id}` | read | items | Get a drive item by ID. |
 | GET | `v1.0/me/drive/items/{id}/children` | read | items | List the children of a folder. |
 | GET | `v1.0/me/drive/items/{id}/listItem` | read | items | Get the SharePoint list item behind a drive item. |
@@ -169,7 +169,7 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `v1.0/me/drive/items/{id}/checkin` | write | items | Check in a checked-out file. |
 | POST | `v1.0/me/drive/items/{id}/discardCheckout` | write | items | Discard the checkout of a file. |
 | POST | `v1.0/me/drive/items/{id}/assignSensitivityLabel` | write | items | Assign a sensitivity label to a file (metered API). |
-| POST | `v1.0/me/drive/items/{id}/extractSensitivityLabels` | write | items | Extract sensitivity labels and update the item's label metadata. |
+| POST | `v1.0/me/drive/items/{id}/extractSensitivityLabels` | write | items | Extract sensitivity labels and update the item’s label metadata. |
 | PATCH | `v1.0/me/drive/items/{id}/retentionLabel` | write | items | Set or lock the retention label on a drive item. |
 | DELETE | `v1.0/me/drive/items/{id}/retentionLabel` | write | items | Remove the retention label from a drive item. |
 | POST | `v1.0/me/drive/bundles` | write | items | Create a bundle (album). |
@@ -202,7 +202,7 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `v1.0/drives/{id}/items/{id}/checkin` | write | items | Check in a checked-out file. |
 | POST | `v1.0/drives/{id}/items/{id}/discardCheckout` | write | items | Discard the checkout of a file. |
 | POST | `v1.0/drives/{id}/items/{id}/assignSensitivityLabel` | write | items | Assign a sensitivity label to a file (metered API). |
-| POST | `v1.0/drives/{id}/items/{id}/extractSensitivityLabels` | write | items | Extract sensitivity labels and update the item's label metadata. |
+| POST | `v1.0/drives/{id}/items/{id}/extractSensitivityLabels` | write | items | Extract sensitivity labels and update the item’s label metadata. |
 | PATCH | `v1.0/drives/{id}/items/{id}/retentionLabel` | write | items | Set or lock the retention label on a drive item. |
 | DELETE | `v1.0/drives/{id}/items/{id}/retentionLabel` | write | items | Remove the retention label from a drive item. |
 | POST | `v1.0/drives/{id}/bundles` | write | items | Create a bundle (album). |
@@ -235,14 +235,14 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `v1.0/groups/{id}/drives/{id}/items/{id}/preview` | read | content | Get a short-lived preview URL for a file under groups/{id}/drives/{id}. |
 | POST | `v1.0/sites/{id}/drive/items/{id}/preview` | read | content | Get a short-lived preview URL for a file under sites/{id}/drive. |
 | POST | `v1.0/sites/{id}/drives/{id}/items/{id}/preview` | read | content | Get a short-lived preview URL for a file under sites/{id}/drives/{id}. |
-| GET | `v1.0/me/drive/root/{id}` | read | search | Search the drive or track changes with a function segment: root/search(q='text'), root/delta(token='...'). |
+| GET | `v1.0/me/drive/root/{id}` | read | search | Search the drive or track changes with a function segment: root/search(q=’text’), root/delta(token=’...’). |
 | GET | `v1.0/me/drive/root/delta` | read | search | Track changes in the drive (delta). |
 | GET | `v1.0/me/drive/items/{id}/delta` | read | search | Track changes under a folder (delta). |
-| GET | `v1.0/me/drive/items/{id}/{id}` | read | search | Function segment on an item: search(q='text'), delta(token='...'), getActivitiesByInterval(...). |
-| GET | `v1.0/drives/{id}/root/{id}` | read | search | Search the drive or track changes with a function segment: root/search(q='text'), root/delta(token='...'). |
+| GET | `v1.0/me/drive/items/{id}/{id}` | read | search | Function segment on an item: search(q=’text’), delta(token=’...’), getActivitiesByInterval(...). |
+| GET | `v1.0/drives/{id}/root/{id}` | read | search | Search the drive or track changes with a function segment: root/search(q=’text’), root/delta(token=’...’). |
 | GET | `v1.0/drives/{id}/root/delta` | read | search | Track changes in the drive (delta). |
 | GET | `v1.0/drives/{id}/items/{id}/delta` | read | search | Track changes under a folder (delta). |
-| GET | `v1.0/drives/{id}/items/{id}/{id}` | read | search | Function segment on an item: search(q='text'), delta(token='...'), getActivitiesByInterval(...). |
+| GET | `v1.0/drives/{id}/items/{id}/{id}` | read | search | Function segment on an item: search(q=’text’), delta(token=’...’), getActivitiesByInterval(...). |
 | POST | `v1.0/search/query` | read | search | Microsoft Search query across files, sites, lists and list items (POST only carries the query). |
 | GET | `v1.0/me/drive/items/{id}/thumbnails` | read | thumbnails | List the thumbnail sets of a drive item. |
 | GET | `v1.0/me/drive/items/{id}/thumbnails/{id}` | read | thumbnails | Get a thumbnail set. |
@@ -270,7 +270,7 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 | PATCH | `v1.0/me/drive/items/{id}/permissions/{id}` | write | permissions | Change the roles of a sharing permission. |
 | DELETE | `v1.0/me/drive/items/{id}/permissions/{id}` | write | permissions | Remove a sharing permission. |
 | POST | `v1.0/me/drive/items/{id}/permissions/{id}/grant` | write | permissions | Grant users access to an existing sharing link. |
-| POST | `v1.0/me/drive/items/{id}/permissions/{id}/revokeGrants` | write | permissions | Revoke users' access to a sharing link. |
+| POST | `v1.0/me/drive/items/{id}/permissions/{id}/revokeGrants` | write | permissions | Revoke users’ access to a sharing link. |
 | POST | `v1.0/me/drive/items/{id}/validatePermission` | write | permissions | Validate a password-protected sharing permission (unverified side effects). |
 | GET | `v1.0/drives/{id}/items/{id}/permissions` | read | permissions | List who a drive item is shared with, including existing sharing links. |
 | GET | `v1.0/drives/{id}/items/{id}/permissions/{id}` | read | permissions | Get one sharing permission. |
@@ -280,7 +280,7 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 | PATCH | `v1.0/drives/{id}/items/{id}/permissions/{id}` | write | permissions | Change the roles of a sharing permission. |
 | DELETE | `v1.0/drives/{id}/items/{id}/permissions/{id}` | write | permissions | Remove a sharing permission. |
 | POST | `v1.0/drives/{id}/items/{id}/permissions/{id}/grant` | write | permissions | Grant users access to an existing sharing link. |
-| POST | `v1.0/drives/{id}/items/{id}/permissions/{id}/revokeGrants` | write | permissions | Revoke users' access to a sharing link. |
+| POST | `v1.0/drives/{id}/items/{id}/permissions/{id}/revokeGrants` | write | permissions | Revoke users’ access to a sharing link. |
 | POST | `v1.0/drives/{id}/items/{id}/validatePermission` | write | permissions | Validate a password-protected sharing permission (unverified side effects). |
 | GET | `v1.0/me/drive/items/{id}/analytics` | read | analytics | Get view/activity analytics for a drive item. |
 | GET | `v1.0/me/drive/items/{id}/analytics/allTime` | read | analytics | Get all-time activity statistics for a drive item. |
@@ -296,51 +296,51 @@ The OneDrive endpoints Maton has reviewed, each marked read or write, for buildi
 | PATCH | `v1.0/subscriptions/{id}` | write | subscriptions | Renew or update a webhook subscription. |
 | DELETE | `v1.0/subscriptions/{id}` | write | subscriptions | Delete a webhook subscription. |
 | POST | `v1.0/subscriptions/{id}/reauthorize` | write | subscriptions | Reauthorize a webhook subscription. |
-| GET | `v1.0/me/drive/**` | read | drive trees | Any GET under the signed-in user's drive, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/me/drive/**` | write | drive trees | Any other POST under the signed-in user's drive, including root:/path: addressed forms. |
-| PUT | `v1.0/me/drive/**` | write | drive trees | Any other PUT under the signed-in user's drive, including root:/path: addressed forms. |
-| PATCH | `v1.0/me/drive/**` | write | drive trees | Any other PATCH under the signed-in user's drive, including root:/path: addressed forms. |
-| DELETE | `v1.0/me/drive/**` | write | drive trees | Any other DELETE under the signed-in user's drive, including root:/path: addressed forms. |
-| GET | `v1.0/me/drives/**` | read | drive trees | Any GET under the signed-in user's drives, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/me/drives/**` | write | drive trees | Any other POST under the signed-in user's drives, including root:/path: addressed forms. |
-| PUT | `v1.0/me/drives/**` | write | drive trees | Any other PUT under the signed-in user's drives, including root:/path: addressed forms. |
-| PATCH | `v1.0/me/drives/**` | write | drive trees | Any other PATCH under the signed-in user's drives, including root:/path: addressed forms. |
-| DELETE | `v1.0/me/drives/**` | write | drive trees | Any other DELETE under the signed-in user's drives, including root:/path: addressed forms. |
+| GET | `v1.0/me/drive/**` | read | drive trees | Any GET under the signed-in user’s drive, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/me/drive/**` | write | drive trees | Any other POST under the signed-in user’s drive, including root:/path: addressed forms. |
+| PUT | `v1.0/me/drive/**` | write | drive trees | Any other PUT under the signed-in user’s drive, including root:/path: addressed forms. |
+| PATCH | `v1.0/me/drive/**` | write | drive trees | Any other PATCH under the signed-in user’s drive, including root:/path: addressed forms. |
+| DELETE | `v1.0/me/drive/**` | write | drive trees | Any other DELETE under the signed-in user’s drive, including root:/path: addressed forms. |
+| GET | `v1.0/me/drives/**` | read | drive trees | Any GET under the signed-in user’s drives, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/me/drives/**` | write | drive trees | Any other POST under the signed-in user’s drives, including root:/path: addressed forms. |
+| PUT | `v1.0/me/drives/**` | write | drive trees | Any other PUT under the signed-in user’s drives, including root:/path: addressed forms. |
+| PATCH | `v1.0/me/drives/**` | write | drive trees | Any other PATCH under the signed-in user’s drives, including root:/path: addressed forms. |
+| DELETE | `v1.0/me/drives/**` | write | drive trees | Any other DELETE under the signed-in user’s drives, including root:/path: addressed forms. |
 | GET | `v1.0/drives/**` | read | drive trees | Any GET under drives addressed by ID, including function segments and root:/path: addressing (all reads). |
 | POST | `v1.0/drives/**` | write | drive trees | Any other POST under drives addressed by ID, including root:/path: addressed forms. |
 | PUT | `v1.0/drives/**` | write | drive trees | Any other PUT under drives addressed by ID, including root:/path: addressed forms. |
 | PATCH | `v1.0/drives/**` | write | drive trees | Any other PATCH under drives addressed by ID, including root:/path: addressed forms. |
 | DELETE | `v1.0/drives/**` | write | drive trees | Any other DELETE under drives addressed by ID, including root:/path: addressed forms. |
-| GET | `v1.0/users/{id}/drive/**` | read | drive trees | Any GET under a user's drive, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/users/{id}/drive/**` | write | drive trees | Any other POST under a user's drive, including root:/path: addressed forms. |
-| PUT | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PUT under a user's drive, including root:/path: addressed forms. |
-| PATCH | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PATCH under a user's drive, including root:/path: addressed forms. |
-| DELETE | `v1.0/users/{id}/drive/**` | write | drive trees | Any other DELETE under a user's drive, including root:/path: addressed forms. |
-| GET | `v1.0/users/{id}/drives/**` | read | drive trees | Any GET under a user's drives, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/users/{id}/drives/**` | write | drive trees | Any other POST under a user's drives, including root:/path: addressed forms. |
-| PUT | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PUT under a user's drives, including root:/path: addressed forms. |
-| PATCH | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PATCH under a user's drives, including root:/path: addressed forms. |
-| DELETE | `v1.0/users/{id}/drives/**` | write | drive trees | Any other DELETE under a user's drives, including root:/path: addressed forms. |
-| GET | `v1.0/groups/{id}/drive/**` | read | drive trees | Any GET under a group's drive, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other POST under a group's drive, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PUT under a group's drive, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PATCH under a group's drive, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other DELETE under a group's drive, including root:/path: addressed forms. |
-| GET | `v1.0/groups/{id}/drives/**` | read | drive trees | Any GET under a group's drives, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other POST under a group's drives, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PUT under a group's drives, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PATCH under a group's drives, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other DELETE under a group's drives, including root:/path: addressed forms. |
-| GET | `v1.0/sites/{id}/drive/**` | read | drive trees | Any GET under a site's default document library, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other POST under a site's default document library, including root:/path: addressed forms. |
-| PUT | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PUT under a site's default document library, including root:/path: addressed forms. |
-| PATCH | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PATCH under a site's default document library, including root:/path: addressed forms. |
-| DELETE | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other DELETE under a site's default document library, including root:/path: addressed forms. |
-| GET | `v1.0/sites/{id}/drives/**` | read | drive trees | Any GET under a site's document libraries, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other POST under a site's document libraries, including root:/path: addressed forms. |
-| PUT | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PUT under a site's document libraries, including root:/path: addressed forms. |
-| PATCH | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PATCH under a site's document libraries, including root:/path: addressed forms. |
-| DELETE | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other DELETE under a site's document libraries, including root:/path: addressed forms. |
+| GET | `v1.0/users/{id}/drive/**` | read | drive trees | Any GET under a user’s drive, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/users/{id}/drive/**` | write | drive trees | Any other POST under a user’s drive, including root:/path: addressed forms. |
+| PUT | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PUT under a user’s drive, including root:/path: addressed forms. |
+| PATCH | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PATCH under a user’s drive, including root:/path: addressed forms. |
+| DELETE | `v1.0/users/{id}/drive/**` | write | drive trees | Any other DELETE under a user’s drive, including root:/path: addressed forms. |
+| GET | `v1.0/users/{id}/drives/**` | read | drive trees | Any GET under a user’s drives, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/users/{id}/drives/**` | write | drive trees | Any other POST under a user’s drives, including root:/path: addressed forms. |
+| PUT | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PUT under a user’s drives, including root:/path: addressed forms. |
+| PATCH | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PATCH under a user’s drives, including root:/path: addressed forms. |
+| DELETE | `v1.0/users/{id}/drives/**` | write | drive trees | Any other DELETE under a user’s drives, including root:/path: addressed forms. |
+| GET | `v1.0/groups/{id}/drive/**` | read | drive trees | Any GET under a group’s drive, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other POST under a group’s drive, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PUT under a group’s drive, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PATCH under a group’s drive, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other DELETE under a group’s drive, including root:/path: addressed forms. |
+| GET | `v1.0/groups/{id}/drives/**` | read | drive trees | Any GET under a group’s drives, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other POST under a group’s drives, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PUT under a group’s drives, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PATCH under a group’s drives, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other DELETE under a group’s drives, including root:/path: addressed forms. |
+| GET | `v1.0/sites/{id}/drive/**` | read | drive trees | Any GET under a site’s default document library, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other POST under a site’s default document library, including root:/path: addressed forms. |
+| PUT | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PUT under a site’s default document library, including root:/path: addressed forms. |
+| PATCH | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PATCH under a site’s default document library, including root:/path: addressed forms. |
+| DELETE | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other DELETE under a site’s default document library, including root:/path: addressed forms. |
+| GET | `v1.0/sites/{id}/drives/**` | read | drive trees | Any GET under a site’s document libraries, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other POST under a site’s document libraries, including root:/path: addressed forms. |
+| PUT | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PUT under a site’s document libraries, including root:/path: addressed forms. |
+| PATCH | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PATCH under a site’s document libraries, including root:/path: addressed forms. |
+| DELETE | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other DELETE under a site’s document libraries, including root:/path: addressed forms. |
 | GET | `v1.0/shares/**` | write | shares | Open a sharing link or share ID. Kept out of read: a Prefer: redeemSharingLink header makes this GET grant the caller durable access. |
 | POST | `v1.0/shares/{id}/permission/grant` | write | shares | Grant users access to a sharing link. |
 | DELETE | `v1.0/shares/{id}/permission` | write | shares | Delete the permission behind a sharing link. |

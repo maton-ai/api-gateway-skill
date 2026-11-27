@@ -264,7 +264,7 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | POST | `rest/v1.1/sites/{id}/posts/{id}` | write | posts | Edit a post. |
 | POST | `rest/v1.1/sites/{id}/posts/{id}/delete` | write | posts | Delete a post. |
 | GET | `rest/v1.1/sites/{id}/posts/{id}/likes` | read | posts | Get a list of the likes for a post. |
-| GET | `rest/v1.1/sites/{id}/posts/{id}/likes/mine` | read | posts | Get the current user's like status for a post. |
+| GET | `rest/v1.1/sites/{id}/posts/{id}/likes/mine` | read | posts | Get the current user’s like status for a post. |
 | POST | `rest/v1.1/sites/{id}/posts/{id}/likes/mine/delete` | write | posts | Unlike a post. |
 | POST | `rest/v1.1/sites/{id}/posts/{id}/likes/new` | write | posts | Like a post. |
 | GET | `rest/v1.1/sites/{id}/posts/{id}/reblogs/mine` | read | posts | Get reblog status for a post. |
@@ -273,11 +273,11 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | GET | `rest/v1.1/sites/{id}/posts/{id}/replies` | read | posts | Get a list of recent comments on a post. |
 | POST | `rest/v1.1/sites/{id}/posts/{id}/replies/new` | write | posts | Create a comment on a post. |
 | POST | `rest/v1.1/sites/{id}/posts/{id}/restore` | write | posts | Restore a post or page from the trash to its previous status. |
-| GET | `rest/v1.1/sites/{id}/posts/{id}/subscribers` | read | posts | Get a list of the specified post's subscribers. |
+| GET | `rest/v1.1/sites/{id}/posts/{id}/subscribers` | read | posts | Get a list of the specified post’s subscribers. |
 | GET | `rest/v1.1/sites/{id}/posts/{id}/subscribers/mine` | read | posts | Get subscription status of the specified post for the current user. |
 | POST | `rest/v1.1/sites/{id}/posts/{id}/subscribers/mine/delete` | write | posts | Unsubscribe the current user from the specified post. |
-| POST | `rest/v1.1/sites/{id}/posts/{id}/subscribers/mine/update` | write | posts | Subscribe current user to be notified of the specified post's comments. |
-| POST | `rest/v1.1/sites/{id}/posts/{id}/subscribers/new` | write | posts | Subscribe current user to be notified of the specified post's comments. |
+| POST | `rest/v1.1/sites/{id}/posts/{id}/subscribers/mine/update` | write | posts | Subscribe current user to be notified of the specified post’s comments. |
+| POST | `rest/v1.1/sites/{id}/posts/{id}/subscribers/new` | write | posts | Subscribe current user to be notified of the specified post’s comments. |
 | GET | `wp/v2/sites/{id}/posts` | read | posts | List posts (WP REST API v2). |
 | POST | `wp/v2/sites/{id}/posts` | write | posts | Create a post (WP REST API v2). |
 | GET | `wp/v2/sites/{id}/posts/{id}` | read | posts | Get a post (WP REST API v2). |
@@ -331,7 +331,7 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | PUT | `wp/v2/sites/{id}/comments/{id}` | write | comments | Update a comment (WP REST API v2). |
 | PATCH | `wp/v2/sites/{id}/comments/{id}` | write | comments | Update a comment (WP REST API v2). |
 | DELETE | `wp/v2/sites/{id}/comments/{id}` | write | comments | Delete a comment (WP REST API v2). |
-| GET | `rest/v1.1/sites/{id}/categories` | read | categories | Get a list of a site's categories. |
+| GET | `rest/v1.1/sites/{id}/categories` | read | categories | Get a list of a site’s categories. |
 | POST | `rest/v1.1/sites/{id}/categories/new` | write | categories | Create a new category. |
 | GET | `rest/v1.1/sites/{id}/categories/{id}` | read | categories | Get information about a single category. |
 | POST | `rest/v1.1/sites/{id}/categories/{id}` | write | categories | Edit a category. |
@@ -343,7 +343,7 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | PUT | `wp/v2/sites/{id}/categories/{id}` | write | categories | Update a category (WP REST API v2). |
 | PATCH | `wp/v2/sites/{id}/categories/{id}` | write | categories | Update a category (WP REST API v2). |
 | DELETE | `wp/v2/sites/{id}/categories/{id}` | write | categories | Delete a category (WP REST API v2). |
-| GET | `rest/v1.1/sites/{id}/tags` | read | tags | Get a list of a site's tags. |
+| GET | `rest/v1.1/sites/{id}/tags` | read | tags | Get a list of a site’s tags. |
 | POST | `rest/v1.1/sites/{id}/tags/new` | write | tags | Create a new tag. |
 | GET | `rest/v1.1/sites/{id}/tags/{id}` | read | tags | Get information about a single tag. |
 | POST | `rest/v1.1/sites/{id}/tags/{id}` | write | tags | Edit a tag. |
@@ -355,7 +355,7 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | PUT | `wp/v2/sites/{id}/tags/{id}` | write | tags | Update a tag (WP REST API v2). |
 | PATCH | `wp/v2/sites/{id}/tags/{id}` | write | tags | Update a tag (WP REST API v2). |
 | DELETE | `wp/v2/sites/{id}/tags/{id}` | write | tags | Delete a tag (WP REST API v2). |
-| GET | `rest/v1.1/sites/{id}/taxonomies/{id}/terms` | read | taxonomies | Get a list of a site's terms by taxonomy. |
+| GET | `rest/v1.1/sites/{id}/taxonomies/{id}/terms` | read | taxonomies | Get a list of a site’s terms by taxonomy. |
 | POST | `rest/v1.1/sites/{id}/taxonomies/{id}/terms/new` | write | taxonomies | Create a new term. |
 | GET | `rest/v1.1/sites/{id}/taxonomies/{id}/terms/{id}` | read | taxonomies | Get information about a single term. |
 | POST | `rest/v1.1/sites/{id}/taxonomies/{id}/terms/{id}` | write | taxonomies | Edit a term. |
@@ -394,16 +394,16 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | PUT | `wp/v2/sites/{id}/users/{id}` | write | users | Update a user (WP REST API v2). |
 | PATCH | `wp/v2/sites/{id}/users/{id}` | write | users | Update a user (WP REST API v2). |
 | DELETE | `wp/v2/sites/{id}/users/{id}` | write | users | Delete a user (WP REST API v2). |
-| GET | `rest/v1.1/sites/{id}/followers` | read | followers | View a site's followers. |
-| GET | `rest/v1.1/sites/{id}/followers/{id}` | read | followers | View a site's follower or subscriber. |
-| GET | `rest/v1.1/sites/{id}/follows` | read | followers | List a site's followers in reverse chronological order. |
+| GET | `rest/v1.1/sites/{id}/followers` | read | followers | View a site’s followers. |
+| GET | `rest/v1.1/sites/{id}/followers/{id}` | read | followers | View a site’s follower or subscriber. |
+| GET | `rest/v1.1/sites/{id}/follows` | read | followers | List a site’s followers in reverse chronological order. |
 | GET | `rest/v1.1/sites/{id}/follows/mine` | read | followers | Get blog following status for the current user. |
 | POST | `rest/v1.1/sites/{id}/follows/mine/delete` | write | followers | Unfollow a blog. |
 | POST | `rest/v1.1/sites/{id}/follows/new` | write | followers | Follow a blog. |
-| GET | `rest/v1.1/sites/{id}/stats` | read | stats | Get a site's stats. |
-| GET | `rest/v1.1/sites/{id}/stats/archives` | read | stats | View a site's archives. |
-| GET | `rest/v1.1/sites/{id}/stats/author/{id}` | read | stats | View an author's views, likes and comments. |
-| GET | `rest/v1.1/sites/{id}/stats/clicks` | read | stats | View a site's outbound clicks. |
+| GET | `rest/v1.1/sites/{id}/stats` | read | stats | Get a site’s stats. |
+| GET | `rest/v1.1/sites/{id}/stats/archives` | read | stats | View a site’s archives. |
+| GET | `rest/v1.1/sites/{id}/stats/author/{id}` | read | stats | View an author’s views, likes and comments. |
+| GET | `rest/v1.1/sites/{id}/stats/clicks` | read | stats | View a site’s outbound clicks. |
 | GET | `rest/v1.1/sites/{id}/stats/clicks/emails/summary` | read | stats | View the total number of email clicks for each post. |
 | GET | `rest/v1.1/sites/{id}/stats/clicks/emails/{id}` | read | stats | View chart stats related to email clicks by period. |
 | GET | `rest/v1.1/sites/{id}/stats/clicks/emails/{id}/client` | read | stats | View email clicks by client. |
@@ -412,39 +412,39 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | GET | `rest/v1.1/sites/{id}/stats/clicks/emails/{id}/link` | read | stats | View email clicks by link. |
 | GET | `rest/v1.1/sites/{id}/stats/clicks/emails/{id}/rate` | read | stats | View email clicks rate by post. |
 | GET | `rest/v1.1/sites/{id}/stats/clicks/emails/{id}/user-content-link` | read | stats | View email clicks by user content link. |
-| GET | `rest/v1.1/sites/{id}/stats/comment-followers` | read | stats | View a site's comment followers. |
-| GET | `rest/v1.1/sites/{id}/stats/comments` | read | stats | View a site's top comment authors and most-commented posts. |
-| GET | `rest/v1.1/sites/{id}/stats/country-views` | read | stats | View a site's views by country. |
-| GET | `rest/v1.1/sites/{id}/stats/devices/{id}` | read | stats | Fetch site's Device properties statistics. |
+| GET | `rest/v1.1/sites/{id}/stats/comment-followers` | read | stats | View a site’s comment followers. |
+| GET | `rest/v1.1/sites/{id}/stats/comments` | read | stats | View a site’s top comment authors and most-commented posts. |
+| GET | `rest/v1.1/sites/{id}/stats/country-views` | read | stats | View a site’s views by country. |
+| GET | `rest/v1.1/sites/{id}/stats/devices/{id}` | read | stats | Fetch site’s Device properties statistics. |
 | GET | `rest/v1.1/sites/{id}/stats/emails/summary` | read | stats | View the total number of email opens and clicks for each post. |
-| GET | `rest/v1.1/sites/{id}/stats/file-downloads` | read | stats | View a site's file downloads. |
-| GET | `rest/v1.1/sites/{id}/stats/followers` | read | stats | View a site's followers. |
+| GET | `rest/v1.1/sites/{id}/stats/file-downloads` | read | stats | View a site’s file downloads. |
+| GET | `rest/v1.1/sites/{id}/stats/followers` | read | stats | View a site’s followers. |
 | GET | `rest/v1.1/sites/{id}/stats/highlights` | read | stats | View highlight metrics from the last seven days. |
-| GET | `rest/v1.1/sites/{id}/stats/location-views/{id}` | read | stats | View a site's views by country, region and city. |
+| GET | `rest/v1.1/sites/{id}/stats/location-views/{id}` | read | stats | View a site’s views by country, region and city. |
 | GET | `rest/v1.1/sites/{id}/stats/opens/emails/summary` | read | stats | View the total number of email opens for each post. |
 | GET | `rest/v1.1/sites/{id}/stats/opens/emails/{id}` | read | stats | View multiple stats related to email opens by post. |
 | GET | `rest/v1.1/sites/{id}/stats/opens/emails/{id}/client` | read | stats | View email opens stats by client. |
 | GET | `rest/v1.1/sites/{id}/stats/opens/emails/{id}/country` | read | stats | View email opens stats by country. |
 | GET | `rest/v1.1/sites/{id}/stats/opens/emails/{id}/device` | read | stats | View email opens stats by device. |
 | GET | `rest/v1.1/sites/{id}/stats/opens/emails/{id}/rate` | read | stats | View email opens rate by post. |
-| GET | `rest/v1.1/sites/{id}/stats/post/{id}` | read | stats | View a post's views. |
-| GET | `rest/v1.1/sites/{id}/stats/publicize` | read | stats | View a site's publicize follower counts. |
-| GET | `rest/v1.1/sites/{id}/stats/referrers` | read | stats | View a site's referrers. |
+| GET | `rest/v1.1/sites/{id}/stats/post/{id}` | read | stats | View a post’s views. |
+| GET | `rest/v1.1/sites/{id}/stats/publicize` | read | stats | View a site’s publicize follower counts. |
+| GET | `rest/v1.1/sites/{id}/stats/referrers` | read | stats | View a site’s referrers. |
 | GET | `rest/v1.1/sites/{id}/stats/referrers/spam` | read | stats | List referrers marked as spam. |
 | POST | `rest/v1.1/sites/{id}/stats/referrers/spam/delete` | write | stats | Unreport a referrer as spam. |
 | POST | `rest/v1.1/sites/{id}/stats/referrers/spam/new` | write | stats | Report a referrer as spam. |
 | GET | `rest/v1.1/sites/{id}/stats/search-terms` | read | stats | View search terms used to find the site. |
 | GET | `rest/v1.1/sites/{id}/stats/streak` | read | stats | Get stats for Calendar Heatmap. |
-| GET | `rest/v1.1/sites/{id}/stats/summary` | read | stats | View a site's summarized views, visitors, likes and comments. |
-| GET | `rest/v1.1/sites/{id}/stats/tags` | read | stats | View a site's views by tags and categories. |
-| GET | `rest/v1.1/sites/{id}/stats/top-authors` | read | stats | View a site's top authors. |
-| GET | `rest/v1.1/sites/{id}/stats/top-posts` | read | stats | View a site's top posts and pages by views. |
+| GET | `rest/v1.1/sites/{id}/stats/summary` | read | stats | View a site’s summarized views, visitors, likes and comments. |
+| GET | `rest/v1.1/sites/{id}/stats/tags` | read | stats | View a site’s views by tags and categories. |
+| GET | `rest/v1.1/sites/{id}/stats/top-authors` | read | stats | View a site’s top authors. |
+| GET | `rest/v1.1/sites/{id}/stats/top-posts` | read | stats | View a site’s top posts and pages by views. |
 | GET | `rest/v1.1/sites/{id}/stats/ua-queries` | read | stats | Run an allowlisted Unified Analytics query template for a site and return its rows. |
-| GET | `rest/v1.1/sites/{id}/stats/utm/{id}` | read | stats | Fetch site's UTM param statistics. |
+| GET | `rest/v1.1/sites/{id}/stats/utm/{id}` | read | stats | Fetch site’s UTM param statistics. |
 | GET | `rest/v1.1/sites/{id}/stats/utm/{id}/top_posts` | read | stats | Fetch top posts for a given UTM parameter value. |
-| GET | `rest/v1.1/sites/{id}/stats/video-plays` | read | stats | View a site's video plays. |
+| GET | `rest/v1.1/sites/{id}/stats/video-plays` | read | stats | View a site’s video plays. |
 | GET | `rest/v1.1/sites/{id}/stats/video/{id}` | read | stats | View the details of a single video. |
-| GET | `rest/v1.1/sites/{id}/stats/views-by/{id}` | read | stats | Fetch a site's views over a range of days, folded into a fixed dimension. |
+| GET | `rest/v1.1/sites/{id}/stats/views-by/{id}` | read | stats | Fetch a site’s views over a range of days, folded into a fixed dimension. |
 | GET | `rest/v1.1/sites/{id}/stats/views/posts` | read | stats | View the total number of views for each post. |
 | GET | `rest/v1.1/sites/{id}/menus` | read | menus | Get a list of all navigation menus. |
 | POST | `rest/v1.1/sites/{id}/menus/new` | write | menus | Create a new navigation menu. |
@@ -541,14 +541,14 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | GET | `rest/v1.1/sites/{id}/embeds/render` | write | embeds | Render an embed for a URL; kept out of read because the site fetches the caller-supplied URL from a third party. |
 | GET | `rest/v1.1/sites/{id}/shortcodes` | read | embeds | Get a list of shortcodes available on a site. |
 | GET | `rest/v1.1/sites/{id}/shortcodes/render` | write | embeds | Render a shortcode on the site; kept out of read because it executes arbitrary shortcode handlers server-side. |
-| GET | `rest/v1.1/sites/{id}/sharing-buttons` | read | sharing-buttons | Get a list of a site's sharing buttons. |
+| GET | `rest/v1.1/sites/{id}/sharing-buttons` | read | sharing-buttons | Get a list of a site’s sharing buttons. |
 | POST | `rest/v1.1/sites/{id}/sharing-buttons` | write | sharing-buttons | Edit all sharing buttons for a site. |
 | GET | `rest/v1.1/sites/{id}/publicize-connections` | read | publicize-connections | Get a list of publicize connections that are associated with the specified site. |
 | POST | `rest/v1.1/sites/{id}/publicize-connections/new` | write | publicize-connections | Create a new publicize connection that is associated with the specified site. |
 | GET | `rest/v1.1/sites/{id}/publicize-connections/{id}` | read | publicize-connections | Get a single publicize connection that is associated with the specified site. |
 | POST | `rest/v1.1/sites/{id}/publicize-connections/{id}` | write | publicize-connections | Update a single publicize connection belonging to the specified site. |
 | POST | `rest/v1.1/sites/{id}/publicize-connections/{id}/delete` | write | publicize-connections | Delete the specified publicize connection. |
-| POST | `rest/v1.1/sites/{id}/search` | read | search | Search a site's content with an Elasticsearch query (a query sent as POST). |
+| POST | `rest/v1.1/sites/{id}/search` | read | search | Search a site’s content with an Elasticsearch query (a query sent as POST). |
 | GET | `wp/v2/sites/{id}/search` | read | search | Search posts, pages, terms and other content (WP REST API v2). |
 | GET | `wp/v2/sites/{id}/settings` | read | settings | Get the site settings (WP REST API v2). |
 | POST | `wp/v2/sites/{id}/settings` | write | settings | Update the site settings (WP REST API v2). |
@@ -592,42 +592,42 @@ The WordPress.com endpoints Maton has reviewed, each marked read or write, for b
 | GET | `rest/v1.1/sites/{id}/protect/recovery/validate/{id}` | write | jetpack | Validate an emailed Protect recovery token; a GET that is part of a login-bypass flow. |
 | POST | `rest/v1.1/sites/{id}/sync/now` | write | jetpack | Force immediate sync of top items on a queue. |
 | GET | `rest/v1.1/sites/{id}/sync/status` | read | jetpack | Status of the current full sync or the previous full sync. |
-| GET | `rest/v1.1/sites/{id}/translations` | read | jetpack | Gets info about a Jetpack blog's core installation. |
+| GET | `rest/v1.1/sites/{id}/translations` | read | jetpack | Gets info about a Jetpack blog’s core installation. |
 | POST | `rest/v1.1/sites/{id}/translations` | write | jetpack | Toggle automatic core updates for a Jetpack blog. |
 | POST | `rest/v1.1/sites/{id}/translations/update` | write | jetpack | Update All Translations installation on a Jetpack blog. |
 | GET | `rest/v1.1/sites/{id}/updates` | read | jetpack | Get counts for available updates. |
 | GET | `rest/v1.1/me` | read | me | Get metadata about the current user. |
-| GET | `rest/v1.1/me/billing-history` | read | me | Get list of current user's billing history and upcoming charges. |
-| GET | `rest/v1.1/me/connected-applications` | read | me | Get current user's connected applications. |
-| GET | `rest/v1.1/me/connected-applications/{id}` | read | me | Get one of current user's connected applications. |
-| POST | `rest/v1.1/me/connected-applications/{id}/delete` | write | me | Delete one of current user's connected application access tokens. |
+| GET | `rest/v1.1/me/billing-history` | read | me | Get list of current user’s billing history and upcoming charges. |
+| GET | `rest/v1.1/me/connected-applications` | read | me | Get current user’s connected applications. |
+| GET | `rest/v1.1/me/connected-applications/{id}` | read | me | Get one of current user’s connected applications. |
+| POST | `rest/v1.1/me/connected-applications/{id}/delete` | write | me | Delete one of current user’s connected application access tokens. |
 | GET | `rest/v1.1/me/keyring-connections` | read | me | Get a list of all the keyring connections associated with the current user. |
 | GET | `rest/v1.1/me/keyring-connections/{id}` | read | me | Get a single Keyring connection that the current user has setup. |
 | POST | `rest/v1.1/me/keyring-connections/{id}/delete` | write | me | Delete the Keyring connection (and associated token) with the provided ID. Also deletes all associated publicize connections. |
-| GET | `rest/v1.1/me/likes` | read | me | Get a list of the current user's likes. |
+| GET | `rest/v1.1/me/likes` | read | me | Get a list of the current user’s likes. |
 | GET | `rest/v1.1/me/mailboxes` | read | me | List all email mailboxes the current user has access to across all manageable sites. |
-| GET | `rest/v1.1/me/posts` | read | me | Get a list of posts across all the user's sites. |
-| GET | `rest/v1.1/me/preferences` | read | me | Get the current user's settings. |
-| POST | `rest/v1.1/me/preferences` | write | me | Update the current user's preferences. |
+| GET | `rest/v1.1/me/posts` | read | me | Get a list of posts across all the user’s sites. |
+| GET | `rest/v1.1/me/preferences` | read | me | Get the current user’s settings. |
+| POST | `rest/v1.1/me/preferences` | write | me | Update the current user’s preferences. |
 | GET | `rest/v1.1/me/publicize-connections` | read | me | Get a list of publicize connections that the current user has set up. |
 | GET | `rest/v1.1/me/publicize-connections/{id}` | read | me | Get a single publicize connection that the current user has set up. |
 | POST | `rest/v1.1/me/publicize-connections/{id}` | write | me | Update a single publicize connection belonging to the current user. |
 | POST | `rest/v1.1/me/publicize-connections/{id}/delete` | write | me | Delete the specified publicize connection. |
-| GET | `rest/v1.1/me/settings` | read | me | Get the current user's settings. |
-| POST | `rest/v1.1/me/settings` | write | me | Update the current user's settings. |
+| GET | `rest/v1.1/me/settings` | read | me | Get the current user’s settings. |
+| POST | `rest/v1.1/me/settings` | write | me | Update the current user’s settings. |
 | POST | `rest/v1.1/me/settings/password/validate` | read | me | Check the strength of a candidate password; nothing is saved. |
-| GET | `rest/v1.1/me/settings/profile-links` | read | me | Get current user's profile links. |
-| POST | `rest/v1.1/me/settings/profile-links/new` | write | me | Add a link to current user's profile. |
-| POST | `rest/v1.1/me/settings/profile-links/{id}/delete` | write | me | Delete a link from current user's profile. |
-| GET | `rest/v1.1/me/sites` | read | me | Get a list of the current user's sites. |
+| GET | `rest/v1.1/me/settings/profile-links` | read | me | Get current user’s profile links. |
+| POST | `rest/v1.1/me/settings/profile-links/new` | write | me | Add a link to current user’s profile. |
+| POST | `rest/v1.1/me/settings/profile-links/{id}/delete` | write | me | Delete a link from current user’s profile. |
+| GET | `rest/v1.1/me/sites` | read | me | Get a list of the current user’s sites. |
 | GET | `rest/v1.1/me/sites/compact` | read | me | Not in use. |
-| GET | `rest/v1.1/me/sites/features` | read | me | Get a list of the current user's sites features. |
-| GET | `rest/v1.1/me/sites/plugins` | read | me | Get a list of the current user's sites plugins. |
-| GET | `rest/v1.1/me/two-step` | read | me | Get information about current user's two factor configuration. |
+| GET | `rest/v1.1/me/sites/features` | read | me | Get a list of the current user’s sites features. |
+| GET | `rest/v1.1/me/sites/plugins` | read | me | Get a list of the current user’s sites plugins. |
+| GET | `rest/v1.1/me/two-step` | read | me | Get information about current user’s two factor configuration. |
 | POST | `rest/v1.1/me/two-step/sms/new` | write | me | Sends a two-step code via SMS to the current user. |
 | POST | `rest/v1.1/notifications/read` | write | notifications | Mark a set of notifications as read. |
 | POST | `rest/v1.1/notifications/seen` | write | notifications | Set the timestamp of the most recently seen notification. |
-| GET | `rest/v1/notifications` | read | notifications | List the current user's notifications (v1 path; v1.1 only documents the mark-read calls). |
+| GET | `rest/v1/notifications` | read | notifications | List the current user’s notifications (v1 path; v1.1 only documents the mark-read calls). |
 | POST | `rest/v1/notifications/read` | write | notifications | Mark a set of notifications as read (v1 path). |
 | POST | `rest/v1/notifications/seen` | write | notifications | Set the timestamp of the most recently seen notification (v1 path). |
 | GET | `rest/v1/notifications/{id}` | read | notifications | Get a single notification (v1 path). |

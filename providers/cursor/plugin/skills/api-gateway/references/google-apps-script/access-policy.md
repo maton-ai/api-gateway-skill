@@ -41,9 +41,9 @@ The Google Apps Script endpoints Maton has reviewed, each marked read or write, 
 | PUT | `v1/projects/{id}/deployments/{id}` | write | deployments | Updates a deployment of an Apps Script project. |
 | DELETE | `v1/projects/{id}/deployments/{id}` | write | deployments | Deletes a deployment of an Apps Script project. |
 | GET | `v1/processes` | read | processes | List information about processes made by or on behalf of a user, such as process type and current status. |
-| GET | `v1/processes:listScriptProcesses` | read | processes | List information about a script's executed processes, such as process type and current status. |
+| GET | `v1/processes:listScriptProcesses` | read | processes | List information about a script’s executed processes, such as process type and current status. |
 | POST | `v1/projects` | write | projects | Creates a new, empty script project with no script files and a base manifest file. |
-| GET | `v1/projects/{id}` | read | projects | Gets a script project's metadata. |
+| GET | `v1/projects/{id}` | read | projects | Gets a script project’s metadata. |
 | GET | `v1/projects/{id}/content` | read | projects | Gets the content of the script project, including the code source and metadata for each script file. |
 | PUT | `v1/projects/{id}/content` | write | projects | Updates the content of the specified script project. |
 | GET | `v1/projects/{id}/metrics` | read | projects | Get metrics data for scripts, such as number of executions and active users. |

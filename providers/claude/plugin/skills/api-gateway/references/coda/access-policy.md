@@ -116,7 +116,7 @@ The Coda endpoints Maton has reviewed, each marked read or write, for building c
 | DELETE | `apis/v1/docs/{id}` | write | docs | Deletes a doc. |
 | GET | `apis/v1/docs/{id}/domains` | read | domains | List all custom domains for a published doc. |
 | POST | `apis/v1/docs/{id}/domains` | write | domains | Add a custom domain to a published doc. |
-| PATCH | `apis/v1/docs/{id}/domains/{id}` | write | domains | Updates properties of a document's custom domain. |
+| PATCH | `apis/v1/docs/{id}/domains/{id}` | write | domains | Updates properties of a document’s custom domain. |
 | DELETE | `apis/v1/docs/{id}/domains/{id}` | write | domains | Deletes a custom domain from a published doc. |
 | GET | `apis/v1/domains/provider/{id}` | read | domains | Gets the provider (ie. |
 | GET | `apis/v1/folders` | read | folders | Returns a list of folders the user has access to. |
@@ -162,7 +162,7 @@ The Coda endpoints Maton has reviewed, each marked read or write, for building c
 | PUT | `apis/v1/packs/{id}/oauthConfig` | write | packs | Set the OAuth configurations of the Pack, including client id and secret. |
 | GET | `apis/v1/packs/{id}/permissions` | read | packs | Get user, workspace, and/or global permissions for a given Pack. |
 | POST | `apis/v1/packs/{id}/permissions` | write | packs | Create or modify user, workspace, organization, group, or global permissions for a given Pack. |
-| DELETE | `apis/v1/packs/{id}/permissions` | write | packs | Delete a user's own permissions for a given Pack. |
+| DELETE | `apis/v1/packs/{id}/permissions` | write | packs | Delete a user’s own permissions for a given Pack. |
 | DELETE | `apis/v1/packs/{id}/permissions/{id}` | write | packs | Delete user, workspace, or global permissions for a given Pack. |
 | GET | `apis/v1/packs/{id}/releases` | read | packs | Get the list of releases of a Pack. |
 | POST | `apis/v1/packs/{id}/releases` | write | packs | Creates a new Pack release based on an existing Pack version. |

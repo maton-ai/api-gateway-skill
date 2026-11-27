@@ -310,15 +310,15 @@ The Kibana endpoints Maton has reviewed, each marked read or write, for building
 | GET | `api/agent_builder/agents/{id}` | read | agent_builder | Get an agent by ID. |
 | PUT | `api/agent_builder/agents/{id}` | write | agent_builder | Update an agent. |
 | DELETE | `api/agent_builder/agents/{id}` | write | agent_builder | Delete an agent. |
-| GET | `api/agent_builder/agents/{id}/access_control` | read | agent_builder | Get an agent's access control list. |
-| PUT | `api/agent_builder/agents/{id}/access_control` | write | agent_builder | Update an agent's access control list. |
+| GET | `api/agent_builder/agents/{id}/access_control` | read | agent_builder | Get an agent’s access control list. |
+| PUT | `api/agent_builder/agents/{id}/access_control` | write | agent_builder | Update an agent’s access control list. |
 | POST | `api/agent_builder/agents/{id}/consumption` | read | agent_builder | Get agent consumption data. |
 | GET | `api/agent_builder/conversations` | read | agent_builder | List conversations. |
 | POST | `api/agent_builder/conversations` | write | agent_builder | Create conversation. |
 | GET | `api/agent_builder/conversations/{id}` | read | agent_builder | Get conversation by ID. |
 | DELETE | `api/agent_builder/conversations/{id}` | write | agent_builder | Delete conversation by ID. |
 | POST | `api/agent_builder/conversations/{id}/_add_events` | write | agent_builder | Add events to a conversation. |
-| PUT | `api/agent_builder/conversations/{id}/access_control` | write | agent_builder | Update a conversation's access control. |
+| PUT | `api/agent_builder/conversations/{id}/access_control` | write | agent_builder | Update a conversation’s access control. |
 | GET | `api/agent_builder/conversations/{id}/attachments` | read | agent_builder | List conversation attachments. |
 | POST | `api/agent_builder/conversations/{id}/attachments` | write | agent_builder | Create conversation attachment. |
 | GET | `api/agent_builder/conversations/{id}/attachments/stale` | read | agent_builder | Check attachment staleness. |
@@ -687,7 +687,7 @@ The Kibana endpoints Maton has reviewed, each marked read or write, for building
 | PUT | `api/fleet/agents/{id}` | write | fleet | Update an agent by ID. |
 | DELETE | `api/fleet/agents/{id}` | write | fleet | Delete an agent. |
 | POST | `api/fleet/agents/{id}/actions` | write | fleet | Create an agent action. |
-| GET | `api/fleet/agents/{id}/effective_config` | read | fleet | Get an agent's effective config. |
+| GET | `api/fleet/agents/{id}/effective_config` | read | fleet | Get an agent’s effective config. |
 | POST | `api/fleet/agents/{id}/migrate` | write | fleet | Migrate a single agent. |
 | POST | `api/fleet/agents/{id}/privilege_level_change` | write | fleet | Change agent privilege level. |
 | POST | `api/fleet/agents/{id}/reassign` | write | fleet | Reassign an agent. |
@@ -970,7 +970,7 @@ The Kibana endpoints Maton has reviewed, each marked read or write, for building
 | GET | `api/spaces/space/{id}` | read | spaces | Get a space. |
 | PUT | `api/spaces/space/{id}` | write | spaces | Update a space. |
 | DELETE | `api/spaces/space/{id}` | write | spaces | Delete a space. |
-| GET | `api/status` | read | status | Get Kibana's current status. |
+| GET | `api/status` | read | status | Get Kibana’s current status. |
 | GET | `api/streams` | read | streams | Get stream list. |
 | POST | `api/streams/_disable` | write | streams | Disable streams. |
 | POST | `api/streams/_enable` | write | streams | Enable streams. |

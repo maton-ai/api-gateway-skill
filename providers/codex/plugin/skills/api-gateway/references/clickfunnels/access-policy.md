@@ -268,7 +268,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | DELETE | `api/v2/blogs/posts/{id}` | write | blogs | Delete a blog post. |
 | GET | `api/v2/blogs/tags/{id}` | read | blogs | Retrieve a blog tag. |
 | GET | `api/v2/blogs/{id}` | read | blogs | Retrieve a blog. |
-| PATCH | `api/v2/blogs/{id}` | write | blogs | Update a blog's metadata. |
+| PATCH | `api/v2/blogs/{id}` | write | blogs | Update a blog’s metadata. |
 | GET | `api/v2/blogs/{id}/authors` | read | blogs | List the authors within the given blog. |
 | GET | `api/v2/blogs/{id}/categories` | read | blogs | List the categories within the given blog. |
 | GET | `api/v2/blogs/{id}/posts` | read | blogs | List posts for the given blog. |
@@ -286,7 +286,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/communities/memberships/remove_from_group_actions/{id}` | read | communities | Retrieve the current status of a membership remove-from-group action. |
 | GET | `api/v2/communities/memberships/{id}` | read | communities | Retrieve a community membership. |
 | PUT | `api/v2/communities/memberships/{id}` | write | communities | Update a community membership (e.g. |
-| DELETE | `api/v2/communities/memberships/{id}` | write | communities | Remove a contact's membership from a community. |
+| DELETE | `api/v2/communities/memberships/{id}` | write | communities | Remove a contact’s membership from a community. |
 | GET | `api/v2/communities/space_groups/{id}` | read | communities | Retrieve a space group. |
 | PUT | `api/v2/communities/space_groups/{id}` | write | communities | Update a space group. |
 | DELETE | `api/v2/communities/space_groups/{id}` | write | communities | Delete a space group. |
@@ -298,7 +298,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | DELETE | `api/v2/communities/spaces/posts/comments/{id}` | write | communities | Delete a comment. |
 | POST | `api/v2/communities/spaces/posts/comments/{id}/approve` | write | communities | Approve a comment. |
 | POST | `api/v2/communities/spaces/posts/comments/{id}/decline` | write | communities | Decline a comment. |
-| POST | `api/v2/communities/spaces/posts/comments/{id}/dismiss_reports` | write | communities | Clear the comment's report flags (reported_at, report_count, report_type) and approve it. |
+| POST | `api/v2/communities/spaces/posts/comments/{id}/dismiss_reports` | write | communities | Clear the comment’s report flags (reported_at, report_count, report_type) and approve it. |
 | GET | `api/v2/communities/spaces/posts/comments/{id}/likes` | read | communities | List likes for a comment. |
 | POST | `api/v2/communities/spaces/posts/comments/{id}/likes` | write | communities | Like a comment. |
 | DELETE | `api/v2/communities/spaces/posts/likes/{id}` | write | communities | Unlike a post by deleting the like record. |
@@ -362,7 +362,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | DELETE | `api/v2/contacts/tags/{id}` | write | contacts | Delete a Contact Tag from your workspace. |
 | GET | `api/v2/contacts/unsubscribe_actions/{id}` | read | contacts | Retrieve a single Contact Unsubscribe Action and its current async progress. |
 | DELETE | `api/v2/contacts/unsubscribe_actions/{id}` | write | contacts | Delete a Contact Unsubscribe Action record. |
-| GET | `api/v2/contacts/unsubscribed_topics/{id}` | read | contacts | Read a contact's topic opt-out. |
+| GET | `api/v2/contacts/unsubscribed_topics/{id}` | read | contacts | Read a contact’s topic opt-out. |
 | DELETE | `api/v2/contacts/unsubscribed_topics/{id}` | write | contacts | Resubscribe the contact by removing a topic opt-out. |
 | GET | `api/v2/contacts/{id}` | read | contacts | Retrieve a contact. |
 | PUT | `api/v2/contacts/{id}` | write | contacts | Update a contact. |
@@ -370,15 +370,15 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/contacts/{id}/applied_tags` | read | contacts | List the applied tags for a contact. |
 | POST | `api/v2/contacts/{id}/applied_tags` | write | contacts | Assign a tag to a contact by creating an applied tag. |
 | GET | `api/v2/contacts/{id}/billing_address` | read | contacts | Read the billing address shown in the contact overview. |
-| POST | `api/v2/contacts/{id}/billing_address` | write | contacts | Create the contact's billing address, also shown in the contact overview. |
-| PATCH | `api/v2/contacts/{id}/billing_address` | write | contacts | Partially update the contact's existing billing address in place. |
+| POST | `api/v2/contacts/{id}/billing_address` | write | contacts | Create the contact’s billing address, also shown in the contact overview. |
+| PATCH | `api/v2/contacts/{id}/billing_address` | write | contacts | Partially update the contact’s existing billing address in place. |
 | GET | `api/v2/contacts/{id}/events` | read | contacts | Read the Event rows used by the contact Activity tab. |
 | GET | `api/v2/contacts/{id}/events/notes` | read | contacts | Read only contact notes from the Activity tab, including API, UI and workflow notes. |
-| POST | `api/v2/contacts/{id}/events/notes` | write | contacts | Save a note synchronously in the contact's Activity tab with content and optional occurred_at. |
+| POST | `api/v2/contacts/{id}/events/notes` | write | contacts | Save a note synchronously in the contact’s Activity tab with content and optional occurred_at. |
 | DELETE | `api/v2/contacts/{id}/gdpr_destroy` | write | contacts | This will destroy all personally identifiable information for a contact, including their name and phone number, but does not delete the contact record itself. |
 | GET | `api/v2/contacts/{id}/shipping/addresses` | read | contacts | listShippingAddresses. |
 | POST | `api/v2/contacts/{id}/shipping/addresses` | write | contacts | createShippingAddresses. |
-| GET | `api/v2/contacts/{id}/subscription_changes` | read | contacts | Read the contact's subscription-change log, ordered by ID ascending by default. |
+| GET | `api/v2/contacts/{id}/subscription_changes` | read | contacts | Read the contact’s subscription-change log, ordered by ID ascending by default. |
 | GET | `api/v2/contacts/{id}/unsubscribed_topics` | read | contacts | List one row per topic the contact has opted out of, including archived topics with existing opt-outs. |
 | POST | `api/v2/contacts/{id}/unsubscribed_topics` | write | contacts | Opt a contact out of one active topic in their workspace. |
 | GET | `api/v2/workspaces/{id}/contacts` | read | contacts | List contacts for the given workspace. |
@@ -413,7 +413,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | POST | `api/v2/courses/sections/{id}/lessons` | write | courses | Add a new Lesson. |
 | POST | `api/v2/courses/sections/{id}/publish` | write | courses | Makes a single section live by setting `published_at`, and cascade-publishes its lessons individually so per-lesson side effects fire. |
 | GET | `api/v2/courses/{id}` | read | courses | Retrieve a course. |
-| PATCH | `api/v2/courses/{id}` | write | courses | Update a course's settings and appearance — including its storefront image (`image_id`), title, description, and customer-center access settings (`show_to_non_members`, `upgrade_url`,... |
+| PATCH | `api/v2/courses/{id}` | write | courses | Update a course’s settings and appearance — including its storefront image (`image_id`), title, description, and customer-center access settings (`show_to_non_members`, `upgrade_url`,... |
 | GET | `api/v2/courses/{id}/enrollments` | read | courses | List enrollments for a course. |
 | POST | `api/v2/courses/{id}/enrollments` | write | courses | Add a new enrollment. |
 | GET | `api/v2/courses/{id}/lesson_completions` | read | courses | List of enrollment-completion records showing which lessons have been completed by which enrollments. |
@@ -432,14 +432,14 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | POST | `api/v2/workspaces/{id}/discounts` | write | discounts | Create a discount in a workspace. |
 | GET | `api/v2/domains/{id}` | read | domains | Fetch a single domain by ID. |
 | GET | `api/v2/workspaces/{id}/domains` | read | domains | List all domains for a workspace. |
-| GET | `api/v2/downloads/{id}` | read | downloads | Fetch a single download by ID, including the Asset ID used to configure product-variant access and the file's permanent link. |
+| GET | `api/v2/downloads/{id}` | read | downloads | Fetch a single download by ID, including the Asset ID used to configure product-variant access and the file’s permanent link. |
 | GET | `api/v2/workspaces/{id}/downloads` | read | downloads | List downloads for a workspace. |
 | POST | `api/v2/workspaces/{id}/downloads` | write | downloads | Create a download from a file at a public URL. |
 | GET | `api/v2/emails/addresses/{id}` | read | emails | Retrieve a single email address. |
 | PUT | `api/v2/emails/addresses/{id}` | write | emails | Update a sender address — most commonly to change its `name` (the from-name). |
 | DELETE | `api/v2/emails/addresses/{id}` | write | emails | Archive (soft-delete) a sender address. |
 | GET | `api/v2/emails/broadcasts/send_actions/{id}` | read | emails | Retrieve a single send action and its current async delivery progress. |
-| DELETE | `api/v2/emails/broadcasts/send_actions/{id}` | write | emails | Cancel a broadcast's scheduled send. |
+| DELETE | `api/v2/emails/broadcasts/send_actions/{id}` | write | emails | Cancel a broadcast’s scheduled send. |
 | GET | `api/v2/emails/broadcasts/{id}` | read | emails | Retrieve a single email broadcast by ID. |
 | PATCH | `api/v2/emails/broadcasts/{id}` | write | emails | Update an email broadcast. |
 | DELETE | `api/v2/emails/broadcasts/{id}` | write | emails | Delete an email broadcast. |
@@ -464,7 +464,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/workspaces/{id}/emails/domains` | read | emails | List all email sending domains (DKIM/SPF/DMARC) for a workspace. |
 | POST | `api/v2/workspaces/{id}/emails/domains` | write | emails | Provision a sending domain for a workspace. |
 | GET | `api/v2/workspaces/{id}/emails/settings` | read | emails | Retrieve email settings for a workspace. |
-| PUT | `api/v2/workspaces/{id}/emails/settings` | write | emails | Update a workspace's email/marketing settings. |
+| PUT | `api/v2/workspaces/{id}/emails/settings` | write | emails | Update a workspace’s email/marketing settings. |
 | GET | `api/v2/workspaces/{id}/emails/templates` | read | emails | List all email templates for a workspace. |
 | POST | `api/v2/workspaces/{id}/emails/templates` | write | emails | Create an email template from html_body/text_body. |
 | GET | `api/v2/workspaces/{id}/emails/topics` | read | emails | List all email topics for a workspace. |
@@ -518,7 +518,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | PUT | `api/v2/funnels/tags/{id}` | write | funnels | Update Tag. |
 | DELETE | `api/v2/funnels/tags/{id}` | write | funnels | Remove Tag. |
 | GET | `api/v2/funnels/{id}` | read | funnels | Fetch a funnel by numeric id or public id. |
-| PUT | `api/v2/funnels/{id}` | write | funnels | Update a funnel's settings, including its path, favicon, domain, and tags, by numeric id or public id with the `funnel` JSON root. |
+| PUT | `api/v2/funnels/{id}` | write | funnels | Update a funnel’s settings, including its path, favicon, domain, and tags, by numeric id or public id with the `funnel` JSON root. |
 | DELETE | `api/v2/funnels/{id}` | write | funnels | Permanently remove an active or archived, unshared funnel only when its workflow has no steps beyond its generated root. |
 | POST | `api/v2/funnels/{id}/archive` | write | funnels | Synchronously archive the funnel and its attached show-page pages. |
 | GET | `api/v2/funnels/{id}/clone_actions` | read | funnels | List retained API clone receipts for a source funnel, including queued, processing, completed, and failed attempts. |
@@ -531,10 +531,10 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/funnels/{id}/split_test_steps` | read | funnels | List all split test steps in a funnel. |
 | POST | `api/v2/funnels/{id}/split_test_steps` | write | funnels | Wrap an existing page in a new split test. |
 | GET | `api/v2/funnels/{id}/split_test_steps/{id}` | read | funnels | Fetch a single split test step with its variants and weights. |
-| PATCH | `api/v2/funnels/{id}/split_test_steps/{id}` | write | funnels | Update a split test's variants: attach a page to an empty branch, swap an existing. |
+| PATCH | `api/v2/funnels/{id}/split_test_steps/{id}` | write | funnels | Update a split test’s variants: attach a page to an empty branch, swap an existing. |
 | DELETE | `api/v2/funnels/{id}/split_test_steps/{id}` | write | funnels | Remove a split test from the funnel. |
 | GET | `api/v2/funnels/{id}/stats` | read | funnels | Retrieve detailed statistics for a funnel, including a summary of key metrics. |
-| GET | `api/v2/funnels/{id}/structure` | read | funnels | A funnel's steps as a single, flat, ordered list — the same top‑to‑bottom flow you see in the funnel builder. |
+| GET | `api/v2/funnels/{id}/structure` | read | funnels | A funnel’s steps as a single, flat, ordered list — the same top‑to‑bottom flow you see in the funnel builder. |
 | POST | `api/v2/funnels/{id}/unarchive` | write | funnels | Synchronously restore the funnel and its attached show-page pages. |
 | GET | `api/v2/workspaces/{id}/funnels` | read | funnels | List Funnels. |
 | POST | `api/v2/workspaces/{id}/funnels` | write | funnels | Create a new funnel in the workspace. |
@@ -551,19 +551,19 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/orders/invoices/restocks/{id}` | read | orders | Fetch Restock. |
 | GET | `api/v2/orders/invoices/{id}` | read | orders | Retrieve an invoice for an order. |
 | PUT | `api/v2/orders/invoices/{id}` | write | orders | Update a specific invoice in the current workspace. |
-| POST | `api/v2/orders/invoices/{id}/abandon` | write | orders | Abandon an unpaid, draft, or past-due invoice through ClickFunnels' own abandon path (the. |
+| POST | `api/v2/orders/invoices/{id}/abandon` | write | orders | Abandon an unpaid, draft, or past-due invoice through ClickFunnels’ own abandon path (the. |
 | POST | `api/v2/orders/line_items/{id}/changes` | read | orders | Returns a non-destructive preview of changing the variant and price of a subscription. |
 | POST | `api/v2/orders/line_items/{id}/changes/perform` | write | orders | Commits a variant/price change for a subscription line item. |
 | GET | `api/v2/orders/tags/{id}` | read | orders | Retrieve a single order tag. |
 | PUT | `api/v2/orders/tags/{id}` | write | orders | Update an order tag. |
 | DELETE | `api/v2/orders/tags/{id}` | write | orders | Delete an order tag from your workspace. |
 | GET | `api/v2/orders/transactions/{id}` | read | orders | Retrieve a transaction for an order. |
-| POST | `api/v2/orders/transactions/{id}/refund` | write | orders | Refund this charge, in full, through ClickFunnels' own refund path (the same path the in-app. |
+| POST | `api/v2/orders/transactions/{id}/refund` | write | orders | Refund this charge, in full, through ClickFunnels’ own refund path (the same path the in-app. |
 | GET | `api/v2/orders/{id}` | read | orders | Retrieve a specific order in the current workspace. |
 | PUT | `api/v2/orders/{id}` | write | orders | Update a specific order in the current workspace. |
 | GET | `api/v2/orders/{id}/applied_tags` | read | orders | List the applied tags for an order. |
 | POST | `api/v2/orders/{id}/applied_tags` | write | orders | Assign a tag to an order by creating an applied tag. |
-| POST | `api/v2/orders/{id}/cancel` | write | orders | Cancel a subscription order through ClickFunnels' own cancel path (the same path the. |
+| POST | `api/v2/orders/{id}/cancel` | write | orders | Cancel a subscription order through ClickFunnels’ own cancel path (the same path the. |
 | GET | `api/v2/orders/{id}/invoices` | read | orders | List invoices for a specific order. |
 | POST | `api/v2/orders/{id}/invoices` | write | orders | Create an invoice for an external order. |
 | GET | `api/v2/orders/{id}/transactions` | read | orders | List transactions for an order. |
@@ -577,11 +577,11 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | PUT | `api/v2/pages/{id}` | write | pages | Update an existing internal, custom HTML, or external (SDK) page. |
 | DELETE | `api/v2/pages/{id}` | write | pages | Delete a page by ID. |
 | GET | `api/v2/pages/{id}/custom_html` | read | pages | Return the stored HTML body of a ClickFunnels-hosted custom HTML page. |
-| DELETE | `api/v2/pages/{id}/products` | write | pages | Detach one or more products from the page's show page step. |
+| DELETE | `api/v2/pages/{id}/products` | write | pages | Detach one or more products from the page’s show page step. |
 | GET | `api/v2/pages/{id}/stats` | read | pages | Retrieve statistics for a page, including views, opt-ins, sales, and earnings. |
 | GET | `api/v2/workspaces/{id}/pages` | read | pages | Page offers extra information about ClickFunnels pages, like those that are part of funnels. |
 | POST | `api/v2/workspaces/{id}/pages` | write | pages | Create a new internal page in the workspace. |
-| POST | `api/v2/workspaces/{id}/pages/custom_html` | write | pages | Create a ClickFunnels-hosted custom HTML page: you supply the complete HTML document and ClickFunnels serves it verbatim at a path on the funnel's domain — no page editor, no PML. |
+| POST | `api/v2/workspaces/{id}/pages/custom_html` | write | pages | Create a ClickFunnels-hosted custom HTML page: you supply the complete HTML document and ClickFunnels serves it verbatim at a path on the funnel’s domain — no page editor, no PML. |
 | POST | `api/v2/workspaces/{id}/pages/external` | write | pages | Create an externally-hosted (SDK) page. |
 | GET | `api/v2/products/collections/{id}` | read | products | Fetch Collection. |
 | PUT | `api/v2/products/collections/{id}` | write | products | Update Collection. |
@@ -635,7 +635,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/segments/{id}` | read | segments | Fetch a named contact audience. |
 | PATCH | `api/v2/segments/{id}` | write | segments | Update a named contact audience. |
 | DELETE | `api/v2/segments/{id}` | write | segments | Delete the segment, leaving its stored filter copy in place. |
-| GET | `api/v2/workspaces/{id}/segments` | read | segments | List the workspace's contact segments, including those created in the UI. |
+| GET | `api/v2/workspaces/{id}/segments` | read | segments | List the workspace’s contact segments, including those created in the UI. |
 | POST | `api/v2/workspaces/{id}/segments` | write | segments | Create a named contact audience from a saved or serialized contact filter, which the segment copies. |
 | GET | `api/v2/shipping/addresses/{id}` | read | shipping | getShippingAddresses. |
 | PATCH | `api/v2/shipping/addresses/{id}` | write | shipping | updateShippingAddresses. |
@@ -679,7 +679,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/survey_workflows/runs/{id}` | read | survey-workflows | Fetch one survey run with every saved answer. |
 | GET | `api/v2/survey_workflows/{id}` | read | survey-workflows | Fetch a survey with every current question on every branch, including questions nobody has answered yet. |
 | GET | `api/v2/survey_workflows/{id}/runs` | read | survey-workflows | List every run of a survey, one per respondent, with every saved answer. |
-| GET | `api/v2/workspaces/{id}/survey_workflows` | read | survey-workflows | List a workspace's surveys, including disabled and archived ones. |
+| GET | `api/v2/workspaces/{id}/survey_workflows` | read | survey-workflows | List a workspace’s surveys, including disabled and archived ones. |
 | GET | `api/v2/teams` | read | teams | List all teams for the current account. |
 | GET | `api/v2/teams/{id}` | read | teams | Retrieve a single team. |
 | PUT | `api/v2/teams/{id}` | write | teams | List all teams for the current account. |
@@ -724,14 +724,14 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `api/v2/workspaces/{id}/webhooks/outgoing/events` | read | webhooks | List webhook events for a workspace. |
 | GET | `api/v2/workflows/runs/{id}` | read | workflows | Retrieve a single workflow run by its id or obfuscated public_id. |
 | GET | `api/v2/workflows/steps/{id}` | read | workflows | Retrieve a single workflow step. |
-| PATCH | `api/v2/workflows/steps/{id}` | write | workflows | Update a workflow step's `name`, `step_type_settings`, and/or placement. |
+| PATCH | `api/v2/workflows/steps/{id}` | write | workflows | Update a workflow step’s `name`, `step_type_settings`, and/or placement. |
 | DELETE | `api/v2/workflows/steps/{id}` | write | workflows | Delete a step from a workflow. |
 | GET | `api/v2/workflows/steps/{id}/stats` | read | workflows | Stats for one workflow step — the numbers the workflow builder shows under it. |
 | GET | `api/v2/workflows/triggers/{id}` | read | workflows | Retrieve a single workflow trigger. |
 | PATCH | `api/v2/workflows/triggers/{id}` | write | workflows | Update an existing workflow trigger. |
 | DELETE | `api/v2/workflows/triggers/{id}` | write | workflows | Delete a trigger from a workflow. |
 | GET | `api/v2/workflows/{id}` | read | workflows | Retrieve a single workflow by its integer id or obfuscated public_id. |
-| PATCH | `api/v2/workflows/{id}` | write | workflows | Update a workflow's `name`, `archived` flag or `run_type`. |
+| PATCH | `api/v2/workflows/{id}` | write | workflows | Update a workflow’s `name`, `archived` flag or `run_type`. |
 | DELETE | `api/v2/workflows/{id}` | write | workflows | Permanently delete a workflow and all its associated triggers, steps, and run records. |
 | POST | `api/v2/workflows/{id}/disable` | write | workflows | Disable a workflow, stopping new runs from being started. |
 | POST | `api/v2/workflows/{id}/enable` | write | workflows | Enable a workflow so it can accept new runs. |
@@ -739,7 +739,7 @@ The ClickFunnels endpoints Maton has reviewed, each marked read or write, for bu
 | POST | `api/v2/workflows/{id}/runs` | write | workflows | Manually enroll a contact into a workflow, starting a new run immediately. |
 | GET | `api/v2/workflows/{id}/steps` | read | workflows | List all visible (displayable) steps for a workflow using standard collection. |
 | POST | `api/v2/workflows/{id}/steps` | write | workflows | Add a new step to a workflow. |
-| GET | `api/v2/workflows/{id}/structure` | read | workflows | Returns the workflow's complete tree in a single call: the workflow header,. |
+| GET | `api/v2/workflows/{id}/structure` | read | workflows | Returns the workflow’s complete tree in a single call: the workflow header,. |
 | GET | `api/v2/workflows/{id}/triggers` | read | workflows | List all triggers attached to a workflow. |
 | POST | `api/v2/workflows/{id}/triggers` | write | workflows | Add a new trigger to a workflow. |
 | GET | `api/v2/workspaces/{id}/workflows` | read | workflows | List the standalone automation workflows for a workspace. |

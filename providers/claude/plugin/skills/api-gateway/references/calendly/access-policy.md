@@ -82,9 +82,9 @@ The Calendly endpoints Maton has reviewed, each marked read or write, for buildi
 | GET | `user_availability_schedules/{id}` | read | availability | This will return the availability schedule of the given UUID. |
 | PATCH | `user_availability_schedules/{id}` | write | availability | Renames a schedule, changes its timezone or rules, or makes it the default. |
 | GET | `user_busy_times` | read | availability | Returns an ascending list of user internal and external scheduled events within a specified date range. |
-| GET | `user_meeting_limits` | read | availability | Returns a user's host-level meeting limits (daily, weekly, and monthly caps across all Event Types). |
-| PATCH | `user_meeting_limits` | write | availability | Sets or removes the authenticated user's host-level meeting limits (daily, weekly, and monthly caps across all Event Types). |
-| GET | `contact_lists` | read | contacts | Returns the user's saved contact groupings: Lists (static_list) and Views (dynamic_view). |
+| GET | `user_meeting_limits` | read | availability | Returns a user’s host-level meeting limits (daily, weekly, and monthly caps across all Event Types). |
+| PATCH | `user_meeting_limits` | write | availability | Sets or removes the authenticated user’s host-level meeting limits (daily, weekly, and monthly caps across all Event Types). |
+| GET | `contact_lists` | read | contacts | Returns the user’s saved contact groupings: Lists (static_list) and Views (dynamic_view). |
 | POST | `contact_lists` | write | contacts | Creates a List (static_list) and, optionally, adds contacts to it. |
 | GET | `contact_lists/{id}` | read | contacts | Returns one List or View. |
 | PATCH | `contact_lists/{id}` | write | contacts | Renames a List or View. |
@@ -121,12 +121,12 @@ The Calendly endpoints Maton has reviewed, each marked read or write, for buildi
 | DELETE | `meeting_recaps/{id}` | write | meeting recaps | Delete an existing Recap. |
 | GET | `meeting_recaps/{id}/transcript` | read | meeting recaps | Returns the transcript associated with a meeting recap if it is available. |
 | GET | `organization_memberships` | read | organizations | List organization memberships, filtered by user or organization. |
-| GET | `organization_memberships/{id}` | read | organizations | Returns information about a user's Organization Membership. |
+| GET | `organization_memberships/{id}` | read | organizations | Returns information about a user’s Organization Membership. |
 | DELETE | `organization_memberships/{id}` | write | organizations | Removes a user from an organization. |
 | GET | `organizations/{id}` | read | organizations | Returns the details of a specified Organization. |
-| GET | `organizations/{id}/invitations` | read | organizations | Returns a list of Organization Invitations that were sent to the organization's members. |
+| GET | `organizations/{id}/invitations` | read | organizations | Returns a list of Organization Invitations that were sent to the organization’s members. |
 | POST | `organizations/{id}/invitations` | write | organizations | Invites a user to an organization. |
-| GET | `organizations/{id}/invitations/{id}` | read | organizations | Returns an Organization Invitation that was sent to the organization's members. |
+| GET | `organizations/{id}/invitations/{id}` | read | organizations | Returns an Organization Invitation that was sent to the organization’s members. |
 | DELETE | `organizations/{id}/invitations/{id}` | write | organizations | Use this to revoke an Organization Invitation to an organization. |
 | GET | `teams` | read | organizations | Returns a paginated list of Teams matching the requested user. |
 | GET | `teams/{id}` | read | organizations | Returns a single Team. |
@@ -145,7 +145,7 @@ The Calendly endpoints Maton has reviewed, each marked read or write, for buildi
 | GET | `scheduled_events/{id}/invitees` | read | scheduled events | Returns a list of Invitees for an event. |
 | GET | `scheduled_events/{id}/invitees/{id}` | read | scheduled events | Returns information about a specified Invitee (person invited to an event). |
 | POST | `scheduling_links` | write | scheduling links | Creates a single-use scheduling link. |
-| GET | `shares` | read | shares | Returns the user's Shares, newest first. |
+| GET | `shares` | read | shares | Returns the user’s Shares, newest first. |
 | POST | `shares` | write | shares | Create a customized one-time share of an event type. |
 | PATCH | `shares/{id}` | write | shares | Update a specified Share. |
 | DELETE | `shares/{id}` | write | shares | Deletes a single-use scheduling link (share). |

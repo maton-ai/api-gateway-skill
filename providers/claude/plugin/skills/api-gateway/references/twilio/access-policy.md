@@ -125,7 +125,7 @@ The Twilio endpoints Maton has reviewed, each marked read or write, for building
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| GET | `2010-04-01/Accounts.json` | write | accounts | Retrieves a collection of Accounts belonging to the account used to make the request. Kept out of read: list includes each account's auth_token. |
+| GET | `2010-04-01/Accounts.json` | write | accounts | Retrieves a collection of Accounts belonging to the account used to make the request. Kept out of read: list includes each account’s auth_token. |
 | POST | `2010-04-01/Accounts.json` | write | accounts | Create a new Twilio Subaccount from the account making the request. |
 | GET | `2010-04-01/Accounts/{id}` | write | accounts | Fetch the account specified by the provided Account Sid. Kept out of read: response includes the account auth_token. |
 | POST | `2010-04-01/Accounts/{id}` | write | accounts | Modify the properties of a given Account. |
@@ -138,7 +138,7 @@ The Twilio endpoints Maton has reviewed, each marked read or write, for building
 | GET | `2010-04-01/Accounts/{id}/Applications.json` | read | applications | Retrieve a list of applications representing an application within the requesting account. |
 | POST | `2010-04-01/Accounts/{id}/Applications.json` | write | applications | Create a new application within your account. |
 | GET | `2010-04-01/Accounts/{id}/Applications/{id}` | read | applications | Fetch the application specified by the provided sid. |
-| POST | `2010-04-01/Accounts/{id}/Applications/{id}` | write | applications | Updates the application's properties. |
+| POST | `2010-04-01/Accounts/{id}/Applications/{id}` | write | applications | Updates the application’s properties. |
 | DELETE | `2010-04-01/Accounts/{id}/Applications/{id}` | write | applications | Delete the application by the specified application sid. |
 | GET | `2010-04-01/Accounts/{id}/AuthorizedConnectApps.json` | read | authorizedconnectapps | Retrieve a list of authorized-connect-apps belonging to the account used to make the request. |
 | GET | `2010-04-01/Accounts/{id}/AuthorizedConnectApps/{id}` | read | authorizedconnectapps | Fetch an instance of an authorized-connect-app. |
@@ -236,7 +236,7 @@ The Twilio endpoints Maton has reviewed, each marked read or write, for building
 | DELETE | `2010-04-01/Accounts/{id}/Queues/{id}` | write | queues | Remove an empty queue. |
 | GET | `2010-04-01/Accounts/{id}/Queues/{id}/Members.json` | read | queues | Retrieve the members of the queue. |
 | GET | `2010-04-01/Accounts/{id}/Queues/{id}/Members/{id}` | read | queues | Fetch a specific member from the queue. |
-| POST | `2010-04-01/Accounts/{id}/Queues/{id}/Members/{id}` | write | queues | Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL. |
+| POST | `2010-04-01/Accounts/{id}/Queues/{id}/Members/{id}` | write | queues | Dequeue a member from a queue and have the member’s call begin executing the TwiML document at that URL. |
 | GET | `2010-04-01/Accounts/{id}/Recordings.json` | read | recordings | Retrieve a list of recordings belonging to the account used to make the request. |
 | GET | `2010-04-01/Accounts/{id}/Recordings/{id}` | read | recordings | Fetch an instance of a recording. |
 | DELETE | `2010-04-01/Accounts/{id}/Recordings/{id}` | write | recordings | Delete a recording from your account. |

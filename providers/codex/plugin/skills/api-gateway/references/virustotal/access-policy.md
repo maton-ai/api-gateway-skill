@@ -213,7 +213,7 @@ The VirusTotal endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `api/v3/collections/{id}/{id}` | read | collections | Get objects related to a collection. |
 | POST | `api/v3/collections/{id}/{id}` | write | collections | Add new items to a collection. |
 | DELETE | `api/v3/collections/{id}/{id}` | write | collections | Delete items from a collection. |
-| GET | `api/v3/collections/{id}/{id}/download/{id}` | read | collections | Export IOCs from a given collection's relationship. |
+| GET | `api/v3/collections/{id}/{id}/download/{id}` | read | collections | Export IOCs from a given collection’s relationship. |
 | GET | `api/v3/comments` | read | comments | Get latest comments. |
 | GET | `api/v3/comments/{id}` | read | comments | Get a comment object. |
 | DELETE | `api/v3/comments/{id}` | write | comments | Delete a comment. |
@@ -318,8 +318,8 @@ The VirusTotal endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `api/v3/private/file_behaviours/{id}/html` | read | private file behaviours | Get a detailed HTML behaviour report. |
 | GET | `api/v3/private/file_behaviours/{id}/memdump` | read | private file behaviours | Get the memdump file generated during a private file’s behavior analysis. |
 | GET | `api/v3/private/file_behaviours/{id}/pcap` | read | private file behaviours | Get the PCAP file generated during a private file’s behavior analysis. |
-| GET | `api/v3/private/file_behaviours/{id}/relationships/{id}` | read | private file behaviours | Get object descriptors related to a private file's behaviour report. |
-| GET | `api/v3/private/file_behaviours/{id}/{id}` | read | private file behaviours | Get objects related to a private file's behaviour report. |
+| GET | `api/v3/private/file_behaviours/{id}/relationships/{id}` | read | private file behaviours | Get object descriptors related to a private file’s behaviour report. |
+| GET | `api/v3/private/file_behaviours/{id}/{id}` | read | private file behaviours | Get objects related to a private file’s behaviour report. |
 | GET | `api/v3/private/files/{id}/behaviour_mitre_trees` | read | private file behaviours | Get a summary of all MITRE ATT&CK techniques observed in a file. |
 | GET | `api/v3/private/files/{id}/behaviour_summary` | read | private file behaviours | Get a summary of all behavior reports for a file. |
 | GET | `api/v3/private/files` | read | private files | List private files. |
@@ -335,7 +335,7 @@ The VirusTotal endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `api/v3/private/urls/{id}/relationships/{id}` | read | private urls | Get object descriptors related to a private URL. |
 | GET | `api/v3/private/urls/{id}/{id}` | read | private urls | Get objects related to a private URL. |
 | GET | `api/v3/groups/{id}/api_usage` | read | quota management | Get a group’s API usage. |
-| GET | `api/v3/groups/{id}/users_consuming_quota/{id}` | read | quota management | Get a group's usage per feature. |
+| GET | `api/v3/groups/{id}/users_consuming_quota/{id}` | read | quota management | Get a group’s usage per feature. |
 | GET | `api/v3/users/{id}/api_usage` | read | quota management | Get a user’s API usage. |
 | GET | `api/v3/intelligence/retrohunt_jobs` | read | retrohunt | Get a list of Retrohunt jobs. |
 | POST | `api/v3/intelligence/retrohunt_jobs` | write | retrohunt | Create a new Retrohunt job. |
@@ -346,7 +346,7 @@ The VirusTotal endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `api/v3/feeds/file_behaviours/hourly/{id}` | read | sandbox analyses feed | Get an hourly file behaviour feed batch. |
 | GET | `api/v3/feeds/file_behaviours/{id}` | read | sandbox analyses feed | Get a per-minute file behaviour feed batch. |
 | GET | `api/v3/feeds/file_behaviours/{id}/evtx` | read | sandbox analyses feed | Get the EVTX file generated during a file’s behavior analysis. |
-| GET | `api/v3/feeds/file_behaviours/{id}/html` | read | sandbox analyses feed | Get a file behaviour's detailed HTML report. |
+| GET | `api/v3/feeds/file_behaviours/{id}/html` | read | sandbox analyses feed | Get a file behaviour’s detailed HTML report. |
 | GET | `api/v3/feeds/file_behaviours/{id}/memdump` | read | sandbox analyses feed | Get the memdump file generated during a file’s behavior analysis. |
 | GET | `api/v3/feeds/file_behaviours/{id}/pcap` | read | sandbox analyses feed | Get the PCAP file generated during a file’s behavior analysis. |
 | GET | `api/v3/saved_searches` | read | saved searches | List Saved Searches. |
@@ -377,7 +377,7 @@ The VirusTotal endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `api/v3/urls/{id}/votes` | read | urls | Get votes on a URL. |
 | POST | `api/v3/urls/{id}/votes` | write | urls | Add a vote on a URL. |
 | GET | `api/v3/urls/{id}/{id}` | read | urls | Get objects related to a URL. |
-| GET | `api/v3/users/{id}` | write | user management | Get a user object. Kept out of read: returns the account's API key for your own user. |
+| GET | `api/v3/users/{id}` | write | user management | Get a user object. Kept out of read: returns the account’s API key for your own user. |
 | PATCH | `api/v3/users/{id}` | write | user management | Update a user object. |
 | DELETE | `api/v3/users/{id}` | write | user management | Delete a user. |
 | GET | `api/v3/users/{id}/relationships/{id}` | read | user management | Get object descriptors related to a user. |

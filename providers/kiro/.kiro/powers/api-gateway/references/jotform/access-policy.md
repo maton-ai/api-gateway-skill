@@ -90,8 +90,8 @@ The JotForm endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `report/{id}` | read | reports | Get the details of a report. |
 | DELETE | `report/{id}` | write | reports | Delete an existing report. |
 | GET | `user/reports` | read | reports | List of URLS for reports in this account. |
-| GET | `user/settings` | read | settings | Get user's time zone and language. |
-| POST | `user/settings` | write | settings | Update user's settings like time zone and language. |
+| GET | `user/settings` | read | settings | Get user’s time zone and language. |
+| POST | `user/settings` | write | settings | Update user’s settings like time zone and language. |
 | GET | `form/{id}/submissions` | read | submissions | List of form responses. |
 | POST | `form/{id}/submissions` | write | submissions | Submit data to this form using the API. |
 | PUT | `form/{id}/submissions` | write | submissions | Submit data to this form using the API. |

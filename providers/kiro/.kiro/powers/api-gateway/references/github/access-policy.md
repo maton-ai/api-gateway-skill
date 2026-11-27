@@ -380,7 +380,7 @@ The GitHub endpoints Maton has reviewed, each marked read or write, for building
 | POST | `credentials/revoke` | write | credentials | Revoke a list of credentials. |
 | GET | `emojis` | read | emojis | Get emojis. |
 | GET | `events` | read | activity | List public events. |
-| GET | `feeds` | write | activity | Get feeds; kept out of read: returns private Atom feed URLs that carry the user's feed token. |
+| GET | `feeds` | write | activity | Get feeds; kept out of read: returns private Atom feed URLs that carry the user’s feed token. |
 | GET | `gists` | read | gists | List gists for the authenticated user. |
 | POST | `gists` | write | gists | Create a gist. |
 | GET | `gists/public` | read | gists | List public gists. |
@@ -555,7 +555,7 @@ The GitHub endpoints Maton has reviewed, each marked read or write, for building
 | PUT | `orgs/{id}/copilot/content_exclusion` | write | copilot | Set Copilot content exclusion rules for an organization. |
 | PUT | `orgs/{id}/copilot/policies/code-review` | write | copilot | Set the Copilot code review policy for an organization. |
 | GET | `orgs/{id}/copilot/**` | read | copilot | Read anything under orgs/{id}/copilot (14 documented GET endpoints, all plain reads). |
-| PATCH | `orgs/{id}/dependabot/repository-access` | write | dependabot | Updates Dependabot's repository access list for an organization. |
+| PATCH | `orgs/{id}/dependabot/repository-access` | write | dependabot | Updates Dependabot’s repository access list for an organization. |
 | PUT | `orgs/{id}/dependabot/repository-access/default-level` | write | dependabot | Set the default repository access level for Dependabot. |
 | PUT | `orgs/{id}/dependabot/secrets/{id}` | write | dependabot | Create or update an organization secret. |
 | DELETE | `orgs/{id}/dependabot/secrets/{id}` | write | dependabot | Delete an organization secret. |

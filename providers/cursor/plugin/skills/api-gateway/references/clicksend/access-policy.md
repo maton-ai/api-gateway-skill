@@ -259,9 +259,9 @@ The ClickSend endpoints Maton has reviewed, each marked read or write, for build
 | DELETE | `v3/automations/sms/receipts/{id}` | write | sms-delivery-receipt-rules | Delete sms delivery receipt automation. |
 | GET | `v3/statistics/sms` | read | statistics | Get sms statistics. |
 | GET | `v3/statistics/voice` | read | statistics | Get voice statistics. |
-| GET | `v3/subaccounts` | write | subaccounts | Get all subaccounts. Kept out of read: response includes each subaccount's API key. |
+| GET | `v3/subaccounts` | write | subaccounts | Get all subaccounts. Kept out of read: response includes each subaccount’s API key. |
 | POST | `v3/subaccounts` | write | subaccounts | Create new subaccount. |
-| GET | `v3/subaccounts/{id}` | write | subaccounts | Get specific subaccount. Kept out of read: response includes the subaccount's API key. |
+| GET | `v3/subaccounts/{id}` | write | subaccounts | Get specific subaccount. Kept out of read: response includes the subaccount’s API key. |
 | PUT | `v3/subaccounts/{id}` | write | subaccounts | Update subaccount. |
 | DELETE | `v3/subaccounts/{id}` | write | subaccounts | Delete a subaccount. |
 | PUT | `v3/subaccounts/{id}/regen-api-key` | write | subaccounts | Regenerate an API Key. |

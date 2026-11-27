@@ -405,7 +405,7 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/checkout/sessions/{id}` | read | checkout | Retrieve a Checkout Session. |
 | POST | `v1/checkout/sessions/{id}` | write | checkout | Update a Checkout Session. |
 | POST | `v1/checkout/sessions/{id}/expire` | write | checkout | Expire a Checkout Session. |
-| GET | `v1/checkout/sessions/{id}/line_items` | read | checkout | Retrieve a Checkout Session's line items. |
+| GET | `v1/checkout/sessions/{id}/line_items` | read | checkout | Retrieve a Checkout Session’s line items. |
 | GET | `v1/climate/orders` | read | climate | List orders. |
 | POST | `v1/climate/orders` | write | climate | Create an order. |
 | GET | `v1/climate/orders/{id}` | read | climate | Retrieve an order. |
@@ -426,10 +426,10 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/credit_notes` | read | credit_notes | List all credit notes. |
 | POST | `v1/credit_notes` | write | credit_notes | Create a credit note. |
 | GET | `v1/credit_notes/preview` | read | credit_notes | Preview a credit note. |
-| GET | `v1/credit_notes/preview/lines` | read | credit_notes | Retrieve a credit note preview's line items. |
+| GET | `v1/credit_notes/preview/lines` | read | credit_notes | Retrieve a credit note preview’s line items. |
 | GET | `v1/credit_notes/{id}` | read | credit_notes | Retrieve a credit note. |
 | POST | `v1/credit_notes/{id}` | write | credit_notes | Update a credit note. |
-| GET | `v1/credit_notes/{id}/lines` | read | credit_notes | Retrieve a credit note's line items. |
+| GET | `v1/credit_notes/{id}/lines` | read | credit_notes | Retrieve a credit note’s line items. |
 | POST | `v1/credit_notes/{id}/void` | write | credit_notes | Void a credit note. |
 | POST | `v1/customer_sessions` | write | customer_sessions | Create a Customer Session. |
 | GET | `v1/customers` | read | customers | List all customers. |
@@ -454,14 +454,14 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/customers/{id}/cards/{id}` | write | customers | Update a card. |
 | DELETE | `v1/customers/{id}/cards/{id}` | write | customers | Delete a customer source. |
 | GET | `v1/customers/{id}/cash_balance` | read | customers | Retrieve a cash balance. |
-| POST | `v1/customers/{id}/cash_balance` | write | customers | Update a cash balance's settings. |
+| POST | `v1/customers/{id}/cash_balance` | write | customers | Update a cash balance’s settings. |
 | GET | `v1/customers/{id}/cash_balance_transactions` | read | customers | List cash balance transactions. |
 | GET | `v1/customers/{id}/cash_balance_transactions/{id}` | read | customers | Retrieve a cash balance transaction. |
 | GET | `v1/customers/{id}/discount` | read | customers | GetCustomersCustomerDiscount. |
 | DELETE | `v1/customers/{id}/discount` | write | customers | Delete a customer discount. |
 | POST | `v1/customers/{id}/funding_instructions` | write | customers | Create or retrieve funding instructions for a customer cash balance. |
-| GET | `v1/customers/{id}/payment_methods` | read | customers | List a Customer's PaymentMethods. |
-| GET | `v1/customers/{id}/payment_methods/{id}` | read | customers | Retrieve a Customer's PaymentMethod. |
+| GET | `v1/customers/{id}/payment_methods` | read | customers | List a Customer’s PaymentMethods. |
+| GET | `v1/customers/{id}/payment_methods/{id}` | read | customers | Retrieve a Customer’s PaymentMethod. |
 | GET | `v1/customers/{id}/sources` | read | customers | List sources for a specified customer. |
 | POST | `v1/customers/{id}/sources` | write | customers | Create a card. |
 | GET | `v1/customers/{id}/sources/{id}` | read | customers | Retrieve a specified source for a given customer. |
@@ -518,7 +518,7 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/forwarding/requests/{id}` | read | forwarding | Retrieve a ForwardingRequest. |
 | GET | `v1/identity/verification_reports` | read | identity | List VerificationReports. |
 | GET | `v1/identity/verification_reports/{id}` | read | identity | Retrieve a VerificationReport. |
-| GET | `v1/identity/verification_sessions` | read | identity | List VerificationSessions. The response can include each session's client_secret. |
+| GET | `v1/identity/verification_sessions` | read | identity | List VerificationSessions. The response can include each session’s client_secret. |
 | POST | `v1/identity/verification_sessions` | write | identity | Create a VerificationSession. |
 | GET | `v1/identity/verification_sessions/{id}` | read | identity | Retrieve a VerificationSession. The response can include the client_secret. |
 | POST | `v1/identity/verification_sessions/{id}` | write | identity | Update a VerificationSession. |
@@ -545,8 +545,8 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/invoices/{id}/add_lines` | write | invoices | Bulk add invoice line items. |
 | POST | `v1/invoices/{id}/attach_payment` | write | invoices | Attach a payment to an Invoice. |
 | POST | `v1/invoices/{id}/finalize` | write | invoices | Finalize an invoice. |
-| GET | `v1/invoices/{id}/lines` | read | invoices | Retrieve an invoice's line items. |
-| POST | `v1/invoices/{id}/lines/{id}` | write | invoices | Update an invoice's line item. |
+| GET | `v1/invoices/{id}/lines` | read | invoices | Retrieve an invoice’s line items. |
+| POST | `v1/invoices/{id}/lines/{id}` | write | invoices | Update an invoice’s line item. |
 | POST | `v1/invoices/{id}/mark_uncollectible` | write | invoices | Mark an invoice as uncollectible. |
 | POST | `v1/invoices/{id}/pay` | write | invoices | Pay an invoice. |
 | POST | `v1/invoices/{id}/remove_lines` | write | invoices | Bulk remove invoice line items. |
@@ -595,9 +595,9 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/mandates/{id}` | read | mandates | Retrieve a Mandate. |
 | GET | `v1/payment_attempt_records` | read | payment_attempt_records | List Payment Attempt Records. |
 | GET | `v1/payment_attempt_records/{id}` | read | payment_attempt_records | Retrieve a Payment Attempt Record. |
-| GET | `v1/payment_intents` | read | payment_intents | List all PaymentIntents. The response can include each PaymentIntent's client_secret. |
+| GET | `v1/payment_intents` | read | payment_intents | List all PaymentIntents. The response can include each PaymentIntent’s client_secret. |
 | POST | `v1/payment_intents` | write | payment_intents | Create a PaymentIntent. |
-| GET | `v1/payment_intents/search` | read | payment_intents | Search PaymentIntents. The response can include each PaymentIntent's client_secret. |
+| GET | `v1/payment_intents/search` | read | payment_intents | Search PaymentIntents. The response can include each PaymentIntent’s client_secret. |
 | GET | `v1/payment_intents/{id}` | read | payment_intents | Retrieve a PaymentIntent. The response can include the client_secret. |
 | POST | `v1/payment_intents/{id}` | write | payment_intents | Update a PaymentIntent. |
 | GET | `v1/payment_intents/{id}/amount_details_line_items` | read | payment_intents | List all PaymentIntent LineItems. |
@@ -611,7 +611,7 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/payment_links` | write | payment_links | Create a payment link. |
 | GET | `v1/payment_links/{id}` | read | payment_links | Retrieve payment link. |
 | POST | `v1/payment_links/{id}` | write | payment_links | Update a payment link. |
-| GET | `v1/payment_links/{id}/line_items` | read | payment_links | Retrieve a payment link's line items. |
+| GET | `v1/payment_links/{id}/line_items` | read | payment_links | Retrieve a payment link’s line items. |
 | GET | `v1/payment_method_configurations` | read | payment_method_configurations | List payment method configurations. |
 | POST | `v1/payment_method_configurations` | write | payment_method_configurations | Create a payment method configuration. |
 | GET | `v1/payment_method_configurations/{id}` | read | payment_method_configurations | Retrieve payment method configuration. |
@@ -676,9 +676,9 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/quotes/{id}` | write | quotes | Update a quote. |
 | POST | `v1/quotes/{id}/accept` | write | quotes | Accept a quote. |
 | POST | `v1/quotes/{id}/cancel` | write | quotes | Cancel a quote. |
-| GET | `v1/quotes/{id}/computed_upfront_line_items` | read | quotes | Retrieve a quote's upfront line items. |
+| GET | `v1/quotes/{id}/computed_upfront_line_items` | read | quotes | Retrieve a quote’s upfront line items. |
 | POST | `v1/quotes/{id}/finalize` | write | quotes | Finalize a quote. |
-| GET | `v1/quotes/{id}/line_items` | read | quotes | Retrieve a quote's line items. |
+| GET | `v1/quotes/{id}/line_items` | read | quotes | Retrieve a quote’s line items. |
 | GET | `v1/radar/early_fraud_warnings` | read | radar | List all early fraud warnings. |
 | GET | `v1/radar/early_fraud_warnings/{id}` | read | radar | Retrieve an early fraud warning. |
 | POST | `v1/radar/payment_evaluations` | write | radar | Create a Payment Evaluation. |
@@ -705,9 +705,9 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/reviews/{id}` | read | reviews | Retrieve a review. |
 | POST | `v1/reviews/{id}/approve` | write | reviews | Approve a review. |
 | GET | `v1/setup_attempts` | read | setup_attempts | List all SetupAttempts. |
-| GET | `v1/setup_intents` | read | setup_intents | List all SetupIntents. |
+| GET | `v1/setup_intents` | read | setup_intents | List all SetupIntents. The response can include each SetupIntent’s client_secret. |
 | POST | `v1/setup_intents` | write | setup_intents | Create a SetupIntent. |
-| GET | `v1/setup_intents/{id}` | read | setup_intents | Retrieve a SetupIntent. |
+| GET | `v1/setup_intents/{id}` | read | setup_intents | Retrieve a SetupIntent. The response can include the client_secret. |
 | POST | `v1/setup_intents/{id}` | write | setup_intents | Update a SetupIntent. |
 | POST | `v1/setup_intents/{id}/cancel` | write | setup_intents | Cancel a SetupIntent. |
 | POST | `v1/setup_intents/{id}/confirm` | write | setup_intents | Confirm a SetupIntent. |
@@ -750,7 +750,7 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/tax/associations/find` | read | tax | Find a Tax Association. |
 | POST | `v1/tax/calculations` | write | tax | Create a Calculation. |
 | GET | `v1/tax/calculations/{id}` | read | tax | Retrieve a Calculation. |
-| GET | `v1/tax/calculations/{id}/line_items` | read | tax | Retrieve a Calculation's line items. |
+| GET | `v1/tax/calculations/{id}/line_items` | read | tax | Retrieve a Calculation’s line items. |
 | GET | `v1/tax/locations` | read | tax | List tax locations. |
 | POST | `v1/tax/locations` | write | tax | Create a tax location. |
 | GET | `v1/tax/locations/{id}` | read | tax | Retrieve a tax location. |
@@ -763,7 +763,7 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/tax/transactions/create_from_calculation` | write | tax | Create a Transaction from a Calculation. |
 | POST | `v1/tax/transactions/create_reversal` | write | tax | Create a reversal Transaction. |
 | GET | `v1/tax/transactions/{id}` | read | tax | Retrieve a Transaction. |
-| GET | `v1/tax/transactions/{id}/line_items` | read | tax | Retrieve a Transaction's line items. |
+| GET | `v1/tax/transactions/{id}/line_items` | read | tax | Retrieve a Transaction’s line items. |
 | GET | `v1/tax_codes` | read | tax_codes | List all tax codes. |
 | GET | `v1/tax_codes/{id}` | read | tax_codes | Retrieve a tax code. |
 | GET | `v1/tax_ids` | read | tax_ids | List all tax IDs. |
@@ -805,7 +805,7 @@ The Stripe endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/test_helpers/issuing/authorizations` | write | test_helpers | Create a test-mode authorization. |
 | POST | `v1/test_helpers/issuing/authorizations/{id}/capture` | write | test_helpers | Capture a test-mode authorization. |
 | POST | `v1/test_helpers/issuing/authorizations/{id}/expire` | write | test_helpers | Expire a test-mode authorization. |
-| POST | `v1/test_helpers/issuing/authorizations/{id}/finalize_amount` | write | test_helpers | Finalize a test-mode authorization's amount. |
+| POST | `v1/test_helpers/issuing/authorizations/{id}/finalize_amount` | write | test_helpers | Finalize a test-mode authorization’s amount. |
 | POST | `v1/test_helpers/issuing/authorizations/{id}/fraud_challenges/respond` | write | test_helpers | Respond to fraud challenge. |
 | POST | `v1/test_helpers/issuing/authorizations/{id}/increment` | write | test_helpers | Increment a test-mode authorization. |
 | POST | `v1/test_helpers/issuing/authorizations/{id}/reverse` | write | test_helpers | Reverse a test-mode authorization. |

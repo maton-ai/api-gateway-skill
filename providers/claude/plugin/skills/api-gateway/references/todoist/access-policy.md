@@ -86,7 +86,7 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/v1/tasks/{id}/reopen` | write | tasks | Reopens a task. |
 | GET | `api/v1/projects` | read | projects | Get all active user projects, optionally filtered by folder or workspace. |
 | POST | `api/v1/projects` | write | projects | Creates a new project and returns it. |
-| GET | `api/v1/projects/archived` | read | projects | Get the user's archived projects. |
+| GET | `api/v1/projects/archived` | read | projects | Get the user’s archived projects. |
 | POST | `api/v1/projects/from_template` | write | projects | Create a project from a template, returning only its ID and success status. |
 | POST | `api/v1/projects/import` | write | projects | Create a project from CSV and return its ID and imported objects. |
 | GET | `api/v1/projects/permissions` | read | projects | Returns a list of all the available roles and the associated actions they can perform in a project. |
@@ -123,8 +123,8 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/v1/comments/{id}` | read | comments | Returns a single comment by ID. |
 | POST | `api/v1/comments/{id}` | write | comments | Update a comment by ID and returns its content. |
 | DELETE | `api/v1/comments/{id}` | write | comments | Delete a comment by ID. |
-| POST | `api/v1/comments/{id}/reactions` | write | comments | Adds the authenticated user's reaction to a task or project comment and returns the updated comment. |
-| POST | `api/v1/comments/{id}/reactions/remove` | write | comments | Removes the authenticated user's reaction from a task or project comment. |
+| POST | `api/v1/comments/{id}/reactions` | write | comments | Adds the authenticated user’s reaction to a task or project comment and returns the updated comment. |
+| POST | `api/v1/comments/{id}/reactions/remove` | write | comments | Removes the authenticated user’s reaction from a task or project comment. |
 | GET | `api/v1/reminders` | read | reminders | Get all active reminders. |
 | POST | `api/v1/reminders` | write | reminders | Create a new reminder for a task. |
 | GET | `api/v1/reminders/{id}` | read | reminders | Return a single reminder by ID. |
@@ -141,7 +141,7 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/v1/folders/{id}` | read | folders | Return the folder for the given folder ID. |
 | POST | `api/v1/folders/{id}` | write | folders | Update an existing folder. |
 | DELETE | `api/v1/folders/{id}` | write | folders | Delete a folder. |
-| GET | `api/v1/workspaces` | write | workspaces | List the user's workspaces; kept out of read because each workspace includes its invite code, which lets anyone join. |
+| GET | `api/v1/workspaces` | write | workspaces | List the user’s workspaces; kept out of read because each workspace includes its invite code, which lets anyone join. |
 | POST | `api/v1/workspaces` | write | workspaces | Creates a new workspace and returns it. |
 | GET | `api/v1/workspaces/invitations` | read | workspaces | Return a list of user emails who have a pending invitation to a workspace. |
 | GET | `api/v1/workspaces/invitations/all` | read | workspaces | Return a list containing details of all pending invitation to a workspace. |
@@ -151,7 +151,7 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/v1/workspaces/join` | write | workspaces | Join a workspace via link or via workspace ID, if the user can auto-join the workspace by domain. |
 | GET | `api/v1/workspaces/joinable` | read | workspaces | List the workspaces the user could join by email domain. |
 | POST | `api/v1/workspaces/logo` | write | workspaces | Upload an image to be used as the workspace logo. |
-| GET | `api/v1/workspaces/plan_details` | read | workspaces | Lists details of the workspace's current plan and usage. |
+| GET | `api/v1/workspaces/plan_details` | read | workspaces | Lists details of the workspace’s current plan and usage. |
 | GET | `api/v1/workspaces/users` | read | workspaces | Returns all workspaceusers for a given workspace if workspaceid is provided. |
 | GET | `api/v1/workspaces/{id}` | write | workspaces | Get a workspace; kept out of read because the response includes the workspace invite code, which lets anyone join. |
 | POST | `api/v1/workspaces/{id}` | write | workspaces | Updates an existing workspace and returns it. |
@@ -159,11 +159,11 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/v1/workspaces/{id}/projects/active` | read | workspaces | Returns all active workspace projects, including those visible but not joined by the user. |
 | GET | `api/v1/workspaces/{id}/projects/archived` | read | workspaces | Return archived projects in a workspace. |
 | POST | `api/v1/workspaces/{id}/users/invite` | write | workspaces | Invites users to a workspace by email. |
-| POST | `api/v1/workspaces/{id}/users/{id}` | write | workspaces | Updates a workspace user's role. |
+| POST | `api/v1/workspaces/{id}/users/{id}` | write | workspaces | Updates a workspace user’s role. |
 | DELETE | `api/v1/workspaces/{id}/users/{id}` | write | workspaces | Removes a user from a workspace. |
 | PUT | `api/v1/notification_setting` | write | user | Update a notification delivery preference. |
 | GET | `api/v1/tasks/completed/stats` | read | user | Get comprehensive productivity statistics for the authenticated user. |
-| GET | `api/v1/user` | write | user | Get the current user; kept out of read because the response includes the user's API token and a tokenised websocket URL. |
+| GET | `api/v1/user` | write | user | Get the current user; kept out of read because the response includes the user’s API token and a tokenised websocket URL. |
 | GET | `api/v1/activities` | read | activity | Get activity logs. |
 | GET | `api/v1/templates` | read | templates | Discover templates or look up a bounded batch of IDs. |
 | GET | `api/v1/templates/categories` | read | templates | List curated template categories. |
@@ -172,12 +172,12 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/v1/templates/generate_description` | write | templates | Generate an AI description for a project or saved template. |
 | POST | `api/v1/templates/import_into_project_from_file` | write | templates | A template can be imported in an existing project, or in a newly created one. |
 | POST | `api/v1/templates/import_into_project_from_template_id` | write | templates | Import a saved template into an existing project. |
-| GET | `api/v1/templates/preview` | read | templates | Preview a project's template graph. |
+| GET | `api/v1/templates/preview` | read | templates | Preview a project’s template graph. |
 | GET | `api/v1/templates/url` | write | templates | Publish a project as a shareable template URL; a GET that stores a public, non-expiring CSV copy of the project. |
 | POST | `api/v1/templates/user` | write | templates | Creates a template from a project or a content graph. |
 | POST | `api/v1/templates/user/import` | write | templates | Creates a personal template from CSV or a content graph. |
 | POST | `api/v1/templates/user/preview` | write | templates | Stage and preview an uploaded project CSV; the upload is stored. |
-| PUT | `api/v1/templates/user/{id}` | write | templates | Updates a template's metadata and, optionally, its content. |
+| PUT | `api/v1/templates/user/{id}` | write | templates | Updates a template’s metadata and, optionally, its content. |
 | GET | `api/v1/templates/{id}` | write | templates | Get one template; kept out of read because the pattern would also match templates/url, which publishes a project. |
 | GET | `api/v1/templates/{id}/preview` | read | templates | Preview a project or setup template without importing it. |
 | POST | `api/v1/templates/{id}/use` | write | templates | Create a project or a complete setup from a template. |
@@ -189,13 +189,13 @@ The Todoist endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/v1/backups/download` | write | backups | Download a backup archive; kept out of read because it redirects to a signed download URL for the full account archive. |
 | GET | `api/v1/id_mappings/{id}/{id}` | read | ids | Translate object IDs between the old and new ID formats. |
 | POST | `api/v1/payments/cancel_plan_with_redirect_to_stripe` | write | billing | Start a hosted cancellation flow and return the redirect URL. |
-| POST | `api/v1/payments/get_subscription_info` | read | billing | Return the current user's subscription state (a lookup sent as POST). |
+| POST | `api/v1/payments/get_subscription_info` | read | billing | Return the current user’s subscription state (a lookup sent as POST). |
 | POST | `api/v1/payments/reactivate_plan` | write | billing | Reactivate a previously canceled subscription. |
-| GET | `api/v1/usage_billing/history` | read | billing | List the caller's usage-billing ledger entries, newest first. |
-| GET | `api/v1/usage_billing/state` | read | billing | Read the caller's usage-billing credit state for a product. |
-| POST | `api/v1/usage_billing/top_up` | write | billing | In V1, create a hosted Stripe Checkout session to top up the authenticated user's personal Todoist Wallet. |
-| GET | `api/v1/usage_billing/usage_summary` | read | billing | Total the caller's settled usage over a window. |
-| GET | `api/v1/sync` | write | sync | Sync endpoint called with GET; can carry write commands as parameters and returns the user's API token. |
+| GET | `api/v1/usage_billing/history` | read | billing | List the caller’s usage-billing ledger entries, newest first. |
+| GET | `api/v1/usage_billing/state` | read | billing | Read the caller’s usage-billing credit state for a product. |
+| POST | `api/v1/usage_billing/top_up` | write | billing | In V1, create a hosted Stripe Checkout session to top up the authenticated user’s personal Todoist Wallet. |
+| GET | `api/v1/usage_billing/usage_summary` | read | billing | Total the caller’s settled usage over a window. |
+| GET | `api/v1/sync` | write | sync | Sync endpoint called with GET; can carry write commands as parameters and returns the user’s API token. |
 | POST | `api/v1/sync` | write | sync | Sync endpoint: reads resources but also carries arbitrary write commands in the body, so it is not a read. |
 | DELETE | `api/v1/access_tokens` | write | auth | Revoke OAuth access tokens. |
 | POST | `api/v1/access_tokens/migrate_personal_token` | write | auth | Migrate a personal API token to an OAuth access token; returns a new token. |

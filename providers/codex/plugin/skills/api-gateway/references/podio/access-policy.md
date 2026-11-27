@@ -429,16 +429,16 @@ The Podio endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `item/app/{id}/calculate` | read | items | Run an aggregate calculation (sum, average, count...) over the items of an app; nothing is stored. |
 | GET | `item/app/{id}/count` | read | items | Returns the number of items on app matching a given saved view or set of filter(s). |
 | POST | `item/app/{id}/delete` | write | items | Deletes items from a given app based in bulk and removes them from all views. |
-| POST | `item/app/{id}/export/{id}` | write | items | Start an xls/xlsx export of an app's items; creates a batch and a file. |
+| POST | `item/app/{id}/export/{id}` | write | items | Start an xls/xlsx export of an app’s items; creates a batch and a file. |
 | GET | `item/app/{id}/external_id/{id}` | read | items | Retrieve an app item with the given external_id. |
-| POST | `item/app/{id}/filter` | read | items | Filter and list the items of an app; the optional 'remember' body flag also saves it as the user's last view. |
-| POST | `item/app/{id}/filter/{id}` | read | items | List the items of an app through a saved view; the optional 'remember' body flag also saves the last view. |
+| POST | `item/app/{id}/filter` | read | items | Filter and list the items of an app; the optional ’remember’ body flag also saves it as the user’s last view. |
+| POST | `item/app/{id}/filter/{id}` | read | items | List the items of an app through a saved view; the optional ’remember’ body flag also saves the last view. |
 | GET | `item/app/{id}/values` | read | items | Used to get the distinct values for all items in an app. |
 | GET | `item/app/{id}/xlsx` | read | items | Returns the items in the Xlsx format. |
 | GET | `item/field/{id}/find` | read | items | Used to find possible items for a given application field. |
 | GET | `item/field/{id}/range` | read | items | Returns the range for the given field. |
 | GET | `item/field/{id}/top` | read | items | Returns the top possible values for the given field. |
-| GET | `item/{id}` | read | items | Get an item; by default also marks the user's notifications on that item as viewed (mark_as_viewed=false avoids it). |
+| GET | `item/{id}` | read | items | Get an item; by default also marks the user’s notifications on that item as viewed (mark_as_viewed=false avoids it). |
 | PUT | `item/{id}` | write | items | Update an already existing item. |
 | DELETE | `item/{id}` | write | items | Deletes an item and removes it from all views. |
 | GET | `item/{id}/clone` | read | items | Return all the values cloned for an item. |
@@ -446,7 +446,7 @@ The Podio endpoints Maton has reviewed, each marked read or write, for building 
 | GET | `item/{id}/field/{id}/recalc/status` | read | items | Returns the recalc status for the requested calculation field in the item. |
 | GET | `item/{id}/meeting/url` | write | items | Get the URL to join a meeting. Kept out of read: starts the meeting for its organizer and returns a login URL. |
 | PUT | `item/{id}/participation` | write | items | Updates the participation status for the active user on the item. |
-| POST | `item/{id}/rearrange` | write | items | Update the item's values and/or its (internal) priority. |
+| POST | `item/{id}/rearrange` | write | items | Update the item’s values and/or its (internal) priority. |
 | DELETE | `item/{id}/ref` | write | items | Removes the reference from the item if any. |
 | GET | `item/{id}/reference` | read | items | Returns up to thousand items that have a reference to the given item. |
 | GET | `item/{id}/reference/field/{id}` | read | items | Returns all the references to the item from the given field. |
@@ -494,7 +494,7 @@ The Podio endpoints Maton has reviewed, each marked read or write, for building 
 | GET | `org/{id}/admin` | read | organizations | Returns the administrators of the organization. |
 | GET | `org/{id}/all_spaces` | read | organizations | Returns all workspaces in an organization, when the admin viewing this information is not a member of a workspace, the name will not be returned. |
 | GET | `org/{id}/appstore` | read | organizations | Gets the appstore profile of an organization, if any. |
-| POST | `org/{id}/appstore` | write | organizations | Creates an app store profile for the organization if it doesn't already exist. |
+| POST | `org/{id}/appstore` | write | organizations | Creates an app store profile for the organization if it doesn’t already exist. |
 | PUT | `org/{id}/appstore` | write | organizations | Updates the appstore profile of the organization. |
 | DELETE | `org/{id}/appstore` | write | organizations | Deletes the organizations app store profile. |
 | GET | `org/{id}/member` | read | organizations | Returns the members, both invited and active, of the given organization. |
@@ -547,7 +547,7 @@ The Podio endpoints Maton has reviewed, each marked read or write, for building 
 | PUT | `space/{id}/member/{id}` | write | space members | Updates the space memberships with another role. |
 | DELETE | `space/{id}/member/{id}` | write | space members | Ends all the users membership on the space, can also be called for members in state invited. |
 | GET | `space/{id}/member/{id}/v2` | read | space members | Returns the membership details for the given user on the given space. |
-| POST | `space/{id}/member_request` | write | space members | Request access to a space you don't have access to. |
+| POST | `space/{id}/member_request` | write | space members | Request access to a space you don’t have access to. |
 | POST | `space/{id}/member_request/{id}/accept` | write | space members | Accept a request from another user to be added to the space. |
 | POST | `org/{id}/space` | write | spaces | Create a space in an organization (path form used in Maton docs). |
 | POST | `space` | write | spaces | Add a new space to an organization. |
@@ -654,12 +654,12 @@ The Podio endpoints Maton has reviewed, each marked read or write, for building 
 | DELETE | `voting/answer/{id}` | write | voting | Delete Answer in Voting. |
 | GET | `voting/app/{id}/voting` | read | voting | Resturn application Votings in user-defined order. |
 | POST | `voting/app/{id}/voting` | write | voting | Create voting of kind specified in request body to application Return created voting representation. |
-| PUT | `voting/app/{id}/voting` | write | voting | Update app voting with new voting's provided in body. |
+| PUT | `voting/app/{id}/voting` | write | voting | Update app voting with new voting’s provided in body. |
 | PUT | `voting/app/{id}/voting/order` | write | voting | Set voting order in scope of application. |
 | GET | `voting/item/{id}/result` | read | voting | Get result of voting on an item. |
 | GET | `voting/item/{id}/voting/{id}/result` | read | voting | Get result of voting on an item. |
 | GET | `voting/item/{id}/voting/{id}/user` | read | voting | Return profiles of user that has voted in specified way (by parameter value). |
-| POST | `voting/item/{id}/voting/{id}/votes` | write | voting | Cast the user's vote on an item in a voting. |
+| POST | `voting/item/{id}/voting/{id}/votes` | write | voting | Cast the user’s vote on an item in a voting. |
 | DELETE | `voting/item/{id}/voting/{id}/votes` | write | voting | Delete user vote on an item in concrete voting object. |
 | GET | `voting/{id}` | read | voting | Return one voting object. |
 | PUT | `voting/{id}` | write | voting | Update voting question with question specified in POST in Voting. |

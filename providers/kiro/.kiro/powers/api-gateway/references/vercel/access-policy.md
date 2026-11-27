@@ -268,7 +268,7 @@ The Vercel endpoints Maton has reviewed, each marked read or write, for building
 | PATCH | `v1/bulk-redirects` | write | bulk-redirects | Edit a project-level redirect. |
 | DELETE | `v1/bulk-redirects` | write | bulk-redirects | Delete project-level redirects. |
 | POST | `v1/bulk-redirects/restore` | write | bulk-redirects | Restore staged project-level redirects to their production version. |
-| GET | `v1/bulk-redirects/versions` | read | bulk-redirects | Get the version history for a project's redirects. |
+| GET | `v1/bulk-redirects/versions` | read | bulk-redirects | Get the version history for a project’s redirects. |
 | POST | `v1/bulk-redirects/versions` | write | bulk-redirects | Promote a staging version to production or restore a previous production version. |
 | GET | `v8/certs` | read | certs | Get certs. |
 | POST | `v8/certs` | write | certs | Issue a new cert. |
@@ -327,7 +327,7 @@ The Vercel endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v5/domains/{id}` | read | domains | Get Information for a Single Domain. |
 | GET | `v5/domains/{id}/records` | read | domains | List existing DNS records. |
 | DELETE | `v6/domains/{id}` | write | domains | Remove a domain by name. |
-| GET | `v6/domains/{id}/config` | read | domains | Get a Domain's configuration. |
+| GET | `v6/domains/{id}/config` | read | domains | Get a Domain’s configuration. |
 | POST | `v7/domains` | write | domains | Add an existing domain to the Vercel platform. |
 | POST | `v9/domains/{id}/claim` | write | domains | Claim Domain Ownership. |
 | GET | `v9/domains/{id}/verification` | read | domains | Get Domain Verification Record. |
@@ -368,7 +368,7 @@ The Vercel endpoints Maton has reviewed, each marked read or write, for building
 | PATCH | `v1/global-config/{id}/items` | write | global-config | Update Global Config items in batch. |
 | GET | `v1/global-config/{id}/schema` | read | global-config | Get Global Config schema. |
 | POST | `v1/global-config/{id}/schema` | write | global-config | Update Global Config schema. |
-| DELETE | `v1/global-config/{id}/schema` | write | global-config | Delete a Global Config's schema. |
+| DELETE | `v1/global-config/{id}/schema` | write | global-config | Deletes the schema of a Global Config. |
 | POST | `v1/global-config/{id}/token` | write | global-config | Create a Global Config token. |
 | GET | `v1/global-config/{id}/token/{id}` | write | global-config | Get Global Config token meta data. Kept out of read: returns Edge Config tokens. |
 | GET | `v1/global-config/{id}/tokens` | write | global-config | Get all tokens of a Global Config. Kept out of read: returns Edge Config tokens. |
@@ -460,7 +460,7 @@ The Vercel endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/projects/{id}/avatar` | write | projects | Upload a project avatar. |
 | DELETE | `v1/projects/{id}/avatar` | write | projects | Delete a project avatar. |
 | GET | `v1/projects/{id}/daemons` | read | projects | Get project daemons. |
-| PUT | `v1/projects/{id}/daemons/{id}/instances` | write | projects | Override a project daemon's instance counts. |
+| PUT | `v1/projects/{id}/daemons/{id}/instances` | write | projects | Override a project daemon’s instance counts. |
 | POST | `v1/projects/{id}/daemons/{id}/instances/{id}/restart` | write | projects | Force restart a project daemon instance. |
 | GET | `v1/projects/{id}/deployments/{id}/runtime-logs` | read | projects | Get logs for a deployment. |
 | POST | `v1/projects/{id}/domains/{id}/move` | write | projects | Move a project domain. |
@@ -562,7 +562,7 @@ The Vercel endpoints Maton has reviewed, each marked read or write, for building
 | PATCH | `v1/registrar/domains/{id}/nameservers` | write | registrar | Update nameservers for a domain. |
 | GET | `v1/registrar/domains/{id}/price` | read | registrar | Get price data for a domain. |
 | POST | `v1/registrar/domains/{id}/renew` | write | registrar | Renew a domain. |
-| GET | `v1/registrar/domains/{id}/transfer` | read | registrar | Get a domain's transfer status. |
+| GET | `v1/registrar/domains/{id}/transfer` | read | registrar | Get a domain’s transfer status. |
 | POST | `v1/registrar/domains/{id}/transfer` | write | registrar | Transfer-in a domain. |
 | GET | `v1/registrar/orders/{id}` | read | registrar | Get a domain order. |
 | GET | `v1/registrar/tlds/supported` | read | registrar | Get supported TLDs. |
@@ -573,7 +573,7 @@ The Vercel endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v2/sandboxes/drives` | read | sandboxes | Deprecated: Use GET /v1/drives. |
 | GET | `v2/sandboxes/drives/{id}` | read | sandboxes | Deprecated: Use GET /v1/drives/:nameOrId. |
 | POST | `v2/sandboxes/drives/{id}` | write | sandboxes | Deprecated: Use POST /v1/drives/:name. |
-| DELETE | `v2/sandboxes/drives/{id}` | write | sandboxes | Deprecated: Use DELETE /v1/drives/:nameOrId. |
+| DELETE | `v2/sandboxes/drives/{id}` | write | sandboxes | Deprecated; superseded by v1/drives/{id}. |
 | POST | `v2/sandboxes/drives/{id}/fork` | write | sandboxes | Deprecated: Use POST /v1/drives/:name/fork. |
 | GET | `v2/sandboxes/sessions` | read | sandboxes | List sessions. |
 | GET | `v2/sandboxes/sessions/{id}` | read | sandboxes | Get a session. |

@@ -138,7 +138,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
 | GET | `v1.0/sites` | read | sites | Search sites (?search=) or list sites. |
-| GET | `v1.0/sites/root` | read | sites | Get the tenant's root site. |
+| GET | `v1.0/sites/root` | read | sites | Get the tenant’s root site. |
 | GET | `v1.0/sites/{id}` | read | sites | Get a site by ID, or the root site of a hostname (sites/{hostname}:). |
 | GET | `v1.0/sites/{id}/{id}` | read | sites | Get a site by hostname and one-segment path (sites/{hostname}:/{path}); deeper paths match the sites tree row. |
 | GET | `v1.0/sites/delta` | read | sites | Track changes to sites. |
@@ -148,7 +148,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v1.0/sites/{id}/operations` | read | sites | List long-running site operations. |
 | GET | `v1.0/me/followedSites` | read | sites | List the sites the signed-in user follows. |
 | GET | `v1.0/users/{id}/followedSites` | read | sites | List the sites a user follows. |
-| GET | `v1.0/groups/{id}/sites/**` | read | sites | Any GET under a group's team site (groups/{id}/sites/root and below; all reads). |
+| GET | `v1.0/groups/{id}/sites/**` | read | sites | Any GET under a group’s team site (groups/{id}/sites/root and below; all reads). |
 | POST | `v1.0/users/{id}/followedSites/add` | write | sites | Follow sites. |
 | POST | `v1.0/users/{id}/followedSites/remove` | write | sites | Unfollow sites. |
 | GET | `v1.0/sites/**` | read | sites | Any GET under sites: path-addressed sites, lists, items, drives, pages, permissions, term store, function segments (all reads). |
@@ -163,7 +163,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v1.0/sites/{id}/lists/{id}/subscriptions` | write | lists | Create a webhook subscription on a list. |
 | GET | `v1.0/sites/{id}/lists/{id}/items` | read | list items | List the items in a list (?$expand=fields). |
 | GET | `v1.0/sites/{id}/lists/{id}/items/{id}` | read | list items | Get a list item, or track changes with items/delta. |
-| GET | `v1.0/sites/{id}/lists/{id}/items/{id}/fields` | read | list items | Get a list item's column values. |
+| GET | `v1.0/sites/{id}/lists/{id}/items/{id}/fields` | read | list items | Get a list item’s column values. |
 | GET | `v1.0/sites/{id}/lists/{id}/items/{id}/driveItem` | read | list items | Get the file behind a document library item. |
 | GET | `v1.0/sites/{id}/lists/{id}/items/{id}/driveItem/content` | read | list items | Download the file behind a document library item. |
 | GET | `v1.0/sites/{id}/lists/{id}/items/{id}/versions` | read | list items | List the versions of a list item. |
@@ -173,7 +173,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v1.0/sites/{id}/lists/{id}/items/{id}/documentSetVersions/{id}` | read | list items | Get a document set version. |
 | POST | `v1.0/sites/{id}/lists/{id}/items` | write | list items | Create a list item. |
 | PATCH | `v1.0/sites/{id}/lists/{id}/items/{id}` | write | list items | Update a list item. |
-| PATCH | `v1.0/sites/{id}/lists/{id}/items/{id}/fields` | write | list items | Update a list item's column values. |
+| PATCH | `v1.0/sites/{id}/lists/{id}/items/{id}/fields` | write | list items | Update a list item’s column values. |
 | DELETE | `v1.0/sites/{id}/lists/{id}/items/{id}` | write | list items | Delete a list item. |
 | POST | `v1.0/sites/{id}/lists/{id}/items/{id}/createLink` | write | list items | Create a sharing link for a list item. |
 | POST | `v1.0/sites/{id}/lists/{id}/items/{id}/versions/{id}/restoreVersion` | write | list items | Restore an earlier version of a list item. |
@@ -205,7 +205,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v1.0/sites/{id}/contentTypes/{id}/publish` | write | content types | Publish a content type from the content type hub. |
 | POST | `v1.0/sites/{id}/contentTypes/{id}/unpublish` | write | content types | Unpublish a content type. |
 | POST | `v1.0/sites/{id}/contentTypes/{id}/associateWithHubSites` | write | content types | Associate a content type with hub sites. |
-| POST | `v1.0/sites/{id}/contentTypes/{id}/copyToDefaultContentLocation` | write | content types | Copy a file to a content type's default content location. |
+| POST | `v1.0/sites/{id}/contentTypes/{id}/copyToDefaultContentLocation` | write | content types | Copy a file to a content type’s default content location. |
 | POST | `v1.0/sites/{id}/contentTypes/addCopy` | write | content types | Add a copy of a content type to a site. |
 | POST | `v1.0/sites/{id}/contentTypes/addCopyFromContentTypeHub` | write | content types | Sync a content type from the content type hub. |
 | POST | `v1.0/sites/{id}/lists/{id}/contentTypes/addCopy` | write | content types | Add a copy of a site content type to a list. |
@@ -217,7 +217,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage` | read | pages | Get a site page with its sitePage properties. |
 | GET | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/webParts` | read | pages | List the web parts on a page. |
 | GET | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/webParts/{id}` | read | pages | Get a web part. |
-| GET | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/canvasLayout` | read | pages | Get a page's canvas layout. |
+| GET | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/canvasLayout` | read | pages | Get a page’s canvas layout. |
 | POST | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/webParts/{id}/getPositionOfWebPart` | read | pages | Get the position of a web part on its page (POST action that only reads). |
 | POST | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/canvasLayout/horizontalSections/{id}/columns/{id}/webparts/{id}/getPositionOfWebPart` | read | pages | Get the position of a web part in a horizontal section (read-only action). |
 | POST | `v1.0/sites/{id}/pages/{id}/microsoft.graph.sitePage/canvasLayout/verticalSection/webparts/{id}/getPositionOfWebPart` | read | pages | Get the position of a web part in the vertical section (read-only action). |
@@ -234,7 +234,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v1.0/sites/{id}/permissions` | write | site permissions | Grant an application permission on a site. |
 | PATCH | `v1.0/sites/{id}/permissions/{id}` | write | site permissions | Update a site permission. |
 | DELETE | `v1.0/sites/{id}/permissions/{id}` | write | site permissions | Remove a site permission. |
-| GET | `v1.0/sites/{id}/termStore` | read | term store | Get a site's term store. |
+| GET | `v1.0/sites/{id}/termStore` | read | term store | Get a site’s term store. |
 | GET | `v1.0/sites/{id}/termStore/groups` | read | term store | List term groups. |
 | GET | `v1.0/sites/{id}/termStore/groups/{id}` | read | term store | Get a term group. |
 | GET | `v1.0/sites/{id}/termStore/groups/{id}/sets` | read | term store | List the term sets in a group. |
@@ -254,16 +254,16 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | PATCH | `v1.0/sites/{id}/termStore/sets/{id}/terms/{id}` | write | term store | Update a term. |
 | DELETE | `v1.0/sites/{id}/termStore/sets/{id}/terms/{id}` | write | term store | Delete a term. |
 | POST | `v1.0/sites/{id}/termStore/sets/{id}/terms/{id}/relations` | write | term store | Create a relation between terms. |
-| GET | `v1.0/sites/{id}/drive` | read | site drives | Get a site's default document library. |
-| GET | `v1.0/sites/{id}/drives` | read | site drives | List a site's document libraries. |
-| GET | `v1.0/sites/{id}/drives/{id}` | read | site drives | Get one of a site's document libraries. |
-| GET | `v1.0/sites/{id}/drive/root/children` | read | site drives | List the root folder of a site's default document library. |
-| GET | `v1.0/sites/{id}/drive/items/{id}` | read | site drives | Get an item in a site's default document library. |
-| GET | `v1.0/sites/{id}/drive/items/{id}/children` | read | site drives | List a folder in a site's default document library. |
-| GET | `v1.0/sites/{id}/drive/items/{id}/content` | read | site drives | Download a file from a site's default document library. |
-| POST | `v1.0/sites/{id}/drive/items/{id}/preview` | read | site drives | Get a short-lived preview URL for a file in a site's default document library. |
+| GET | `v1.0/sites/{id}/drive` | read | site drives | Get a site’s default document library. |
+| GET | `v1.0/sites/{id}/drives` | read | site drives | List a site’s document libraries. |
+| GET | `v1.0/sites/{id}/drives/{id}` | read | site drives | Get one of a site’s document libraries. |
+| GET | `v1.0/sites/{id}/drive/root/children` | read | site drives | List the root folder of a site’s default document library. |
+| GET | `v1.0/sites/{id}/drive/items/{id}` | read | site drives | Get an item in a site’s default document library. |
+| GET | `v1.0/sites/{id}/drive/items/{id}/children` | read | site drives | List a folder in a site’s default document library. |
+| GET | `v1.0/sites/{id}/drive/items/{id}/content` | read | site drives | Download a file from a site’s default document library. |
+| POST | `v1.0/sites/{id}/drive/items/{id}/preview` | read | site drives | Get a short-lived preview URL for a file in a site’s default document library. |
 | POST | `v1.0/sites/{id}/drives/{id}/items/{id}/preview` | read | site drives | Get a short-lived preview URL for a file in a site document library. |
-| POST | `v1.0/groups/{id}/drive/items/{id}/preview` | read | site drives | Get a short-lived preview URL for a file in a group's document library. |
+| POST | `v1.0/groups/{id}/drive/items/{id}/preview` | read | site drives | Get a short-lived preview URL for a file in a group’s document library. |
 | POST | `v1.0/drives/{id}/items/{id}/{id}/preview` | read | site drives | Preview a file addressed by parent ID and name (items/{parent-id}:/{filename}:/preview). |
 | GET | `v1.0/drives/{id}` | read | drives | Get a drive (document library) addressed by ID. |
 | GET | `v1.0/drives/{id}/root` | read | items | Get the root folder of a drive (document library) addressed by ID. |
@@ -295,7 +295,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v1.0/drives/{id}/items/{id}/checkin` | write | items | Check in a checked-out file. |
 | POST | `v1.0/drives/{id}/items/{id}/discardCheckout` | write | items | Discard the checkout of a file. |
 | POST | `v1.0/drives/{id}/items/{id}/assignSensitivityLabel` | write | items | Assign a sensitivity label to a file (metered API). |
-| POST | `v1.0/drives/{id}/items/{id}/extractSensitivityLabels` | write | items | Extract sensitivity labels and update the item's label metadata. |
+| POST | `v1.0/drives/{id}/items/{id}/extractSensitivityLabels` | write | items | Extract sensitivity labels and update the item’s label metadata. |
 | PATCH | `v1.0/drives/{id}/items/{id}/retentionLabel` | write | items | Set or lock the retention label on a drive item. |
 | DELETE | `v1.0/drives/{id}/items/{id}/retentionLabel` | write | items | Remove the retention label from a drive item. |
 | POST | `v1.0/drives/{id}/bundles` | write | items | Create a bundle (album). |
@@ -309,10 +309,10 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `v1.0/drives/{id}/root:/**` | write | content | Upload or replace a file addressed by path (root:/path:/content). |
 | POST | `v1.0/drives/{id}/items/{id}/createUploadSession` | write | content | Create a resumable upload session for an existing file. |
 | POST | `v1.0/drives/{id}/items/{id}/{id}/createUploadSession` | write | content | Create a resumable upload session for a new file by parent ID and name. |
-| GET | `v1.0/drives/{id}/root/{id}` | read | search | Search the drive or track changes with a function segment: root/search(q='text'), root/delta(token='...'). |
+| GET | `v1.0/drives/{id}/root/{id}` | read | search | Search the drive or track changes with a function segment: root/search(q=’text’), root/delta(token=’...’). |
 | GET | `v1.0/drives/{id}/root/delta` | read | search | Track changes in the drive (delta). |
 | GET | `v1.0/drives/{id}/items/{id}/delta` | read | search | Track changes under a folder (delta). |
-| GET | `v1.0/drives/{id}/items/{id}/{id}` | read | search | Function segment on an item: search(q='text'), delta(token='...'), getActivitiesByInterval(...). |
+| GET | `v1.0/drives/{id}/items/{id}/{id}` | read | search | Function segment on an item: search(q=’text’), delta(token=’...’), getActivitiesByInterval(...). |
 | POST | `v1.0/search/query` | read | search | Microsoft Search query across files, sites, lists and list items (POST only carries the query). |
 | GET | `v1.0/drives/{id}/items/{id}/thumbnails` | read | thumbnails | List the thumbnail sets of a drive item. |
 | GET | `v1.0/drives/{id}/items/{id}/thumbnails/{id}` | read | thumbnails | Get a thumbnail set. |
@@ -331,7 +331,7 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | PATCH | `v1.0/drives/{id}/items/{id}/permissions/{id}` | write | permissions | Change the roles of a sharing permission. |
 | DELETE | `v1.0/drives/{id}/items/{id}/permissions/{id}` | write | permissions | Remove a sharing permission. |
 | POST | `v1.0/drives/{id}/items/{id}/permissions/{id}/grant` | write | permissions | Grant users access to an existing sharing link. |
-| POST | `v1.0/drives/{id}/items/{id}/permissions/{id}/revokeGrants` | write | permissions | Revoke users' access to a sharing link. |
+| POST | `v1.0/drives/{id}/items/{id}/permissions/{id}/revokeGrants` | write | permissions | Revoke users’ access to a sharing link. |
 | POST | `v1.0/drives/{id}/items/{id}/validatePermission` | write | permissions | Validate a password-protected sharing permission (unverified side effects). |
 | GET | `v1.0/drives/{id}/items/{id}/analytics` | read | analytics | Get view/activity analytics for a drive item. |
 | GET | `v1.0/drives/{id}/items/{id}/analytics/allTime` | read | analytics | Get all-time activity statistics for a drive item. |
@@ -347,24 +347,24 @@ The SharePoint endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `v1.0/drives/**` | write | drive trees | Any other PUT under drives addressed by ID, including root:/path: addressed forms. |
 | PATCH | `v1.0/drives/**` | write | drive trees | Any other PATCH under drives addressed by ID, including root:/path: addressed forms. |
 | DELETE | `v1.0/drives/**` | write | drive trees | Any other DELETE under drives addressed by ID, including root:/path: addressed forms. |
-| GET | `v1.0/groups/{id}/drive/**` | read | drive trees | Any GET under a group's document library, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other POST under a group's document library, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PUT under a group's document library, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PATCH under a group's document library, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other DELETE under a group's document library, including root:/path: addressed forms. |
-| GET | `v1.0/groups/{id}/drives/**` | read | drive trees | Any GET under a group's document libraries, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other POST under a group's document libraries, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PUT under a group's document libraries, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PATCH under a group's document libraries, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other DELETE under a group's document libraries, including root:/path: addressed forms. |
+| GET | `v1.0/groups/{id}/drive/**` | read | drive trees | Any GET under a group’s document library, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other POST under a group’s document library, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PUT under a group’s document library, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PATCH under a group’s document library, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other DELETE under a group’s document library, including root:/path: addressed forms. |
+| GET | `v1.0/groups/{id}/drives/**` | read | drive trees | Any GET under a group’s document libraries, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other POST under a group’s document libraries, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PUT under a group’s document libraries, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PATCH under a group’s document libraries, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other DELETE under a group’s document libraries, including root:/path: addressed forms. |
 | POST | `v1.0/sites/**` | write | site trees | Any other POST under sites (lists, items, drives, pages, permissions, term store), including root:/path: addressed forms. |
 | PUT | `v1.0/sites/**` | write | site trees | Any other PUT under sites (lists, items, drives, pages, permissions, term store), including root:/path: addressed forms. |
 | PATCH | `v1.0/sites/**` | write | site trees | Any other PATCH under sites (lists, items, drives, pages, permissions, term store), including root:/path: addressed forms. |
 | DELETE | `v1.0/sites/**` | write | site trees | Any other DELETE under sites (lists, items, drives, pages, permissions, term store), including root:/path: addressed forms. |
-| POST | `v1.0/groups/{id}/sites/**` | write | site trees | Any other POST under a group's team site, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/sites/**` | write | site trees | Any other PUT under a group's team site, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/sites/**` | write | site trees | Any other PATCH under a group's team site, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/sites/**` | write | site trees | Any other DELETE under a group's team site, including root:/path: addressed forms. |
+| POST | `v1.0/groups/{id}/sites/**` | write | site trees | Any other POST under a group’s team site, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/sites/**` | write | site trees | Any other PUT under a group’s team site, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/sites/**` | write | site trees | Any other PATCH under a group’s team site, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/sites/**` | write | site trees | Any other DELETE under a group’s team site, including root:/path: addressed forms. |
 | GET | `v1.0/shares/**` | write | shares | Open a sharing link or share ID. Kept out of read: a Prefer: redeemSharingLink header makes this GET grant the caller durable access. |
 | POST | `v1.0/shares/{id}/permission/grant` | write | shares | Grant users access to a sharing link. |
 | DELETE | `v1.0/shares/{id}/permission` | write | shares | Delete the permission behind a sharing link. |

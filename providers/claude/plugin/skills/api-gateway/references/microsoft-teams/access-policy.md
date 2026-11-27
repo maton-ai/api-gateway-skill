@@ -210,16 +210,16 @@ The Microsoft Teams endpoints Maton has reviewed, each marked read or write, for
 | POST | `v1.0/chats/{id}/installedApps` | write | apps | Add an installed app to a chat. |
 | DELETE | `v1.0/chats/{id}/installedApps/{id}` | write | apps | Remove an installed app from a chat. |
 | POST | `v1.0/chats/{id}/installedApps/{id}/upgrade` | write | apps | Upgrade an app installed in a chat. |
-| GET | `v1.0/appCatalogs/teamsApps/**` | read | apps | Read the organization's Teams app catalog: apps, app definitions and bots. |
-| POST | `v1.0/appCatalogs/teamsApps` | write | apps | Publish an app to the organization's Teams app catalog. |
+| GET | `v1.0/appCatalogs/teamsApps/**` | read | apps | Read the organization’s Teams app catalog: apps, app definitions and bots. |
+| POST | `v1.0/appCatalogs/teamsApps` | write | apps | Publish an app to the organization’s Teams app catalog. |
 | POST | `v1.0/appCatalogs/teamsApps/{id}/appDefinitions` | write | apps | Publish a new version of an app in the Teams app catalog. |
 | PATCH | `v1.0/appCatalogs/teamsApps/{id}/appDefinitions/{id}` | write | apps | Update or approve an app definition in the Teams app catalog. |
-| DELETE | `v1.0/appCatalogs/teamsApps/{id}` | write | apps | Remove an app from the organization's Teams app catalog. |
+| DELETE | `v1.0/appCatalogs/teamsApps/{id}` | write | apps | Remove an app from the organization’s Teams app catalog. |
 | GET | `v1.0/teams/{id}/members/**` | read | team members | Read anything under the members of a team. |
 | GET | `v1.0/teams/{id}/members` | read | team members | List members of a team. |
 | GET | `v1.0/teams/{id}/members/{id}` | read | team members | Get a member of a team. |
 | POST | `v1.0/teams/{id}/members` | write | team members | Add a member to a team. |
-| PATCH | `v1.0/teams/{id}/members/{id}` | write | team members | Update a member's role in a team. |
+| PATCH | `v1.0/teams/{id}/members/{id}` | write | team members | Update a member’s role in a team. |
 | DELETE | `v1.0/teams/{id}/members/{id}` | write | team members | Remove a member from a team. |
 | POST | `v1.0/teams/{id}/members/add` | write | team members | Add several members to a team in one request. |
 | POST | `v1.0/teams/{id}/members/remove` | write | team members | Remove several members from a team in one request. |
@@ -276,7 +276,7 @@ The Microsoft Teams endpoints Maton has reviewed, each marked read or write, for
 | GET | `v1.0/teams/{id}/channels/{id}/members` | read | channel members | List members of a channel. |
 | GET | `v1.0/teams/{id}/channels/{id}/members/{id}` | read | channel members | Get a member of a channel. |
 | POST | `v1.0/teams/{id}/channels/{id}/members` | write | channel members | Add a member to a channel. |
-| PATCH | `v1.0/teams/{id}/channels/{id}/members/{id}` | write | channel members | Update a member's role in a channel. |
+| PATCH | `v1.0/teams/{id}/channels/{id}/members/{id}` | write | channel members | Update a member’s role in a channel. |
 | DELETE | `v1.0/teams/{id}/channels/{id}/members/{id}` | write | channel members | Remove a member from a channel. |
 | POST | `v1.0/teams/{id}/channels/{id}/members/add` | write | channel members | Add several members to a channel in one request. |
 | POST | `v1.0/teams/{id}/channels/{id}/members/remove` | write | channel members | Remove several members from a channel in one request. |
@@ -319,7 +319,7 @@ The Microsoft Teams endpoints Maton has reviewed, each marked read or write, for
 | POST | `v1.0/chats/{id}/markChatReadForUser` | write | chats | Mark a chat as read for a user. |
 | POST | `v1.0/chats/{id}/markChatUnreadForUser` | write | chats | Mark a chat as unread for a user. |
 | POST | `v1.0/chats/{id}/sendActivityNotification` | write | chats | Send an activity feed notification in the scope of a chat. |
-| POST | `v1.0/chats/{id}/removeAllAccessForUser` | write | chats | Remove a user's access to a chat. |
+| POST | `v1.0/chats/{id}/removeAllAccessForUser` | write | chats | Remove a user’s access to a chat. |
 | POST | `v1.0/chats/{id}/completeMigration` | write | chats | Complete the migration of a chat. |
 | POST | `v1.0/chats/{id}/startMigration` | write | chats | Start migrating messages into a chat. |
 | POST | `v1.0/chats/{id}/pinnedMessages` | write | chats | Pin a message in a chat. |
@@ -353,7 +353,7 @@ The Microsoft Teams endpoints Maton has reviewed, each marked read or write, for
 | GET | `v1.0/chats/{id}/members` | read | chat members | List members of a chat. |
 | GET | `v1.0/chats/{id}/members/{id}` | read | chat members | Get a member of a chat. |
 | POST | `v1.0/chats/{id}/members` | write | chat members | Add a member to a chat. |
-| PATCH | `v1.0/chats/{id}/members/{id}` | write | chat members | Update a member's role in a chat. |
+| PATCH | `v1.0/chats/{id}/members/{id}` | write | chat members | Update a member’s role in a chat. |
 | DELETE | `v1.0/chats/{id}/members/{id}` | write | chat members | Remove a member from a chat. |
 | POST | `v1.0/chats/{id}/members/add` | write | chat members | Add several members to a chat in one request. |
 | POST | `v1.0/chats/{id}/members/remove` | write | chat members | Remove several members from a chat in one request. |
@@ -440,11 +440,11 @@ The Microsoft Teams endpoints Maton has reviewed, each marked read or write, for
 | GET | `v1.0/communications/presences` | read | presence | List presence objects. |
 | GET | `v1.0/communications/presences/{id}` | read | presence | Get the presence of a user by id. |
 | POST | `v1.0/communications/getPresencesByUserId` | read | presence | Get the presence of several users by id; POST only carries the id list. |
-| POST | `v1.0/communications/presences/{id}/setPresence` | write | presence | Change a user's presence (setPresence). |
-| POST | `v1.0/communications/presences/{id}/clearPresence` | write | presence | Change a user's presence (clearPresence). |
-| POST | `v1.0/communications/presences/{id}/setUserPreferredPresence` | write | presence | Change a user's presence (setUserPreferredPresence). |
-| POST | `v1.0/communications/presences/{id}/clearUserPreferredPresence` | write | presence | Change a user's presence (clearUserPreferredPresence). |
-| POST | `v1.0/communications/presences/{id}/setStatusMessage` | write | presence | Change a user's presence (setStatusMessage). |
+| POST | `v1.0/communications/presences/{id}/setPresence` | write | presence | Change a user’s presence (setPresence). |
+| POST | `v1.0/communications/presences/{id}/clearPresence` | write | presence | Change a user’s presence (clearPresence). |
+| POST | `v1.0/communications/presences/{id}/setUserPreferredPresence` | write | presence | Change a user’s presence (setUserPreferredPresence). |
+| POST | `v1.0/communications/presences/{id}/clearUserPreferredPresence` | write | presence | Change a user’s presence (clearUserPreferredPresence). |
+| POST | `v1.0/communications/presences/{id}/setStatusMessage` | write | presence | Change a user’s presence (setStatusMessage). |
 | GET | `v1.0/me` | read | directory | Get the profile of the signed-in user. |
 | GET | `v1.0/users` | read | directory | List or search users in the organization. |
 | GET | `v1.0/users/{id}` | read | directory | Get a user by id or userPrincipalName. |

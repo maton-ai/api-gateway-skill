@@ -55,27 +55,27 @@ The Gmail endpoints Maton has reviewed, each marked read or write, for building 
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| GET | `gmail/v1/users/{id}/drafts` | read | drafts | Lists the drafts in the user's mailbox. |
+| GET | `gmail/v1/users/{id}/drafts` | read | drafts | Lists the drafts in the user’s mailbox. |
 | POST | `gmail/v1/users/{id}/drafts` | write | drafts | Creates a draft with the `DRAFT` label. |
 | POST | `gmail/v1/users/{id}/drafts/send` | write | drafts | Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers. |
 | GET | `gmail/v1/users/{id}/drafts/{id}` | read | drafts | Gets the specified draft. |
-| PUT | `gmail/v1/users/{id}/drafts/{id}` | write | drafts | Replaces a draft's content. |
+| PUT | `gmail/v1/users/{id}/drafts/{id}` | write | drafts | Replaces a draft’s content. |
 | DELETE | `gmail/v1/users/{id}/drafts/{id}` | write | drafts | Immediately and permanently deletes the specified draft. |
 | POST | `upload/gmail/v1/users/{id}/drafts` | write | drafts | Creates a draft with the `DRAFT` label. (media upload) |
 | POST | `upload/gmail/v1/users/{id}/drafts/send` | write | drafts | Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers. (media upload) |
-| PUT | `upload/gmail/v1/users/{id}/drafts/{id}` | write | drafts | Replaces a draft's content. (media upload) |
+| PUT | `upload/gmail/v1/users/{id}/drafts/{id}` | write | drafts | Replaces a draft’s content. (media upload) |
 | GET | `gmail/v1/users/{id}/history` | read | history | Lists the history of all changes to the given mailbox. |
-| GET | `gmail/v1/users/{id}/labels` | read | labels | Lists all labels in the user's mailbox. |
+| GET | `gmail/v1/users/{id}/labels` | read | labels | Lists all labels in the user’s mailbox. |
 | POST | `gmail/v1/users/{id}/labels` | write | labels | Creates a label. |
 | GET | `gmail/v1/users/{id}/labels/{id}` | read | labels | Gets the specified label. |
 | PUT | `gmail/v1/users/{id}/labels/{id}` | write | labels | Updates the specified label. |
 | PATCH | `gmail/v1/users/{id}/labels/{id}` | write | labels | Patch the specified label. |
-| DELETE | `gmail/v1/users/{id}/labels/{id}` | write | labels | Immediately and permanently deletes the specified label and removes it from any messages and threads that it's applied to. |
-| GET | `gmail/v1/users/{id}/messages` | read | messages | Lists the messages in the user's mailbox. |
-| POST | `gmail/v1/users/{id}/messages` | write | messages | Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and classification. |
+| DELETE | `gmail/v1/users/{id}/labels/{id}` | write | labels | Immediately and permanently deletes the specified label and removes it from any messages and threads that it’s applied to. |
+| GET | `gmail/v1/users/{id}/messages` | read | messages | Lists the messages in the user’s mailbox. |
+| POST | `gmail/v1/users/{id}/messages` | write | messages | Directly inserts a message into only this user’s mailbox similar to `IMAP APPEND`, bypassing most scanning and classification. |
 | POST | `gmail/v1/users/{id}/messages/batchDelete` | write | messages | Deletes many messages by message ID. |
 | POST | `gmail/v1/users/{id}/messages/batchModify` | write | messages | Modifies the labels and the Classification Label values on the specified messages. |
-| POST | `gmail/v1/users/{id}/messages/import` | write | messages | Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP. |
+| POST | `gmail/v1/users/{id}/messages/import` | write | messages | Imports a message into only this user’s mailbox, with standard email delivery scanning and classification similar to receiving via SMTP. |
 | POST | `gmail/v1/users/{id}/messages/send` | write | messages | Sends the specified message to the recipients in the `To`, `Cc`, and `Bcc` headers. |
 | GET | `gmail/v1/users/{id}/messages/{id}` | read | messages | Gets the specified message. |
 | DELETE | `gmail/v1/users/{id}/messages/{id}` | write | messages | Immediately and permanently deletes the specified message. |
@@ -83,13 +83,13 @@ The Gmail endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `gmail/v1/users/{id}/messages/{id}/modify` | write | messages | Modifies the labels and the Classification Label values on the specified message. |
 | POST | `gmail/v1/users/{id}/messages/{id}/trash` | write | messages | Moves the specified message to the trash. |
 | POST | `gmail/v1/users/{id}/messages/{id}/untrash` | write | messages | Removes the specified message from the trash. |
-| POST | `upload/gmail/v1/users/{id}/messages` | write | messages | Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and classification. (media upload) |
-| POST | `upload/gmail/v1/users/{id}/messages/import` | write | messages | Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP. (media upload) |
+| POST | `upload/gmail/v1/users/{id}/messages` | write | messages | Directly inserts a message into only this user’s mailbox similar to `IMAP APPEND`, bypassing most scanning and classification. (media upload) |
+| POST | `upload/gmail/v1/users/{id}/messages/import` | write | messages | Imports a message into only this user’s mailbox, with standard email delivery scanning and classification similar to receiving via SMTP. (media upload) |
 | POST | `upload/gmail/v1/users/{id}/messages/send` | write | messages | Sends the specified message to the recipients in the `To`, `Cc`, and `Bcc` headers. (media upload) |
 | GET | `gmail/v1/users/{id}/settings/autoForwarding` | read | settings | Gets the auto-forwarding setting for the specified account. |
 | PUT | `gmail/v1/users/{id}/settings/autoForwarding` | write | settings | Updates the auto-forwarding setting for the specified account. |
 | GET | `gmail/v1/users/{id}/settings/cse/identities` | read | settings | Lists the client-side encrypted identities for an authenticated user. |
-| POST | `gmail/v1/users/{id}/settings/cse/identities` | write | settings | Creates and configures a client-side encryption identity that's authorized to send mail from the user account. |
+| POST | `gmail/v1/users/{id}/settings/cse/identities` | write | settings | Creates and configures a client-side encryption identity that’s authorized to send mail from the user account. |
 | GET | `gmail/v1/users/{id}/settings/cse/identities/{id}` | read | settings | Retrieves a client-side encryption identity configuration. |
 | PATCH | `gmail/v1/users/{id}/settings/cse/identities/{id}` | write | settings | Associates a different key pair with an existing client-side encryption identity. |
 | DELETE | `gmail/v1/users/{id}/settings/cse/identities/{id}` | write | settings | Deletes a client-side encryption identity. |
@@ -131,13 +131,13 @@ The Gmail endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `gmail/v1/users/{id}/settings/sendAs/{id}/verify` | write | settings | Sends a verification email to the specified send-as alias address. |
 | GET | `gmail/v1/users/{id}/settings/vacation` | read | settings | Gets vacation responder settings. |
 | PUT | `gmail/v1/users/{id}/settings/vacation` | write | settings | Updates vacation responder settings. |
-| GET | `gmail/v1/users/{id}/threads` | read | threads | Lists the threads in the user's mailbox. |
+| GET | `gmail/v1/users/{id}/threads` | read | threads | Lists the threads in the user’s mailbox. |
 | GET | `gmail/v1/users/{id}/threads/{id}` | read | threads | Gets the specified thread. |
 | DELETE | `gmail/v1/users/{id}/threads/{id}` | write | threads | Immediately and permanently deletes the specified thread. |
 | POST | `gmail/v1/users/{id}/threads/{id}/modify` | write | threads | Modifies the labels applied to the thread. |
 | POST | `gmail/v1/users/{id}/threads/{id}/trash` | write | threads | Moves the specified thread to the trash. |
 | POST | `gmail/v1/users/{id}/threads/{id}/untrash` | write | threads | Removes the specified thread from the trash. |
-| GET | `gmail/v1/users/{id}/profile` | read | users | Gets the current user's Gmail profile. |
+| GET | `gmail/v1/users/{id}/profile` | read | users | Gets the current user’s Gmail profile. |
 | POST | `gmail/v1/users/{id}/stop` | write | users | Turn off push notification delivery for the given user mailbox. |
 | POST | `gmail/v1/users/{id}/watch` | write | users | Set up or update a push notification watch on the given user mailbox. |
 | POST | `batch/gmail/v1` | write | batch | Send several Gmail API calls in one request. |

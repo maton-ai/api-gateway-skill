@@ -146,7 +146,7 @@ The Box endpoints Maton has reviewed, each marked read or write, for building cu
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| POST | `2.0/ai/ask` | write | ai | Sends an AI request to supported LLMs and returns an answer specifically focused on the user's question given the provided context. |
+| POST | `2.0/ai/ask` | write | ai | Sends an AI request to supported LLMs and returns an answer specifically focused on the user’s question given the provided context. |
 | POST | `2.0/ai/extract` | write | ai | Sends an AI request to supported Large Language Models (LLMs) and extracts metadata in form of key-value pairs. |
 | POST | `2.0/ai/extract_structured` | write | ai | Sends an AI request to supported Large Language Models (LLMs) and returns extracted metadata as a set of key-value pairs. |
 | POST | `2.0/ai/text_gen` | write | ai | Sends an AI request to supported Large Language Models (LLMs) and returns generated text based on the provided prompt. |
@@ -163,7 +163,7 @@ The Box endpoints Maton has reviewed, each marked read or write, for building cu
 | GET | `2.0/collaboration_whitelist_exempt_targets` | read | collaboration_whitelist_exempt_targets | Returns a list of users who have been exempt from the collaboration domain restrictions. |
 | POST | `2.0/collaboration_whitelist_exempt_targets` | write | collaboration_whitelist_exempt_targets | Exempts a user from the restrictions set out by the allowed list of domains for collaborations. |
 | GET | `2.0/collaboration_whitelist_exempt_targets/{id}` | read | collaboration_whitelist_exempt_targets | Returns a users who has been exempt from the collaboration domain restrictions. |
-| DELETE | `2.0/collaboration_whitelist_exempt_targets/{id}` | write | collaboration_whitelist_exempt_targets | Removes a user's exemption from the restrictions set out by the allowed list of domains for collaborations. |
+| DELETE | `2.0/collaboration_whitelist_exempt_targets/{id}` | write | collaboration_whitelist_exempt_targets | Removes a user’s exemption from the restrictions set out by the allowed list of domains for collaborations. |
 | GET | `2.0/collaborations` | read | collaborations | Retrieves all pending collaboration invites for this user. |
 | POST | `2.0/collaborations` | write | collaborations | Adds a collaboration for a single user or a single group to a file or folder. |
 | GET | `2.0/collaborations/{id}` | read | collaborations | Retrieves a single collaboration. |
@@ -229,7 +229,7 @@ The Box endpoints Maton has reviewed, each marked read or write, for building cu
 | POST | `api/2.0/files/upload_sessions/{id}/commit` | write | files | Close an upload session and create a file from the uploaded chunks. |
 | GET | `api/2.0/files/upload_sessions/{id}/parts` | read | files | Return a list of the chunks uploaded to the upload session so far. |
 | POST | `api/2.0/files/upload_sessions/{id}/plan` | write | files | Plan an upload session by checking which parts already exist on the server. |
-| POST | `api/2.0/files/{id}/content` | write | files | Update a file's content. |
+| POST | `api/2.0/files/{id}/content` | write | files | Update a file’s content. |
 | POST | `api/2.0/files/{id}/upload_sessions` | write | files | Creates an upload session for an existing file. |
 | GET | `2.0/folder_locks` | read | folder_locks | Retrieves folder lock details for a given folder. |
 | POST | `2.0/folder_locks` | write | folder_locks | Creates a folder lock on a folder, preventing it from being moved and/or deleted. |
@@ -260,21 +260,21 @@ The Box endpoints Maton has reviewed, each marked read or write, for building cu
 | DELETE | `2.0/folders/{id}/watermark` | write | folders | Removes the watermark from a folder. |
 | POST | `2.0/group_memberships` | write | group_memberships | Creates a group membership. |
 | GET | `2.0/group_memberships/{id}` | read | group_memberships | Retrieves a specific group membership. |
-| PUT | `2.0/group_memberships/{id}` | write | group_memberships | Updates a user's group membership. |
+| PUT | `2.0/group_memberships/{id}` | write | group_memberships | Updates a user’s group membership. |
 | DELETE | `2.0/group_memberships/{id}` | write | group_memberships | Deletes a specific group membership. |
 | GET | `2.0/groups` | read | groups | Retrieves all of the groups for a given enterprise. |
 | POST | `2.0/groups` | write | groups | Creates a new group of users in an enterprise. |
-| POST | `2.0/groups/terminate_sessions` | write | groups | Validates the roles and permissions of the group, and creates asynchronous jobs to terminate the group's sessions. |
+| POST | `2.0/groups/terminate_sessions` | write | groups | Validates the roles and permissions of the group, and creates asynchronous jobs to terminate the group’s sessions. |
 | GET | `2.0/groups/{id}` | read | groups | Retrieves information about a group. |
 | PUT | `2.0/groups/{id}` | write | groups | Updates a specific group. |
 | DELETE | `2.0/groups/{id}` | write | groups | Permanently deletes a group. |
 | GET | `2.0/groups/{id}/collaborations` | read | groups | Retrieves all the collaborations for a group. |
 | GET | `2.0/groups/{id}/memberships` | read | groups | Retrieves all the members for a group. |
-| GET | `2.0/integration_mappings/slack` | read | integration_mappings | Lists Slack integration mappings in a users' enterprise. |
+| GET | `2.0/integration_mappings/slack` | read | integration_mappings | Lists Slack integration mappings in a users’ enterprise. |
 | POST | `2.0/integration_mappings/slack` | write | integration_mappings | Creates a Slack integration mapping by mapping a Slack channel to a Box item. |
 | PUT | `2.0/integration_mappings/slack/{id}` | write | integration_mappings | Updates a Slack integration mapping. |
 | DELETE | `2.0/integration_mappings/slack/{id}` | write | integration_mappings | Deletes a Slack integration mapping. |
-| GET | `2.0/integration_mappings/teams` | read | integration_mappings | Lists Teams integration mappings in a users' enterprise. |
+| GET | `2.0/integration_mappings/teams` | read | integration_mappings | Lists Teams integration mappings in a users’ enterprise. |
 | POST | `2.0/integration_mappings/teams` | write | integration_mappings | Creates a Teams integration mapping by mapping a Teams channel to a Box item. |
 | PUT | `2.0/integration_mappings/teams/{id}` | write | integration_mappings | Updates a Teams integration mapping. |
 | DELETE | `2.0/integration_mappings/teams/{id}` | write | integration_mappings | Deletes a Teams integration mapping. |
@@ -312,7 +312,7 @@ The Box endpoints Maton has reviewed, each marked read or write, for building cu
 | PATCH | `2.0/metadata_taxonomies/{id}/{id}/nodes/{id}` | write | metadata_taxonomies | Updates an existing metadata taxonomy node. |
 | DELETE | `2.0/metadata_taxonomies/{id}/{id}/nodes/{id}` | write | metadata_taxonomies | Delete a metadata taxonomy node. |
 | GET | `2.0/metadata_templates` | read | metadata_templates | Finds a metadata template by searching for the ID of an instance of the template. |
-| GET | `2.0/metadata_templates/enterprise` | read | metadata_templates | Used to retrieve all metadata templates created to be used specifically within the user's enterprise. |
+| GET | `2.0/metadata_templates/enterprise` | read | metadata_templates | Used to retrieve all metadata templates created to be used specifically within the user’s enterprise. |
 | GET | `2.0/metadata_templates/enterprise/securityClassification-6VMVochwUWo/schema` | read | metadata_templates | Retrieves the classification metadata template and lists all the classifications available to this enterprise. |
 | PUT | `2.0/metadata_templates/enterprise/securityClassification-6VMVochwUWo/schema` | write | metadata_templates | Adds one or more new classifications to the list of classifications available to the enterprise. |
 | GET | `2.0/metadata_templates/global` | read | metadata_templates | Used to retrieve all generic, global metadata templates available to all enterprises using Box. |
@@ -390,17 +390,17 @@ The Box endpoints Maton has reviewed, each marked read or write, for building cu
 | GET | `2.0/users` | read | users | Returns a list of all users for the Enterprise along with their user_id, public_name, and login. |
 | POST | `2.0/users` | write | users | Creates a new managed user in an enterprise. |
 | GET | `2.0/users/me` | read | users | Retrieves information about the user who is currently authenticated. |
-| POST | `2.0/users/terminate_sessions` | write | users | Validates the roles and permissions of the user, and creates asynchronous jobs to terminate the user's sessions. |
+| POST | `2.0/users/terminate_sessions` | write | users | Validates the roles and permissions of the user, and creates asynchronous jobs to terminate the user’s sessions. |
 | GET | `2.0/users/{id}` | read | users | Retrieves information about a user in the enterprise. |
 | PUT | `2.0/users/{id}` | write | users | Updates a managed or app user in an enterprise. |
 | DELETE | `2.0/users/{id}` | write | users | Deletes a user. |
-| GET | `2.0/users/{id}/avatar` | read | users | Retrieves an image of a the user's avatar. |
+| GET | `2.0/users/{id}/avatar` | read | users | Retrieves an image of a the user’s avatar. |
 | POST | `2.0/users/{id}/avatar` | write | users | Adds or updates a user avatar. |
 | DELETE | `2.0/users/{id}/avatar` | write | users | Removes an existing user avatar. |
 | GET | `2.0/users/{id}/email_aliases` | read | users | Retrieves all email aliases for a user. |
 | POST | `2.0/users/{id}/email_aliases` | write | users | Adds a new email alias to a user account.. |
 | DELETE | `2.0/users/{id}/email_aliases/{id}` | write | users | Removes an email alias from a user. |
-| PUT | `2.0/users/{id}/folders/0` | write | users | Move all of the items (files, folders and workflows) owned by a user into another user's account. |
+| PUT | `2.0/users/{id}/folders/0` | write | users | Move all of the items (files, folders and workflows) owned by a user into another user’s account. |
 | GET | `2.0/users/{id}/memberships` | read | users | Retrieves all the groups for a user. |
 | POST | `2.0/web_links` | write | web_links | Creates a web link object within a folder. |
 | GET | `2.0/web_links/{id}` | read | web_links | Retrieve information about a web link. |

@@ -73,9 +73,9 @@ The Google Tag Manager endpoints Maton has reviewed, each marked read or write, 
 | GET | `tagmanager/v2/accounts/{id}/containers/{id}/destinations` | read | containers | Lists all Destinations linked to a GTM Container. |
 | GET | `tagmanager/v2/accounts/{id}/containers/{id}/destinations/{id}` | read | containers | Gets a Destination. |
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}/destinations:link` | write | containers | Adds a Destination to this Container and removes it from the Container to which it is currently linked. |
-| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments` | write | containers | Lists all GTM Environments of a GTM Container. Kept out of read: returns each environment's authorization code. |
+| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments` | write | containers | Lists all GTM Environments of a GTM Container. Kept out of read: returns each environment’s authorization code. |
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}/environments` | write | containers | Creates a GTM Environment. |
-| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Gets a GTM Environment. Kept out of read: returns the environment's authorization code. |
+| GET | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Gets a GTM Environment. Kept out of read: returns the environment’s authorization code. |
 | PUT | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Updates a GTM Environment. |
 | DELETE | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}` | write | containers | Deletes a GTM Environment. |
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}/environments/{id}:reauthorize` | write | containers | Re-generates the authorization code for a GTM Environment. |
@@ -163,7 +163,7 @@ The Google Tag Manager endpoints Maton has reviewed, each marked read or write, 
 | POST | `tagmanager/v2/accounts/{id}/containers/{id}:move_tag_id` | write | containers | Move Tag ID out of a Container. |
 | GET | `tagmanager/v2/accounts/{id}/containers/{id}:snippet` | read | containers | Gets the tagging snippet for a Container. |
 | GET | `tagmanager/v2/accounts/{id}/user_permissions` | read | user_permissions | List all users that have access to the account along with Account and Container user access granted to each of them. |
-| POST | `tagmanager/v2/accounts/{id}/user_permissions` | write | user_permissions | Creates a user's Account & Container access. |
-| GET | `tagmanager/v2/accounts/{id}/user_permissions/{id}` | read | user_permissions | Gets a user's Account & Container access. |
-| PUT | `tagmanager/v2/accounts/{id}/user_permissions/{id}` | write | user_permissions | Updates a user's Account & Container access. |
+| POST | `tagmanager/v2/accounts/{id}/user_permissions` | write | user_permissions | Creates a user’s Account & Container access. |
+| GET | `tagmanager/v2/accounts/{id}/user_permissions/{id}` | read | user_permissions | Gets a user’s Account & Container access. |
+| PUT | `tagmanager/v2/accounts/{id}/user_permissions/{id}` | write | user_permissions | Updates a user’s Account & Container access. |
 | DELETE | `tagmanager/v2/accounts/{id}/user_permissions/{id}` | write | user_permissions | Removes a user from the account, revoking access to it and all of its containers. |

@@ -246,7 +246,7 @@ The Mailgun endpoints Maton has reviewed, each marked read or write, for buildin
 | DELETE | `v3/forwards/{id}` | write | forwards | Delete a single forward rule by ID. |
 | GET | `v2/ip_whitelist` | read | ip-allowlist | List Mailgun account IP allowlist entries. |
 | POST | `v2/ip_whitelist` | write | ip-allowlist | Add Mailgun account IP allowlist entry. |
-| PUT | `v2/ip_whitelist` | write | ip-allowlist | Update individual Mailgun account IP allowlist entry's description. |
+| PUT | `v2/ip_whitelist` | write | ip-allowlist | Update individual Mailgun account IP allowlist entry’s description. |
 | DELETE | `v2/ip_whitelist` | write | ip-allowlist | Delete Mailgun account IP allowlist entry. |
 | GET | `v1/dynamic_pools/domains` | read | ip-pools | List all domains assigned to dynamic IP pools. |
 | GET | `v1/dynamic_pools/domains/{id}/history` | read | ip-pools | List domain history. |
@@ -390,8 +390,8 @@ The Mailgun endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v3/{id}/unsubscribes/{id}` | read | unsubscribes | Lookup unsubscribe record. |
 | DELETE | `v3/{id}/unsubscribes/{id}` | write | unsubscribes | Remove unsubscribe. |
 | GET | `v5/users` | read | users | Get users on an account. |
-| GET | `v5/users/me` | read | users | Get one's own user details. |
-| GET | `v5/users/{id}` | read | users | Get a user's details. |
+| GET | `v5/users/me` | read | users | Get one’s own user details. |
+| GET | `v5/users/{id}` | read | users | Get a user’s details. |
 | GET | `v1/webhooks` | read | webhooks | List account-level webhooks. |
 | POST | `v1/webhooks` | write | webhooks | Create an account-level webhook. |
 | DELETE | `v1/webhooks` | write | webhooks | Delete account-level webhooks. |

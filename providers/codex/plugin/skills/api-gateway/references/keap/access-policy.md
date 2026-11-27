@@ -236,7 +236,7 @@ The Keap endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `crm/rest/v2/affiliates/{id}/payments` | read | affiliate | Retrieves a list of affiliate payments. |
 | GET | `crm/rest/v2/affiliates/{id}/referrals` | read | affiliate | Retrieves all referrals belonging to the given affiliate. |
 | POST | `crm/rest/v2/affiliates/{id}:assignToProgram` | write | affiliate | Assigns an Affiliate to Commission Program. |
-| GET | `crm/rest/v2/affiliates/{id}:commissions` | read | affiliate | Retrieve a list of Affiliate's Commissions. |
+| GET | `crm/rest/v2/affiliates/{id}:commissions` | read | affiliate | Retrieve a list of Affiliate’s Commissions. |
 | POST | `crm/rest/v2/affiliates/{id}:removeFromProgram` | write | affiliate | Removes an Affiliate from a Commission Program. |
 | GET | `crm/rest/v2/automations` | read | automation | Retrieves a list of automations. |
 | DELETE | `crm/rest/v2/automations` | write | automation | Deletes a single automation. |
@@ -334,7 +334,7 @@ The Keap endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `crm/rest/v2/files/{id}` | read | files | Retrieves a file. |
 | POST | `crm/rest/v2/files/{id}` | write | files | Updates a file using multipart/form-data. |
 | DELETE | `crm/rest/v2/files/{id}` | write | files | Deletes a specified file. |
-| GET | `crm/rest/v2/files/{id}:data` | read | files | Retrieves a file's data. |
+| GET | `crm/rest/v2/files/{id}:data` | read | files | Retrieves a file’s data. |
 | GET | `crm/rest/v2/discounts/freeTrials` | read | free-trial-discounts | Retrieves a list of Subscription Free Trial Discounts. |
 | POST | `crm/rest/v2/discounts/freeTrials` | write | free-trial-discounts | Creates a Subscription Free Trial Discount. |
 | GET | `crm/rest/v2/discounts/freeTrials/{id}` | read | free-trial-discounts | Retrieves a Subscription Free Trial Discount. |
@@ -356,7 +356,7 @@ The Keap endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `crm/rest/v2/leadSources/{id}/expenses/{id}` | read | lead-source-expenses | Retrieves a single Lead Source Expense for a given ID. |
 | PATCH | `crm/rest/v2/leadSources/{id}/expenses/{id}` | write | lead-source-expenses | Updates a new Lead Source Expense. |
 | DELETE | `crm/rest/v2/leadSources/{id}/expenses/{id}` | write | lead-source-expenses | Deletes a lead source expense by ID. |
-| GET | `crm/rest/v2/leadSources/{id}/recurringExpenses` | read | lead-source-recurring-expenses | Retrieves a list of recurring expenses with lead_source_id and optional 'filter' query param. |
+| GET | `crm/rest/v2/leadSources/{id}/recurringExpenses` | read | lead-source-recurring-expenses | Retrieves a list of recurring expenses with lead_source_id and optional ’filter’ query param. |
 | POST | `crm/rest/v2/leadSources/{id}/recurringExpenses` | write | lead-source-recurring-expenses | Creates a new Lead Source Recurring Expense. |
 | GET | `crm/rest/v2/leadSources/{id}/recurringExpenses/{id}` | read | lead-source-recurring-expenses | Retrieves a Lead Source Recurring Expense using leadSourceId and leadSourceRecurringExpenseId. |
 | PATCH | `crm/rest/v2/leadSources/{id}/recurringExpenses/{id}` | write | lead-source-recurring-expenses | Updates a Lead Source Recurring Expense. |
@@ -493,7 +493,7 @@ The Keap endpoints Maton has reviewed, each marked read or write, for building c
 | DELETE | `crm/rest/v2/products/{id}` | write | products | Deletes a single product. |
 | POST | `crm/rest/v2/products/{id}/images` | write | products | Creates the Product Image file and uploads it to the specified Product. |
 | DELETE | `crm/rest/v2/products/{id}/images` | write | products | Deletes the Product Image from the specified Product. |
-| GET | `crm/rest/v2/products/{id}/images/legacyImageData` | read | products | Retrieves the product's legacy image. |
+| GET | `crm/rest/v2/products/{id}/images/legacyImageData` | read | products | Retrieves the product’s legacy image. |
 | GET | `crm/rest/v2/products/{id}/options` | read | products | Retrieves all options of a Product. |
 | POST | `crm/rest/v2/products/{id}/options` | write | products | Creates a new product option. |
 | GET | `crm/rest/v2/products/{id}/options/{id}` | read | products | Retrieves a Product Option. |
@@ -590,6 +590,6 @@ The Keap endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `crm/rest/v2/users` | read | users | Retrieves a list of users. |
 | GET | `crm/rest/v2/users/{id}` | read | users | Retrieves a specific User. |
 | PATCH | `crm/rest/v2/users/{id}` | write | users | Updates information on a specific User. |
-| GET | `crm/rest/v2/users/{id}/signature` | read | users | Retrieves a HTML snippet that contains the user's email signature. |
+| GET | `crm/rest/v2/users/{id}/signature` | read | users | Retrieves a HTML snippet that contains the user’s email signature. |
 | GET | `crm/rest/v2/webforms` | read | webforms | Retrieves a list of webforms. |
 | GET | `crm/rest/v2/webforms/{id}:data` | read | webforms | Returns the HTML. |

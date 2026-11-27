@@ -217,10 +217,10 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `v2/teams/{id}/booking-limit-pools` | write | booking limit pools | Create a booking limit pool. |
 | PATCH | `v2/teams/{id}/booking-limit-pools/{id}` | write | booking limit pools | Update a booking limit pool. |
 | DELETE | `v2/teams/{id}/booking-limit-pools/{id}` | write | booking limit pools | Delete a booking limit pool. |
-| GET | `v2/teams/{id}/booking-limit-pools/{id}/hosts` | read | booking limit pools | List a pool's hosts and their limits. |
-| PUT | `v2/teams/{id}/booking-limit-pools/{id}/hosts/{id}` | write | booking limit pools | Replace a host's limit for a pool. |
-| PATCH | `v2/teams/{id}/booking-limit-pools/{id}/hosts/{id}` | write | booking limit pools | Set a host's limit for a pool. |
-| DELETE | `v2/teams/{id}/booking-limit-pools/{id}/hosts/{id}` | write | booking limit pools | Clear a host's limit for a pool. |
+| GET | `v2/teams/{id}/booking-limit-pools/{id}/hosts` | read | booking limit pools | List a pool’s hosts and their limits. |
+| PUT | `v2/teams/{id}/booking-limit-pools/{id}/hosts/{id}` | write | booking limit pools | Replace a host’s limit for a pool. |
+| PATCH | `v2/teams/{id}/booking-limit-pools/{id}/hosts/{id}` | write | booking limit pools | Set a host’s limit for a pool. |
+| DELETE | `v2/teams/{id}/booking-limit-pools/{id}/hosts/{id}` | write | booking limit pools | Clear a host’s limit for a pool. |
 | GET | `v2/bookings` | read | bookings | Get all bookings. |
 | POST | `v2/bookings` | write | bookings | Create a booking. |
 | GET | `v2/bookings/by-seat/{id}` | read | bookings | Get a booking by seat UID. |
@@ -231,7 +231,7 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/bookings/{id}/attendees` | read | bookings | Get all attendees for a booking. |
 | POST | `v2/bookings/{id}/attendees` | write | bookings | Add an attendee to a booking. |
 | GET | `v2/bookings/{id}/attendees/{id}` | read | bookings | Get a specific attendee for a booking. |
-| GET | `v2/bookings/{id}/calendar-links` | read | bookings | Get 'Add to Calendar' links for a booking. |
+| GET | `v2/bookings/{id}/calendar-links` | read | bookings | Get ’Add to Calendar’ links for a booking. |
 | POST | `v2/bookings/{id}/cancel` | write | bookings | Cancel a booking. |
 | GET | `v2/bookings/{id}/conferencing-sessions` | read | bookings | Get Video Meeting Sessions. Only supported for Cal Video. |
 | POST | `v2/bookings/{id}/confirm` | write | bookings | Confirm a booking. |
@@ -278,14 +278,14 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/conferencing/{id}/oauth/callback` | write | conferencing | Conferencing app OAuth callback. Kept out of read: saves OAuth credentials for the app. |
 | GET | `v2/organizations/{id}/conferencing` | read | conferencing | List organization conferencing applications. |
 | DELETE | `v2/organizations/{id}/conferencing/{id}/disconnect` | write | conferencing | Disconnect organization conferencing application. |
-| GET | `v2/organizations/{id}/conferencing/{id}/oauth/auth-url` | write | conferencing | Get OAuth conferencing app's auth URL for an organization. Kept out of read: starts an OAuth connect flow for the app. |
+| GET | `v2/organizations/{id}/conferencing/{id}/oauth/auth-url` | write | conferencing | Get OAuth conferencing app’s auth URL for an organization. Kept out of read: starts an OAuth connect flow for the app. |
 | GET | `v2/organizations/{id}/conferencing/{id}/oauth/callback` | write | conferencing | Save organization conferencing app OAuth credentials. Kept out of read: saves OAuth credentials for the app. |
 | GET | `v2/organizations/{id}/teams/{id}/conferencing` | read | conferencing | List team conferencing applications. |
 | GET | `v2/organizations/{id}/teams/{id}/conferencing/default` | read | conferencing | Get team default conferencing application. |
 | POST | `v2/organizations/{id}/teams/{id}/conferencing/{id}/connect` | write | conferencing | Connect your conferencing application to a team. |
 | POST | `v2/organizations/{id}/teams/{id}/conferencing/{id}/default` | write | conferencing | Set team default conferencing application. |
 | DELETE | `v2/organizations/{id}/teams/{id}/conferencing/{id}/disconnect` | write | conferencing | Disconnect team conferencing application. |
-| GET | `v2/organizations/{id}/teams/{id}/conferencing/{id}/oauth/auth-url` | write | conferencing | Get OAuth conferencing app's auth URL for a team. Kept out of read: starts an OAuth connect flow for the app. |
+| GET | `v2/organizations/{id}/teams/{id}/conferencing/{id}/oauth/auth-url` | write | conferencing | Get OAuth conferencing app’s auth URL for a team. Kept out of read: starts an OAuth connect flow for the app. |
 | GET | `v2/organizations/{id}/teams/{id}/conferencing/{id}/oauth/callback` | write | conferencing | Save conferencing app OAuth credentials. Kept out of read: saves OAuth credentials for the app. |
 | GET | `v2/organizations/{id}/users/{id}/conferencing` | read | conferencing | List conferencing apps of an organization user. |
 | POST | `v2/organizations/{id}/users/{id}/conferencing/default` | write | conferencing | Set the default conferencing app for an organization user. |
@@ -297,8 +297,8 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `v2/contacts/tags` | write | contacts | Create a contact tag. |
 | PATCH | `v2/contacts/{id}` | write | contacts | Update a personal contact. |
 | DELETE | `v2/contacts/{id}` | write | contacts | Remove a personal contact. |
-| GET | `v2/contacts/{id}/history` | read | contacts | Get a personal contact's meeting history. |
-| GET | `v2/contacts/{id}/note` | read | contacts | Get a personal contact's note. |
+| GET | `v2/contacts/{id}/history` | read | contacts | Get a personal contact’s meeting history. |
+| GET | `v2/contacts/{id}/note` | read | contacts | Get a personal contact’s note. |
 | POST | `v2/contacts/{id}/tags` | write | contacts | Add a tag to a contact. |
 | DELETE | `v2/contacts/{id}/tags/{id}` | write | contacts | Remove a tag from a contact. |
 | GET | `v2/credits/available` | read | credits | Check available credits. |
@@ -308,8 +308,8 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/organizations/{id}/delegation-credentials/{id}` | write | delegation credentials | Get a delegation credential of your organization. Kept out of read: response includes the delegation credential secret. |
 | PATCH | `v2/organizations/{id}/delegation-credentials/{id}` | write | delegation credentials | Update delegation credentials of your organization. |
 | DELETE | `v2/organizations/{id}/delegation-credentials/{id}` | write | delegation credentials | Delete delegation credentials of your organization. |
-| POST | `v2/organizations/{id}/delegation-credentials/{id}/reset-rotation` | write | delegation credentials | Reset a blocked delegation credential's secret rotation state. |
-| POST | `v2/organizations/{id}/delegation-credentials/{id}/verify` | write | delegation credentials | Verify a delegation credential's workspace setup. |
+| POST | `v2/organizations/{id}/delegation-credentials/{id}/reset-rotation` | write | delegation credentials | Reset a blocked delegation credential’s secret rotation state. |
+| POST | `v2/organizations/{id}/delegation-credentials/{id}/verify` | write | delegation credentials | Verify a delegation credential’s workspace setup. |
 | PUT | `v2/destination-calendars` | write | destination calendars | Update destination calendars. |
 | POST | `v2/discover/booking-jobs` | write | discover | Book a web-found business online. |
 | POST | `v2/discover/business-calls` | write | discover | Call a web-found business to book. |
@@ -317,8 +317,8 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/discover/listings` | read | discover | Get Discover listings by id. |
 | GET | `v2/discover/listings/search` | read | discover | Search Discover listings. |
 | POST | `v2/discover/service-requests` | write | discover | Ask to be told when a Discover provider joins. |
-| GET | `v2/event-type-sequences/{id}` | read | event type sequences | Get a sequence's booking page. |
-| GET | `v2/event-type-sequences/{id}/slots` | read | event type sequences | Get a sequence's available start times. |
+| GET | `v2/event-type-sequences/{id}` | read | event type sequences | Get a sequence’s booking page. |
+| GET | `v2/event-type-sequences/{id}/slots` | read | event type sequences | Get a sequence’s available start times. |
 | GET | `v2/organizations/{id}/teams/{id}/event-type-sequences` | read | event type sequences | List event type sequences. |
 | POST | `v2/organizations/{id}/teams/{id}/event-type-sequences` | write | event type sequences | Create an event type sequence. |
 | GET | `v2/organizations/{id}/teams/{id}/event-type-sequences/{id}` | read | event type sequences | Get an event type sequence. |
@@ -392,35 +392,35 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/events/{id}` | read | events | Get an Event. |
 | PATCH | `v2/events/{id}` | write | events | Update an Event. |
 | DELETE | `v2/events/{id}` | write | events | Delete an Event. |
-| GET | `v2/events/{id}/bookings` | read | events | List an Event's bookings. |
+| GET | `v2/events/{id}/bookings` | read | events | List an Event’s bookings. |
 | POST | `v2/events/{id}/cancel` | write | events | Cancel an Event. |
 | POST | `v2/events/{id}/check-ins` | write | events | Check in a guest by scanned QR token. |
-| GET | `v2/events/{id}/co-hosts` | read | events | List an Event's co-hosts. |
+| GET | `v2/events/{id}/co-hosts` | read | events | List an Event’s co-hosts. |
 | POST | `v2/events/{id}/co-hosts` | write | events | Invite a co-host to an Event. |
-| PATCH | `v2/events/{id}/co-hosts/order` | write | events | Reorder an Event's co-hosts. |
+| PATCH | `v2/events/{id}/co-hosts/order` | write | events | Reorder an Event’s co-hosts. |
 | DELETE | `v2/events/{id}/co-hosts/{id}` | write | events | Remove a co-host from an Event. |
-| GET | `v2/events/{id}/coordinates` | read | events | Get an Event's coordinates. |
-| PATCH | `v2/events/{id}/coordinates` | write | events | Update an Event's coordinates. |
+| GET | `v2/events/{id}/coordinates` | read | events | Get an Event’s coordinates. |
+| PATCH | `v2/events/{id}/coordinates` | write | events | Update an Event’s coordinates. |
 | POST | `v2/events/{id}/cover-image` | write | events | Upload an Event cover image. |
 | DELETE | `v2/events/{id}/cover-image` | write | events | Remove an Event cover image. |
 | GET | `v2/events/{id}/host-candidates` | read | events | Search the team members who can host an Event. |
 | POST | `v2/events/{id}/invitations` | write | events | Invite guests to an Event. |
-| GET | `v2/events/{id}/locations` | read | events | Get an Event's locations. |
+| GET | `v2/events/{id}/locations` | read | events | Get an Event’s locations. |
 | POST | `v2/events/{id}/locations` | write | events | Add a location to an Event. |
-| PATCH | `v2/events/{id}/locations/{id}` | write | events | Edit an Event's location. |
+| PATCH | `v2/events/{id}/locations/{id}` | write | events | Edit an Event’s location. |
 | DELETE | `v2/events/{id}/locations/{id}` | write | events | Remove a location from an Event. |
-| GET | `v2/events/{id}/messages` | read | events | List the messages sent to an Event's guests. |
-| POST | `v2/events/{id}/messages` | write | events | Message an Event's guests. |
+| GET | `v2/events/{id}/messages` | read | events | List the messages sent to an Event’s guests. |
+| POST | `v2/events/{id}/messages` | write | events | Message an Event’s guests. |
 | POST | `v2/events/{id}/messages/{id}/cancel` | write | events | Cancel a scheduled message. |
 | POST | `v2/events/{id}/person-avatar` | write | events | Upload an Event person avatar. |
 | POST | `v2/events/{id}/publish` | write | events | Publish an Event. |
 | POST | `v2/events/{id}/registrations/approve-all` | write | events | Approve every pending guest. |
-| GET | `v2/events/{id}/registrations/counts` | read | events | Count an Event's guests. |
+| GET | `v2/events/{id}/registrations/counts` | read | events | Count an Event’s guests. |
 | POST | `v2/events/{id}/registrations/{id}/approve` | write | events | Approve a guest. |
 | POST | `v2/events/{id}/registrations/{id}/check-in` | write | events | Check in a guest by registration id. |
-| DELETE | `v2/events/{id}/registrations/{id}/check-in` | write | events | Undo a guest's check-in. |
+| DELETE | `v2/events/{id}/registrations/{id}/check-in` | write | events | Undo a guest’s check-in. |
 | POST | `v2/events/{id}/registrations/{id}/decline` | write | events | Decline a guest. |
-| GET | `v2/teams/{id}/events` | read | events | List a team's Events (cursor pagination). |
+| GET | `v2/teams/{id}/events` | read | events | List a team’s Events (cursor pagination). |
 | POST | `v2/teams/{id}/events` | write | events | Create a team Event. |
 | POST | `v2/feedback` | write | feedback | Report MCP feedback. |
 | POST | `v2/insights/booking-limits/usage` | read | insights | Get booking limits usage. |
@@ -639,4 +639,4 @@ The Cal.com endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/workflows/{id}` | read | workflows | Get your workflow. |
 | PATCH | `v2/workflows/{id}` | write | workflows | Update your workflow. |
 | DELETE | `v2/workflows/{id}` | write | workflows | Delete your workflow. |
-| GET | `v2/workflows/{id}/condition-fields` | read | workflows | Get the fields a workflow's conditions can read. |
+| GET | `v2/workflows/{id}/condition-fields` | read | workflows | Get the fields a workflow’s conditions can read. |

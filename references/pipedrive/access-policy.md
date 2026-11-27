@@ -674,6 +674,6 @@ The Pipedrive endpoints Maton has reviewed, each marked read or write, for build
 | GET | `api/v1/users/{id}/roleAssignments` | read | users | List role assignments. |
 | GET | `api/v1/users/{id}/roleSettings` | read | users | List user role settings. |
 | GET | `api/v2/users/{id}/followers` | read | users | List followers of a user (v2). |
-| GET | `api/v1/webhooks` | write | webhooks | List webhooks; kept out of read because the response includes each webhook's HTTP basic-auth password. |
+| GET | `api/v1/webhooks` | write | webhooks | List webhooks; kept out of read because the response includes each webhook’s HTTP basic-auth password. |
 | POST | `api/v1/webhooks` | write | webhooks | Create a new Webhook. |
 | DELETE | `api/v1/webhooks/{id}` | write | webhooks | Delete existing Webhook. |

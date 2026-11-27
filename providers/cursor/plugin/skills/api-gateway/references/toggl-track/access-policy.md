@@ -222,9 +222,9 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | GET | `api/v9/countries/{id}/subdivisions` | read | countries | Returns a list of subdivisions for a specific country. |
 | GET | `api/v9/currencies` | read | currencies | Returns a list of available currencies. |
 | GET | `api/v9/workspaces/{id}/currencies` | read | currencies | Get the currencies for a given workspace. |
-| GET | `api/v9/workspaces/{id}/dashboard/all_activity` | read | dashboard | Dashboard's main purpose is to give an overview of what users in the workspace are doing and have been doing. |
-| GET | `api/v9/workspaces/{id}/dashboard/most_active` | read | dashboard | Dashboard's main purpose is to give an overview of what users in the workspace are doing and have been doing. |
-| GET | `api/v9/workspaces/{id}/dashboard/top_activity` | read | dashboard | Dashboard's main purpose is to give an overview of what users in the workspace are doing and have been doing. |
+| GET | `api/v9/workspaces/{id}/dashboard/all_activity` | read | dashboard | Dashboard’s main purpose is to give an overview of what users in the workspace are doing and have been doing. |
+| GET | `api/v9/workspaces/{id}/dashboard/most_active` | read | dashboard | Dashboard’s main purpose is to give an overview of what users in the workspace are doing and have been doing. |
+| GET | `api/v9/workspaces/{id}/dashboard/top_activity` | read | dashboard | Dashboard’s main purpose is to give an overview of what users in the workspace are doing and have been doing. |
 | GET | `api/v9/desktop_login` | write | desktop_login | Store new desktop login token. Kept out of read: it stores and returns a desktop login token. |
 | POST | `api/v9/desktop_login_tokens` | write | desktop_login_tokens | Store new desktop login token. |
 | POST | `api/v9/me/disable_product_emails/{id}` | write | disable_product_emails | Disable product emails. |
@@ -241,12 +241,12 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | GET | `api/v9/me/favorites` | read | favorites | Gets all favorites for the requesting user. |
 | POST | `api/v9/me/favorites` | write | favorites | This endpoint allows the creation of a favorite given some parameters. |
 | PUT | `api/v9/me/favorites` | write | favorites | This endpoint allows updating an array of favorites. |
-| POST | `api/v9/me/favorites/suggestions` | write | favorites | It will create 3 favorites based on past user's TE activity and return them. |
+| POST | `api/v9/me/favorites/suggestions` | write | favorites | It will create 3 favorites based on past user’s TE activity and return them. |
 | DELETE | `api/v9/me/favorites/{id}` | write | favorites | Deletes a given favorite logically from database, as well as its tags. |
 | GET | `api/v9/workspaces/{id}/favorites` | read | favorites | Gets all favorites for the requesting user. |
 | POST | `api/v9/workspaces/{id}/favorites` | write | favorites | This endpoint allows the creation of a favorite. |
 | PUT | `api/v9/workspaces/{id}/favorites` | write | favorites | This endpoint allows updating an array of favorites. |
-| POST | `api/v9/workspaces/{id}/favorites/suggestions` | write | favorites | It will create 3 favorites based on past user's TE activity and return them. |
+| POST | `api/v9/workspaces/{id}/favorites/suggestions` | write | favorites | It will create 3 favorites based on past user’s TE activity and return them. |
 | DELETE | `api/v9/workspaces/{id}/favorites/{id}` | write | favorites | Deletes a given favorite logically from database, as well as its tags. |
 | GET | `api/v9/me/features` | read | features | Get features. |
 | POST | `api/v9/feedback` | write | feedback | Send Feedback. |
@@ -271,7 +271,7 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | POST | `api/v9/workspaces/{id}/ical/toggle` | write | ical | Toggle the iCal token on/off for a given workspace. |
 | GET | `api/v9/me/id` | read | id | Returns the local Track user ID for the authenticated user. |
 | POST | `api/v9/workspaces/{id}/import-preview-counts` | write | import-preview-counts | Returns optimized count-only import preview counts for Track entities. |
-| POST | `insights/api/v1/workspace/{id}/data_trends/projects` | read | insights | Returns the projects' data trends projects from a workspace. |
+| POST | `insights/api/v1/workspace/{id}/data_trends/projects` | read | insights | Returns the projects’ data trends projects from a workspace. |
 | POST | `insights/api/v1/workspace/{id}/profitability/employees.csv` | read | insights | Downloads employee profitability insights in the specified format: csv or xlsx. |
 | POST | `insights/api/v1/workspace/{id}/profitability/employees.xlsx` | read | insights | Downloads employee profitability insights in the specified format: csv or xlsx. |
 | POST | `insights/api/v1/workspace/{id}/profitability/projects.csv` | read | insights | Downloads profitability project insights in the specified format: csv or xlsx. |
@@ -283,7 +283,7 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | GET | `api/v9/integrations/calendar/calendars/selected` | read | integrations | Get all selected calendars for a given user that was previously saved in the database. |
 | GET | `api/v9/integrations/calendar/events` | read | integrations | Get all events from selected calendars for the caller user. |
 | POST | `api/v9/integrations/calendar/events/details-suggestion` | read | integrations | Given one or more event IDs, this endpoint responds with the most probable event details. |
-| POST | `api/v9/integrations/calendar/events/update` | write | integrations | Fetch all events from a user's selected calendars and save in database. |
+| POST | `api/v9/integrations/calendar/events/update` | write | integrations | Fetch all events from a user’s selected calendars and save in database. |
 | GET | `api/v9/integrations/calendar/events/{id}/details-suggestion` | read | integrations | Given an event ID, this endpoint responds with the most probable event details (and the accuracy) to. |
 | GET | `api/v9/integrations/calendar/setup` | read | integrations | Set up an integration with a given provider, returning a URL to the said provider in order to. |
 | PUT | `api/v9/integrations/calendar/{id}` | write | integrations | Updates an integration properties. |
@@ -306,7 +306,7 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | GET | `api/v9/workspaces/{id}/linked_sso_profiles` | read | linked_sso_profiles | Returns a list of SSO profiles that are linked to the given workspace. |
 | PUT | `api/v9/workspaces/{id}/linked_sso_profiles/{id}` | write | linked_sso_profiles | Link the workspace with the given ID to an SSO profile with the given ID. |
 | DELETE | `api/v9/workspaces/{id}/linked_sso_profiles/{id}` | write | linked_sso_profiles | Unlink the workspace from an SSO profile. |
-| GET | `api/v9/me/location` | read | location | Returns the client's IP-based location. |
+| GET | `api/v9/me/location` | read | location | Returns the client’s IP-based location. |
 | GET | `api/v9/me/logged` | read | logged | Used to check if authentication works. |
 | GET | `api/v9/workspaces/{id}/logo` | read | logo | Get the logo for a given workspace. |
 | POST | `api/v9/workspaces/{id}/logo` | write | logo | Post the logo for a given workspace. |
@@ -355,7 +355,7 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | PATCH | `api/v9/workspaces/{id}/projects/{id}` | write | projects | Bulk editing workspace projects. |
 | DELETE | `api/v9/workspaces/{id}/projects/{id}` | write | projects | Delete project for given workspace. |
 | GET | `api/v9/workspaces/{id}/projects/{id}/periods` | read | projects | Get recurring project periods for given workspace. |
-| POST | `api/v9/workspaces/{id}/projects/{id}/pin` | write | projects | Pin or unpin a project to top of user's project list. |
+| POST | `api/v9/workspaces/{id}/projects/{id}/pin` | write | projects | Pin or unpin a project to top of user’s project list. |
 | GET | `api/v9/workspaces/{id}/projects/{id}/statistics` | read | projects | Get statistics for given workspace and project. |
 | GET | `api/v9/workspaces/{id}/projects/{id}/tasks` | read | projects | Get project tasks for given workspace. |
 | POST | `api/v9/workspaces/{id}/projects/{id}/tasks` | write | projects | Post project tasks for given workspace. |
@@ -378,12 +378,12 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | DELETE | `api/v9/workspaces/{id}/reports/shared/{id}` | write | reports | Delete saved report. |
 | POST | `reports/api/v3/shared/{id}` | read | reports | Returns the previously saved report. |
 | POST | `reports/api/v3/shared/{id}/csv` | read | reports | Downloads a previously saved report in csv. |
-| POST | `reports/api/v3/shared/{id}/pdf` | read | reports | AuthenticationA public report is accessible by anyone, a private one is only accessible by the report's owner or workspace admin. |
+| POST | `reports/api/v3/shared/{id}/pdf` | read | reports | AuthenticationA public report is accessible by anyone, a private one is only accessible by the report’s owner or workspace admin. |
 | POST | `reports/api/v3/shared/{id}/xlsx` | read | reports | Downloads a previously saved report in xlsx. |
 | POST | `reports/api/v3/workspace/{id}/comparative` | read | reports | Returns comparative report. |
-| POST | `reports/api/v3/workspace/{id}/data_trends/clients` | read | reports | Returns the clients' data trends. |
-| POST | `reports/api/v3/workspace/{id}/data_trends/projects` | read | reports | Returns projects' data trends. |
-| POST | `reports/api/v3/workspace/{id}/data_trends/users` | read | reports | Returns users' data trends. |
+| POST | `reports/api/v3/workspace/{id}/data_trends/clients` | read | reports | Returns the clients’ data trends. |
+| POST | `reports/api/v3/workspace/{id}/data_trends/projects` | read | reports | Returns projects’ data trends. |
+| POST | `reports/api/v3/workspace/{id}/data_trends/users` | read | reports | Returns users’ data trends. |
 | POST | `reports/api/v3/workspace/{id}/filters/clients` | read | reports | Returns filtered clients from a workspace (only ID and name). |
 | POST | `reports/api/v3/workspace/{id}/filters/project_groups` | read | reports | Returns the project groups from a workspace. |
 | POST | `reports/api/v3/workspace/{id}/filters/project_users` | read | reports | Returns filtered user projects. |
@@ -394,7 +394,7 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | POST | `reports/api/v3/workspace/{id}/filters/users` | read | reports | Returns filtered users from a workspace. |
 | POST | `reports/api/v3/workspace/{id}/profitability/projects` | read | reports | Returns profitability projects report. |
 | POST | `reports/api/v3/workspace/{id}/projects/summary` | read | reports | Returns summary user projects. |
-| POST | `reports/api/v3/workspace/{id}/projects/{id}/summary` | read | reports | Returns project's summary. |
+| POST | `reports/api/v3/workspace/{id}/projects/{id}/summary` | read | reports | Returns project’s summary. |
 | POST | `reports/api/v3/workspace/{id}/search/clients` | read | reports | Returns filtered clients from a workspace (whole client object). |
 | POST | `reports/api/v3/workspace/{id}/search/projects` | read | reports | Returns filtered projects from a workspace (whole project object). |
 | POST | `reports/api/v3/workspace/{id}/search/tasks` | read | reports | Returns filtered tasks from workspace. |
@@ -431,14 +431,14 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | GET | `api/v9/organizations/{id}/subscription/customer` | read | subscription | Retrieve unified customer belonging to the organization. |
 | POST | `api/v9/organizations/{id}/subscription/customer` | write | subscription | Creates unified customer for organization. |
 | PUT | `api/v9/organizations/{id}/subscription/customer` | write | subscription | Allows to update unified customer data. |
-| POST | `api/v9/organizations/{id}/subscription/discount_request` | write | subscription | Endpoint for client's feedback when canceling plan. |
+| POST | `api/v9/organizations/{id}/subscription/discount_request` | write | subscription | Endpoint for client’s feedback when canceling plan. |
 | POST | `api/v9/organizations/{id}/subscription/feature_upsell_multi` | write | subscription | Gets feature upsell information for all organizations the user has access to. |
 | GET | `api/v9/organizations/{id}/subscription/invoice_summary` | read | subscription | Returns a summary of the next invoice for an Organization. |
 | POST | `api/v9/organizations/{id}/subscription/payment/confirm` | write | subscription | Re-reads and saves the subscription after the customer completed a payment challenge, and reports whether it is. |
 | GET | `api/v9/organizations/{id}/subscription/payment_failed` | read | subscription | Returns subscription payment failed details. |
-| POST | `api/v9/organizations/{id}/subscription/promocode` | write | subscription | Applies the given promotion code to organization's customer. |
-| DELETE | `api/v9/organizations/{id}/subscription/promocode` | write | subscription | Removes any discount (promotion code) applied to the organization's customer. |
-| POST | `api/v9/organizations/{id}/subscription/setup_intent` | write | subscription | Create a setup intent for collecting customer's payment method for future payments. |
+| POST | `api/v9/organizations/{id}/subscription/promocode` | write | subscription | Applies the given promotion code to organization’s customer. |
+| DELETE | `api/v9/organizations/{id}/subscription/promocode` | write | subscription | Removes any discount (promotion code) applied to the organization’s customer. |
+| POST | `api/v9/organizations/{id}/subscription/setup_intent` | write | subscription | Create a setup intent for collecting customer’s payment method for future payments. |
 | POST | `api/v9/organizations/{id}/subscription/trial` | write | subscription | Allows to create a new unified subscription on initial 30-day trial for an organization. |
 | DELETE | `api/v9/organizations/{id}/subscription/trial` | write | subscription | Cancels an active trial. |
 | GET | `api/v9/organizations/{id}/subscription/trial/opt-in` | read | subscription | Returns whether the organization is eligible for an opt-in trial. |
@@ -510,7 +510,7 @@ The Toggl Track endpoints Maton has reviewed, each marked read or write, for bui
 | GET | `api/v9/me/web-timer` | read | web-timer | Get web timer. |
 | GET | `webhooks/api/v1/event_filters` | read | webhooks | Returns the list of supported event filters to be used when creating or updating a subscription. |
 | GET | `webhooks/api/v1/limits/{id}` | read | webhooks | Returns the webhook limits (amount and event filters) for the given workspace ID. |
-| POST | `webhooks/api/v1/ping/{id}/{id}` | write | webhooks | Sends a dummy payload to subscription's callback URL to check it's accessible and returns the correct status. |
+| POST | `webhooks/api/v1/ping/{id}/{id}` | write | webhooks | Sends a dummy payload to subscription’s callback URL to check it’s accessible and returns the correct status. |
 | GET | `webhooks/api/v1/status` | read | webhooks | Retrieve the Webhooks server status. |
 | GET | `webhooks/api/v1/subscriptions/{id}` | write | webhooks | Retrieves existing subscriptions for the requested workspace ID. Kept out of read: it returns webhook signing secrets. |
 | POST | `webhooks/api/v1/subscriptions/{id}` | write | webhooks | Creates a subscription for the requested workspace ID. |

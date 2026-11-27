@@ -93,9 +93,9 @@ The Constant Contact endpoints Maton has reviewed, each marked read or write, fo
 | PUT | `v3/account/summary` | write | account-services | Use this method to update account details for a Constant Contact account, such as the email address or phone number. |
 | GET | `v3/account/summary/company_logo` | read | account-services | Use this method to get the company logo associated with a Constant Contact account. |
 | PUT | `v3/account/summary/company_logo` | write | account-services | Use this method to set or replace the company logo for a Constant Contact account. |
-| GET | `v3/account/summary/physical_address` | read | account-services | Use this method to get the address where the account's organization physically resides. |
-| POST | `v3/account/summary/physical_address` | write | account-services | Use this method to add the address where the account's organization physically resides. |
-| PUT | `v3/account/summary/physical_address` | write | account-services | Use this method to update the organization's physical address for the Constant Contact user account. |
+| GET | `v3/account/summary/physical_address` | read | account-services | Use this method to get the address where the account’s organization physically resides. |
+| POST | `v3/account/summary/physical_address` | write | account-services | Use this method to add the address where the account’s organization physically resides. |
+| PUT | `v3/account/summary/physical_address` | write | account-services | Use this method to update the organization’s physical address for the Constant Contact user account. |
 | GET | `v3/account/user/privileges` | read | account-services | Use this method to return the user privileges associated with your access token as an array of objects. |
 | GET | `v3/automations/workflows` | read | automations | Use this method to list all available automation workflows. |
 | POST | `v3/automations/workflows` | write | automations | Use this method to create a new automation campaign workflow from scratch by providing trigger information. |
@@ -136,11 +136,11 @@ The Constant Contact endpoints Maton has reviewed, each marked read or write, fo
 | GET | `v3/contacts/{id}` | read | contacts | This endpoint GETs a specific contact resource (contact_id). |
 | PUT | `v3/contacts/{id}` | write | contacts | The PUT method updates an existing contact. |
 | DELETE | `v3/contacts/{id}` | write | contacts | Deletes the contact identified by the contact_id path parameter. |
-| GET | `v3/contact_custom_fields` | read | contacts-custom-fields | Get all custom fields defined in the user's account. |
+| GET | `v3/contact_custom_fields` | read | contacts-custom-fields | Get all custom fields defined in the user’s account. |
 | POST | `v3/contact_custom_fields` | write | contacts-custom-fields | Custom fields are extra data fields you create to store additional information about your contacts, such as preferences, membership levels, and interests. |
 | GET | `v3/contact_custom_fields/{id}` | read | contacts-custom-fields | Get details for a specified custom field. |
 | PUT | `v3/contact_custom_fields/{id}` | write | contacts-custom-fields | Update an existing custom field. |
-| DELETE | `v3/contact_custom_fields/{id}` | write | contacts-custom-fields | Delete a custom field from the user's account. |
+| DELETE | `v3/contact_custom_fields/{id}` | write | contacts-custom-fields | Delete a custom field from the user’s account. |
 | GET | `v3/reports/contact_reports/{id}/activity_details` | read | contacts-reporting | Gets the tracking activity data for a single contact, sorted in descending activity date order. |
 | GET | `v3/reports/contact_reports/{id}/activity_summary` | read | contacts-reporting | Get a list of the recent emails (aka, campaign activities) sent to a specific contact and a summary of the actions the contact took on that email for the most recent 200 campaigns. |
 | GET | `v3/reports/contact_reports/{id}/open_and_click_rates` | read | contacts-reporting | Gets the average open and click rate for a given account and contact.Looks at all tracking activities for bulk emails from a given contact over the given date range. |
@@ -176,7 +176,7 @@ The Constant Contact endpoints Maton has reviewed, each marked read or write, fo
 | POST | `v3/emails/activities/{id}/tests` | write | email-scheduling | Use this method to send a test email to specific email addresses. |
 | GET | `v3/events` | read | events | Retrieve a collection of events with event details. |
 | POST | `v3/events/default` | write | events | Creates a new event with default settings, registration form, and landing page. |
-| GET | `v3/events/{id}` | read | events | Specify the `event_id` path parameter to retrieve the event's details. |
+| GET | `v3/events/{id}` | read | events | Specify the `event_id` path parameter to retrieve the event’s details. |
 | PATCH | `v3/events/{id}` | write | events | Partially updates an event with the provided fields. |
 | POST | `v3/events/{id}/check_in/tickets` | write | events | Use this endpoint to mark one or more tickets as checked in. |
 | POST | `v3/events/{id}/copy` | write | events | Creates a deep copy of an existing event with all its settings, registration forms, and landing pages. |
@@ -194,7 +194,7 @@ The Constant Contact endpoints Maton has reviewed, each marked read or write, fo
 | GET | `v3/segments` | read | segments | Use this method to get a list of all segments associated with the account. |
 | POST | `v3/segments` | write | segments | Use this method to create a new segment. |
 | GET | `v3/segments/{id}` | read | segments | Use this method to get details about a segment, including the segment criteria. |
-| PUT | `v3/segments/{id}` | write | segments | Use this method to update an existing segment's name (`name`) and/or contact selection criteria (`segment_criteria`). |
+| PUT | `v3/segments/{id}` | write | segments | Use this method to update an existing segment’s name (`name`) and/or contact selection criteria (`segment_criteria`). |
 | DELETE | `v3/segments/{id}` | write | segments | Use this method to delete a segment from your account. |
 | PATCH | `v3/segments/{id}/name` | write | segments | Use this method to update an existing segment `name` with a new unique name in the request body. |
 | GET | `v3/reports/summary_reports/sms_campaign_summaries` | read | sms-reporting | Use this method to get SMS campaign summary details, including the total number of times that each contact uniquely interacted with each tracked campaign activity and aggregate tracking statistics. |

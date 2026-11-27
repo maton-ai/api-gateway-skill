@@ -228,8 +228,8 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `api/v2/affiliate/commissions` | read | affiliate | Retrieves detailed data about individual commisions of the current user. |
 | GET | `api/v2/affiliate/partner-register` | read | affiliate | Returns what the affiliate partner registration form needs. |
 | POST | `api/v2/affiliate/partner-register` | write | affiliate | Registers the user as a partner in the affiliate program. |
-| GET | `api/v2/affiliate/partner-settings` | read | affiliate | Returns the payout settings of the user's affiliate partner. |
-| POST | `api/v2/affiliate/partner-settings` | write | affiliate | Updates the Wise payout settings of the user's affiliate partner. |
+| GET | `api/v2/affiliate/partner-settings` | read | affiliate | Returns the payout settings of the user’s affiliate partner. |
+| POST | `api/v2/affiliate/partner-settings` | write | affiliate | Updates the Wise payout settings of the user’s affiliate partner. |
 | POST | `api/v2/affiliate/payout-request` | write | affiliate | Request a payout of available commissions. |
 | POST | `api/v2/affiliate/recipient/onboarding-link` | write | affiliate | Creates a single-use, Stripe-hosted link where an affiliate partner paid out through Stripe enters or updates. |
 | GET | `api/v2/affiliate/stats` | read | affiliate | Retrieves graph data for commisions in the past year for the current user. |
@@ -264,15 +264,15 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `api/v2/audit-logs/v2/{id}/{id}` | read | audit-logs | Gets details of the audit log entry with the specified UUID. |
 | GET | `api/v2/audit-logs/{id}/{id}` | read | audit-logs | Gets details of the audit log entry with the specified UUID. |
 | GET | `api/v2/cashier/prices/{id}` | read | cashier | Get price detail. |
-| GET | `api/v2/cashier/vat-validation/patterns` | read | cashier | Proxies imt-cashier's VAT-ID format patterns (EU + Northern Ireland). |
+| GET | `api/v2/cashier/vat-validation/patterns` | read | cashier | Proxies imt-cashier’s VAT-ID format patterns (EU + Northern Ireland). |
 | GET | `api/v2/connections` | read | connections | Retrieves a collection of all connections for a team with a given ID. |
 | POST | `api/v2/connections` | write | connections | Creates a new connection with data passed in the request body. |
 | GET | `api/v2/connections/{id}` | read | connections | Retrieves details of a connection with a given ID. |
-| PATCH | `api/v2/connections/{id}` | write | connections | Updates the specified connection's name. |
+| PATCH | `api/v2/connections/{id}` | write | connections | Updates the specified connection’s name. |
 | DELETE | `api/v2/connections/{id}` | write | connections | Deletes a connection with a given ID and returns the ID in the response. |
 | GET | `api/v2/connections/{id}/editable-data-schema` | read | connections | Gets a list of connection parameters that can be updated. |
-| POST | `api/v2/connections/{id}/make-locked` | write | connections | Restricts the connection's visibility to its access list (visibility: locked). |
-| POST | `api/v2/connections/{id}/make-team` | write | connections | Makes a locked connection visible to the whole team again (visibility: team) and clears the connection's. |
+| POST | `api/v2/connections/{id}/make-locked` | write | connections | Restricts the connection’s visibility to its access list (visibility: locked). |
+| POST | `api/v2/connections/{id}/make-team` | write | connections | Makes a locked connection visible to the whole team again (visibility: team) and clears the connection’s. |
 | POST | `api/v2/connections/{id}/scoped` | write | connections | Verifies if a scope for a given connection is set. |
 | POST | `api/v2/connections/{id}/set-data` | write | connections | Updates the specified connection with data in the request body. |
 | POST | `api/v2/connections/{id}/test` | write | connections | Verifies the connection status. |
@@ -354,7 +354,7 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | DELETE | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}` | write | event-subscriptions | Deletes the event subscription. |
 | GET | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}/deliveries` | read | event-subscriptions | Lists the deliveries of an event subscription, newest first by default. |
 | GET | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}/deliveries/{id}` | read | event-subscriptions | Gets a delivery with the event that was sent and every attempt to send it. |
-| POST | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}/deliveries/{id}/resend` | write | event-subscriptions | Sends the delivery's event to the endpoint again as a new, manual attempt. |
+| POST | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}/deliveries/{id}/resend` | write | event-subscriptions | Sends the delivery’s event to the endpoint again as a new, manual attempt. |
 | POST | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}/disable` | write | event-subscriptions | Stops sending events to the subscription until it is enabled again. |
 | POST | `api/v2/event-subscriptions/v1/organizations/{id}/subscriptions/{id}/enable` | write | event-subscriptions | Starts sending events to the subscription again, including one that is suspended after repeated failed deliveries. |
 | GET | `api/v2/functions` | read | functions | Retrieves a list of custom functions available in the team. |
@@ -387,8 +387,8 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `api/v2/keys/{id}` | read | keys | Gets details of the specified key. |
 | PATCH | `api/v2/keys/{id}` | write | keys | Updates a key name, connection parameters, or both with the data specified in the request body. |
 | DELETE | `api/v2/keys/{id}` | write | keys | Deletes the specified key. |
-| POST | `api/v2/keys/{id}/make-locked` | write | keys | Restricts the key's visibility to its access list (visibility: locked). |
-| POST | `api/v2/keys/{id}/make-team` | write | keys | Makes a locked key visible to the whole team again (visibility: team) and clears the key's entire access. |
+| POST | `api/v2/keys/{id}/make-locked` | write | keys | Restricts the key’s visibility to its access list (visibility: locked). |
+| POST | `api/v2/keys/{id}/make-team` | write | keys | Makes a locked key visible to the whole team again (visibility: team) and clears the key’s entire access. |
 | GET | `api/v2/notifications` | read | notifications | Retrieves a collection of all notifications for the authenticated user. |
 | DELETE | `api/v2/notifications` | write | notifications | Deletes notifications with given IDs and returns their IDs in the response. |
 | POST | `api/v2/notifications/mark-as-read` | write | notifications | Marks all notifications as read and returns the IDs of the updated notifications in the response. |
@@ -412,7 +412,7 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | PATCH | `api/v2/organizations/{id}/managed-organizations/{id}` | write | organizations | A successful response contains summary of new operation limits for parent and child organization. |
 | GET | `api/v2/organizations/{id}/payments` | read | organizations | Get list of past payments. |
 | GET | `api/v2/organizations/{id}/private-spaces-settings` | read | organizations | Returns the private-spaces settings for the organization. |
-| PATCH | `api/v2/organizations/{id}/private-spaces-settings` | write | organizations | Updates the organization's private-spaces settings. |
+| PATCH | `api/v2/organizations/{id}/private-spaces-settings` | write | organizations | Updates the organization’s private-spaces settings. |
 | POST | `api/v2/organizations/{id}/scenarios/executions/io-data/counts` | read | organizations | Counts how many scenarios and executions across the organization (or a specific team) produced module input/output (IO) data matching a free-text query. |
 | POST | `api/v2/organizations/{id}/scenarios/executions/io-data/search` | read | organizations | Searches the module input/output (IO) data produced by scenario executions across the organization (or a specific team) using a free-text query. |
 | POST | `api/v2/organizations/{id}/scenarios/executions/search` | read | organizations | Retrieves execution logs across all scenarios in an organization (or a specific team within the organization), narrowed by from/to, execution status, scenarioIds, or... |
@@ -424,15 +424,15 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | DELETE | `api/v2/organizations/{id}/subscription` | write | organizations | Cancel the active subscription. |
 | POST | `api/v2/organizations/{id}/subscription-free` | write | organizations | Sets Free plan subscription. |
 | POST | `api/v2/organizations/{id}/subscription/pause` | write | organizations | Schedules a pause for the active monthly self-service subscription. |
-| GET | `api/v2/organizations/{id}/subscription/payment-method-types` | read | organizations | Returns a list of available payment method types for the organization's subscription. |
-| GET | `api/v2/organizations/{id}/subscription/payment-methods` | read | organizations | Returns a list of payment methods for the organization's subscription. |
-| DELETE | `api/v2/organizations/{id}/subscription/payment-methods/{id}` | write | organizations | Deletes a payment method from the organization's subscription. |
-| PATCH | `api/v2/organizations/{id}/subscription/payment-methods/{id}/default` | write | organizations | Sets a payment method as the default for the organization's subscription. |
+| GET | `api/v2/organizations/{id}/subscription/payment-method-types` | read | organizations | Returns a list of available payment method types for the organization’s subscription. |
+| GET | `api/v2/organizations/{id}/subscription/payment-methods` | read | organizations | Returns a list of payment methods for the organization’s subscription. |
+| DELETE | `api/v2/organizations/{id}/subscription/payment-methods/{id}` | write | organizations | Deletes a payment method from the organization’s subscription. |
+| PATCH | `api/v2/organizations/{id}/subscription/payment-methods/{id}/default` | write | organizations | Sets a payment method as the default for the organization’s subscription. |
 | POST | `api/v2/organizations/{id}/subscription/unpause` | write | organizations | Ends the pause for the subscription. |
 | PATCH | `api/v2/organizations/{id}/tfa-enforcement` | write | organizations | Enables or disables two-factor authentication (TFA) enforcement for the specified organization. |
 | GET | `api/v2/organizations/{id}/universal-discount` | read | organizations | Returns the current universal discount (active or dormant) for the organization. |
 | POST | `api/v2/organizations/{id}/universal-discount/claim-cancellation-offer` | write | organizations | Claims a cancellation offer discount for the organization. |
-| POST | `api/v2/organizations/{id}/universal-discount/redeem` | write | organizations | Activates a dormant universal discount on the user's current subscription. |
+| POST | `api/v2/organizations/{id}/universal-discount/redeem` | write | organizations | Activates a dormant universal discount on the user’s current subscription. |
 | GET | `api/v2/organizations/{id}/usage` | read | organizations | Retrieves a list of daily centicredits, operations, and data transfer usage across all scenarios within all teams in the specified organization for the past 30 days. |
 | GET | `api/v2/organizations/{id}/user-organization-roles` | read | organizations | Retrieves information about all users and their roles in the organization with the specified organizationId. |
 | POST | `api/v2/organizations/{id}/user-organization-roles/transfer` | write | organizations | Transfer organization ownership to the specified user. |
@@ -596,14 +596,14 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | PATCH | `api/v2/teams/{id}` | write | teams | Updates information about the team with the specified teamId. |
 | DELETE | `api/v2/teams/{id}` | write | teams | Deletes the team with the specified teamId. |
 | GET | `api/v2/teams/{id}/connections/{id}/access-list` | read | teams | Returns the access list (entity ACL) of a connection — the principals granted a role on it. |
-| POST | `api/v2/teams/{id}/connections/{id}/access-list/users` | write | teams | Adds a user to a connection's access list (entity ACL) with a role. |
-| PATCH | `api/v2/teams/{id}/connections/{id}/access-list/users/{id}` | write | teams | Changes the entity-tier role of a user already on a connection's access list. |
-| DELETE | `api/v2/teams/{id}/connections/{id}/access-list/users/{id}` | write | teams | Removes a user from a connection's access list. |
+| POST | `api/v2/teams/{id}/connections/{id}/access-list/users` | write | teams | Adds a user to a connection’s access list (entity ACL) with a role. |
+| PATCH | `api/v2/teams/{id}/connections/{id}/access-list/users/{id}` | write | teams | Changes the entity-tier role of a user already on a connection’s access list. |
+| DELETE | `api/v2/teams/{id}/connections/{id}/access-list/users/{id}` | write | teams | Removes a user from a connection’s access list. |
 | GET | `api/v2/teams/{id}/feature-controls` | read | teams | Retrieves all feature controls for the specified organization which the team belongs to. |
 | GET | `api/v2/teams/{id}/keys/{id}/access-list` | read | teams | Returns the access list (entity ACL) of a key — the principals granted a role on it. |
-| POST | `api/v2/teams/{id}/keys/{id}/access-list/users` | write | teams | Adds a user to a key's access list (entity ACL) with a role. |
-| PATCH | `api/v2/teams/{id}/keys/{id}/access-list/users/{id}` | write | teams | Changes the entity-tier role of a user already on a key's access list. |
-| DELETE | `api/v2/teams/{id}/keys/{id}/access-list/users/{id}` | write | teams | Removes a user from a key's access list. |
+| POST | `api/v2/teams/{id}/keys/{id}/access-list/users` | write | teams | Adds a user to a key’s access list (entity ACL) with a role. |
+| PATCH | `api/v2/teams/{id}/keys/{id}/access-list/users/{id}` | write | teams | Changes the entity-tier role of a user already on a key’s access list. |
+| DELETE | `api/v2/teams/{id}/keys/{id}/access-list/users/{id}` | write | teams | Removes a user from a key’s access list. |
 | GET | `api/v2/teams/{id}/usage` | read | teams | Retrieves a list of daily centicredits, operations, and data transfer usage for all scenarios within a specified team over the past 30 days. |
 | GET | `api/v2/teams/{id}/user-team-roles` | read | teams | Gets list of all users and their roles in the team with the specified teamId. |
 | GET | `api/v2/teams/{id}/user-team-roles/{id}` | read | teams | Retrieves information about user role in a team with the specified userId and teamId. |
@@ -629,7 +629,7 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `api/v2/mailhub/users/{id}/preferences` | read | users | Get preferences. |
 | PATCH | `api/v2/mailhub/users/{id}/preferences` | write | users | Update global preferences. |
 | GET | `api/v2/users` | read | users | Retrieves a collection of all users for a team or an organization with a given ID. |
-| DELETE | `api/v2/users` | write | users | Deletes the authenticated user's own account. |
+| DELETE | `api/v2/users` | write | users | Deletes the authenticated user’s own account. |
 | GET | `api/v2/users/by-permission` | read | users | Returns users who have a specific permission within an organization or team. |
 | POST | `api/v2/users/custom-roles` | write | users | Creates a new custom organization or team role. |
 | PATCH | `api/v2/users/custom-roles/{id}` | write | users | Updates the name, description, or permissions of an existing custom role. |
@@ -637,8 +637,8 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `api/v2/users/me` | read | users | Retrieves data about the authenticated user. |
 | GET | `api/v2/users/me/api-tokens` | write | users | Gets the API tokens of the currently authenticated user, newest first. Kept out of read: returns the API token values. |
 | POST | `api/v2/users/me/api-tokens` | write | users | Create a new API token for the currently authenticated user. |
-| PATCH | `api/v2/users/me/api-tokens/{id}` | write | users | Replaces the scopes of the currently authenticated user's API token with the specified creation timestamp. |
-| DELETE | `api/v2/users/me/api-tokens/{id}` | write | users | Deletes currently authenticated user's API token with the specified creation timestamp. |
+| PATCH | `api/v2/users/me/api-tokens/{id}` | write | users | Replaces the scopes of the currently authenticated user’s API token with the specified creation timestamp. |
+| DELETE | `api/v2/users/me/api-tokens/{id}` | write | users | Deletes currently authenticated user’s API token with the specified creation timestamp. |
 | GET | `api/v2/users/me/current-authorization` | read | users | Returns current authorization information for the authenticated user including scope, authentication method used and the organization the authorization is bound to. |
 | GET | `api/v2/users/me/oauth-connections` | read | users | Gets the OAuth connections for the currently authenticated user. |
 | DELETE | `api/v2/users/me/oauth-connections/{id}` | write | users | Delete a specific OAuth connection for the currently authenticated user. |
@@ -652,9 +652,9 @@ The Make endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `api/v2/users/roles/permissions` | read | users | Gets a list of all available permissions that can be assigned to user roles. |
 | GET | `api/v2/users/roles/{id}` | read | users | Returns the detail of a single role by its ID. |
 | GET | `api/v2/users/unread-notifications` | read | users | Gets the number of unread notifications for the currently authenticated user. |
-| GET | `api/v2/users/user-team-notifications/{id}` | read | users | Gets the authenticated user's notification settings for a team specified by the teamId. |
-| GET | `api/v2/users/user-team-notifications/{id}/{id}` | read | users | Checks the authenticated user's notification settings for the team and notification type specified by the teamId and notificationId. |
-| PUT | `api/v2/users/user-team-notifications/{id}/{id}` | write | users | Updates the authenticated user's notification settings for the team and notification type specified by the teamId and notificationId. |
+| GET | `api/v2/users/user-team-notifications/{id}` | read | users | Gets the authenticated user’s notification settings for a team specified by the teamId. |
+| GET | `api/v2/users/user-team-notifications/{id}/{id}` | read | users | Checks the authenticated user’s notification settings for the team and notification type specified by the teamId and notificationId. |
+| PUT | `api/v2/users/user-team-notifications/{id}/{id}` | write | users | Updates the authenticated user’s notification settings for the team and notification type specified by the teamId and notificationId. |
 | PATCH | `api/v2/users/{id}` | write | users | Updates a user with a given ID by passing new data in the request body. |
 | PUT | `api/v2/users/{id}/attributes/email` | write | users | Updates an email for a user with a given ID by passing new data in the request body. |
 | PUT | `api/v2/users/{id}/attributes/password` | write | users | Updates a password for a user with a given ID by passing new data in the request body. |

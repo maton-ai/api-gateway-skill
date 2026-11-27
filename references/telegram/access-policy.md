@@ -93,12 +93,12 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | --- | --- | --- | --- | --- |
 | GET | `:token/close` | write | bot | Close the bot instance before moving it from one local server to another. |
 | POST | `:token/close` | write | bot | Close the bot instance before moving it from one local server to another. |
-| GET | `:token/getChatMenuButton` | read | bot | Get the current value of the bot's menu button in a private chat, or the default menu button. |
-| POST | `:token/getChatMenuButton` | read | bot | Get the current value of the bot's menu button in a private chat, or the default menu button. |
-| GET | `:token/getMe` | read | bot | A simple method for testing your bot's authentication token. |
-| POST | `:token/getMe` | read | bot | A simple method for testing your bot's authentication token. |
-| GET | `:token/getMyCommands` | read | bot | Get the current list of the bot's commands for the given scope and user language. |
-| POST | `:token/getMyCommands` | read | bot | Get the current list of the bot's commands for the given scope and user language. |
+| GET | `:token/getChatMenuButton` | read | bot | Get the current value of the bot’s menu button in a private chat, or the default menu button. |
+| POST | `:token/getChatMenuButton` | read | bot | Get the current value of the bot’s menu button in a private chat, or the default menu button. |
+| GET | `:token/getMe` | read | bot | A simple method for testing your bot’s authentication token. |
+| POST | `:token/getMe` | read | bot | A simple method for testing your bot’s authentication token. |
+| GET | `:token/getMyCommands` | read | bot | Get the current list of the bot’s commands for the given scope and user language. |
+| POST | `:token/getMyCommands` | read | bot | Get the current list of the bot’s commands for the given scope and user language. |
 | GET | `:token/getMyDefaultAdministratorRights` | read | bot | Get the current default administrator rights of the bot. |
 | POST | `:token/getMyDefaultAdministratorRights` | read | bot | Get the current default administrator rights of the bot. |
 | GET | `:token/getMyDescription` | read | bot | Get the current bot description for the given user language. |
@@ -109,20 +109,20 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/getMyShortDescription` | read | bot | Get the current bot short description for the given user language. |
 | GET | `:token/logOut` | write | bot | Log out from the cloud Bot API server before launching the bot locally. |
 | POST | `:token/logOut` | write | bot | Log out from the cloud Bot API server before launching the bot locally. |
-| GET | `:token/setChatMenuButton` | write | bot | Change the bot's menu button in a private chat, or the default menu button. |
-| POST | `:token/setChatMenuButton` | write | bot | Change the bot's menu button in a private chat, or the default menu button. |
-| GET | `:token/setMyCommands` | write | bot | Change the list of the bot's commands. |
-| POST | `:token/setMyCommands` | write | bot | Change the list of the bot's commands. |
-| GET | `:token/setMyDefaultAdministratorRights` | write | bot | Change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. |
-| POST | `:token/setMyDefaultAdministratorRights` | write | bot | Change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. |
-| GET | `:token/setMyDescription` | write | bot | Change the bot's description, which is shown in the chat with the bot if the chat is empty. |
-| POST | `:token/setMyDescription` | write | bot | Change the bot's description, which is shown in the chat with the bot if the chat is empty. |
-| GET | `:token/setMyName` | write | bot | Change the bot's name. |
-| POST | `:token/setMyName` | write | bot | Change the bot's name. |
+| GET | `:token/setChatMenuButton` | write | bot | Change the bot’s menu button in a private chat, or the default menu button. |
+| POST | `:token/setChatMenuButton` | write | bot | Change the bot’s menu button in a private chat, or the default menu button. |
+| GET | `:token/setMyCommands` | write | bot | Change the list of the bot’s commands. |
+| POST | `:token/setMyCommands` | write | bot | Change the list of the bot’s commands. |
+| GET | `:token/setMyDefaultAdministratorRights` | write | bot | Change the default administrator rights requested by the bot when it’s added as an administrator to groups or channels. |
+| POST | `:token/setMyDefaultAdministratorRights` | write | bot | Change the default administrator rights requested by the bot when it’s added as an administrator to groups or channels. |
+| GET | `:token/setMyDescription` | write | bot | Change the bot’s description, which is shown in the chat with the bot if the chat is empty. |
+| POST | `:token/setMyDescription` | write | bot | Change the bot’s description, which is shown in the chat with the bot if the chat is empty. |
+| GET | `:token/setMyName` | write | bot | Change the bot’s name. |
+| POST | `:token/setMyName` | write | bot | Change the bot’s name. |
 | GET | `:token/setMyProfilePhoto` | write | bot | Changes the profile photo of the bot. |
 | POST | `:token/setMyProfilePhoto` | write | bot | Changes the profile photo of the bot. |
-| GET | `:token/setMyShortDescription` | write | bot | Change the bot's short description, which is shown on the bot's profile page and is sent together with the link when users share the bot. |
-| POST | `:token/setMyShortDescription` | write | bot | Change the bot's short description, which is shown on the bot's profile page and is sent together with the link when users share the bot. |
+| GET | `:token/setMyShortDescription` | write | bot | Change the bot’s short description, which is shown on the bot’s profile page and is sent together with the link when users share the bot. |
+| POST | `:token/setMyShortDescription` | write | bot | Change the bot’s short description, which is shown on the bot’s profile page and is sent together with the link when users share the bot. |
 | GET | `:token/deleteBusinessAccountGift` | write | business | Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. |
 | POST | `:token/deleteBusinessAccountGift` | write | business | Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. |
 | GET | `:token/deleteBusinessMessages` | write | business | Delete messages on behalf of a business account. |
@@ -155,8 +155,8 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/setBusinessAccountProfilePhoto` | write | business | Changes the profile photo of a managed business account. |
 | GET | `:token/setBusinessAccountUsername` | write | business | Changes the username of a managed business account. |
 | POST | `:token/setBusinessAccountUsername` | write | business | Changes the username of a managed business account. |
-| GET | `:token/transferBusinessAccountStars` | write | business | Transfers Telegram Stars from the business account balance to the bot's balance. |
-| POST | `:token/transferBusinessAccountStars` | write | business | Transfers Telegram Stars from the business account balance to the bot's balance. |
+| GET | `:token/transferBusinessAccountStars` | write | business | Transfers Telegram Stars from the business account balance to the bot’s balance. |
+| POST | `:token/transferBusinessAccountStars` | write | business | Transfers Telegram Stars from the business account balance to the bot’s balance. |
 | GET | `:token/answerCallbackQuery` | write | callbacks | Send answers to callback queries sent from inline keyboards. |
 | POST | `:token/answerCallbackQuery` | write | callbacks | Send answers to callback queries sent from inline keyboards. |
 | GET | `:token/answerGuestQuery` | write | callbacks | Reply to a received guest message. |
@@ -209,8 +209,8 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/restrictChatMember` | write | chats | Restrict a user in a supergroup. |
 | GET | `:token/revokeChatInviteLink` | write | chats | Revoke an invite link created by the bot. |
 | POST | `:token/revokeChatInviteLink` | write | chats | Revoke an invite link created by the bot. |
-| GET | `:token/sendChatAction` | write | chats | Tell the user that something is happening on the bot's side. |
-| POST | `:token/sendChatAction` | write | chats | Tell the user that something is happening on the bot's side. |
+| GET | `:token/sendChatAction` | write | chats | Tell the user that something is happening on the bot’s side. |
+| POST | `:token/sendChatAction` | write | chats | Tell the user that something is happening on the bot’s side. |
 | GET | `:token/sendChatJoinRequestWebApp` | write | chats | Process a received chat join request query by showing a Mini App to the user before deciding the outcome. |
 | POST | `:token/sendChatJoinRequestWebApp` | write | chats | Process a received chat join request query by showing a Mini App to the user before deciding the outcome. |
 | GET | `:token/setChatAdministratorCustomTitle` | write | chats | Set a custom title for an administrator in a supergroup promoted by the bot. |
@@ -245,24 +245,24 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/removeMyProfilePhoto` | write | files | Removes the profile photo of the bot. |
 | GET | `:token/closeForumTopic` | write | forum | Close an open topic in a forum supergroup chat. |
 | POST | `:token/closeForumTopic` | write | forum | Close an open topic in a forum supergroup chat. |
-| GET | `:token/closeGeneralForumTopic` | write | forum | Close an open 'General' topic in a forum supergroup chat. |
-| POST | `:token/closeGeneralForumTopic` | write | forum | Close an open 'General' topic in a forum supergroup chat. |
+| GET | `:token/closeGeneralForumTopic` | write | forum | Close an open ’General’ topic in a forum supergroup chat. |
+| POST | `:token/closeGeneralForumTopic` | write | forum | Close an open ’General’ topic in a forum supergroup chat. |
 | GET | `:token/createForumTopic` | write | forum | Create a topic in a forum supergroup chat or a private chat with a user. |
 | POST | `:token/createForumTopic` | write | forum | Create a topic in a forum supergroup chat or a private chat with a user. |
 | GET | `:token/deleteForumTopic` | write | forum | Delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. |
 | POST | `:token/deleteForumTopic` | write | forum | Delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. |
 | GET | `:token/editForumTopic` | write | forum | Edit name and icon of a topic in a forum supergroup chat or a private chat with a user. |
 | POST | `:token/editForumTopic` | write | forum | Edit name and icon of a topic in a forum supergroup chat or a private chat with a user. |
-| GET | `:token/editGeneralForumTopic` | write | forum | Edit the name of the 'General' topic in a forum supergroup chat. |
-| POST | `:token/editGeneralForumTopic` | write | forum | Edit the name of the 'General' topic in a forum supergroup chat. |
-| GET | `:token/hideGeneralForumTopic` | write | forum | Hide the 'General' topic in a forum supergroup chat. |
-| POST | `:token/hideGeneralForumTopic` | write | forum | Hide the 'General' topic in a forum supergroup chat. |
+| GET | `:token/editGeneralForumTopic` | write | forum | Edit the name of the ’General’ topic in a forum supergroup chat. |
+| POST | `:token/editGeneralForumTopic` | write | forum | Edit the name of the ’General’ topic in a forum supergroup chat. |
+| GET | `:token/hideGeneralForumTopic` | write | forum | Hide the ’General’ topic in a forum supergroup chat. |
+| POST | `:token/hideGeneralForumTopic` | write | forum | Hide the ’General’ topic in a forum supergroup chat. |
 | GET | `:token/reopenForumTopic` | write | forum | Reopen a closed topic in a forum supergroup chat. |
 | POST | `:token/reopenForumTopic` | write | forum | Reopen a closed topic in a forum supergroup chat. |
-| GET | `:token/reopenGeneralForumTopic` | write | forum | Reopen a closed 'General' topic in a forum supergroup chat. |
-| POST | `:token/reopenGeneralForumTopic` | write | forum | Reopen a closed 'General' topic in a forum supergroup chat. |
-| GET | `:token/unhideGeneralForumTopic` | write | forum | Unhide the 'General' topic in a forum supergroup chat. |
-| POST | `:token/unhideGeneralForumTopic` | write | forum | Unhide the 'General' topic in a forum supergroup chat. |
+| GET | `:token/reopenGeneralForumTopic` | write | forum | Reopen a closed ’General’ topic in a forum supergroup chat. |
+| POST | `:token/reopenGeneralForumTopic` | write | forum | Reopen a closed ’General’ topic in a forum supergroup chat. |
+| GET | `:token/unhideGeneralForumTopic` | write | forum | Unhide the ’General’ topic in a forum supergroup chat. |
+| POST | `:token/unhideGeneralForumTopic` | write | forum | Unhide the ’General’ topic in a forum supergroup chat. |
 | GET | `:token/unpinAllForumTopicMessages` | write | forum | Clear the list of pinned messages in a forum topic in a forum supergroup chat or a private chat with a user. |
 | POST | `:token/unpinAllForumTopicMessages` | write | forum | Clear the list of pinned messages in a forum topic in a forum supergroup chat or a private chat with a user. |
 | GET | `:token/unpinAllGeneralForumTopicMessages` | write | forum | Clear the list of pinned messages in a General forum topic. |
@@ -297,8 +297,8 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/savePreparedInlineMessage` | write | inline | Stores a message that can be sent by a user of a Mini App. |
 | GET | `:token/getManagedBotAccessSettings` | read | managed-bots | Get the access settings of a managed bot. |
 | POST | `:token/getManagedBotAccessSettings` | read | managed-bots | Get the access settings of a managed bot. |
-| GET | `:token/getManagedBotToken` | write | managed-bots | Get the token of a managed bot. Kept out of read: response is the managed bot's token. |
-| POST | `:token/getManagedBotToken` | write | managed-bots | Get the token of a managed bot. Kept out of read: response is the managed bot's token. |
+| GET | `:token/getManagedBotToken` | write | managed-bots | Get the token of a managed bot. Kept out of read: response is the managed bot’s token. |
+| POST | `:token/getManagedBotToken` | write | managed-bots | Get the token of a managed bot. Kept out of read: response is the managed bot’s token. |
 | GET | `:token/replaceManagedBotToken` | write | managed-bots | Revoke the current token of a managed bot and generate a new one. |
 | POST | `:token/replaceManagedBotToken` | write | managed-bots | Revoke the current token of a managed bot and generate a new one. |
 | GET | `:token/setManagedBotAccessSettings` | write | managed-bots | Change the access settings of a managed bot. |
@@ -321,8 +321,8 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/deleteMessageReaction` | write | messages | Remove a reaction from a message in a group or a supergroup chat. |
 | GET | `:token/deleteMessages` | write | messages | Delete multiple messages simultaneously. |
 | POST | `:token/deleteMessages` | write | messages | Delete multiple messages simultaneously. |
-| GET | `:token/deleteMyCommands` | write | messages | Delete the list of the bot's commands for the given scope and user language. |
-| POST | `:token/deleteMyCommands` | write | messages | Delete the list of the bot's commands for the given scope and user language. |
+| GET | `:token/deleteMyCommands` | write | messages | Delete the list of the bot’s commands for the given scope and user language. |
+| POST | `:token/deleteMyCommands` | write | messages | Delete the list of the bot’s commands for the given scope and user language. |
 | GET | `:token/editEphemeralMessageCaption` | write | messages | Edit the caption of an ephemeral message. |
 | POST | `:token/editEphemeralMessageCaption` | write | messages | Edit the caption of an ephemeral message. |
 | GET | `:token/editEphemeralMessageMedia` | write | messages | Edit the media of an ephemeral message. |
@@ -407,8 +407,8 @@ The Telegram endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `:token/editUserStarSubscription` | write | payments | Allows the bot to cancel or re-enable extension of a subscription paid in Telegram Stars. |
 | GET | `:token/getMyStarBalance` | read | payments | A method to get the current Telegram Stars balance of the bot. |
 | POST | `:token/getMyStarBalance` | read | payments | A method to get the current Telegram Stars balance of the bot. |
-| GET | `:token/getStarTransactions` | read | payments | Returns the bot's Telegram Star transactions in chronological order. |
-| POST | `:token/getStarTransactions` | read | payments | Returns the bot's Telegram Star transactions in chronological order. |
+| GET | `:token/getStarTransactions` | read | payments | Returns the bot’s Telegram Star transactions in chronological order. |
+| POST | `:token/getStarTransactions` | read | payments | Returns the bot’s Telegram Star transactions in chronological order. |
 | GET | `:token/refundStarPayment` | write | payments | Refunds a successful payment in Telegram Stars. |
 | POST | `:token/refundStarPayment` | write | payments | Refunds a successful payment in Telegram Stars. |
 | GET | `:token/sendInvoice` | write | payments | Send invoices. |

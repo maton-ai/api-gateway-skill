@@ -1064,9 +1064,9 @@ The Basecamp endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `recordings/{id}/subscription.json` | write | subscriptions | Legacy project-scoped routes. |
 | PUT | `recordings/{id}/subscription.json` | write | subscriptions | Legacy project-scoped routes. |
 | DELETE | `recordings/{id}/subscription.json` | write | subscriptions | Legacy project-scoped routes. |
-| GET | `buckets/{id}/recordings/{id}/subtasks` | read | subtasks | Get a recording's subtasks. |
+| GET | `buckets/{id}/recordings/{id}/subtasks` | read | subtasks | Get a recording’s subtasks. |
 | POST | `buckets/{id}/recordings/{id}/subtasks` | write | subtasks | Create a subtask. |
-| GET | `buckets/{id}/recordings/{id}/subtasks.json` | read | subtasks | Get a recording's subtasks. |
+| GET | `buckets/{id}/recordings/{id}/subtasks.json` | read | subtasks | Get a recording’s subtasks. |
 | POST | `buckets/{id}/recordings/{id}/subtasks.json` | write | subtasks | Create a subtask. |
 | GET | `buckets/{id}/subtasks/{id}` | read | subtasks | Get a subtask. |
 | PUT | `buckets/{id}/subtasks/{id}` | write | subtasks | Update a subtask. |
@@ -1077,9 +1077,9 @@ The Basecamp endpoints Maton has reviewed, each marked read or write, for buildi
 | DELETE | `buckets/{id}/subtasks/{id}/completion.json` | write | subtasks | Uncomplete a subtask. |
 | PUT | `buckets/{id}/subtasks/{id}/position` | write | subtasks | Reposition a subtask. |
 | PUT | `buckets/{id}/subtasks/{id}/position.json` | write | subtasks | Reposition a subtask. |
-| GET | `recordings/{id}/subtasks` | read | subtasks | Get a recording's subtasks. |
+| GET | `recordings/{id}/subtasks` | read | subtasks | Get a recording’s subtasks. |
 | POST | `recordings/{id}/subtasks` | write | subtasks | Create a subtask. |
-| GET | `recordings/{id}/subtasks.json` | read | subtasks | Get a recording's subtasks. |
+| GET | `recordings/{id}/subtasks.json` | read | subtasks | Get a recording’s subtasks. |
 | POST | `recordings/{id}/subtasks.json` | write | subtasks | Create a subtask. |
 | GET | `subtasks/{id}` | read | subtasks | Get a subtask. |
 | PUT | `subtasks/{id}` | write | subtasks | Update a subtask. |
@@ -1110,7 +1110,7 @@ The Basecamp endpoints Maton has reviewed, each marked read or write, for buildi
 | GET | `projects/{id}/timeline.json` | read | timeline | Get project timeline. |
 | GET | `reports/progress` | read | timeline | Get timeline. |
 | GET | `reports/progress.json` | read | timeline | Get timeline. |
-| GET | `reports/users/progress/{id}` | read | timeline | Get person's timeline. |
+| GET | `reports/users/progress/{id}` | read | timeline | Get person’s timeline. |
 | GET | `buckets/{id}/recordings/{id}/timesheet` | read | timesheets | Get timesheet for a recording. |
 | GET | `buckets/{id}/recordings/{id}/timesheet.json` | read | timesheets | Get timesheet for a recording. |
 | POST | `buckets/{id}/recordings/{id}/timesheet/entries` | write | timesheets | Create a timesheet entry. |

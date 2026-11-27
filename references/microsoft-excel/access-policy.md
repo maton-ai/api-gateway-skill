@@ -118,14 +118,14 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| GET | `v1.0/me/drive` | read | files | Get the signed-in user's drive. |
+| GET | `v1.0/me/drive` | read | files | Get the signed-in user’s drive. |
 | GET | `v1.0/me/drive/root/children` | read | files | List files in the root folder. |
-| GET | `v1.0/me/drive/root/{id}` | read | files | Search the drive for workbooks: root/search(q='.xlsx'). |
+| GET | `v1.0/me/drive/root/{id}` | read | files | Search the drive for workbooks: root/search(q=’.xlsx’). |
 | GET | `v1.0/me/drive/items/{id}` | read | files | Get a file by ID. |
 | GET | `v1.0/me/drive/items/{id}/children` | read | files | List the files in a folder. |
 | GET | `v1.0/me/drive/items/{id}/content` | read | files | Download a workbook file. |
-| GET | `v1.0/me/drive/root:/**` | read | files | Path-addressed reads: root:/file.xlsx, root:/file.xlsx:/workbook/worksheets, ...:/workbook/tables('T')/rows (any GET). |
-| PUT | `v1.0/me/drive/items/{id}/content` | write | files | Replace a workbook file's contents. |
+| GET | `v1.0/me/drive/root:/**` | read | files | Path-addressed reads: root:/file.xlsx, root:/file.xlsx:/workbook/worksheets, ...:/workbook/tables(’T’)/rows (any GET). |
+| PUT | `v1.0/me/drive/items/{id}/content` | write | files | Replace a workbook file’s contents. |
 | PUT | `v1.0/me/drive/root:/**` | write | files | Upload a workbook by path (root:/file.xlsx:/content). |
 | POST | `v1.0/me/drive/items/{id}/workbook/closeSession` | write | sessions | Close a workbook session (ends server-side session state). |
 | POST | `v1.0/me/drive/items/{id}/workbook/refreshSession` | write | sessions | Keep a workbook session alive. |
@@ -163,14 +163,14 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 | POST | `v1.0/groups/{id}/drives/{id}/items/{id}/workbook/functions/{id}` | read | functions | Call an Excel worksheet function; computes a result only (item by ID). |
 | POST | `v1.0/sites/{id}/drive/items/{id}/workbook/functions/{id}` | read | functions | Call an Excel worksheet function; computes a result only (item by ID). |
 | POST | `v1.0/sites/{id}/drives/{id}/items/{id}/workbook/functions/{id}` | read | functions | Call an Excel worksheet function; computes a result only (item by ID). |
-| GET | `v1.0/me/drive/items/{id}/workbook/**` | read | workbook | Any GET under a workbook, e.g. worksheets('Sheet1')/range(address='A1:B2')/format, tables('T')/rows/itemAt(index=0). |
-| GET | `v1.0/me/drive/items/{id}/workbook/application` | read | workbook | Get the workbook application's calculation mode. |
+| GET | `v1.0/me/drive/items/{id}/workbook/**` | read | workbook | Any GET under a workbook, e.g. worksheets(’Sheet1’)/range(address=’A1:B2’)/format, tables(’T’)/rows/itemAt(index=0). |
+| GET | `v1.0/me/drive/items/{id}/workbook/application` | read | workbook | Get the workbook application’s calculation mode. |
 | POST | `v1.0/me/drive/items/{id}/workbook/application/calculate` | write | workbook | Recalculate the workbook; volatile formulas get new values that are saved outside a non-persistent session. |
 | GET | `v1.0/me/drive/items/{id}/workbook/operations/{id}` | read | workbook | Get the status of a long-running workbook operation. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets` | read | worksheets | List worksheets. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}` | read | worksheets | Get a worksheet by ID or name. |
-| GET | `v1.0/me/drive/items/{id}/workbook/{id}` | read | worksheets | Get a worksheet, table or name with a function segment: worksheets('Sheet1'), tables('Table1'), names('n'). |
-| GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/protection` | read | worksheets | Get a worksheet's protection settings. |
+| GET | `v1.0/me/drive/items/{id}/workbook/{id}` | read | worksheets | Get a worksheet, table or name with a function segment: worksheets(’Sheet1’), tables(’Table1’), names(’n’). |
+| GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/protection` | read | worksheets | Get a worksheet’s protection settings. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets` | write | worksheets | Create a worksheet. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/add` | write | worksheets | Add a worksheet. |
 | PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}` | write | worksheets | Update a worksheet: name, position, visibility. |
@@ -179,13 +179,13 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/protection/unprotect` | write | worksheets | Remove protection from a worksheet. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/range` | read | ranges | Get the whole worksheet as a range. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/usedRange` | read | ranges | Get the used range of a worksheet. |
-| GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}` | read | ranges | Get a range with a function segment: range(address='A1:B2'), usedRange(valuesOnly=true), cell(row=0,column=0). |
+| GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}` | read | ranges | Get a range with a function segment: range(address=’A1:B2’), usedRange(valuesOnly=true), cell(row=0,column=0). |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/{id}` | read | ranges | Read from a range: format, sort, worksheet, or derived ranges such as entireRow, column(column=1), lastCell, visibleView. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/format/{id}` | read | ranges | Get range formatting details: fill, font, borders, protection. |
-| PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}` | write | ranges | Update a range's values, formulas or number format. |
+| PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}` | write | ranges | Update a range’s values, formulas or number format. |
 | PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/format` | write | ranges | Update range formatting. |
 | PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/format/{id}` | write | ranges | Update range fill, font or protection formatting. |
-| POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/clear` | write | ranges | Clear a range's values and/or formatting. |
+| POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/clear` | write | ranges | Clear a range’s values and/or formatting. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/insert` | write | ranges | Insert cells, shifting existing cells. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/delete` | write | ranges | Delete cells, shifting remaining cells. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/{id}/merge` | write | ranges | Merge the cells of a range. |
@@ -201,12 +201,12 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 | GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/columns` | read | tables | List table columns. |
 | GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/columns/{id}` | read | tables | Get a table column. |
 | GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/columns/{id}/filter` | read | tables | Get the filter applied to a table column. |
-| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/columns/{id}/{id}` | read | tables | Get a table column's range: range, dataBodyRange, headerRowRange, totalRowRange. |
+| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/columns/{id}/{id}` | read | tables | Get a table column’s range: range, dataBodyRange, headerRowRange, totalRowRange. |
 | GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/range` | read | tables | Get the range of the whole table. |
-| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/headerRowRange` | read | tables | Get the table's header row range. |
-| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/dataBodyRange` | read | tables | Get the table's data body range. |
-| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/totalRowRange` | read | tables | Get the table's total row range. |
-| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort` | read | tables | Get the table's sort settings. |
+| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/headerRowRange` | read | tables | Get the table’s header row range. |
+| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/dataBodyRange` | read | tables | Get the table’s data body range. |
+| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/totalRowRange` | read | tables | Get the table’s total row range. |
+| GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort` | read | tables | Get the table’s sort settings. |
 | GET | `v1.0/me/drive/items/{id}/workbook/tables/{id}/worksheet` | read | tables | Get the worksheet that contains the table. |
 | POST | `v1.0/me/drive/items/{id}/workbook/tables/add` | write | tables | Create a table from a range. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/tables/add` | write | tables | Create a table on a worksheet. |
@@ -225,8 +225,8 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 | POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/clearFilters` | write | tables | Clear all filters on a table. |
 | POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/reapplyFilters` | write | tables | Reapply the filters on a table. |
 | POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort/apply` | write | tables | Sort a table. |
-| POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort/clear` | write | tables | Clear a table's sort. |
-| POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort/reapply` | write | tables | Reapply a table's sort. |
+| POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort/clear` | write | tables | Clear a table’s sort. |
+| POST | `v1.0/me/drive/items/{id}/workbook/tables/{id}/sort/reapply` | write | tables | Reapply a table’s sort. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts` | read | charts | List the charts on a worksheet. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}` | read | charts | Get a chart. |
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}/image` | read | charts | Render a chart as a base64 image. |
@@ -236,7 +236,7 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/add` | write | charts | Create a chart. |
 | PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}` | write | charts | Update a chart: name, size, position. |
 | DELETE | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}` | write | charts | Delete a chart. |
-| POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}/setData` | write | charts | Reset a chart's source data. |
+| POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}/setData` | write | charts | Reset a chart’s source data. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}/setPosition` | write | charts | Position a chart relative to cells. |
 | PATCH | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}/{id}` | write | charts | Update a chart part: title, legend, dataLabels, axes. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/charts/{id}/series` | write | charts | Add a series to a chart. |
@@ -262,49 +262,49 @@ The Microsoft Excel endpoints Maton has reviewed, each marked read or write, for
 | GET | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/pivotTables/{id}` | read | pivot tables | Get a pivot table. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/pivotTables/{id}/refresh` | write | pivot tables | Refresh a pivot table. |
 | POST | `v1.0/me/drive/items/{id}/workbook/worksheets/{id}/pivotTables/refreshAll` | write | pivot tables | Refresh all pivot tables on a worksheet. |
-| GET | `v1.0/me/drive/**` | read | drive trees | Any GET under the signed-in user's drive, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/me/drive/**` | write | drive trees | Any other POST under the signed-in user's drive, including root:/path: addressed forms. |
-| PUT | `v1.0/me/drive/**` | write | drive trees | Any other PUT under the signed-in user's drive, including root:/path: addressed forms. |
-| PATCH | `v1.0/me/drive/**` | write | drive trees | Any other PATCH under the signed-in user's drive, including root:/path: addressed forms. |
-| DELETE | `v1.0/me/drive/**` | write | drive trees | Any other DELETE under the signed-in user's drive, including root:/path: addressed forms. |
-| GET | `v1.0/me/drives/**` | read | drive trees | Any GET under the signed-in user's drives, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/me/drives/**` | write | drive trees | Any other POST under the signed-in user's drives, including root:/path: addressed forms. |
-| PUT | `v1.0/me/drives/**` | write | drive trees | Any other PUT under the signed-in user's drives, including root:/path: addressed forms. |
-| PATCH | `v1.0/me/drives/**` | write | drive trees | Any other PATCH under the signed-in user's drives, including root:/path: addressed forms. |
-| DELETE | `v1.0/me/drives/**` | write | drive trees | Any other DELETE under the signed-in user's drives, including root:/path: addressed forms. |
+| GET | `v1.0/me/drive/**` | read | drive trees | Any GET under the signed-in user’s drive, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/me/drive/**` | write | drive trees | Any other POST under the signed-in user’s drive, including root:/path: addressed forms. |
+| PUT | `v1.0/me/drive/**` | write | drive trees | Any other PUT under the signed-in user’s drive, including root:/path: addressed forms. |
+| PATCH | `v1.0/me/drive/**` | write | drive trees | Any other PATCH under the signed-in user’s drive, including root:/path: addressed forms. |
+| DELETE | `v1.0/me/drive/**` | write | drive trees | Any other DELETE under the signed-in user’s drive, including root:/path: addressed forms. |
+| GET | `v1.0/me/drives/**` | read | drive trees | Any GET under the signed-in user’s drives, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/me/drives/**` | write | drive trees | Any other POST under the signed-in user’s drives, including root:/path: addressed forms. |
+| PUT | `v1.0/me/drives/**` | write | drive trees | Any other PUT under the signed-in user’s drives, including root:/path: addressed forms. |
+| PATCH | `v1.0/me/drives/**` | write | drive trees | Any other PATCH under the signed-in user’s drives, including root:/path: addressed forms. |
+| DELETE | `v1.0/me/drives/**` | write | drive trees | Any other DELETE under the signed-in user’s drives, including root:/path: addressed forms. |
 | GET | `v1.0/drives/**` | read | drive trees | Any GET under drives addressed by ID, including function segments and root:/path: addressing (all reads). |
 | POST | `v1.0/drives/**` | write | drive trees | Any other POST under drives addressed by ID, including root:/path: addressed forms. |
 | PUT | `v1.0/drives/**` | write | drive trees | Any other PUT under drives addressed by ID, including root:/path: addressed forms. |
 | PATCH | `v1.0/drives/**` | write | drive trees | Any other PATCH under drives addressed by ID, including root:/path: addressed forms. |
 | DELETE | `v1.0/drives/**` | write | drive trees | Any other DELETE under drives addressed by ID, including root:/path: addressed forms. |
-| GET | `v1.0/users/{id}/drive/**` | read | drive trees | Any GET under a user's drive, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/users/{id}/drive/**` | write | drive trees | Any other POST under a user's drive, including root:/path: addressed forms. |
-| PUT | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PUT under a user's drive, including root:/path: addressed forms. |
-| PATCH | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PATCH under a user's drive, including root:/path: addressed forms. |
-| DELETE | `v1.0/users/{id}/drive/**` | write | drive trees | Any other DELETE under a user's drive, including root:/path: addressed forms. |
-| GET | `v1.0/users/{id}/drives/**` | read | drive trees | Any GET under a user's drives, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/users/{id}/drives/**` | write | drive trees | Any other POST under a user's drives, including root:/path: addressed forms. |
-| PUT | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PUT under a user's drives, including root:/path: addressed forms. |
-| PATCH | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PATCH under a user's drives, including root:/path: addressed forms. |
-| DELETE | `v1.0/users/{id}/drives/**` | write | drive trees | Any other DELETE under a user's drives, including root:/path: addressed forms. |
-| GET | `v1.0/groups/{id}/drive/**` | read | drive trees | Any GET under a group's drive, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other POST under a group's drive, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PUT under a group's drive, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PATCH under a group's drive, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other DELETE under a group's drive, including root:/path: addressed forms. |
-| GET | `v1.0/groups/{id}/drives/**` | read | drive trees | Any GET under a group's drives, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other POST under a group's drives, including root:/path: addressed forms. |
-| PUT | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PUT under a group's drives, including root:/path: addressed forms. |
-| PATCH | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PATCH under a group's drives, including root:/path: addressed forms. |
-| DELETE | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other DELETE under a group's drives, including root:/path: addressed forms. |
-| GET | `v1.0/sites/{id}/drive/**` | read | drive trees | Any GET under a site's default document library, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other POST under a site's default document library, including root:/path: addressed forms. |
-| PUT | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PUT under a site's default document library, including root:/path: addressed forms. |
-| PATCH | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PATCH under a site's default document library, including root:/path: addressed forms. |
-| DELETE | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other DELETE under a site's default document library, including root:/path: addressed forms. |
-| GET | `v1.0/sites/{id}/drives/**` | read | drive trees | Any GET under a site's document libraries, including function segments and root:/path: addressing (all reads). |
-| POST | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other POST under a site's document libraries, including root:/path: addressed forms. |
-| PUT | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PUT under a site's document libraries, including root:/path: addressed forms. |
-| PATCH | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PATCH under a site's document libraries, including root:/path: addressed forms. |
-| DELETE | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other DELETE under a site's document libraries, including root:/path: addressed forms. |
+| GET | `v1.0/users/{id}/drive/**` | read | drive trees | Any GET under a user’s drive, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/users/{id}/drive/**` | write | drive trees | Any other POST under a user’s drive, including root:/path: addressed forms. |
+| PUT | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PUT under a user’s drive, including root:/path: addressed forms. |
+| PATCH | `v1.0/users/{id}/drive/**` | write | drive trees | Any other PATCH under a user’s drive, including root:/path: addressed forms. |
+| DELETE | `v1.0/users/{id}/drive/**` | write | drive trees | Any other DELETE under a user’s drive, including root:/path: addressed forms. |
+| GET | `v1.0/users/{id}/drives/**` | read | drive trees | Any GET under a user’s drives, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/users/{id}/drives/**` | write | drive trees | Any other POST under a user’s drives, including root:/path: addressed forms. |
+| PUT | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PUT under a user’s drives, including root:/path: addressed forms. |
+| PATCH | `v1.0/users/{id}/drives/**` | write | drive trees | Any other PATCH under a user’s drives, including root:/path: addressed forms. |
+| DELETE | `v1.0/users/{id}/drives/**` | write | drive trees | Any other DELETE under a user’s drives, including root:/path: addressed forms. |
+| GET | `v1.0/groups/{id}/drive/**` | read | drive trees | Any GET under a group’s drive, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other POST under a group’s drive, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PUT under a group’s drive, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other PATCH under a group’s drive, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/drive/**` | write | drive trees | Any other DELETE under a group’s drive, including root:/path: addressed forms. |
+| GET | `v1.0/groups/{id}/drives/**` | read | drive trees | Any GET under a group’s drives, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other POST under a group’s drives, including root:/path: addressed forms. |
+| PUT | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PUT under a group’s drives, including root:/path: addressed forms. |
+| PATCH | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other PATCH under a group’s drives, including root:/path: addressed forms. |
+| DELETE | `v1.0/groups/{id}/drives/**` | write | drive trees | Any other DELETE under a group’s drives, including root:/path: addressed forms. |
+| GET | `v1.0/sites/{id}/drive/**` | read | drive trees | Any GET under a site’s default document library, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other POST under a site’s default document library, including root:/path: addressed forms. |
+| PUT | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PUT under a site’s default document library, including root:/path: addressed forms. |
+| PATCH | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other PATCH under a site’s default document library, including root:/path: addressed forms. |
+| DELETE | `v1.0/sites/{id}/drive/**` | write | drive trees | Any other DELETE under a site’s default document library, including root:/path: addressed forms. |
+| GET | `v1.0/sites/{id}/drives/**` | read | drive trees | Any GET under a site’s document libraries, including function segments and root:/path: addressing (all reads). |
+| POST | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other POST under a site’s document libraries, including root:/path: addressed forms. |
+| PUT | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PUT under a site’s document libraries, including root:/path: addressed forms. |
+| PATCH | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other PATCH under a site’s document libraries, including root:/path: addressed forms. |
+| DELETE | `v1.0/sites/{id}/drives/**` | write | drive trees | Any other DELETE under a site’s document libraries, including root:/path: addressed forms. |
 | POST | `v1.0/$batch` | write | batch | JSON batch of up to 20 Graph requests; can carry writes. |

@@ -490,18 +490,18 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/projects/{id}/alerts` | read | alerts | alerts_list. |
 | POST | `api/projects/{id}/alerts` | write | alerts | alerts_create. |
 | GET | `api/projects/{id}/alerts/pagerduty_availability` | read | alerts | Whether a new alert with these settings could open PagerDuty incidents once it is created. |
-| POST | `api/projects/{id}/alerts/simulate` | write | alerts | Simulate a detector on an insight's historical data. |
+| POST | `api/projects/{id}/alerts/simulate` | write | alerts | Simulate a detector on an insight’s historical data. |
 | GET | `api/projects/{id}/alerts/{id}` | read | alerts | alerts_retrieve. |
 | PUT | `api/projects/{id}/alerts/{id}` | write | alerts | alerts_update. |
 | PATCH | `api/projects/{id}/alerts/{id}` | write | alerts | alerts_partial_update. |
 | DELETE | `api/projects/{id}/alerts/{id}` | write | alerts | alerts_destroy. |
-| GET | `api/projects/{id}/alerts/{id}/destinations` | read | alerts | This alert's notification destinations, one entry per destination, with credential-bearing URL components removed. |
+| GET | `api/projects/{id}/alerts/{id}/destinations` | read | alerts | This alert’s notification destinations, one entry per destination, with credential-bearing URL components removed. |
 | POST | `api/projects/{id}/alerts/{id}/destinations` | write | alerts | Send this alert to a Slack channel as well as by email. |
-| POST | `api/projects/{id}/alerts/{id}/destinations/customize` | write | alerts | Make a destination's message editable. |
+| POST | `api/projects/{id}/alerts/{id}/destinations/customize` | write | alerts | Make a destination’s message editable. |
 | POST | `api/projects/{id}/alerts/{id}/destinations/delete` | write | alerts | Stop sending this alert to a destination. |
 | POST | `api/projects/{id}/alerts/{id}/destinations/pagerduty` | write | alerts | Open a PagerDuty incident when this alert starts firing, and resolve it when the alert stops. |
-| POST | `api/projects/{id}/alerts/{id}/destinations/reset` | write | alerts | Send a customized destination's standard message again. |
-| POST | `api/projects/{id}/alerts/{id}/destinations/webhook` | write | alerts | Send this alert's firings to a Discord or Microsoft Teams channel, or to any webhook. |
+| POST | `api/projects/{id}/alerts/{id}/destinations/reset` | write | alerts | Send a customized destination’s standard message again. |
+| POST | `api/projects/{id}/alerts/{id}/destinations/webhook` | write | alerts | Send this alert’s firings to a Discord or Microsoft Teams channel, or to any webhook. |
 | POST | `api/projects/{id}/alerts/{id}/take_ownership` | write | alerts | Take ownership of this alert and enable it. |
 | POST | `api/projects/{id}/alerts/{id}/test-delivery` | write | alerts | Send a synthetic test notification to subscribed users and every active destination on this alert. |
 | GET | `api/projects/{id}/annotations` | read | annotations | Create, Read, Update and Delete annotations. |
@@ -644,18 +644,18 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | PATCH | `api/projects/{id}/data_color_themes/{id}` | write | data_color_themes | data_color_themes_partial_update. |
 | DELETE | `api/projects/{id}/data_color_themes/{id}` | write | data_color_themes | data_color_themes_destroy. |
 | GET | `api/projects/{id}/data_warehouse/check-database-name` | read | data_warehouse | Check if a database name is available. |
-| GET | `api/projects/{id}/data_warehouse/check-schema-name` | read | data_warehouse | Check if a schema name is free within the organization's managed warehouse. |
-| GET | `api/projects/{id}/data_warehouse/completed_activity` | read | data_warehouse | Returns completed/non-running activities (jobs with status 'Completed'). |
+| GET | `api/projects/{id}/data_warehouse/check-schema-name` | read | data_warehouse | Check if a schema name is free within the organization’s managed warehouse. |
+| GET | `api/projects/{id}/data_warehouse/completed_activity` | read | data_warehouse | Returns completed/non-running activities (jobs with status ’Completed’). |
 | GET | `api/projects/{id}/data_warehouse/data_health_issues` | read | data_warehouse | Returns failed/disabled data pipeline items for the Pipeline status side panel. |
-| GET | `api/projects/{id}/data_warehouse/data_ops_dashboard` | write | data_warehouse | Returns the data ops overview dashboard ID for this team, creating it if it doesn't exist yet. Kept out of read: it creates the dashboard if it doesn't exist. |
-| GET | `api/projects/{id}/data_warehouse/data_quality_gate` | read | data_warehouse | Read or update the team's data quality gate: whether a materialization whose error-severity checks fail is published. |
-| PATCH | `api/projects/{id}/data_warehouse/data_quality_gate` | write | data_warehouse | Read or update the team's data quality gate: whether a materialization whose error-severity checks fail is published. |
-| DELETE | `api/projects/{id}/data_warehouse/delete-org` | write | data_warehouse | Remove the organization's provisioning record after teardown, freeing its warehouse name. |
-| POST | `api/projects/{id}/data_warehouse/deprovision` | write | data_warehouse | Start deprovisioning the organization's managed warehouse. |
+| GET | `api/projects/{id}/data_warehouse/data_ops_dashboard` | write | data_warehouse | Returns the data ops overview dashboard ID for this team, creating it if it doesn’t exist yet. Kept out of read: it creates the dashboard if it doesn’t exist. |
+| GET | `api/projects/{id}/data_warehouse/data_quality_gate` | read | data_warehouse | Read or update the team’s data quality gate: whether a materialization whose error-severity checks fail is published. |
+| PATCH | `api/projects/{id}/data_warehouse/data_quality_gate` | write | data_warehouse | Read or update the team’s data quality gate: whether a materialization whose error-severity checks fail is published. |
+| DELETE | `api/projects/{id}/data_warehouse/delete-org` | write | data_warehouse | Remove the organization’s provisioning record after teardown, freeing its warehouse name. |
+| POST | `api/projects/{id}/data_warehouse/deprovision` | write | data_warehouse | Start deprovisioning the organization’s managed warehouse. |
 | GET | `api/projects/{id}/data_warehouse/hoglake_credentials` | write | data_warehouse | List hoglake credentials. Kept out of read: returns warehouse credentials. |
 | POST | `api/projects/{id}/data_warehouse/hoglake_credentials` | write | data_warehouse | Create a hoglake credential. |
 | DELETE | `api/projects/{id}/data_warehouse/hoglake_credentials/{id}` | write | data_warehouse | Revoke a hoglake credential. |
-| POST | `api/projects/{id}/data_warehouse/hoglake_credentials/{id}/rotate` | write | data_warehouse | Rotate a hoglake credential's secret. |
+| POST | `api/projects/{id}/data_warehouse/hoglake_credentials/{id}/rotate` | write | data_warehouse | Rotate a hoglake credential’s secret. |
 | GET | `api/projects/{id}/data_warehouse/job_stats` | read | data_warehouse | Returns success and failed job statistics for the last 1, 7, or 30 days. |
 | GET | `api/projects/{id}/data_warehouse/managed-warehouse-data-status` | read | data_warehouse | Get events, persons, and imported source readiness for the managed warehouse. |
 | GET | `api/projects/{id}/data_warehouse/managed-warehouse-monitoring` | read | data_warehouse | Get managed warehouse monitoring snapshot. |
@@ -667,14 +667,14 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/data_warehouse/my_hoglake_credentials` | write | data_warehouse | Create a hoglake credential of your own. |
 | DELETE | `api/projects/{id}/data_warehouse/my_hoglake_credentials/{id}` | write | data_warehouse | Revoke one of your hoglake credentials. |
 | POST | `api/projects/{id}/data_warehouse/my_hoglake_credentials/{id}/rotate` | write | data_warehouse | Rotate one of your hoglake credentials. |
-| POST | `api/projects/{id}/data_warehouse/onboard-team` | write | data_warehouse | Onboard this project onto the organization's existing managed warehouse. |
+| POST | `api/projects/{id}/data_warehouse/onboard-team` | write | data_warehouse | Onboard this project onto the organization’s existing managed warehouse. |
 | GET | `api/projects/{id}/data_warehouse/property_values` | read | data_warehouse | API endpoints for data warehouse aggregate statistics and operations. |
 | POST | `api/projects/{id}/data_warehouse/provision` | write | data_warehouse | Start provisioning a managed warehouse for this organization (shared by all its teams). |
 | POST | `api/projects/{id}/data_warehouse/reset-password` | write | data_warehouse | Reset the root password for the managed warehouse. |
-| GET | `api/projects/{id}/data_warehouse/running_activity` | read | data_warehouse | Returns currently running activities (jobs with status 'Running'). |
+| GET | `api/projects/{id}/data_warehouse/running_activity` | read | data_warehouse | Returns currently running activities (jobs with status ’Running’). |
 | GET | `api/projects/{id}/data_warehouse/total_rows_stats` | read | data_warehouse | Returns aggregated statistics for the data warehouse total rows processed within the current billing period. |
-| GET | `api/projects/{id}/data_warehouse/warehouse_status` | read | data_warehouse | Get the current provisioning status of the managed warehouse, with this project's onboarding state. |
-| GET | `api/projects/{id}/dataset_items` | read | dataset_items | List a dataset's current items or its exact contents at a prior revision. |
+| GET | `api/projects/{id}/data_warehouse/warehouse_status` | read | data_warehouse | Get the current provisioning status of the managed warehouse, with this project’s onboarding state. |
+| GET | `api/projects/{id}/dataset_items` | read | dataset_items | List a dataset’s current items or its exact contents at a prior revision. |
 | POST | `api/projects/{id}/dataset_items` | write | dataset_items | Create an item and its first immutable version. |
 | GET | `api/projects/{id}/dataset_items/{id}` | read | dataset_items | Retrieve the current item version or the version visible at an exact dataset revision. |
 | PATCH | `api/projects/{id}/dataset_items/{id}` | write | dataset_items | Create a new immutable item version from editable fields. |
@@ -824,7 +824,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/error_tracking/symbol_sets/bulk_start_upload` | write | error_tracking | error_tracking_symbol_sets_bulk_start_upload_create. |
 | GET | `api/projects/{id}/error_tracking/symbol_sets/{id}` | read | error_tracking | error_tracking_symbol_sets_retrieve. |
 | DELETE | `api/projects/{id}/error_tracking/symbol_sets/{id}` | write | error_tracking | error_tracking_symbol_sets_destroy. |
-| GET | `api/projects/{id}/error_tracking/symbol_sets/{id}/download` | write | error_tracking | Return a presigned URL for downloading the symbol set's source map. Kept out of read: returns a pre-signed download URL. |
+| GET | `api/projects/{id}/error_tracking/symbol_sets/{id}/download` | write | error_tracking | Return a presigned URL for downloading the symbol set’s source map. Kept out of read: returns a pre-signed download URL. |
 | PUT | `api/projects/{id}/error_tracking/symbol_sets/{id}/finish_upload` | write | error_tracking | error_tracking_symbol_sets_finish_upload_update. |
 | GET | `api/projects/{id}/error_tracking/tag_rules` | read | error_tracking | error_tracking_tag_rules_list. |
 | POST | `api/projects/{id}/error_tracking/tag_rules` | write | error_tracking | error_tracking_tag_rules_create. |
@@ -835,7 +835,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | DELETE | `api/projects/{id}/error_tracking/tag_rules/{id}` | write | error_tracking | error_tracking_tag_rules_destroy. |
 | GET | `api/projects/{id}/evaluations` | read | evaluations | evaluations_list. |
 | POST | `api/projects/{id}/evaluations` | write | evaluations | evaluations_create. |
-| GET | `api/projects/{id}/evaluations/overview` | read | evaluations | Each evaluation's results over a period, compared with the period of equal length before it. |
+| GET | `api/projects/{id}/evaluations/overview` | read | evaluations | Each evaluation’s results over a period, compared with the period of equal length before it. |
 | POST | `api/projects/{id}/evaluations/sample_traffic` | write | evaluations | The latest units an unsaved evaluation would run on, newest first. |
 | POST | `api/projects/{id}/evaluations/test_hog` | write | evaluations | Test Hog evaluation code against sample events without saving. |
 | POST | `api/projects/{id}/evaluations/test_on_sample` | write | evaluations | Run an unsaved LLM judge on a few samples. |
@@ -848,8 +848,8 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/evaluations/{id}/backfills/estimate` | write | evaluations | Count what a backfill over the given window would evaluate, without creating one. |
 | GET | `api/projects/{id}/evaluations/{id}/backfills/{id}` | read | evaluations | Historical runs of one evaluation over a closed time window (nested under an evaluation). |
 | POST | `api/projects/{id}/evaluations/{id}/backfills/{id}/cancel` | write | evaluations | Stop a running backfill. |
-| GET | `api/projects/{id}/evaluations/{id}/runs` | read | evaluations | One evaluation's latest graded runs in a period, newest first, optionally only the passed or failed ones. |
-| GET | `api/projects/{id}/evaluations/{id}/score_distribution` | read | evaluations | How one numeric evaluation's scores in a period spread across its configured scale. |
+| GET | `api/projects/{id}/evaluations/{id}/runs` | read | evaluations | One evaluation’s latest graded runs in a period, newest first, optionally only the passed or failed ones. |
+| GET | `api/projects/{id}/evaluations/{id}/score_distribution` | read | evaluations | How one numeric evaluation’s scores in a period spread across its configured scale. |
 | GET | `api/projects/{id}/event_definitions` | read | event_definitions | List the event definitions of a project. |
 | POST | `api/projects/{id}/event_definitions` | write | event_definitions | event_definitions_create. |
 | POST | `api/projects/{id}/event_definitions/bulk_update_tags` | write | event_definitions | Add, remove, or replace tags across multiple event definitions in one request. |
@@ -911,7 +911,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/experiments/{id}/freeze_exposure` | write | experiments | Freeze exposure on a running experiment while metrics keep flowing. |
 | GET | `api/projects/{id}/experiments/{id}/health` | read | experiments | Health check findings for this experiment: problems in its configuration and its feature flag that keep it from producing trustworthy results, each with a fix. |
 | GET | `api/projects/{id}/experiments/{id}/health_inputs` | read | experiments | Staff only. |
-| GET | `api/projects/{id}/experiments/{id}/in_session_exposure` | read | experiments | How the recordings tab's in-session exposure scope reads on this experiment. |
+| GET | `api/projects/{id}/experiments/{id}/in_session_exposure` | read | experiments | How the recordings tab’s in-session exposure scope reads on this experiment. |
 | POST | `api/projects/{id}/experiments/{id}/launch` | write | experiments | Launch a draft experiment. |
 | POST | `api/projects/{id}/experiments/{id}/metrics_recalculation` | write | experiments | Trigger a batch recalculation of all metrics for this experiment. |
 | GET | `api/projects/{id}/experiments/{id}/metrics_recalculation/latest` | read | experiments | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
@@ -921,7 +921,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/experiments/{id}/recalculate_timeseries` | write | experiments | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
 | POST | `api/projects/{id}/experiments/{id}/reset` | write | experiments | Reset an experiment back to draft state. |
 | POST | `api/projects/{id}/experiments/{id}/resume` | write | experiments | Resume a paused experiment. |
-| GET | `api/projects/{id}/experiments/{id}/running_time_target` | read | experiments | The target sample of the experiment's running time estimate, which the experiment page's header compares with the exposures so far, and what the experiment can detect over time. |
+| GET | `api/projects/{id}/experiments/{id}/running_time_target` | read | experiments | The target sample of the experiment’s running time estimate, which the experiment page’s header compares with the exposures so far, and what the experiment can detect over time. |
 | POST | `api/projects/{id}/experiments/{id}/session_buckets` | write | experiments | Session recordings of this experiment matching a bucket. |
 | POST | `api/projects/{id}/experiments/{id}/session_event_deltas` | write | experiments | The recordings worth watching for this experiment, grouped into cards. |
 | POST | `api/projects/{id}/experiments/{id}/ship_variant` | write | experiments | Ship a variant and (optionally) end the experiment. |
@@ -947,18 +947,18 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | PATCH | `api/projects/{id}/feature_flags/{id}` | write | feature_flags | Create, read, update and delete feature flags. |
 | DELETE | `api/projects/{id}/feature_flags/{id}` | write | feature_flags | Hard delete of this model is not allowed. |
 | GET | `api/projects/{id}/feature_flags/{id}/activity` | read | feature_flags | Create, read, update and delete feature flags. |
-| POST | `api/projects/{id}/feature_flags/{id}/analyze_code` | write | feature_flags | Start a read-only analysis of where the project's GitHub repository checks this flag. |
+| POST | `api/projects/{id}/feature_flags/{id}/analyze_code` | write | feature_flags | Start a read-only analysis of where the project’s GitHub repository checks this flag. |
 | POST | `api/projects/{id}/feature_flags/{id}/archive` | write | feature_flags | Archive a feature flag, hiding it from the default flag list. |
-| GET | `api/projects/{id}/feature_flags/{id}/code_analysis` | read | feature_flags | The latest code analysis of this flag: where the project's GitHub repository checks the flag, and the code each outcome runs. |
+| GET | `api/projects/{id}/feature_flags/{id}/code_analysis` | read | feature_flags | The latest code analysis of this flag: where the project’s GitHub repository checks the flag, and the code each outcome runs. |
 | GET | `api/projects/{id}/feature_flags/{id}/code_analysis_target` | read | feature_flags | Repository a code analysis of this flag would read. |
 | POST | `api/projects/{id}/feature_flags/{id}/create_static_cohort_for_flag` | write | feature_flags | Create, read, update and delete feature flags. |
 | GET | `api/projects/{id}/feature_flags/{id}/dependent_flags` | read | feature_flags | Get other active flags that depend on this flag. |
 | POST | `api/projects/{id}/feature_flags/{id}/disable` | write | feature_flags | Disable a feature flag. |
 | POST | `api/projects/{id}/feature_flags/{id}/enable` | write | feature_flags | Enable a feature flag. |
-| POST | `api/projects/{id}/feature_flags/{id}/open_cleanup_pr` | write | feature_flags | Open a draft pull request that removes this stale flag's checks from the code. |
+| POST | `api/projects/{id}/feature_flags/{id}/open_cleanup_pr` | write | feature_flags | Open a draft pull request that removes this stale flag’s checks from the code. |
 | GET | `api/projects/{id}/feature_flags/{id}/remote_config` | read | feature_flags | Create, read, update and delete feature flags. |
 | POST | `api/projects/{id}/feature_flags/{id}/roll_out_to_everyone` | write | feature_flags | Serve a feature flag to every user. |
-| POST | `api/projects/{id}/feature_flags/{id}/set_release_condition_rollout` | write | feature_flags | Set what percentage of one release condition's audience a feature flag is served to. |
+| POST | `api/projects/{id}/feature_flags/{id}/set_release_condition_rollout` | write | feature_flags | Set what percentage of one release condition’s audience a feature flag is served to. |
 | GET | `api/projects/{id}/feature_flags/{id}/status` | read | feature_flags | Create, read, update and delete feature flags. |
 | POST | `api/projects/{id}/feature_flags/{id}/test_evaluation` | write | feature_flags | Test feature flag evaluation against a specific user at an optional point in time. |
 | POST | `api/projects/{id}/feature_flags/{id}/unarchive` | write | feature_flags | Restore an archived feature flag to the default flag list. |
@@ -1044,7 +1044,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/projects/{id}/insights/activity` | read | insights | Project-wide audit trail across all insights — who created, edited, deleted, or restored insights, what changed (with before/after diffs), and when. |
 | POST | `api/projects/{id}/insights/bulk_delete` | write | insights | Soft-delete insights in bulk by ID. |
 | POST | `api/projects/{id}/insights/bulk_restore` | write | insights | Restore soft-deleted insights in bulk by ID — the inverse of bulk_delete. |
-| POST | `api/projects/{id}/insights/bulk_set_test_account_filter` | write | insights | Turn 'filter out internal and test users' on or off for every existing insight in the project. |
+| POST | `api/projects/{id}/insights/bulk_set_test_account_filter` | write | insights | Turn ’filter out internal and test users’ on or off for every existing insight in the project. |
 | POST | `api/projects/{id}/insights/bulk_update_tags` | write | insights | Bulk update tags on multiple objects. |
 | POST | `api/projects/{id}/insights/cancel` | write | insights | insights_cancel_create. |
 | POST | `api/projects/{id}/insights/data_checks` | read | insights | Check the events behind an insight for the common ways they mislead: internal and test users, local development traffic, bots and crawlers, and events sent twice. |
@@ -1148,13 +1148,13 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | PATCH | `api/projects/{id}/logs/alerts/{id}` | write | logs | logs_alerts_partial_update. |
 | DELETE | `api/projects/{id}/logs/alerts/{id}` | write | logs | logs_alerts_destroy. |
 | POST | `api/projects/{id}/logs/alerts/{id}/destinations` | write | logs | Create a notification destination for this alert. |
-| POST | `api/projects/{id}/logs/alerts/{id}/destinations/customize` | write | logs | Make a destination's message editable. |
+| POST | `api/projects/{id}/logs/alerts/{id}/destinations/customize` | write | logs | Make a destination’s message editable. |
 | POST | `api/projects/{id}/logs/alerts/{id}/destinations/delete` | write | logs | Delete a notification destination by deleting its HogFunction group atomically. |
-| POST | `api/projects/{id}/logs/alerts/{id}/destinations/reset` | write | logs | Send a customized destination's standard message again. |
+| POST | `api/projects/{id}/logs/alerts/{id}/destinations/reset` | write | logs | Send a customized destination’s standard message again. |
 | GET | `api/projects/{id}/logs/alerts/{id}/destinations/sends` | read | logs | The last messages sent to one destination of this alert in the past 7 days, newest first, on both delivery paths, with whether each one succeeded. |
 | GET | `api/projects/{id}/logs/alerts/{id}/events` | read | logs | Paginated event history for this alert, newest first. |
 | POST | `api/projects/{id}/logs/alerts/{id}/reset` | write | logs | Reset a broken alert. |
-| POST | `api/projects/{id}/logs/anomalies/scan` | write | logs | Scan a service's logs for volume anomalies. |
+| POST | `api/projects/{id}/logs/anomalies/scan` | write | logs | Scan a service’s logs for volume anomalies. |
 | POST | `api/projects/{id}/logs/anomalies/series_bands` | write | logs | Per-series log volume with expected bands. |
 | GET | `api/projects/{id}/logs/attributes` | read | logs | logs_attributes_retrieve. |
 | POST | `api/projects/{id}/logs/context` | write | logs | logs_context_create. |
@@ -1215,10 +1215,10 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/notebooks/{id}/collab/presence` | write | notebooks | The API for interacting with Notebooks. |
 | POST | `api/projects/{id}/notebooks/{id}/collab/save` | write | notebooks | The API for interacting with Notebooks. |
 | GET | `api/projects/{id}/notebooks/{id}/collab/stream` | read | notebooks | The API for interacting with Notebooks. |
-| POST | `api/projects/{id}/notebooks/{id}/kernel/complete` | write | notebooks | Completions for the cursor position in a Python cell, from the notebook's running kernel. |
-| POST | `api/projects/{id}/notebooks/{id}/kernel/config` | write | notebooks | Set the notebook's kernel compute configuration. |
+| POST | `api/projects/{id}/notebooks/{id}/kernel/complete` | write | notebooks | Completions for the cursor position in a Python cell, from the notebook’s running kernel. |
+| POST | `api/projects/{id}/notebooks/{id}/kernel/config` | write | notebooks | Set the notebook’s kernel compute configuration. |
 | POST | `api/projects/{id}/notebooks/{id}/kernel/execute` | write | notebooks | The API for interacting with Notebooks. |
-| POST | `api/projects/{id}/notebooks/{id}/kernel/inspect` | write | notebooks | The signature and docstring of the name at the cursor in a Python cell, from the notebook's running kernel. |
+| POST | `api/projects/{id}/notebooks/{id}/kernel/inspect` | write | notebooks | The signature and docstring of the name at the cursor in a Python cell, from the notebook’s running kernel. |
 | POST | `api/projects/{id}/notebooks/{id}/kernel/restart` | write | notebooks | The API for interacting with Notebooks. |
 | POST | `api/projects/{id}/notebooks/{id}/kernel/start` | write | notebooks | The API for interacting with Notebooks. |
 | GET | `api/projects/{id}/notebooks/{id}/kernel/status` | read | notebooks | Live-checked kernel runtime state for this notebook, its compute configuration, and the catalog of dataframes/tables a cell can currently reference (with column schemas). |
@@ -1231,9 +1231,9 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | DELETE | `api/projects/{id}/notebooks/{id}/sharing/passwords/{id}` | write | notebooks | Delete a password from the sharing configuration. |
 | POST | `api/projects/{id}/notebooks/{id}/sharing/refresh` | write | notebooks | notebooks_sharing_refresh_create. |
 | POST | `api/projects/{id}/notebooks/{id}/sql_v2/run` | write | notebooks | Dispatch an asynchronous run of a notebook SQL or Python cell. |
-| GET | `api/projects/{id}/notebooks/{id}/sql_v2/runs/{id}` | read | notebooks | Read a run's durable state: its status, and — once done or interrupted — the result envelope (columns, first rows, stdout/stderr, media, error). |
+| GET | `api/projects/{id}/notebooks/{id}/sql_v2/runs/{id}` | read | notebooks | Read a run’s durable state: its status, and — once done or interrupted — the result envelope (columns, first rows, stdout/stderr, media, error). |
 | POST | `api/projects/{id}/notebooks/{id}/sql_v2/runs/{id}/interrupt` | write | notebooks | Stop a running cell. |
-| GET | `api/projects/{id}/notebooks/{id}/sql_v2/state` | read | notebooks | The full notebook view for agents: title, document source (markdown, or raw content for legacy rich-text notebooks), the notebook's declared variables, every cell with its dependency edges and... |
+| GET | `api/projects/{id}/notebooks/{id}/sql_v2/state` | read | notebooks | The full notebook view for agents: title, document source (markdown, or raw content for legacy rich-text notebooks), the notebook’s declared variables, every cell with its dependency edges and... |
 | POST | `api/projects/{id}/notebooks/{id}/widget_snapshots` | write | notebooks | The API for interacting with Notebooks. |
 | POST | `api/projects/{id}/notebooks/{id}/widget_snapshots/publish` | write | notebooks | The API for interacting with Notebooks. |
 | GET | `api/projects/{id}/notebooks/{id}/widget_snapshots/{id}` | read | notebooks | The API for interacting with Notebooks. |
@@ -1258,24 +1258,24 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/organizations/{id}/advanced_activity_logs` | read | organizations | Organization-wide view of activity logs across every project in the organization. |
 | GET | `api/organizations/{id}/advanced_activity_logs/available_filters` | read | organizations | Organization-wide view of activity logs across every project in the organization. |
 | POST | `api/organizations/{id}/advanced_activity_logs/export` | write | organizations | Organization-wide view of activity logs across every project in the organization. |
-| GET | `api/organizations/{id}/billing/features` | read | organizations | Get the features the organization's plans include. |
+| GET | `api/organizations/{id}/billing/features` | read | organizations | Get the features the organization’s plans include. |
 | GET | `api/organizations/{id}/billing/forecast` | read | organizations | Get the forecast for the rest of the billing period. |
-| GET | `api/organizations/{id}/billing/invoices` | read | organizations | List the organization's invoices. |
+| GET | `api/organizations/{id}/billing/invoices` | read | organizations | List the organization’s invoices. |
 | GET | `api/organizations/{id}/billing/invoices/{id}/content` | read | organizations | Download an invoice as PDF. |
-| GET | `api/organizations/{id}/billing/limits` | read | organizations | Get the organization's spend limits. |
-| GET | `api/organizations/{id}/billing/products` | read | organizations | List the organization's products. |
+| GET | `api/organizations/{id}/billing/limits` | read | organizations | Get the organization’s spend limits. |
+| GET | `api/organizations/{id}/billing/products` | read | organizations | List the organization’s products. |
 | GET | `api/organizations/{id}/billing/products/summary` | read | organizations | Get every product in summary. |
 | GET | `api/organizations/{id}/billing/products/{id}` | read | organizations | Get one product. |
 | GET | `api/organizations/{id}/billing/projects` | read | organizations | List the projects with usage. |
 | GET | `api/organizations/{id}/billing/spend` | read | organizations | Get spend so far this billing period. |
 | GET | `api/organizations/{id}/billing/spend/export` | read | organizations | Export spend as CSV. |
 | GET | `api/organizations/{id}/billing/spend/timeseries` | read | organizations | Spend over time. |
-| GET | `api/organizations/{id}/billing/subscription` | read | organizations | Get the organization's subscription. |
+| GET | `api/organizations/{id}/billing/subscription` | read | organizations | Get the organization’s subscription. |
 | GET | `api/organizations/{id}/billing/usage` | read | organizations | Get usage so far this billing period. |
 | GET | `api/organizations/{id}/billing/usage/export` | read | organizations | Export usage as CSV. |
 | GET | `api/organizations/{id}/billing/usage/status` | read | organizations | Get usage against limits, without the counts. |
 | GET | `api/organizations/{id}/billing/usage/timeseries` | read | organizations | Usage over time. |
-| GET | `api/organizations/{id}/context_layer/channel-pages/{id}` | read | organizations | Resolve a channel's wiki page. |
+| GET | `api/organizations/{id}/context_layer/channel-pages/{id}` | read | organizations | Resolve a channel’s wiki page. |
 | POST | `api/organizations/{id}/context_layer/commits` | write | organizations | Land agent commits from a git bundle. |
 | GET | `api/organizations/{id}/context_layer/dreams` | read | organizations | List dream runs. |
 | GET | `api/organizations/{id}/context_layer/dreams/{id}` | read | organizations | Read one dream run. |
@@ -1302,30 +1302,30 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/organizations/{id}/invites/delegate` | write | organizations | Create an onboarding delegation invite: an admin-level invite flagged as a setup delegation. |
 | DELETE | `api/organizations/{id}/invites/{id}` | write | organizations | invites_destroy. |
 | GET | `api/organizations/{id}/members` | read | organizations | members_list. |
-| GET | `api/organizations/{id}/members/project_access` | read | organizations | Every visible member's access to every project the caller can reach, with the rule behind it. |
+| GET | `api/organizations/{id}/members/project_access` | read | organizations | Every visible member’s access to every project the caller can reach, with the rule behind it. |
 | PUT | `api/organizations/{id}/members/{id}` | write | organizations | members_update. |
 | PATCH | `api/organizations/{id}/members/{id}` | write | organizations | members_partial_update. |
 | DELETE | `api/organizations/{id}/members/{id}` | write | organizations | members_destroy. |
 | GET | `api/organizations/{id}/members/{id}/github_login` | read | organizations | members_github_login_retrieve. |
 | GET | `api/organizations/{id}/members/{id}/offboarding_preview` | read | organizations | members_offboarding_preview_retrieve. |
-| GET | `api/organizations/{id}/members/{id}/scoped_api_keys` | write | organizations | members_scoped_api_keys_retrieve. Kept out of read: lists a member's API keys. |
+| GET | `api/organizations/{id}/members/{id}/scoped_api_keys` | write | organizations | members_scoped_api_keys_retrieve. Kept out of read: lists a member’s API keys. |
 | GET | `api/organizations/{id}/projects` | read | organizations | Projects for the current organization. |
 | POST | `api/organizations/{id}/projects` | write | organizations | Projects for the current organization. |
 | GET | `api/organizations/{id}/projects/{id}` | write | organizations | Retrieve a project and its settings. Kept out of read: returns project secrets and tokens. |
 | PUT | `api/organizations/{id}/projects/{id}` | write | organizations | Replace a project and its settings. |
-| PATCH | `api/organizations/{id}/projects/{id}` | write | organizations | Update one or more of a project's settings. |
+| PATCH | `api/organizations/{id}/projects/{id}` | write | organizations | Update one or more of a project’s settings. |
 | DELETE | `api/organizations/{id}/projects/{id}` | write | organizations | Projects for the current organization. |
 | GET | `api/organizations/{id}/projects/{id}/access_control_default_objects` | read | organizations | Object rules that apply to everyone in the project without a rule of their own on that object. |
 | GET | `api/organizations/{id}/projects/{id}/access_control_default_properties` | read | organizations | Property rules that apply to everyone in the project without a rule of their own on that property. |
-| GET | `api/organizations/{id}/projects/{id}/access_control_defaults` | read | organizations | The project's default access. |
-| GET | `api/organizations/{id}/projects/{id}/access_control_management` | read | organizations | Whether Terraform manages this project's access rules. |
+| GET | `api/organizations/{id}/projects/{id}/access_control_defaults` | read | organizations | The project’s default access. |
+| GET | `api/organizations/{id}/projects/{id}/access_control_management` | read | organizations | Whether Terraform manages this project’s access rules. |
 | PUT | `api/organizations/{id}/projects/{id}/access_control_management` | write | organizations | Enable or disable the Terraform lock. |
 | GET | `api/organizations/{id}/projects/{id}/access_control_member_objects` | read | organizations | Object rules configured for a member: the single objects, for example a dashboard or a notebook, the member is granted or denied, regardless of the resource-level rules. |
 | GET | `api/organizations/{id}/projects/{id}/access_control_member_properties` | read | organizations | Property rules configured for a member: the person and event properties the member can read, read and write, or not see. |
-| GET | `api/organizations/{id}/projects/{id}/access_control_members` | read | organizations | Every organization member's access in this project. |
-| GET | `api/organizations/{id}/projects/{id}/access_control_role_objects` | read | organizations | Object rules configured for a role: the single objects the role's members are granted or denied, regardless of the resource-level rules. |
-| GET | `api/organizations/{id}/projects/{id}/access_control_role_properties` | read | organizations | Property rules configured for a role: the person and event properties the role's members can read, read and write, or not see. |
-| GET | `api/organizations/{id}/projects/{id}/access_control_roles` | read | organizations | Every role's resolved access to this project and to each resource type in it: the role's own rule, the level that is enforced, and the rule the enforced level comes from. |
+| GET | `api/organizations/{id}/projects/{id}/access_control_members` | read | organizations | Every organization member’s access in this project. |
+| GET | `api/organizations/{id}/projects/{id}/access_control_role_objects` | read | organizations | Object rules configured for a role: the single objects the role’s members are granted or denied, regardless of the resource-level rules. |
+| GET | `api/organizations/{id}/projects/{id}/access_control_role_properties` | read | organizations | Property rules configured for a role: the person and event properties the role’s members can read, read and write, or not see. |
+| GET | `api/organizations/{id}/projects/{id}/access_control_roles` | read | organizations | Every role’s resolved access to this project and to each resource type in it: the role’s own rule, the level that is enforced, and the rule the enforced level comes from. |
 | GET | `api/organizations/{id}/projects/{id}/activity` | read | organizations | Projects for the current organization. |
 | PATCH | `api/organizations/{id}/projects/{id}/add_product_intent` | write | organizations | Projects for the current organization. |
 | POST | `api/organizations/{id}/projects/{id}/cancel-deletion` | write | organizations | Cancel a scheduled project deletion and restore access to the project. |
@@ -1336,20 +1336,20 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | DELETE | `api/organizations/{id}/projects/{id}/default_evaluation_contexts` | write | organizations | Manage default evaluation contexts for a project. |
 | GET | `api/organizations/{id}/projects/{id}/default_release_conditions` | read | organizations | Manage default release conditions for new feature flags in this project. |
 | PUT | `api/organizations/{id}/projects/{id}/default_release_conditions` | write | organizations | Manage default release conditions for new feature flags in this project. |
-| POST | `api/organizations/{id}/projects/{id}/evaluation_context_suggestions` | write | organizations | Hide an evaluation context name from the flag editor's suggestion list, or restore it. |
-| DELETE | `api/organizations/{id}/projects/{id}/evaluation_context_suggestions` | write | organizations | Hide an evaluation context name from the flag editor's suggestion list, or restore it. |
+| POST | `api/organizations/{id}/projects/{id}/evaluation_context_suggestions` | write | organizations | Hide an evaluation context name from the flag editor’s suggestion list, or restore it. |
+| DELETE | `api/organizations/{id}/projects/{id}/evaluation_context_suggestions` | write | organizations | Hide an evaluation context name from the flag editor’s suggestion list, or restore it. |
 | GET | `api/organizations/{id}/projects/{id}/event_ingestion_restrictions` | read | organizations | Projects for the current organization. |
 | GET | `api/organizations/{id}/projects/{id}/experiments_config` | read | organizations | Manage experiment configuration for this project. |
 | PATCH | `api/organizations/{id}/projects/{id}/experiments_config` | write | organizations | Manage experiment configuration for this project. |
 | POST | `api/organizations/{id}/projects/{id}/generate_conversations_public_token` | write | organizations | Projects for the current organization. |
 | GET | `api/organizations/{id}/projects/{id}/is_generating_demo_data` | read | organizations | Projects for the current organization. |
-| GET | `api/organizations/{id}/projects/{id}/logs_config` | read | organizations | Manage logs product configuration for this project's canonical environment. |
-| PATCH | `api/organizations/{id}/projects/{id}/logs_config` | write | organizations | Manage logs product configuration for this project's canonical environment. |
+| GET | `api/organizations/{id}/projects/{id}/logs_config` | read | organizations | Manage logs product configuration for this project’s canonical environment. |
+| PATCH | `api/organizations/{id}/projects/{id}/logs_config` | write | organizations | Manage logs product configuration for this project’s canonical environment. |
 | PATCH | `api/organizations/{id}/projects/{id}/reset_token` | write | organizations | Projects for the current organization. |
 | PATCH | `api/organizations/{id}/projects/{id}/rotate_heatmaps_screenshot_secret` | write | organizations | Projects for the current organization. |
 | GET | `api/organizations/{id}/projects/{id}/settings_as_of` | read | organizations | Return the project settings as of the provided timestamp. |
-| GET | `api/organizations/{id}/projects/{id}/tracing_config` | read | organizations | Manage tracing product configuration for this project's canonical environment. |
-| PATCH | `api/organizations/{id}/projects/{id}/tracing_config` | write | organizations | Manage tracing product configuration for this project's canonical environment. |
+| GET | `api/organizations/{id}/projects/{id}/tracing_config` | read | organizations | Manage tracing product configuration for this project’s canonical environment. |
+| PATCH | `api/organizations/{id}/projects/{id}/tracing_config` | write | organizations | Manage tracing product configuration for this project’s canonical environment. |
 | GET | `api/organizations/{id}/roles` | read | organizations | Role endpoints disclose member records, so they scope them the same way the members list does when the org restricts member list visibility. |
 | POST | `api/organizations/{id}/roles` | write | organizations | Role endpoints disclose member records, so they scope them the same way the members list does when the org restricts member list visibility. |
 | GET | `api/organizations/{id}/roles/{id}` | read | organizations | Role endpoints disclose member records, so they scope them the same way the members list does when the org restricts member list visibility. |
@@ -1376,7 +1376,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/projects/{id}/persons/{id}/activity` | read | persons | This endpoint is meant for reading and deleting persons. |
 | POST | `api/projects/{id}/persons/{id}/delete_property` | write | persons | This endpoint is meant for reading and deleting persons. |
 | GET | `api/projects/{id}/persons/{id}/emails` | read | persons | This endpoint is meant for reading and deleting persons. |
-| POST | `api/projects/{id}/persons/{id}/properties_timeline` | write | persons | Get a person's properties timeline for an insight data point. |
+| POST | `api/projects/{id}/persons/{id}/properties_timeline` | write | persons | Get a person’s properties timeline for an insight data point. |
 | GET | `api/projects/{id}/persons/{id}/push_notifications` | read | persons | This endpoint is meant for reading and deleting persons. |
 | POST | `api/projects/{id}/persons/{id}/split` | write | persons | Split distinct_ids off a merged person. |
 | POST | `api/projects/{id}/persons/{id}/update_property` | write | persons | This endpoint is meant for reading and deleting persons. |
@@ -1408,12 +1408,12 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/query/{id}` | write | query | query_create_with_kind. |
 | DELETE | `api/projects/{id}/query/{id}` | write | query | (Experimental). |
 | GET | `api/projects/{id}/query/{id}/log` | read | query | Get query log details from query_log_archive table for a specific query_id, the query must have been issued in last 24 hours. |
-| GET | `api/projects/{id}/quota_limits` | read | quota_limits | Get a team's quota-limit state. |
+| GET | `api/projects/{id}/quota_limits` | read | quota_limits | Get a team’s quota-limit state. |
 | GET | `api/projects/{id}/releases` | read | releases | List the releases of the project, oldest first. |
 | POST | `api/projects/{id}/releases` | write | releases | Create a release. |
 | GET | `api/projects/{id}/releases/broadcast_search` | read | releases | Search the broadcasts a release can link, returning only their ID, name and status. |
-| GET | `api/projects/{id}/releases/catalog_flags` | read | releases | List the project's feature flags the caller can see, newest or oldest first, with only the fields a list shows. |
-| GET | `api/projects/{id}/releases/catalog_releases` | read | releases | List the project's releases, newest or oldest first, with only the fields a list shows. |
+| GET | `api/projects/{id}/releases/catalog_flags` | read | releases | List the project’s feature flags the caller can see, newest or oldest first, with only the fields a list shows. |
+| GET | `api/projects/{id}/releases/catalog_releases` | read | releases | List the project’s releases, newest or oldest first, with only the fields a list shows. |
 | GET | `api/projects/{id}/releases/flag_suggestions` | read | releases | Find the releases a feature flag is in, and the existing releases it probably belongs to. |
 | POST | `api/projects/{id}/releases/import_all` | write | releases | Set up releases for the whole project once: one per active flag. |
 | GET | `api/projects/{id}/releases/{id}` | read | releases | Get one release with its linked flags, broadcasts, surveys and insights. |
@@ -1424,11 +1424,11 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/saved` | write | saved | Create a saved heatmap for a page URL. |
 | POST | `api/projects/{id}/saved/capture` | write | saved | Persist screenshots captured client-side by the on-page toolbar as a completed screenshot heatmap. |
 | POST | `api/projects/{id}/saved/preflight` | write | saved | Check whether a page can back a heatmap. |
-| POST | `api/projects/{id}/saved/prewarm` | write | saved | Speculatively render a screenshot for a page URL ahead of heatmap creation, so it's ready (or closer to ready) by the time the user reaches the generation screen. |
+| POST | `api/projects/{id}/saved/prewarm` | write | saved | Speculatively render a screenshot for a page URL ahead of heatmap creation, so it’s ready (or closer to ready) by the time the user reaches the generation screen. |
 | GET | `api/projects/{id}/saved/{id}` | read | saved | Get a single saved heatmap by its short_id, including per-width render status. |
 | PATCH | `api/projects/{id}/saved/{id}` | write | saved | Update a saved heatmap (e.g. |
 | DELETE | `api/projects/{id}/saved/{id}` | write | saved | Hard delete of this model is not allowed. |
-| POST | `api/projects/{id}/saved/{id}/regenerate` | write | saved | Re-run screenshot generation for a saved heatmap of type 'screenshot'. |
+| POST | `api/projects/{id}/saved/{id}/regenerate` | write | saved | Re-run screenshot generation for a saved heatmap of type ’screenshot’. |
 | GET | `api/projects/{id}/saved/{id}/screenshot_history` | read | saved | List the daily screenshot captures kept for a saved heatmap, newest first. |
 | POST | `api/projects/{id}/saved/{id}/screenshot_history/capture` | write | saved | Render and keep a capture of the page now, instead of waiting for the daily run, for example right after a deploy. |
 | GET | `api/projects/{id}/saved/{id}/screenshot_history/requests/{id}` | read | saved | Read the outcome of a capture request. |
@@ -1483,7 +1483,7 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/projects/{id}/surveys` | read | surveys | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
 | POST | `api/projects/{id}/surveys` | write | surveys | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
 | GET | `api/projects/{id}/surveys/activity` | read | surveys | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
-| GET | `api/projects/{id}/surveys/question_labels` | read | surveys | Return a slim list of question labels for the team's surveys. |
+| GET | `api/projects/{id}/surveys/question_labels` | read | surveys | Return a slim list of question labels for the team’s surveys. |
 | GET | `api/projects/{id}/surveys/responses_count` | read | surveys | Get response counts for all surveys. |
 | GET | `api/projects/{id}/surveys/stats` | read | surveys | Get aggregated response statistics across all surveys. |
 | GET | `api/projects/{id}/surveys/{id}` | read | surveys | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
@@ -1504,9 +1504,9 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/projects/{id}/surveys/{id}/summarize_responses` | write | surveys | Summarize survey responses. |
 | POST | `api/projects/{id}/surveys/{id}/summary_headline` | write | surveys | Mixin for ViewSets to handle approval-gate exceptions raised from decorated serializers. |
 | GET | `api/users` | read | users | users_list. |
-| GET | `api/users/{id}` | read | users | Retrieve a user's profile and settings. |
-| PUT | `api/users/{id}` | write | users | Replace the authenticated user's profile and settings. |
-| PATCH | `api/users/{id}` | write | users | Update one or more of the authenticated user's profile fields or settings. |
+| GET | `api/users/{id}` | read | users | Retrieve a user’s profile and settings. |
+| PUT | `api/users/{id}` | write | users | Replace the authenticated user’s profile and settings. |
+| PATCH | `api/users/{id}` | write | users | Update one or more of the authenticated user’s profile fields or settings. |
 | DELETE | `api/users/{id}` | write | users | users_destroy. |
 | GET | `api/projects/{id}/warehouse_saved_queries` | read | warehouse_saved_queries | Create, Read, Update and Delete Warehouse Tables. |
 | POST | `api/projects/{id}/warehouse_saved_queries` | write | warehouse_saved_queries | Create, Read, Update and Delete Warehouse Tables. |
@@ -1535,8 +1535,8 @@ The PostHog endpoints Maton has reviewed, each marked read or write, for buildin
 | PUT | `api/projects/{id}/warehouse_tables/{id}` | write | warehouse_tables | Create, Read, Update and Delete Warehouse Tables. |
 | PATCH | `api/projects/{id}/warehouse_tables/{id}` | write | warehouse_tables | Create, Read, Update and Delete Warehouse Tables. |
 | DELETE | `api/projects/{id}/warehouse_tables/{id}` | write | warehouse_tables | Create, Read, Update and Delete Warehouse Tables. |
-| POST | `api/projects/{id}/warehouse_tables/{id}/copy_access_rules_to_history_table` | write | warehouse_tables | Copy the table's access rules to its history table. |
-| GET | `api/projects/{id}/warehouse_tables/{id}/history_table` | read | warehouse_tables | Get the table's history table. |
+| POST | `api/projects/{id}/warehouse_tables/{id}/copy_access_rules_to_history_table` | write | warehouse_tables | Copy the table’s access rules to its history table. |
+| GET | `api/projects/{id}/warehouse_tables/{id}/history_table` | read | warehouse_tables | Get the table’s history table. |
 | POST | `api/projects/{id}/warehouse_tables/{id}/refresh_schema` | write | warehouse_tables | Refresh table schema from source. |
 | POST | `api/projects/{id}/warehouse_tables/{id}/replace_file` | write | warehouse_tables | Replace the file of a table made from an uploaded file. |
 | POST | `api/projects/{id}/warehouse_tables/{id}/update_schema` | write | warehouse_tables | Create, Read, Update and Delete Warehouse Tables. |

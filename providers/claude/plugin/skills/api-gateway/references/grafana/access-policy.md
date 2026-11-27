@@ -81,11 +81,11 @@ The Grafana endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/org` | read | organization | Get the current organization. |
 | GET | `api/org/users` | read | organization | List users in the organization. |
 | GET | `api/user` | read | users | Get the signed-in user. |
-| GET | `api/user/orgs` | read | users | List the signed-in user's organizations. |
+| GET | `api/user/orgs` | read | users | List the signed-in user’s organizations. |
 | GET | `api/users/search` | read | users | Search users. |
 | GET | `api/teams/search` | read | teams | Search teams. |
 | GET | `api/teams/{id}` | read | teams | Get a team. |
-| GET | `api/teams/{id}/members` | read | teams | List a team's members. |
+| GET | `api/teams/{id}/members` | read | teams | List a team’s members. |
 | POST | `api/teams` | write | teams | Create a team. |
 | PUT | `api/teams/{id}` | write | teams | Update a team. |
 | DELETE | `api/teams/{id}` | write | teams | Delete a team. |

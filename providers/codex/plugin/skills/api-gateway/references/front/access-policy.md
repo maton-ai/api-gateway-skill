@@ -151,7 +151,7 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | --- | --- | --- | --- | --- |
 | GET | `accounts` | read | accounts | List Accounts. |
 | POST | `accounts` | write | accounts | Create account. |
-| GET | `accounts/custom_fields` | read | accounts | List Account's custom fields. |
+| GET | `accounts/custom_fields` | read | accounts | List Account’s custom fields. |
 | GET | `accounts/{id}` | read | accounts | Fetch an account. |
 | PATCH | `accounts/{id}` | write | accounts | Update account. |
 | DELETE | `accounts/{id}` | write | accounts | Delete an account. |
@@ -206,7 +206,7 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `teams/{id}/contact_lists` | write | contact lists | Create team contact list. |
 | GET | `contacts` | read | contacts | List contacts. |
 | POST | `contacts` | write | contacts | Create contact. |
-| GET | `contacts/custom_fields` | read | contacts | List Contact's custom fields. |
+| GET | `contacts/custom_fields` | read | contacts | List Contact’s custom fields. |
 | POST | `contacts/merge` | write | contacts | Merge contacts. |
 | GET | `contacts/{id}` | read | contacts | Get contact. |
 | PATCH | `contacts/{id}` | write | contacts | Update a contact. |
@@ -222,7 +222,7 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `teams/{id}/contacts` | write | contacts | Create team contact. |
 | GET | `conversations` | read | conversations | List conversations. |
 | POST | `conversations` | write | conversations | Create discussion/task conversation. |
-| GET | `conversations/custom_fields` | read | conversations | List Conversation's custom fields. |
+| GET | `conversations/custom_fields` | read | conversations | List Conversation’s custom fields. |
 | GET | `conversations/search/{id}` | read | conversations | Search conversations. |
 | GET | `conversations/{id}` | read | conversations | Get conversation. |
 | PATCH | `conversations/{id}` | write | conversations | Update conversation. |
@@ -247,14 +247,14 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `conversations/{id}/tags` | write | conversations | Add conversation tag. |
 | DELETE | `conversations/{id}/tags` | write | conversations | Remove conversation tag. |
 | GET | `teammates/{id}/conversations` | read | conversations | List assigned conversations. |
-| GET | `custom_fields` | read | custom fields | List Contact's custom fields. |
+| GET | `custom_fields` | read | custom fields | List Contact’s custom fields. |
 | PATCH | `drafts/{id}` | write | drafts | Edit draft. |
 | DELETE | `drafts/{id}` | write | drafts | Delete draft. |
 | GET | `events` | read | events | List events. |
 | GET | `events/{id}` | read | events | Get event. |
 | GET | `inboxes` | read | inboxes | List inboxes. |
 | POST | `inboxes` | write | inboxes | Create inbox. |
-| GET | `inboxes/custom_fields` | read | inboxes | List Inbox's custom fields. |
+| GET | `inboxes/custom_fields` | read | inboxes | List Inbox’s custom fields. |
 | GET | `inboxes/{id}` | read | inboxes | Get inbox. |
 | PATCH | `inboxes/{id}` | write | inboxes | Update inbox. |
 | GET | `inboxes/{id}/channels` | read | inboxes | List inbox channels. |
@@ -296,7 +296,7 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | PATCH | `knowledge_bases/{id}/locales/{id}/content` | write | knowledge bases | Update knowledge base in specified locale. |
 | GET | `links` | read | links | List links. |
 | POST | `links` | write | links | Create link. |
-| GET | `links/custom_fields` | read | links | List Link's custom fields. |
+| GET | `links/custom_fields` | read | links | List Link’s custom fields. |
 | GET | `links/{id}` | read | links | Get link. |
 | PATCH | `links/{id}` | write | links | Update a link. |
 | GET | `links/{id}/conversations` | read | links | List link conversations. |
@@ -337,7 +337,7 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `shifts` | write | shifts | Create shift. |
 | GET | `shifts/{id}` | read | shifts | Get shift. |
 | PATCH | `shifts/{id}` | write | shifts | Update shift. |
-| GET | `shifts/{id}/teammates` | read | shifts | List shift's teammates. |
+| GET | `shifts/{id}/teammates` | read | shifts | List shift’s teammates. |
 | POST | `shifts/{id}/teammates` | write | shifts | Add teammates to shift. |
 | DELETE | `shifts/{id}/teammates` | write | shifts | Remove teammates from shift. |
 | GET | `teammates/{id}/shifts` | read | shifts | List Teammate Shifts. |
@@ -377,7 +377,7 @@ The Front endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `teammate_groups/{id}/teams` | write | teammate groups | Add teammate group teams. |
 | DELETE | `teammate_groups/{id}/teams` | write | teammate groups | Remove teammate group teams. |
 | GET | `teammates` | read | teammates | List teammates. |
-| GET | `teammates/custom_fields` | read | teammates | List Teammate's custom fields. |
+| GET | `teammates/custom_fields` | read | teammates | List Teammate’s custom fields. |
 | GET | `teammates/{id}` | read | teammates | Get teammate. |
 | PATCH | `teammates/{id}` | write | teammates | Update teammate. |
 | POST | `teams/{id}/teammates` | write | teammates | Add teammates to team. |

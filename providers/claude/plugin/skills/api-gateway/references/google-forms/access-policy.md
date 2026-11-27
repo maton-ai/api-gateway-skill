@@ -34,7 +34,7 @@ The Google Forms endpoints Maton has reviewed, each marked read or write, for bu
 | GET | `v1/forms/{id}` | read | forms | Get a form. |
 | POST | `v1/forms/{id}:batchUpdate` | write | forms | Change the form with a batch of updates. |
 | POST | `v1/forms/{id}:setPublishSettings` | write | forms | Updates the publish settings of a form. |
-| GET | `v1/forms/{id}/responses` | read | responses | List a form's responses. |
+| GET | `v1/forms/{id}/responses` | read | responses | List a form’s responses. |
 | GET | `v1/forms/{id}/responses/{id}` | read | responses | Get one response from the form. |
 | GET | `v1/forms/{id}/watches` | read | watches | Return a list of the watches owned by the invoking project. |
 | POST | `v1/forms/{id}/watches` | write | watches | Create a new watch. |

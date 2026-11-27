@@ -621,7 +621,7 @@ The HubSpot endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `settings/v3/users/roles` | read | settings users | List the roles of the account. |
 | GET | `settings/v3/users/teams` | read | settings users | List the teams of the account. |
 | POST | `settings/v3/users` | write | settings users | Add a user to the account, which sends an invitation. |
-| PUT | `settings/v3/users/{id}` | write | settings users | Change a user's role or teams. |
+| PUT | `settings/v3/users/{id}` | write | settings users | Change a user’s role or teams. |
 | DELETE | `settings/v3/users/{id}` | write | settings users | Remove a user from the account. |
 | GET | `settings/users/{id}` | read | settings users | List the users of the account (date-versioned or version-first path). |
 | GET | `settings/users/{id}/{id}` | read | settings users | Get a user of the account (date-versioned or version-first path). |
@@ -629,7 +629,7 @@ The HubSpot endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `settings/users/{id}/teams` | read | settings users | List the teams of the account (date-versioned or version-first path). |
 | GET | `settings/users/{id}/seats` | read | settings users | List the seats of the account (date-versioned or version-first path). |
 | POST | `settings/users/{id}` | write | settings users | Add a user to the account, which sends an invitation (date-versioned or version-first path). |
-| PUT | `settings/users/{id}/{id}` | write | settings users | Change a user's role or teams (date-versioned or version-first path). |
+| PUT | `settings/users/{id}/{id}` | write | settings users | Change a user’s role or teams (date-versioned or version-first path). |
 | DELETE | `settings/users/{id}/{id}` | write | settings users | Remove a user from the account (date-versioned or version-first path). |
 | GET | `settings/teams/{id}` | read | teams | List teams (date-versioned path). |
 | GET | `settings/teams/{id}/{id}` | read | teams | Get a team (date-versioned path). |

@@ -372,7 +372,7 @@ The SignNow endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `team/{id}` | read | manage team | Get team. |
 | PUT | `team/{id}` | write | manage team | Rename team. |
 | DELETE | `team/{id}` | write | manage team | Delete team. |
-| GET | `v2/teams` | read | manage team | Get user's teams. |
+| GET | `v2/teams` | read | manage team | Get user’s teams. |
 | GET | `team/{id}/request` | read | manage users | Get team invite. |
 | POST | `team/{id}/request` | write | manage users | Invite user to a team. |
 | PUT | `team/{id}/request` | write | manage users | Accept or decline invitation to a team. |
@@ -387,7 +387,7 @@ The SignNow endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `v2/organizations/{id}/email-footers` | write | org email footer | Create email footer. |
 | GET | `v2/organizations/{id}/email-footers/{id}` | read | org email footer | Get email footer text. |
 | PUT | `v2/organizations/{id}/email-footers/{id}` | write | org email footer | Update email footer. |
-| GET | `v2/organizations` | read | organization | Get admin's organizations. |
+| GET | `v2/organizations` | read | organization | Get admin’s organizations. |
 | POST | `v2/organizations` | write | organization | Create organization. |
 | PUT | `v2/organizations/{id}` | write | organization | Rename organization. |
 | DELETE | `v2/organizations/{id}` | write | organization | Delete organization. |
@@ -401,12 +401,12 @@ The SignNow endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `v2/organizations/{id}/allowed-team-admins` | read | organization | Get allowed team admins. |
 | POST | `v2/organizations/{id}/allowed-team-admins` | write | organization | Set an allowed team admin. |
 | PUT | `v2/organizations/{id}/allowed-team-admins` | write | organization | Activate/deactivate allowed team admins. |
-| GET | `v2/organizations/{id}/documents/search` | read | organization | Get user's documents. |
+| GET | `v2/organizations/{id}/documents/search` | read | organization | Get user’s documents. |
 | POST | `v2/organizations/{id}/logo` | write | organization | Upload organization logo. |
 | DELETE | `v2/organizations/{id}/logo` | write | organization | Delete organization logo. |
 | GET | `v2/organizations/{id}/members` | read | organization | Get the list of members. |
 | POST | `v2/organizations/{id}/members` | write | organization | Add members. |
-| GET | `v2/organizations/{id}/members/last-logins` | read | organization | Get members' last logins. |
+| GET | `v2/organizations/{id}/members/last-logins` | read | organization | Get members’ last logins. |
 | POST | `v2/organizations/{id}/members/last-logins/export` | write | organization | Export last logins of members. |
 | DELETE | `v2/organizations/{id}/members/{id}` | write | organization | Remove members. |
 | POST | `v2/organizations/{id}/members/{id}/accept` | write | organization | Accept invite to organization. |
@@ -414,7 +414,7 @@ The SignNow endpoints Maton has reviewed, each marked read or write, for buildin
 | PUT | `v2/organizations/{id}/move` | write | organization | Move users across organizations. |
 | GET | `v2/organizations/{id}/settings` | read | organization | Get organization settings. |
 | PUT | `v2/organizations/{id}/settings` | write | organization | Update organization settings. |
-| GET | `v2/organizations/{id}/users-activity` | read | organization | Get users' activity. |
+| GET | `v2/organizations/{id}/users-activity` | read | organization | Get users’ activity. |
 | POST | `v2/organizations/{id}/users-activity/export` | write | organization | Export last activity of members. |
 | GET | `v2/organizations/{id}/brand` | read | organization branding | Get brand assigned to organization. |
 | PUT | `v2/organizations/{id}/brand` | write | organization branding | Assign brand to organization. |

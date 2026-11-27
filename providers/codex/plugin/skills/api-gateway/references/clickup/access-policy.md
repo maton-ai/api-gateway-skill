@@ -159,12 +159,12 @@ The ClickUp endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/v2/list/{id}/task` | read | tasks | Get Tasks. |
 | POST | `api/v2/list/{id}/task` | write | tasks | Create Task. |
 | POST | `api/v2/list/{id}/taskTemplate/{id}` | write | tasks | Create Task From Template. |
-| GET | `api/v2/task/bulk_time_in_status/task_ids` | read | tasks | Get Bulk Tasks' Time in Status. |
+| GET | `api/v2/task/bulk_time_in_status/task_ids` | read | tasks | Get Bulk Tasks’ Time in Status. |
 | GET | `api/v2/task/{id}` | read | tasks | Get Task. |
 | PUT | `api/v2/task/{id}` | write | tasks | Update Task. |
 | DELETE | `api/v2/task/{id}` | write | tasks | Delete Task. |
 | POST | `api/v2/task/{id}/merge` | write | tasks | Merge Tasks. |
-| GET | `api/v2/task/{id}/time_in_status` | read | tasks | Get Task's Time in Status. |
+| GET | `api/v2/task/{id}/time_in_status` | read | tasks | Get Task’s Time in Status. |
 | GET | `api/v2/team/{id}/task` | read | tasks | Get Filtered Team Tasks. |
 | GET | `api/v2/team/{id}/folder_template` | read | templates | Get Folder Templates. |
 | GET | `api/v2/team/{id}/list_template` | read | templates | Get List Templates. |

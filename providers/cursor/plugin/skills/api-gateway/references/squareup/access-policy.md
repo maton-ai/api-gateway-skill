@@ -193,7 +193,7 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | DELETE | `v2/bookings/custom-attribute-definitions/{id}` | write | bookingcustomattributes | Deletes a bookings custom attribute definition. |
 | POST | `v2/bookings/custom-attributes/bulk-delete` | write | bookingcustomattributes | Bulk deletes bookings custom attributes. |
 | POST | `v2/bookings/custom-attributes/bulk-upsert` | write | bookingcustomattributes | Bulk upserts bookings custom attributes. |
-| GET | `v2/bookings/{id}/custom-attributes` | read | bookingcustomattributes | Lists a booking's custom attributes. |
+| GET | `v2/bookings/{id}/custom-attributes` | read | bookingcustomattributes | Lists a booking’s custom attributes. |
 | GET | `v2/bookings/{id}/custom-attributes/{id}` | read | bookingcustomattributes | Retrieves a bookings custom attribute. |
 | PUT | `v2/bookings/{id}/custom-attributes/{id}` | write | bookingcustomattributes | Upserts a bookings custom attribute. |
 | DELETE | `v2/bookings/{id}/custom-attributes/{id}` | write | bookingcustomattributes | Deletes a bookings custom attribute. |
@@ -201,12 +201,12 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v2/bookings` | write | bookings | Creates a booking. |
 | POST | `v2/bookings/availability/search` | read | bookings | Searches for availabilities for booking. |
 | POST | `v2/bookings/bulk-retrieve` | read | bookings | Bulk-Retrieves a list of bookings by booking IDs. |
-| GET | `v2/bookings/business-booking-profile` | read | bookings | Retrieves a seller's booking profile. |
+| GET | `v2/bookings/business-booking-profile` | read | bookings | Retrieves a seller’s booking profile. |
 | GET | `v2/bookings/location-booking-profiles` | read | bookings | Lists location booking profiles of a seller. |
-| GET | `v2/bookings/location-booking-profiles/{id}` | read | bookings | Retrieves a seller's location booking profile. |
+| GET | `v2/bookings/location-booking-profiles/{id}` | read | bookings | Retrieves a seller’s location booking profile. |
 | GET | `v2/bookings/team-member-booking-profiles` | read | bookings | Lists booking profiles for team members. |
-| POST | `v2/bookings/team-member-booking-profiles/bulk-retrieve` | read | bookings | Retrieves one or more team members' booking profiles. |
-| GET | `v2/bookings/team-member-booking-profiles/{id}` | read | bookings | Retrieves a team member's booking profile. |
+| POST | `v2/bookings/team-member-booking-profiles/bulk-retrieve` | read | bookings | Retrieves one or more team members’ booking profiles. |
+| GET | `v2/bookings/team-member-booking-profiles/{id}` | read | bookings | Retrieves a team member’s booking profile. |
 | GET | `v2/bookings/{id}` | read | bookings | Retrieves a booking. |
 | PUT | `v2/bookings/{id}` | write | bookings | Updates a booking. |
 | POST | `v2/bookings/{id}/cancel` | write | bookings | Cancels an existing booking. |
@@ -288,7 +288,7 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v2/disputes/{id}/evidence-text` | write | disputes | Uploads text to use as evidence for a dispute challenge. |
 | GET | `v2/disputes/{id}/evidence/{id}` | read | disputes | Returns the metadata for the evidence specified in the request URL path. |
 | DELETE | `v2/disputes/{id}/evidence/{id}` | write | disputes | Removes specified evidence from a dispute. |
-| POST | `v2/disputes/{id}/submit-evidence` | write | disputes | Submits evidence to the cardholder's bank. |
+| POST | `v2/disputes/{id}/submit-evidence` | write | disputes | Submits evidence to the cardholder’s bank. |
 | GET | `v2/employees` | read | employees | ListEmployees. |
 | GET | `v2/employees/{id}` | read | employees | RetrieveEmployee. |
 | POST | `v2/events` | write | events | Search for Square API events that occur within a 28-day timeframe. |
@@ -371,7 +371,7 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v2/locations/{id}/custom-attributes/{id}` | read | locationcustomattributes | Retrieves a custom attribute associated with a location. |
 | POST | `v2/locations/{id}/custom-attributes/{id}` | write | locationcustomattributes | Creates or updates a custom attribute for a location. |
 | DELETE | `v2/locations/{id}/custom-attributes/{id}` | write | locationcustomattributes | Deletes a custom attribute associated with a location. |
-| GET | `v2/locations` | read | locations | Provides details about all of the seller's locations, including those with an inactive status. |
+| GET | `v2/locations` | read | locations | Provides details about all of the seller’s locations, including those with an inactive status. |
 | POST | `v2/locations` | write | locations | Creates a location. |
 | GET | `v2/locations/{id}` | read | locations | Retrieves details of a single location. |
 | PUT | `v2/locations/{id}` | write | locations | Updates a location. |
@@ -379,10 +379,10 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v2/loyalty/accounts/search` | read | loyalty | Searches for loyalty accounts in a loyalty program. |
 | GET | `v2/loyalty/accounts/{id}` | read | loyalty | Retrieves a loyalty account. |
 | POST | `v2/loyalty/accounts/{id}/accumulate` | write | loyalty | Adds points earned from a purchase to a loyalty account. |
-| POST | `v2/loyalty/accounts/{id}/adjust` | write | loyalty | Adds points to or subtracts points from a buyer's account. |
+| POST | `v2/loyalty/accounts/{id}/adjust` | write | loyalty | Adds points to or subtracts points from a buyer’s account. |
 | POST | `v2/loyalty/events/search` | read | loyalty | Searches for loyalty events. |
-| GET | `v2/loyalty/programs` | read | loyalty | Returns a list of loyalty programs in the seller's account. |
-| GET | `v2/loyalty/programs/{id}` | read | loyalty | Retrieves the loyalty program in a seller's account, specified by the program ID or the keyword main. |
+| GET | `v2/loyalty/programs` | read | loyalty | Returns a list of loyalty programs in the seller’s account. |
+| GET | `v2/loyalty/programs/{id}` | read | loyalty | Retrieves the loyalty program in a seller’s account, specified by the program ID or the keyword main. |
 | POST | `v2/loyalty/programs/{id}/calculate` | read | loyalty | Calculates the number of points a buyer can earn from a purchase. |
 | GET | `v2/loyalty/programs/{id}/promotions` | read | loyalty | Lists the loyalty promotions associated with a loyalty program. |
 | POST | `v2/loyalty/programs/{id}/promotions` | write | loyalty | Creates a loyalty promotion for a loyalty program. |
@@ -494,8 +494,8 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v2/transfer-orders/{id}/cancel` | write | transferorder | Cancels a transfer order in STARTED or PARTIALLY_RECEIVED status. |
 | POST | `v2/transfer-orders/{id}/receive` | write | transferorder | Records receipt of CatalogItemVariations for a transfer order. |
 | POST | `v2/transfer-orders/{id}/start` | write | transferorder | Changes a DRAFT transfer order to STARTED status. |
-| GET | `v1/{id}/orders` | read | v1transactions | Provides summary information for a merchant's online store orders. |
-| GET | `v1/{id}/orders/{id}` | read | v1transactions | Provides comprehensive information for a single online store order, including the order's history. |
+| GET | `v1/{id}/orders` | read | v1transactions | Provides summary information for a merchant’s online store orders. |
+| GET | `v1/{id}/orders/{id}` | read | v1transactions | Provides comprehensive information for a single online store order, including the order’s history. |
 | PUT | `v1/{id}/orders/{id}` | write | v1transactions | Updates the details of an online store order. |
 | POST | `v2/vendors/bulk-create` | write | vendors | Creates one or more Vendor objects to represent suppliers to a seller. |
 | POST | `v2/vendors/bulk-retrieve` | read | vendors | Retrieves one or more vendors of specified Vendor IDs. |
@@ -507,7 +507,7 @@ The Square endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v2/webhooks/event-types` | read | webhooksubscriptions | Lists all webhook event types that can be subscribed to. |
 | GET | `v2/webhooks/subscriptions` | read | webhooksubscriptions | Lists all webhook subscriptions owned by your application. |
 | POST | `v2/webhooks/subscriptions` | write | webhooksubscriptions | Creates a webhook subscription. |
-| GET | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Retrieves a webhook subscription identified by its ID. Kept out of read: it returns the subscription's signature key. |
+| GET | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Retrieves a webhook subscription identified by its ID. Kept out of read: it returns the subscription’s signature key. |
 | PUT | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Updates a webhook subscription. |
 | DELETE | `v2/webhooks/subscriptions/{id}` | write | webhooksubscriptions | Deletes a webhook subscription. |
 | POST | `v2/webhooks/subscriptions/{id}/signature-key` | write | webhooksubscriptions | Updates a webhook subscription by replacing the existing signature key with a new one. |

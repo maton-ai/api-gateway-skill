@@ -38,7 +38,7 @@ The Google Search Console endpoints Maton has reviewed, each marked read or writ
 | GET | `webmasters/v3/sites/{id}/sitemaps/{id}` | read | sitemaps | Retrieves information about a specific sitemap. |
 | PUT | `webmasters/v3/sites/{id}/sitemaps/{id}` | write | sitemaps | Submits a sitemap for a site. |
 | DELETE | `webmasters/v3/sites/{id}/sitemaps/{id}` | write | sitemaps | Deletes a sitemap from the Sitemaps report. |
-| GET | `webmasters/v3/sites` | read | sites | Lists the user's Search Console sites. |
+| GET | `webmasters/v3/sites` | read | sites | Lists the user’s Search Console sites. |
 | GET | `webmasters/v3/sites/{id}` | read | sites | Retrieves information about specific site. |
-| PUT | `webmasters/v3/sites/{id}` | write | sites | Adds a site to the set of the user's sites in Search Console. |
-| DELETE | `webmasters/v3/sites/{id}` | write | sites | Removes a site from the set of the user's Search Console sites. |
+| PUT | `webmasters/v3/sites/{id}` | write | sites | Adds a site to the set of the user’s sites in Search Console. |
+| DELETE | `webmasters/v3/sites/{id}` | write | sites | Removes a site from the set of the user’s Search Console sites. |

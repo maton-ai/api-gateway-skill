@@ -74,24 +74,24 @@ The Supabase endpoints Maton has reviewed, each marked read or write, for buildi
 | DELETE | `auth/v1/admin/sso/providers/{id}` | write | auth-admin | Remove an SSO provider. |
 | GET | `auth/v1/admin/users` | read | auth-admin | Fetch a listing of users. |
 | GET | `auth/v1/admin/users/{id}` | read | auth-admin | Fetch user account data for a user. |
-| PUT | `auth/v1/admin/users/{id}` | write | auth-admin | Update user's account data. |
+| PUT | `auth/v1/admin/users/{id}` | write | auth-admin | Update user’s account data. |
 | DELETE | `auth/v1/admin/users/{id}` | write | auth-admin | Delete a user. |
 | GET | `auth/v1/admin/users/{id}/factors` | read | auth-admin | List all of the MFA factors for a user. |
-| PUT | `auth/v1/admin/users/{id}/factors/{id}` | write | auth-admin | Update a user's MFA factor. |
-| DELETE | `auth/v1/admin/users/{id}/factors/{id}` | write | auth-admin | Remove a user's MFA factor. |
+| PUT | `auth/v1/admin/users/{id}/factors/{id}` | write | auth-admin | Update a user’s MFA factor. |
+| DELETE | `auth/v1/admin/users/{id}/factors/{id}` | write | auth-admin | Remove a user’s MFA factor. |
 | GET | `auth/v1/authorize` | write | auth-authorize | Redirects to an external OAuth provider. Kept out of read: starts an OAuth redirect flow. |
 | GET | `auth/v1/callback` | write | auth-callback | Redirects OAuth flow errors to the frontend app. Kept out of read: completes an OAuth redirect flow. |
 | POST | `auth/v1/callback` | write | auth-callback | Redirects OAuth flow errors to the frontend app. |
 | POST | `auth/v1/factors` | write | auth-factors | Begin enrolling a new factor for MFA. |
-| GET | `auth/v1/factors/recovery-codes` | read | auth-factors | Get the status of the user's MFA recovery codes. |
-| POST | `auth/v1/factors/recovery-codes` | write | auth-factors | Generate the user's one-time set of MFA recovery codes. |
-| DELETE | `auth/v1/factors/recovery-codes` | write | auth-factors | Revoke the user's MFA recovery codes. |
-| POST | `auth/v1/factors/recovery-codes/regenerate` | write | auth-factors | Replace the user's MFA recovery codes with a new set. |
+| GET | `auth/v1/factors/recovery-codes` | read | auth-factors | Get the status of the user’s MFA recovery codes. |
+| POST | `auth/v1/factors/recovery-codes` | write | auth-factors | Generate the user’s one-time set of MFA recovery codes. |
+| DELETE | `auth/v1/factors/recovery-codes` | write | auth-factors | Revoke the user’s MFA recovery codes. |
+| POST | `auth/v1/factors/recovery-codes/regenerate` | write | auth-factors | Replace the user’s MFA recovery codes with a new set. |
 | POST | `auth/v1/factors/recovery-codes/verify` | write | auth-factors | Verify a recovery code and upgrade the session to AAL2. |
 | DELETE | `auth/v1/factors/{id}` | write | auth-factors | Remove a MFA factor from a user. |
 | POST | `auth/v1/factors/{id}/challenge` | write | auth-factors | Create a new challenge for a MFA factor. |
 | POST | `auth/v1/factors/{id}/verify` | write | auth-factors | Verify a challenge on a factor. |
-| GET | `auth/v1/.well-known/jwks.json` | read | auth-general | Returns the project's public JSON Web Key Set. |
+| GET | `auth/v1/.well-known/jwks.json` | read | auth-general | Returns the project’s public JSON Web Key Set. |
 | GET | `auth/v1/health` | read | auth-general | Service healthcheck. |
 | GET | `auth/v1/settings` | read | auth-general | Retrieve some of the public settings of the server. |
 | POST | `auth/v1/invite` | write | auth-invite | Invite a user by email. |

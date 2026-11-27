@@ -76,7 +76,7 @@ The YouTube endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `youtube/v3/comments` | write | comments | Inserts a new resource into this collection. |
 | PUT | `youtube/v3/comments` | write | comments | Updates an existing resource. |
 | DELETE | `youtube/v3/comments` | write | comments | Deletes a resource. |
-| POST | `youtube/v3/comments/markAsSpam` | write | comments | Expresses the caller's opinion that one or more comments should be flagged as spam. |
+| POST | `youtube/v3/comments/markAsSpam` | write | comments | Expresses the caller’s opinion that one or more comments should be flagged as spam. |
 | POST | `youtube/v3/comments/setModerationStatus` | write | comments | Sets the moderation status of one or more comments. |
 | GET | `youtube/v3/i18nLanguages` | read | i18nLanguages | Retrieves a list of resources, possibly filtered. |
 | GET | `youtube/v3/i18nRegions` | read | i18nRegions | Retrieves a list of resources, possibly filtered. |
@@ -126,8 +126,8 @@ The YouTube endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `youtube/v3/thirdPartyLinks` | write | thirdPartyLinks | Inserts a new resource into this collection. |
 | PUT | `youtube/v3/thirdPartyLinks` | write | thirdPartyLinks | Updates an existing resource. |
 | DELETE | `youtube/v3/thirdPartyLinks` | write | thirdPartyLinks | Deletes a resource. |
-| POST | `upload/youtube/v3/thumbnails/set` | write | thumbnails | As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple videos, which doesn't result in creation of a single resou (media upload) |
-| POST | `youtube/v3/thumbnails/set` | write | thumbnails | As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple videos, which doesn't result in creation of a single resou |
+| POST | `upload/youtube/v3/thumbnails/set` | write | thumbnails | As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple videos, which doesn’t result in creation of a single resou (media upload) |
+| POST | `youtube/v3/thumbnails/set` | write | thumbnails | As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple videos, which doesn’t result in creation of a single resou |
 | GET | `youtube/v3/liveChat/messages/stream` | read | v3 | Allows a user to load live chat through a server-streamed RPC. |
 | GET | `youtube/v3/videoAbuseReportReasons` | read | videoAbuseReportReasons | Retrieves a list of resources, possibly filtered. |
 | GET | `youtube/v3/videoCategories` | read | videoCategories | Retrieves a list of resources, possibly filtered. |

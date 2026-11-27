@@ -56,7 +56,7 @@ The Typeform endpoints Maton has reviewed, each marked read or write, for buildi
 | GET | `forms/{id}` | read | forms | Retrieves a form by the given form_id. |
 | PUT | `forms/{id}` | write | forms | Replace an existing form with a full new definition. |
 | PATCH | `forms/{id}` | write | forms | Partially update an existing form with JSON Patch operations. |
-| DELETE | `forms/{id}` | write | forms | Deletes the form with the given form_id and all of the form's responses. |
+| DELETE | `forms/{id}` | write | forms | Deletes the form with the given form_id and all of the form’s responses. |
 | GET | `forms/{id}/messages` | read | forms | Retrieve the customizable messages for a form in its language. |
 | PUT | `forms/{id}/messages` | write | forms | Specifies new values for the customizable messages in a form (specified by form_id). |
 | GET | `images` | read | images | List all images in the account. |

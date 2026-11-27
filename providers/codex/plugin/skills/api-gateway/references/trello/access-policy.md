@@ -161,14 +161,14 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | GET | `1/actions/{id}/member` | read | actions | Get the Member of an Action. |
 | GET | `1/actions/{id}/memberCreator` | read | actions | Get the Member Creator of an Action. |
 | GET | `1/actions/{id}/organization` | read | actions | Get the Organization of an Action. |
-| GET | `1/actions/{id}/reactions` | read | actions | Get Action's Reactions. |
+| GET | `1/actions/{id}/reactions` | read | actions | Get Action’s Reactions. |
 | POST | `1/actions/{id}/reactions` | write | actions | Create Reaction for Action. |
-| GET | `1/actions/{id}/reactions/{id}` | read | actions | Get Action's Reaction. |
-| DELETE | `1/actions/{id}/reactions/{id}` | write | actions | Delete Action's Reaction. |
-| GET | `1/actions/{id}/reactionsSummary` | read | actions | List Action's summary of Reactions. |
+| GET | `1/actions/{id}/reactions/{id}` | read | actions | Get Action’s Reaction. |
+| DELETE | `1/actions/{id}/reactions/{id}` | write | actions | Delete Action’s Reaction. |
+| GET | `1/actions/{id}/reactionsSummary` | read | actions | List Action’s summary of Reactions. |
 | PUT | `1/actions/{id}/text` | write | actions | Update a Comment Action. |
 | GET | `1/actions/{id}/{id}` | read | actions | Get a specific field on an Action. |
-| GET | `1/applications/{id}/compliance` | read | applications | Get Application's compliance data. |
+| GET | `1/applications/{id}/compliance` | read | applications | Get Application’s compliance data. |
 | GET | `1/batch` | read | batch | Batch Requests. |
 | POST | `1/boards` | write | boards | Create a Board. |
 | GET | `1/boards/{id}` | read | boards | Get a Board. |
@@ -186,7 +186,7 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | GET | `1/boards/{id}/customFields` | read | boards | Get Custom Fields for Board. |
 | POST | `1/boards/{id}/emailKey/generate` | write | boards | Create a emailKey for a Board. |
 | POST | `1/boards/{id}/exports` | write | boards | Create an Export for a Board. |
-| GET | `1/boards/{id}/exports/mostRecent` | read | boards | Get a Board's Most Recent Export. |
+| GET | `1/boards/{id}/exports/mostRecent` | read | boards | Get a Board’s Most Recent Export. |
 | GET | `1/boards/{id}/exports/{id}` | read | boards | Get an Export for a Board. |
 | DELETE | `1/boards/{id}/exports/{id}` | write | boards | Delete an Export for a Board. |
 | GET | `1/boards/{id}/exports/{id}/download` | read | boards | Download an Export for a Board. |
@@ -241,11 +241,11 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | DELETE | `1/cards/{id}/idMembers/{id}` | write | cards | Remove a Member from a Card. |
 | POST | `1/cards/{id}/labels` | write | cards | Create a new Label on a Card. |
 | GET | `1/cards/{id}/list` | read | cards | Get the List of a Card. |
-| POST | `1/cards/{id}/markAssociatedNotificationsRead` | write | cards | Mark a Card's Notifications as read. |
+| POST | `1/cards/{id}/markAssociatedNotificationsRead` | write | cards | Mark a Card’s Notifications as read. |
 | GET | `1/cards/{id}/members` | read | cards | Get the Members of a Card. |
 | GET | `1/cards/{id}/membersVoted` | read | cards | Get Members who have voted on a Card. |
 | POST | `1/cards/{id}/membersVoted` | write | cards | Add Member vote to Card. |
-| DELETE | `1/cards/{id}/membersVoted/{id}` | write | cards | Remove a Member's Vote on a Card. |
+| DELETE | `1/cards/{id}/membersVoted/{id}` | write | cards | Remove a Member’s Vote on a Card. |
 | GET | `1/cards/{id}/pluginData` | read | cards | Get pluginData on a Card. |
 | GET | `1/cards/{id}/stickers` | read | cards | Get Stickers on a Card. |
 | POST | `1/cards/{id}/stickers` | write | cards | Add a Sticker to a Card. |
@@ -285,7 +285,7 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | GET | `1/enterprises/{id}/members/query` | read | enterprises | Get Users of an Enterprise. |
 | GET | `1/enterprises/{id}/members/{id}` | read | enterprises | Get a Member of Enterprise. |
 | PUT | `1/enterprises/{id}/members/{id}/deactivated` | write | enterprises | Deactivate a Member of an Enterprise. |
-| PUT | `1/enterprises/{id}/members/{id}/licensed` | write | enterprises | Update a Member's licensed status. |
+| PUT | `1/enterprises/{id}/members/{id}/licensed` | write | enterprises | Update a Member’s licensed status. |
 | GET | `1/enterprises/{id}/organizations` | read | enterprises | Get Organizations of an Enterprise. |
 | PUT | `1/enterprises/{id}/organizations` | write | enterprises | Transfer an Organization to an Enterprise. |
 | GET | `1/enterprises/{id}/organizations/bulk/{id}` | write | enterprises | Bulk accept a set of organizations to an Enterprise. Kept out of read: despite GET, it accepts organizations into the enterprise. |
@@ -313,14 +313,14 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | PUT | `1/lists/{id}/{id}` | write | lists | Update a field on a List. |
 | GET | `1/members/{id}` | read | members | Get a Member. |
 | PUT | `1/members/{id}` | write | members | Update a Member. |
-| GET | `1/members/{id}/actions` | read | members | Get a Member's Actions. |
+| GET | `1/members/{id}/actions` | read | members | Get a Member’s Actions. |
 | POST | `1/members/{id}/avatar` | write | members | Create Avatar for Member. |
-| GET | `1/members/{id}/boardBackgrounds` | read | members | Get Member's custom Board backgrounds. |
+| GET | `1/members/{id}/boardBackgrounds` | read | members | Get Member’s custom Board backgrounds. |
 | POST | `1/members/{id}/boardBackgrounds` | write | members | Upload new boardBackground for Member. |
 | GET | `1/members/{id}/boardBackgrounds/{id}` | read | members | Get a boardBackground of a Member. |
-| PUT | `1/members/{id}/boardBackgrounds/{id}` | write | members | Update a Member's custom Board background. |
-| DELETE | `1/members/{id}/boardBackgrounds/{id}` | write | members | Delete a Member's custom Board background. |
-| GET | `1/members/{id}/boardStars` | read | members | Get a Member's boardStars. |
+| PUT | `1/members/{id}/boardBackgrounds/{id}` | write | members | Update a Member’s custom Board background. |
+| DELETE | `1/members/{id}/boardBackgrounds/{id}` | write | members | Delete a Member’s custom Board background. |
+| GET | `1/members/{id}/boardStars` | read | members | Get a Member’s boardStars. |
 | POST | `1/members/{id}/boardStars` | write | members | Create Star for Board. |
 | GET | `1/members/{id}/boardStars/{id}` | read | members | Get a boardStar of Member. |
 | PUT | `1/members/{id}/boardStars/{id}` | write | members | Update the position of a boardStar of Member. |
@@ -328,44 +328,44 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | GET | `1/members/{id}/boards` | read | members | Get Boards that Member belongs to. |
 | GET | `1/members/{id}/boardsInvited` | read | members | Get Boards the Member has been invited to. |
 | GET | `1/members/{id}/cards` | read | members | Get Cards the Member is on. |
-| GET | `1/members/{id}/customBoardBackgrounds` | read | members | Get a Member's custom Board Backgrounds. |
+| GET | `1/members/{id}/customBoardBackgrounds` | read | members | Get a Member’s custom Board Backgrounds. |
 | POST | `1/members/{id}/customBoardBackgrounds` | write | members | Create a new custom Board Background. |
 | GET | `1/members/{id}/customBoardBackgrounds/{id}` | read | members | Get custom Board Background of Member. |
 | PUT | `1/members/{id}/customBoardBackgrounds/{id}` | write | members | Update custom Board Background of Member. |
 | DELETE | `1/members/{id}/customBoardBackgrounds/{id}` | write | members | Delete custom Board Background of Member. |
-| GET | `1/members/{id}/customEmoji` | read | members | Get a Member's customEmojis. |
+| GET | `1/members/{id}/customEmoji` | read | members | Get a Member’s customEmojis. |
 | POST | `1/members/{id}/customEmoji` | write | members | Create custom Emoji for Member. |
-| GET | `1/members/{id}/customEmoji/{id}` | read | members | Get a Member's custom Emoji. |
-| GET | `1/members/{id}/customStickers` | read | members | Get Member's custom Stickers. |
+| GET | `1/members/{id}/customEmoji/{id}` | read | members | Get a Member’s custom Emoji. |
+| GET | `1/members/{id}/customStickers` | read | members | Get Member’s custom Stickers. |
 | POST | `1/members/{id}/customStickers` | write | members | Create custom Sticker for Member. |
-| GET | `1/members/{id}/customStickers/{id}` | read | members | Get a Member's custom Sticker. |
-| DELETE | `1/members/{id}/customStickers/{id}` | write | members | Delete a Member's custom Sticker. |
-| GET | `1/members/{id}/notificationChannelSettings` | read | members | Get a Member's notification channel settings. |
+| GET | `1/members/{id}/customStickers/{id}` | read | members | Get a Member’s custom Sticker. |
+| DELETE | `1/members/{id}/customStickers/{id}` | write | members | Delete a Member’s custom Sticker. |
+| GET | `1/members/{id}/notificationChannelSettings` | read | members | Get a Member’s notification channel settings. |
 | PUT | `1/members/{id}/notificationChannelSettings` | write | members | Update blocked notification keys of Member on a channel. |
 | GET | `1/members/{id}/notificationChannelSettings/{id}` | read | members | Get blocked notification keys of Member on this channel. |
 | PUT | `1/members/{id}/notificationChannelSettings/{id}` | write | members | Update blocked notification keys of Member on a channel. |
 | PUT | `1/members/{id}/notificationChannelSettings/{id}/{id}` | write | members | Update blocked notification keys of Member on a channel. |
-| GET | `1/members/{id}/notifications` | read | members | Get Member's Notifications. |
+| GET | `1/members/{id}/notifications` | read | members | Get Member’s Notifications. |
 | POST | `1/members/{id}/oneTimeMessagesDismissed` | write | members | Dismiss a message for Member. |
-| GET | `1/members/{id}/organizations` | read | members | Get Member's Organizations. |
+| GET | `1/members/{id}/organizations` | read | members | Get Member’s Organizations. |
 | GET | `1/members/{id}/organizationsInvited` | read | members | Get Organizations a Member has been invited to. |
-| GET | `1/members/{id}/savedSearches` | read | members | Get Member's saved searched. |
+| GET | `1/members/{id}/savedSearches` | read | members | Get Member’s saved searched. |
 | POST | `1/members/{id}/savedSearches` | write | members | Create saved Search for Member. |
 | GET | `1/members/{id}/savedSearches/{id}` | read | members | Get a saved search. |
 | PUT | `1/members/{id}/savedSearches/{id}` | write | members | Update a saved search. |
 | DELETE | `1/members/{id}/savedSearches/{id}` | write | members | Delete a saved search. |
-| GET | `1/members/{id}/tokens` | write | members | Get Member's Tokens. Kept out of read: returns the member's API tokens. |
+| GET | `1/members/{id}/tokens` | write | members | Get Member’s Tokens. Kept out of read: returns the member’s API tokens. |
 | GET | `1/members/{id}/{id}` | read | members | Get a field on a Member. |
 | POST | `1/notifications/all/read` | write | notifications | Mark all Notifications as read. |
 | GET | `1/notifications/{id}` | read | notifications | Get a Notification. |
-| PUT | `1/notifications/{id}` | write | notifications | Update a Notification's read status. |
+| PUT | `1/notifications/{id}` | write | notifications | Update a Notification’s read status. |
 | GET | `1/notifications/{id}/board` | read | notifications | Get the Board a Notification is on. |
 | GET | `1/notifications/{id}/card` | read | notifications | Get the Card a Notification is on. |
 | GET | `1/notifications/{id}/list` | read | notifications | Get the List a Notification is on. |
 | GET | `1/notifications/{id}/member` | read | notifications | Get the Member a Notification is about (not the creator). |
 | GET | `1/notifications/{id}/memberCreator` | read | notifications | Get the Member who created the Notification. |
-| GET | `1/notifications/{id}/organization` | read | notifications | Get a Notification's associated Organization. |
-| PUT | `1/notifications/{id}/unread` | write | notifications | Update Notification's read status. |
+| GET | `1/notifications/{id}/organization` | read | notifications | Get a Notification’s associated Organization. |
+| PUT | `1/notifications/{id}/unread` | write | notifications | Update Notification’s read status. |
 | GET | `1/notifications/{id}/{id}` | read | notifications | Get a field of a Notification. |
 | POST | `1/organizations` | write | organizations | Create a new Organization. |
 | GET | `1/organizations/{id}` | read | organizations | Get an Organization. |
@@ -373,12 +373,12 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | DELETE | `1/organizations/{id}` | write | organizations | Delete an Organization. |
 | GET | `1/organizations/{id}/actions` | read | organizations | Get Actions for Organization. |
 | GET | `1/organizations/{id}/boards` | read | organizations | Get Boards in an Organization. |
-| GET | `1/organizations/{id}/exports` | read | organizations | Retrieve Organization's Exports. |
+| GET | `1/organizations/{id}/exports` | read | organizations | Retrieve Organization’s Exports. |
 | POST | `1/organizations/{id}/exports` | write | organizations | Create Export for Organizations. |
 | POST | `1/organizations/{id}/logo` | write | organizations | Update logo for an Organization. |
 | DELETE | `1/organizations/{id}/logo` | write | organizations | Delete Logo for Organization. |
 | GET | `1/organizations/{id}/members` | read | organizations | Get the Members of an Organization. |
-| PUT | `1/organizations/{id}/members` | write | organizations | Update an Organization's Members. |
+| PUT | `1/organizations/{id}/members` | write | organizations | Update an Organization’s Members. |
 | PUT | `1/organizations/{id}/members/{id}` | write | organizations | Update a Member of an Organization. |
 | DELETE | `1/organizations/{id}/members/{id}` | write | organizations | Remove a Member from an Organization. |
 | DELETE | `1/organizations/{id}/members/{id}/all` | write | organizations | Remove a Member from an Organization and all Organization Boards. |
@@ -391,18 +391,18 @@ The Trello endpoints Maton has reviewed, each marked read or write, for building
 | DELETE | `1/organizations/{id}/prefs/orgInviteRestrict` | write | organizations | Delete the email domain restriction on who can be invited to the Workspace. |
 | GET | `1/organizations/{id}/tags` | read | organizations | Get Tags of an Organization. |
 | POST | `1/organizations/{id}/tags` | write | organizations | Create a Tag in Organization. |
-| DELETE | `1/organizations/{id}/tags/{id}` | write | organizations | Delete an Organization's Tag. |
+| DELETE | `1/organizations/{id}/tags/{id}` | write | organizations | Delete an Organization’s Tag. |
 | GET | `1/organizations/{id}/{id}` | read | organizations | Get field on Organization. |
 | GET | `1/plugins/{id}` | read | plugins | Get a Plugin. |
 | PUT | `1/plugins/{id}` | write | plugins | Update a Plugin. |
-| GET | `1/plugins/{id}/compliance/memberPrivacy` | read | plugins | Get Plugin's Member privacy compliance. |
+| GET | `1/plugins/{id}/compliance/memberPrivacy` | read | plugins | Get Plugin’s Member privacy compliance. |
 | POST | `1/plugins/{id}/listings` | write | plugins | Create a Listing for Plugin. |
-| PUT | `1/plugins/{id}/listings/{id}` | write | plugins | Updating Plugin's Listing. |
+| PUT | `1/plugins/{id}/listings/{id}` | write | plugins | Updating Plugin’s Listing. |
 | GET | `1/search` | read | search | Search Trello. |
 | GET | `1/search/members` | read | search | Search for Members. |
 | GET | `1/tokens/{id}` | write | tokens | Get a Token. Kept out of read: returns token records. |
 | DELETE | `1/tokens/{id}` | write | tokens | Delete a Token. |
-| GET | `1/tokens/{id}/member` | read | tokens | Get Token's Member. |
+| GET | `1/tokens/{id}/member` | read | tokens | Get Token’s Member. |
 | GET | `1/tokens/{id}/webhooks` | read | tokens | Get Webhooks for Token. |
 | POST | `1/tokens/{id}/webhooks` | write | tokens | Create Webhooks for Token. |
 | GET | `1/tokens/{id}/webhooks/{id}` | read | tokens | Get a Webhook belonging to a Token. |

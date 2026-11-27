@@ -151,7 +151,7 @@ The Google Ads endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v24/customers/{id}/getIdentityVerification` | read | customers | Returns Identity Verification information. |
 | POST | `v24/customers/{id}:createCustomerClient` | write | customers | Creates a new client under manager. |
 | POST | `v24/customers/{id}:generateAdGroupThemes` | read | customers | Returns a list of suggested AdGroups and suggested modifications (text, match type) for the given keywords. |
-| POST | `v24/customers/{id}:generateAudienceCompositionInsights` | read | customers | Returns a collection of attributes that are represented in an audience of interest, with metrics that compare each attribute's share of the audience with its sh |
+| POST | `v24/customers/{id}:generateAudienceCompositionInsights` | read | customers | Returns a collection of attributes that are represented in an audience of interest, with metrics that compare each attribute’s share of the audience with its sh |
 | POST | `v24/customers/{id}:generateAudienceDefinition` | read | customers | Returns a collection of audience attributes using generative AI based on the provided audience description. |
 | POST | `v24/customers/{id}:generateAudienceOverlapInsights` | read | customers | Returns a collection of audience attributes along with estimates of the overlap between their potential YouTube reach and that of a given input attribute. |
 | POST | `v24/customers/{id}:generateBenchmarksMetrics` | read | customers | Returns YouTube advertisement metrics for the given client against industry benchmarks. |
@@ -184,7 +184,7 @@ The Google Ads endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v24/customers/{id}/dataLinks:remove` | write | dataLinks | Remove a data link. |
 | POST | `v24/customers/{id}/dataLinks:update` | write | dataLinks | Update a data link. |
 | POST | `v24/customers/{id}/experimentArms:mutate` | write | experimentArms | Creates, updates, or removes experiment arms. |
-| POST | `v24/customers/{id}/experiments/{id}:endExperiment` | write | experiments | Immediately ends an experiment, changing the experiment's scheduled end date and without waiting for end of day. |
+| POST | `v24/customers/{id}/experiments/{id}:endExperiment` | write | experiments | Immediately ends an experiment, changing the experiment’s scheduled end date and without waiting for end of day. |
 | POST | `v24/customers/{id}/experiments/{id}:graduateExperiment` | write | experiments | Graduates an experiment to a full campaign. |
 | GET | `v24/customers/{id}/experiments/{id}:listExperimentAsyncErrors` | read | experiments | Returns all errors that occurred during the last Experiment update (either scheduling or promotion). |
 | POST | `v24/customers/{id}/experiments/{id}:promoteExperiment` | write | experiments | Promotes the trial campaign thus applying changes in the trial campaign to the base campaign. |
@@ -249,4 +249,4 @@ The Google Ads endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `v24:listPlannableUserInterests` | read | v24 | Returns the list of plannable user interests. |
 | POST | `v24:listPlannableUserLists` | read | v24 | Returns the list of plannable user lists with their plannable status. |
 | POST | `v24/customers/{id}/youTubeVideoUploads:remove` | write | youTubeVideoUploads | Removes YouTube videos uploaded using this API. |
-| POST | `v24/customers/{id}/youTubeVideoUploads:update` | write | youTubeVideoUploads | Updates YouTube video's metadata, but only for videos uploaded using this API. |
+| POST | `v24/customers/{id}/youTubeVideoUploads:update` | write | youTubeVideoUploads | Updates YouTube video’s metadata, but only for videos uploaded using this API. |

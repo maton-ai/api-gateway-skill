@@ -810,8 +810,8 @@ The Jira endpoints Maton has reviewed, each marked read or write, for building c
 | GET | `ex/jira/{id}/rest/api/3/component/{id}/relatedIssueCounts` | read | project-components | Get component issues count. |
 | GET | `ex/jira/{id}/rest/api/3/project/{id}/component` | read | project-components | Get project components paginated. |
 | GET | `ex/jira/{id}/rest/api/3/project/{id}/components` | read | project-components | Get project components. |
-| GET | `ex/jira/{id}/rest/api/3/project/{id}/email` | read | project-email | Get project's sender email. |
-| PUT | `ex/jira/{id}/rest/api/3/project/{id}/email` | write | project-email | Set project's sender email. |
+| GET | `ex/jira/{id}/rest/api/3/project/{id}/email` | read | project-email | Get project’s sender email. |
+| PUT | `ex/jira/{id}/rest/api/3/project/{id}/email` | write | project-email | Set project’s sender email. |
 | GET | `ex/jira/{id}/rest/api/3/project/{id}/features` | read | project-features | Get project features. |
 | PUT | `ex/jira/{id}/rest/api/3/project/{id}/features/{id}` | write | project-features | Set project feature state. |
 | GET | `ex/jira/{id}/rest/api/3/projectvalidate/key` | read | project-key-and-name-validation | Validate project key. |
@@ -857,13 +857,13 @@ The Jira endpoints Maton has reviewed, each marked read or write, for building c
 | DELETE | `ex/jira/{id}/rest/api/3/version/{id}` | write | project-versions | Delete version. |
 | PUT | `ex/jira/{id}/rest/api/3/version/{id}/mergeto/{id}` | write | project-versions | Merge versions. |
 | POST | `ex/jira/{id}/rest/api/3/version/{id}/move` | write | project-versions | Move version. |
-| GET | `ex/jira/{id}/rest/api/3/version/{id}/relatedIssueCounts` | read | project-versions | Get version's related issues count. |
+| GET | `ex/jira/{id}/rest/api/3/version/{id}/relatedIssueCounts` | read | project-versions | Get version’s related issues count. |
 | GET | `ex/jira/{id}/rest/api/3/version/{id}/relatedwork` | read | project-versions | Get related work. |
 | POST | `ex/jira/{id}/rest/api/3/version/{id}/relatedwork` | write | project-versions | Create related work. |
 | PUT | `ex/jira/{id}/rest/api/3/version/{id}/relatedwork` | write | project-versions | Update related work. |
 | DELETE | `ex/jira/{id}/rest/api/3/version/{id}/relatedwork/{id}` | write | project-versions | Delete related work. |
 | POST | `ex/jira/{id}/rest/api/3/version/{id}/removeAndSwap` | write | project-versions | Delete and replace version. |
-| GET | `ex/jira/{id}/rest/api/3/version/{id}/unresolvedIssueCount` | read | project-versions | Get version's unresolved issues count. |
+| GET | `ex/jira/{id}/rest/api/3/version/{id}/unresolvedIssueCount` | read | project-versions | Get version’s unresolved issues count. |
 | GET | `ex/jira/{id}/rest/api/3/project` | read | projects | Get all projects. |
 | POST | `ex/jira/{id}/rest/api/3/project` | write | projects | Create project. |
 | GET | `ex/jira/{id}/rest/api/3/project/recent` | read | projects | Get recent projects. |
@@ -1012,7 +1012,7 @@ The Jira endpoints Maton has reviewed, each marked read or write, for building c
 | POST | `ex/jira/{id}/rest/api/3/workflows/copy` | write | workflows | Copy workflow. |
 | POST | `ex/jira/{id}/rest/api/3/workflows/create` | write | workflows | Bulk create workflows. |
 | POST | `ex/jira/{id}/rest/api/3/workflows/create/validation` | write | workflows | Validate create workflows. |
-| GET | `ex/jira/{id}/rest/api/3/workflows/defaultEditor` | read | workflows | Get the user's default workflow editor. |
+| GET | `ex/jira/{id}/rest/api/3/workflows/defaultEditor` | read | workflows | Get the user’s default workflow editor. |
 | POST | `ex/jira/{id}/rest/api/3/workflows/preview` | write | workflows | Preview workflow. |
 | GET | `ex/jira/{id}/rest/api/3/workflows/search` | read | workflows | Search workflows. |
 | POST | `ex/jira/{id}/rest/api/3/workflows/update` | write | workflows | Bulk update workflows. |

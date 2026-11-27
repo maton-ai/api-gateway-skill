@@ -29,12 +29,12 @@ The Google Tasks endpoints Maton has reviewed, each marked read or write, for bu
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| GET | `tasks/v1/users/@me/lists` | read | tasklists | Returns all the authenticated user's task lists. |
-| POST | `tasks/v1/users/@me/lists` | write | tasklists | Creates a new task list and adds it to the authenticated user's task lists. |
-| GET | `tasks/v1/users/@me/lists/{id}` | read | tasklists | Returns the authenticated user's specified task list. |
-| PUT | `tasks/v1/users/@me/lists/{id}` | write | tasklists | Updates the authenticated user's specified task list. |
-| PATCH | `tasks/v1/users/@me/lists/{id}` | write | tasklists | Updates the authenticated user's specified task list. |
-| DELETE | `tasks/v1/users/@me/lists/{id}` | write | tasklists | Deletes the authenticated user's specified task list. |
+| GET | `tasks/v1/users/@me/lists` | read | tasklists | Returns all the authenticated user’s task lists. |
+| POST | `tasks/v1/users/@me/lists` | write | tasklists | Creates a new task list and adds it to the authenticated user’s task lists. |
+| GET | `tasks/v1/users/@me/lists/{id}` | read | tasklists | Returns the authenticated user’s specified task list. |
+| PUT | `tasks/v1/users/@me/lists/{id}` | write | tasklists | Updates the authenticated user’s specified task list. |
+| PATCH | `tasks/v1/users/@me/lists/{id}` | write | tasklists | Updates the authenticated user’s specified task list. |
+| DELETE | `tasks/v1/users/@me/lists/{id}` | write | tasklists | Deletes the authenticated user’s specified task list. |
 | POST | `tasks/v1/lists/{id}/clear` | write | tasks | Clears all completed tasks from the specified task list. |
 | GET | `tasks/v1/lists/{id}/tasks` | read | tasks | Returns all tasks in the specified task list. |
 | POST | `tasks/v1/lists/{id}/tasks` | write | tasks | Creates a new task on the specified task list. |

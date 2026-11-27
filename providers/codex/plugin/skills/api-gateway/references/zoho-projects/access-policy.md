@@ -275,7 +275,7 @@ The Zoho Projects endpoints Maton has reviewed, each marked read or write, for b
 | POST | `api/v3/portal/{id}/attachments` | write | attachments | Upload one or more files to the Zoho Projects portal. |
 | POST | `api/v3/portal/{id}/attachments/associate` | write | attachments | Associate Multiple attachments for all entities. |
 | DELETE | `api/v3/portal/{id}/attachments/disassociate` | write | attachments | Disassociate Multiple attachments for all entities. |
-| POST | `api/v3/portal/{id}/entity-attachments` | write | attachments | Associate an uploaded file with a specific module's entity in Zoho Projects. |
+| POST | `api/v3/portal/{id}/entity-attachments` | write | attachments | Associate an uploaded file with a specific module’s entity in Zoho Projects. |
 | POST | `api/v3/portal/{id}/inline-attachments` | write | attachments | Upload files within a comment. |
 | GET | `api/v3/portal/{id}/projects/{id}/attachments` | read | attachments | Get attachments details by Entity id. |
 | GET | `api/v3/portal/{id}/projects/{id}/attachments/{id}` | read | attachments | Get attachments details by attachment id. |

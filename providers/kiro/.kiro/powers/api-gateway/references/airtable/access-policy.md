@@ -105,12 +105,12 @@ The Airtable endpoints Maton has reviewed, each marked read or write, for buildi
 | PATCH | `v0/meta/bases/{id}/interfaces/{id}/collaborators/{id}` | write | interfaces | Use this to update permissions for an interface-only collaborator. |
 | DELETE | `v0/meta/bases/{id}/interfaces/{id}/collaborators/{id}` | write | interfaces | Delete an interface collaborator. |
 | DELETE | `v0/meta/bases/{id}/interfaces/{id}/invites/{id}` | write | interfaces | Delete an interface invite. |
-| POST | `v0/meta/bases/{id}/interfaces/{id}/portalCollaborators` | write | interfaces | Use this to add external users to an interface through the base's portal. |
-| PATCH | `v0/meta/bases/{id}/interfaces/{id}/portalCollaborators/{id}` | write | interfaces | Use this to change the permission level of a user who has access to an interface through the base's portal. |
-| DELETE | `v0/meta/bases/{id}/interfaces/{id}/portalCollaborators/{id}` | write | interfaces | Use this to remove a user's access to an interface through the base's portal, or to cancel a pending portal invite to it. |
+| POST | `v0/meta/bases/{id}/interfaces/{id}/portalCollaborators` | write | interfaces | Use this to add external users to an interface through the base’s portal. |
+| PATCH | `v0/meta/bases/{id}/interfaces/{id}/portalCollaborators/{id}` | write | interfaces | Use this to change the permission level of a user who has access to an interface through the base’s portal. |
+| DELETE | `v0/meta/bases/{id}/interfaces/{id}/portalCollaborators/{id}` | write | interfaces | Use this to remove a user’s access to an interface through the base’s portal, or to cancel a pending portal invite to it. |
 | DELETE | `v0/meta/bases/{id}/invites/{id}` | write | invites | Delete a base invite. |
-| GET | `v0/meta/bases/{id}/portalCollaborators` | read | portal_collaborators | Lists the users who can access interfaces through the base's portal, with the interfaces each one can access and their license type, and the pending portal invites. |
-| DELETE | `v0/meta/bases/{id}/portalCollaborators/{id}` | write | portal_collaborators | Use this to remove a user's access to every interface they can access through the base's portal, like removing them from the portal in the interface's Manage access dialog, or to cancel a pending portal invite. |
+| GET | `v0/meta/bases/{id}/portalCollaborators` | read | portal_collaborators | Lists the users who can access interfaces through the base’s portal, with the interfaces each one can access and their license type, and the pending portal invites. |
+| DELETE | `v0/meta/bases/{id}/portalCollaborators/{id}` | write | portal_collaborators | Use this to remove a user’s access to every interface they can access through the base’s portal, like removing them from the portal in the interface’s Manage access dialog, or to cancel a pending portal invite. |
 | GET | `v0/{id}/{id}` | read | records | List records in a table. |
 | POST | `v0/{id}/{id}` | write | records | Creates multiple records. |
 | PUT | `v0/{id}/{id}` | write | records | Update multiple records. |
@@ -131,13 +131,13 @@ The Airtable endpoints Maton has reviewed, each marked read or write, for buildi
 | GET | `scim/v2/Groups` | read | scim | List groups as SCIM Groups objects. |
 | POST | `scim/v2/Groups` | write | scim | Create a new group from a SCIM Group object. |
 | GET | `scim/v2/Groups/{id}` | read | scim | Get a single group as a SCIM Group object. |
-| PUT | `scim/v2/Groups/{id}` | write | scim | Replace a Groups's attributes with all new values. |
+| PUT | `scim/v2/Groups/{id}` | write | scim | Replace a Groups’s attributes with all new values. |
 | PATCH | `scim/v2/Groups/{id}` | write | scim | SCIM patch an array of operations to a Group and applies them sequentially. |
 | DELETE | `scim/v2/Groups/{id}` | write | scim | Delete a single SCIM Group. |
 | GET | `scim/v2/Users` | read | scim | List users as SCIM User objects. |
 | POST | `scim/v2/Users` | write | scim | Create a new user from a SCIM User object. |
 | GET | `scim/v2/Users/{id}` | read | scim | Get a single user as a SCIM User object. |
-| PUT | `scim/v2/Users/{id}` | write | scim | Replace a user's attributes with all new values. |
+| PUT | `scim/v2/Users/{id}` | write | scim | Replace a user’s attributes with all new values. |
 | PATCH | `scim/v2/Users/{id}` | write | scim | Perform a list of SCIM patch operations in sequence on an existing user. |
 | DELETE | `scim/v2/Users/{id}` | write | scim | Delete a single SCIM user. |
 | GET | `v0/meta/bases/{id}/shares` | read | shares | Lists basic information of base shares. |
@@ -149,7 +149,7 @@ The Airtable endpoints Maton has reviewed, each marked read or write, for buildi
 | POST | `v0/meta/bases/{id}/tables/{id}/fields` | write | tables | Creates a new column and returns the schema for the newly created column. |
 | PATCH | `v0/meta/bases/{id}/tables/{id}/fields/{id}` | write | tables | Updates the name, description, and/or options of a field. |
 | POST | `v0/meta/revoke` | write | tokens | Revoke the personal access token used to authenticate this request. |
-| GET | `v0/meta/whoami` | read | users | Retrieve the user's ID. |
+| GET | `v0/meta/whoami` | read | users | Retrieve the user’s ID. |
 | GET | `v0/meta/bases/{id}/views` | read | views | Lists basic information of base views. |
 | GET | `v0/meta/bases/{id}/views/{id}` | read | views | Get basic information of base view. |
 | DELETE | `v0/meta/bases/{id}/views/{id}` | write | views | Delete a view. |

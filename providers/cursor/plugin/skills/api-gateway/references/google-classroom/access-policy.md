@@ -132,7 +132,7 @@ The Google Classroom endpoints Maton has reviewed, each marked read or write, fo
 | GET | `v1/courses/{id}/gradingPeriodSettings` | read | courses | Returns the grading period settings in a course. |
 | PATCH | `v1/courses/{id}/gradingPeriodSettings` | write | courses | Updates grading period settings of a course. |
 | GET | `v1/userProfiles/{id}/guardianInvitations` | read | guardianInvitations | Returns a list of guardian invitations that the requesting user is permitted to view, filtered by the parameters provided. |
-| POST | `v1/userProfiles/{id}/guardianInvitations` | write | guardianInvitations | Creates a guardian invitation, and sends an email to the guardian asking them to confirm that they are the student's guardian. |
+| POST | `v1/userProfiles/{id}/guardianInvitations` | write | guardianInvitations | Creates a guardian invitation, and sends an email to the guardian asking them to confirm that they are the student’s guardian. |
 | GET | `v1/userProfiles/{id}/guardianInvitations/{id}` | read | guardianInvitations | Returns a specific guardian invitation. |
 | PATCH | `v1/userProfiles/{id}/guardianInvitations/{id}` | write | guardianInvitations | Modifies a guardian invitation. |
 | GET | `v1/userProfiles/{id}/guardians` | read | guardians | Returns a list of guardians that the requesting user is permitted to view, restricted to those that match the request. |

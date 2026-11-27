@@ -61,7 +61,7 @@ The Google Meet endpoints Maton has reviewed, each marked read or write, for bui
 | POST | `v2/spaces` | write | spaces | Creates a space. |
 | GET | `v2/spaces/{id}` | read | spaces | Gets details about a meeting space. |
 | PATCH | `v2/spaces/{id}` | write | spaces | Updates details about a meeting space. |
-| POST | `v2/spaces/{id}:endActiveConference` | write | spaces | Ends an active conference (if there's one). |
+| POST | `v2/spaces/{id}:endActiveConference` | write | spaces | Ends an active conference (if there’s one). |
 | GET | `v2/conferenceRecords/{id}/transcripts` | read | transcripts | Lists the set of transcripts from the conference record. |
 | GET | `v2/conferenceRecords/{id}/transcripts/{id}` | read | transcripts | Gets a transcript by transcript ID. |
 | GET | `v2/conferenceRecords/{id}/transcripts/{id}/entries` | read | transcripts | Lists the structured transcript entries per transcript. |

@@ -89,9 +89,9 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 
 | Method | Path | Access | Resource | Description |
 | --- | --- | --- | --- | --- |
-| POST | `2/account/delete_profile_photo` | write | account | Deletes the current user's profile photo. |
+| POST | `2/account/delete_profile_photo` | write | account | Deletes the current user’s profile photo. |
 | POST | `2/account/get_photo` | read | account | Gets the account photo of a given user. |
-| POST | `2/account/set_profile_photo` | write | account | Sets a user's profile photo. |
+| POST | `2/account/set_profile_photo` | write | account | Sets a user’s profile photo. |
 | POST | `2/auth/token/revoke` | write | auth | Disables the access token used to authenticate the call. |
 | POST | `2/check/user` | read | check | This endpoint performs User Authentication, validating the supplied access token, and returns the supplied string, to allow you to test your code and connection to the Dropbox API. It has no other effect. |
 | POST | `2/contacts/delete_manual_contacts` | write | contacts | Removes all manually added contacts. |
@@ -118,14 +118,14 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/file_requests/update` | write | file_requests | Update a file request. |
 | POST | `2/files/alpha/get_metadata` | read | files | Returns the metadata for a file or folder. |
 | POST | `2/files/alpha/upload` | write | files | Create a new file with the contents provided in the request. |
-| POST | `2/files/copy` | write | files | Copy a file or folder to a different location in the user's Dropbox. |
-| POST | `2/files/copy_batch` | write | files | Copy multiple files or folders to different locations at once in the user's Dropbox. |
+| POST | `2/files/copy` | write | files | Copy a file or folder to a different location in the user’s Dropbox. |
+| POST | `2/files/copy_batch` | write | files | Copy multiple files or folders to different locations at once in the user’s Dropbox. |
 | POST | `2/files/copy_batch/check` | write | files | Returns the status of an asynchronous job for copy_batch:1. |
 | POST | `2/files/copy_batch/check_v2` | write | files | Returns the status of an asynchronous job for copy_batch:2. |
-| POST | `2/files/copy_batch_v2` | write | files | Copy multiple files or folders to different locations at once in the user's Dropbox. |
+| POST | `2/files/copy_batch_v2` | write | files | Copy multiple files or folders to different locations at once in the user’s Dropbox. |
 | POST | `2/files/copy_reference/get` | write | files | Get a copy reference to a file or folder. |
-| POST | `2/files/copy_reference/save` | write | files | Save a copy reference returned by copy_reference/get to the user's Dropbox. |
-| POST | `2/files/copy_v2` | write | files | Copy a file or folder to a different location in the user's Dropbox. |
+| POST | `2/files/copy_reference/save` | write | files | Save a copy reference returned by copy_reference/get to the user’s Dropbox. |
+| POST | `2/files/copy_v2` | write | files | Copy a file or folder to a different location in the user’s Dropbox. |
 | POST | `2/files/create_folder` | write | files | Create a folder at a given path. |
 | POST | `2/files/create_folder_batch` | write | files | Create multiple folders at once. |
 | POST | `2/files/create_folder_batch/check` | write | files | Returns the status of an asynchronous job for create_folder_batch. |
@@ -134,9 +134,9 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/files/delete_batch` | write | files | Delete multiple files/folders at once. |
 | POST | `2/files/delete_batch/check` | write | files | Returns the status of an asynchronous job for delete_batch. |
 | POST | `2/files/delete_v2` | write | files | Delete the file or folder at a given path. |
-| POST | `2/files/download` | read | files | Download a file from a user's Dropbox. |
-| POST | `2/files/download_zip` | read | files | Download a folder from the user's Dropbox, as a zip file. |
-| POST | `2/files/export` | read | files | Export a file from a user's Dropbox. |
+| POST | `2/files/download` | read | files | Download a file from a user’s Dropbox. |
+| POST | `2/files/download_zip` | read | files | Download a folder from the user’s Dropbox, as a zip file. |
+| POST | `2/files/export` | read | files | Export a file from a user’s Dropbox. |
 | POST | `2/files/get_file_lock_batch` | read | files | Return the lock metadata for the given list of paths. |
 | POST | `2/files/get_metadata` | read | files | Returns the metadata for a file or folder. |
 | POST | `2/files/get_preview` | read | files | Get a preview for a file. |
@@ -147,15 +147,15 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/files/get_thumbnail_v2` | read | files | Get a thumbnail for an image. |
 | POST | `2/files/list_folder` | read | files | Starts returning the contents of a folder. |
 | POST | `2/files/list_folder/continue` | read | files | Once a cursor has been retrieved from list_folder, use this to paginate through all files and retrieve updates to the folder, following the same rules as documented for list_folder. |
-| POST | `2/files/list_folder/get_latest_cursor` | read | files | A way to quickly get a cursor for the folder's state. |
+| POST | `2/files/list_folder/get_latest_cursor` | read | files | A way to quickly get a cursor for the folder’s state. |
 | POST | `2/files/list_revisions` | read | files | Returns revisions for files based on a file path or a file id. |
 | POST | `2/files/lock_file_batch` | write | files | Lock the files at the given paths. |
-| POST | `2/files/move` | write | files | Move a file or folder to a different location in the user's Dropbox. |
-| POST | `2/files/move_batch` | write | files | Move multiple files or folders to different locations at once in the user's Dropbox. |
+| POST | `2/files/move` | write | files | Move a file or folder to a different location in the user’s Dropbox. |
+| POST | `2/files/move_batch` | write | files | Move multiple files or folders to different locations at once in the user’s Dropbox. |
 | POST | `2/files/move_batch/check` | write | files | Returns the status of an asynchronous job for move_batch:1. |
 | POST | `2/files/move_batch/check_v2` | write | files | Returns the status of an asynchronous job for move_batch:2. |
-| POST | `2/files/move_batch_v2` | write | files | Move multiple files or folders to different locations at once in the user's Dropbox. |
-| POST | `2/files/move_v2` | write | files | Move a file or folder to a different location in the user's Dropbox. |
+| POST | `2/files/move_batch_v2` | write | files | Move multiple files or folders to different locations at once in the user’s Dropbox. |
+| POST | `2/files/move_v2` | write | files | Move a file or folder to a different location in the user’s Dropbox. |
 | POST | `2/files/paper/create` | write | files | Creates a new Paper doc with the provided content. |
 | POST | `2/files/paper/update` | write | files | Updates an existing Paper doc with the provided content. |
 | POST | `2/files/permanently_delete` | write | files | Permanently delete the file or folder at a given path (see https://www.dropbox.com/en/help/40). |
@@ -163,7 +163,7 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/files/properties/overwrite` | write | files | Overwrite property groups associated with a file. |
 | POST | `2/files/properties/update` | write | files | Add, update or remove properties associated with the supplied file and templates. |
 | POST | `2/files/restore` | write | files | Restore a specific revision of a file to the given path. |
-| POST | `2/files/save_url` | write | files | Save the data from a specified URL into a file in user's Dropbox. |
+| POST | `2/files/save_url` | write | files | Save the data from a specified URL into a file in user’s Dropbox. |
 | POST | `2/files/save_url/check_job_status` | write | files | Check the status of a save_url job. |
 | POST | `2/files/search` | read | files | Searches for files and folders. |
 | POST | `2/files/search/continue_v2` | read | files | Fetches the next page of search results returned from search:2. |
@@ -177,9 +177,9 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/files/upload_session/append_batch` | write | files | Append more data to multiple upload sessions. |
 | POST | `2/files/upload_session/append_v2` | write | files | Append more data to an upload session. |
 | POST | `2/files/upload_session/finish` | write | files | Finish an upload session and save the uploaded data to the given file path. |
-| POST | `2/files/upload_session/finish_batch` | write | files | This route helps you commit many files at once into a user's Dropbox. |
+| POST | `2/files/upload_session/finish_batch` | write | files | This route helps you commit many files at once into a user’s Dropbox. |
 | POST | `2/files/upload_session/finish_batch/check` | write | files | Returns the status of an asynchronous job for upload_session/finish_batch. |
-| POST | `2/files/upload_session/finish_batch_v2` | write | files | This route helps you commit many files at once into a user's Dropbox. |
+| POST | `2/files/upload_session/finish_batch_v2` | write | files | This route helps you commit many files at once into a user’s Dropbox. |
 | POST | `2/files/upload_session/start` | write | files | Upload sessions allow you to upload a single file in one or more requests, for example where the size of the file is greater than 150 MiB. This call starts a new upload session with the given data. |
 | POST | `2/files/upload_session/start_batch` | write | files | Start a batch of upload sessions. |
 | POST | `2/openid/userinfo` | read | openid | This route is used for refreshing the info that is found in the id_token during the OIDC flow. |
@@ -196,7 +196,7 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/paper/docs/sharing_policy/get` | read | paper | Gets the default sharing policy for the given Paper doc. |
 | POST | `2/paper/docs/sharing_policy/set` | write | paper | Sets the default sharing policy for the given Paper doc. |
 | POST | `2/paper/docs/update` | write | paper | Updates an existing Paper doc with the provided content. |
-| POST | `2/paper/docs/users/add` | write | paper | Allows an owner or editor to add users to a Paper doc or change their permissions using their email address or Dropbox account ID. The doc owner's permissions cannot be changed. |
+| POST | `2/paper/docs/users/add` | write | paper | Allows an owner or editor to add users to a Paper doc or change their permissions using their email address or Dropbox account ID. The doc owner’s permissions cannot be changed. |
 | POST | `2/paper/docs/users/list` | read | paper | Lists all users who visited the Paper doc or users with explicit access. |
 | POST | `2/paper/docs/users/list/continue` | read | paper | Once a cursor has been retrieved from docs/users/list, use this to paginate through all users on the Paper doc. |
 | POST | `2/paper/docs/users/remove` | write | paper | Allows an owner or editor to remove users from a Paper doc using their email address or Dropbox account ID. The doc owner cannot be removed. |
@@ -211,8 +211,8 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/sharing/get_file_metadata` | read | sharing | Returns shared file metadata. |
 | POST | `2/sharing/get_file_metadata/batch` | read | sharing | Returns shared file metadata. |
 | POST | `2/sharing/get_folder_metadata` | read | sharing | Returns shared folder metadata by its folder ID. |
-| POST | `2/sharing/get_shared_link_file` | read | sharing | Download the shared link's file from a user's Dropbox. |
-| POST | `2/sharing/get_shared_link_metadata` | read | sharing | Get the shared link's metadata. |
+| POST | `2/sharing/get_shared_link_file` | read | sharing | Download the shared link’s file from a user’s Dropbox. |
+| POST | `2/sharing/get_shared_link_metadata` | read | sharing | Get the shared link’s metadata. |
 | POST | `2/sharing/get_shared_links` | read | sharing | Get shared links of a path (deprecated; use list_shared_links). |
 | POST | `2/sharing/list_file_members` | read | sharing | Use to obtain the members who have been invited to a file, both inherited and uninherited members. |
 | POST | `2/sharing/list_file_members/batch` | read | sharing | Get members of multiple files at once. |
@@ -226,7 +226,7 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/sharing/list_received_files` | read | sharing | Returns a list of all files shared with current user. |
 | POST | `2/sharing/list_received_files/continue` | read | sharing | Get more results with a cursor from list_received_files. |
 | POST | `2/sharing/list_shared_links` | read | sharing | List shared links of this user. |
-| POST | `2/sharing/modify_shared_link_settings` | write | sharing | Modify the shared link's settings. |
+| POST | `2/sharing/modify_shared_link_settings` | write | sharing | Modify the shared link’s settings. |
 | POST | `2/sharing/mount_folder` | write | sharing | The current user mounts the designated folder. |
 | POST | `2/sharing/relinquish_access` | write | sharing | Removes all self-removable access from a file or folder for the current user. |
 | POST | `2/sharing/relinquish_file_membership` | write | sharing | The current user relinquishes their membership in the designated file. |
@@ -240,12 +240,12 @@ The Dropbox endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `2/sharing/unmount_folder` | write | sharing | The current user unmounts the designated folder. |
 | POST | `2/sharing/unshare_file` | write | sharing | Remove all members from this file. |
 | POST | `2/sharing/unshare_folder` | write | sharing | Allows a shared folder owner to unshare the folder. |
-| POST | `2/sharing/update_file_member` | write | sharing | Changes a member's access on a shared file. |
+| POST | `2/sharing/update_file_member` | write | sharing | Changes a member’s access on a shared file. |
 | POST | `2/sharing/update_file_policy` | write | sharing | Update the viewer info policy of a file. |
-| POST | `2/sharing/update_folder_member` | write | sharing | Allows an owner or editor of a shared folder to update another member's permissions. |
+| POST | `2/sharing/update_folder_member` | write | sharing | Allows an owner or editor of a shared folder to update another member’s permissions. |
 | POST | `2/sharing/update_folder_policy` | write | sharing | Update the sharing policies for a shared folder. |
 | POST | `2/users/features/get_values` | read | users | Get a list of feature values that may be configured for the current account. |
-| POST | `2/users/get_account` | read | users | Get information about a user's account. |
+| POST | `2/users/get_account` | read | users | Get information about a user’s account. |
 | POST | `2/users/get_account_batch` | read | users | Get information about multiple user accounts. |
-| POST | `2/users/get_current_account` | read | users | Get information about the current user's account. |
-| POST | `2/users/get_space_usage` | read | users | Get the space usage information for the current user's account. |
+| POST | `2/users/get_current_account` | read | users | Get information about the current user’s account. |
+| POST | `2/users/get_space_usage` | read | users | Get the space usage information for the current user’s account. |

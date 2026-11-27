@@ -95,14 +95,14 @@ The Google Workspace Admin endpoints Maton has reviewed, each marked read or wri
 | POST | `admin/directory_v1/channels/stop` | write | channels | Stops watching resources through this channel. |
 | GET | `admin/directory/v1/customers/{id}/chrome/printServers` | read | chrome | Lists print server configurations. |
 | POST | `admin/directory/v1/customers/{id}/chrome/printServers` | write | chrome | Creates a print server. |
-| GET | `admin/directory/v1/customers/{id}/chrome/printServers/{id}` | read | chrome | Returns a print server's configuration. |
-| PATCH | `admin/directory/v1/customers/{id}/chrome/printServers/{id}` | write | chrome | Updates a print server's configuration. |
+| GET | `admin/directory/v1/customers/{id}/chrome/printServers/{id}` | read | chrome | Returns a print server’s configuration. |
+| PATCH | `admin/directory/v1/customers/{id}/chrome/printServers/{id}` | write | chrome | Updates a print server’s configuration. |
 | DELETE | `admin/directory/v1/customers/{id}/chrome/printServers/{id}` | write | chrome | Deletes a print server. |
 | POST | `admin/directory/v1/customers/{id}/chrome/printServers:batchCreatePrintServers` | write | chrome | Creates multiple print servers. |
 | POST | `admin/directory/v1/customers/{id}/chrome/printServers:batchDeletePrintServers` | write | chrome | Deletes multiple print servers. |
 | GET | `admin/directory/v1/customers/{id}/chrome/printers` | read | chrome | List printers configs. |
 | POST | `admin/directory/v1/customers/{id}/chrome/printers` | write | chrome | Creates a printer under given Organization Unit. |
-| GET | `admin/directory/v1/customers/{id}/chrome/printers/{id}` | read | chrome | Returns a `Printer` resource (printer's config). |
+| GET | `admin/directory/v1/customers/{id}/chrome/printers/{id}` | read | chrome | Returns a `Printer` resource (printer’s config). |
 | PATCH | `admin/directory/v1/customers/{id}/chrome/printers/{id}` | write | chrome | Updates a `Printer` resource. |
 | DELETE | `admin/directory/v1/customers/{id}/chrome/printers/{id}` | write | chrome | Deletes a `Printer`. |
 | POST | `admin/directory/v1/customers/{id}/chrome/printers:batchCreatePrinters` | write | chrome | Creates printers under given Organization Unit. |
@@ -110,9 +110,9 @@ The Google Workspace Admin endpoints Maton has reviewed, each marked read or wri
 | GET | `admin/directory/v1/customers/{id}/chrome/printers:listPrinterModels` | read | chrome | Lists the supported printer models. |
 | GET | `admin/directory/v1/customer/{id}/devices/chromeos` | read | chromeosdevices | Retrieves a paginated list of Chrome OS devices within an account. |
 | POST | `admin/directory/v1/customer/{id}/devices/chromeos/moveDevicesToOu` | write | chromeosdevices | Moves or inserts multiple Chrome OS devices to an organizational unit. |
-| GET | `admin/directory/v1/customer/{id}/devices/chromeos/{id}` | read | chromeosdevices | Retrieves a Chrome OS device's properties. |
-| PUT | `admin/directory/v1/customer/{id}/devices/chromeos/{id}` | write | chromeosdevices | Updates a device's updatable properties, such as `annotatedUser`, `annotatedLocation`, `notes`, `orgUnitPath`, or `annotatedAssetId`. |
-| PATCH | `admin/directory/v1/customer/{id}/devices/chromeos/{id}` | write | chromeosdevices | Updates a device's updatable properties, such as `annotatedUser`, `annotatedLocation`, `notes`, `orgUnitPath`, or `annotatedAssetId`. |
+| GET | `admin/directory/v1/customer/{id}/devices/chromeos/{id}` | read | chromeosdevices | Retrieves a Chrome OS device’s properties. |
+| PUT | `admin/directory/v1/customer/{id}/devices/chromeos/{id}` | write | chromeosdevices | Updates a device’s updatable properties, such as `annotatedUser`, `annotatedLocation`, `notes`, `orgUnitPath`, or `annotatedAssetId`. |
+| PATCH | `admin/directory/v1/customer/{id}/devices/chromeos/{id}` | write | chromeosdevices | Updates a device’s updatable properties, such as `annotatedUser`, `annotatedLocation`, `notes`, `orgUnitPath`, or `annotatedAssetId`. |
 | POST | `admin/directory/v1/customer/{id}/devices/chromeos/{id}/action` | write | chromeosdevices | Use [BatchChangeChromeOsDeviceStatus](https://developers.google.com/workspace/admin/directory/reference/rest/v1/customer.devices.chromeos/batchChangeStatus) ins |
 | GET | `admin/directory/v1/customers/{id}` | read | customers | Retrieves a customer. |
 | PUT | `admin/directory/v1/customers/{id}` | write | customers | Updates a customer. |
@@ -138,19 +138,19 @@ The Google Workspace Admin endpoints Maton has reviewed, each marked read or wri
 | POST | `admin/directory/v1/customer/{id}/resources/features/{id}/rename` | write | features | Renames a feature. |
 | GET | `admin/directory/v1/groups` | read | groups | Retrieves all groups of a domain or of a user given a userKey (paginated). |
 | POST | `admin/directory/v1/groups` | write | groups | Creates a group. |
-| GET | `admin/directory/v1/groups/{id}` | read | groups | Retrieves a group's properties. |
-| PUT | `admin/directory/v1/groups/{id}` | write | groups | Updates a group's properties. |
-| PATCH | `admin/directory/v1/groups/{id}` | write | groups | Updates a group's properties. |
+| GET | `admin/directory/v1/groups/{id}` | read | groups | Retrieves a group’s properties. |
+| PUT | `admin/directory/v1/groups/{id}` | write | groups | Updates a group’s properties. |
+| PATCH | `admin/directory/v1/groups/{id}` | write | groups | Updates a group’s properties. |
 | DELETE | `admin/directory/v1/groups/{id}` | write | groups | Deletes a group. |
 | GET | `admin/directory/v1/groups/{id}/hasMember/{id}` | read | members | Checks whether the given user is a member of the group. |
 | GET | `admin/directory/v1/groups/{id}/members` | read | members | Retrieves a paginated list of all members in a group. |
 | POST | `admin/directory/v1/groups/{id}/members` | write | members | Adds a user to the specified group. |
-| GET | `admin/directory/v1/groups/{id}/members/{id}` | read | members | Retrieves a group member's properties. |
+| GET | `admin/directory/v1/groups/{id}/members/{id}` | read | members | Retrieves a group member’s properties. |
 | PUT | `admin/directory/v1/groups/{id}/members/{id}` | write | members | Updates the membership of a user in the specified group. |
 | PATCH | `admin/directory/v1/groups/{id}/members/{id}` | write | members | Updates the membership properties of a user in the specified group. |
 | DELETE | `admin/directory/v1/groups/{id}/members/{id}` | write | members | Removes a member from a group. |
 | GET | `admin/directory/v1/customer/{id}/devices/mobile` | read | mobiledevices | Retrieves a paginated list of all user-owned mobile devices for an account. |
-| GET | `admin/directory/v1/customer/{id}/devices/mobile/{id}` | read | mobiledevices | Retrieves a mobile device's properties. |
+| GET | `admin/directory/v1/customer/{id}/devices/mobile/{id}` | read | mobiledevices | Retrieves a mobile device’s properties. |
 | DELETE | `admin/directory/v1/customer/{id}/devices/mobile/{id}` | write | mobiledevices | Removes a mobile device. |
 | POST | `admin/directory/v1/customer/{id}/devices/mobile/{id}/action` | write | mobiledevices | Takes an action that affects a mobile device. |
 | GET | `admin/directory/v1/customer/{id}/orgunits` | read | orgunits | Retrieves a list of all organizational units for an account. |
@@ -159,10 +159,10 @@ The Google Workspace Admin endpoints Maton has reviewed, each marked read or wri
 | PUT | `admin/directory/v1/customer/{id}/orgunits/{id}` | write | orgunits | Updates an organizational unit. |
 | PATCH | `admin/directory/v1/customer/{id}/orgunits/{id}` | write | orgunits | Updates an organizational unit. |
 | DELETE | `admin/directory/v1/customer/{id}/orgunits/{id}` | write | orgunits | Removes an organizational unit. |
-| GET | `admin/directory/v1/users/{id}/photos/thumbnail` | read | photos | Retrieves the user's photo. |
+| GET | `admin/directory/v1/users/{id}/photos/thumbnail` | read | photos | Retrieves the user’s photo. |
 | PUT | `admin/directory/v1/users/{id}/photos/thumbnail` | write | photos | Adds a photo for the user. |
 | PATCH | `admin/directory/v1/users/{id}/photos/thumbnail` | write | photos | Adds a photo for the user. |
-| DELETE | `admin/directory/v1/users/{id}/photos/thumbnail` | write | photos | Removes the user's photo. |
+| DELETE | `admin/directory/v1/users/{id}/photos/thumbnail` | write | photos | Removes the user’s photo. |
 | GET | `admin/directory/v1/customer/{id}/roles/ALL/privileges` | read | privileges | Retrieves a paginated list of all privileges for a customer. |
 | GET | `admin/directory/v1/customer/{id}/roleassignments` | read | roleAssignments | Retrieves a paginated list of all roleAssignments. |
 | POST | `admin/directory/v1/customer/{id}/roleassignments` | write | roleAssignments | Creates a role assignment. |
@@ -195,6 +195,6 @@ The Google Workspace Admin endpoints Maton has reviewed, each marked read or wri
 | POST | `admin/directory/v1/users/{id}/signOut` | write | users | Signs a user out of all web and device sessions and reset their sign-in cookies. |
 | POST | `admin/directory/v1/users/{id}/undelete` | write | users | Undeletes a deleted user. |
 | POST | `admin/directory/v1/users:createGuest` | write | users | Create a guest user with access to a [subset of Workspace capabilities](https://support.google.com/a/answer/16558545). |
-| GET | `admin/directory/v1/users/{id}/verificationCodes` | write | verificationCodes | Returns the current set of valid backup verification codes for the specified user. Kept out of read: returns the user's 2-step verification backup codes. |
+| GET | `admin/directory/v1/users/{id}/verificationCodes` | write | verificationCodes | Returns the current set of valid backup verification codes for the specified user. Kept out of read: returns the user’s 2-step verification backup codes. |
 | POST | `admin/directory/v1/users/{id}/verificationCodes/generate` | write | verificationCodes | Generates new backup verification codes for the user. |
 | POST | `admin/directory/v1/users/{id}/verificationCodes/invalidate` | write | verificationCodes | Invalidates the current backup verification codes for the user. |

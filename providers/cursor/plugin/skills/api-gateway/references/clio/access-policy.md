@@ -409,11 +409,11 @@ The Clio endpoints Maton has reviewed, each marked read or write, for building c
 | PATCH | `api/v4/rate_table_categories/{id}` | write | rate table categories | Rename or move a rate table category. |
 | DELETE | `api/v4/rate_table_categories/{id}` | write | rate table categories | Remove a rate table category. |
 | POST | `api/v4/rate_table_categories/{id}/adjust_rates` | write | rate table categories | Adjust every rate in a rate table category. |
-| POST | `api/v4/rate_table_rates` | write | rate table rates | Set a timekeeper's rate in a rate table category from a date. |
+| POST | `api/v4/rate_table_rates` | write | rate table rates | Set a timekeeper’s rate in a rate table category from a date. |
 | GET | `api/v4/rate_table_timekeepers` | read | rate table timekeepers | Get the timekeepers on a rate table. |
 | POST | `api/v4/rate_table_timekeepers` | write | rate table timekeepers | Add a timekeeper to a rate table. |
 | POST | `api/v4/rate_table_timekeepers/adjust_rates` | write | rate table timekeepers | Adjust the rates of timekeepers on a rate table. |
-| POST | `api/v4/rate_table_timekeepers/reassign` | write | rate table timekeepers | Move a timekeeper's rates on a rate table to another timekeeper. |
+| POST | `api/v4/rate_table_timekeepers/reassign` | write | rate table timekeepers | Move a timekeeper’s rates on a rate table to another timekeeper. |
 | DELETE | `api/v4/rate_table_timekeepers/{id}` | write | rate table timekeepers | Remove a timekeeper from a rate table. |
 | GET | `api/v4/rate_tables` | read | rate tables | Get the rate tables visible to the current user. |
 | POST | `api/v4/rate_tables` | write | rate tables | Create a new rate table. |

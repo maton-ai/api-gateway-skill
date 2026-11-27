@@ -197,10 +197,10 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/conversations.create` | write | conversations | Initiates a public or private channel-based conversation. |
 | GET | `api/conversations.declineSharedInvite` | write | conversations | Declines a Slack Connect channel invite. |
 | POST | `api/conversations.declineSharedInvite` | write | conversations | Declines a Slack Connect channel invite. |
-| GET | `api/conversations.externalInvitePermissions.set` | write | conversations | Changes a Slack Connect channel's permissions between post-only and post-and-invite. |
-| POST | `api/conversations.externalInvitePermissions.set` | write | conversations | Changes a Slack Connect channel's permissions between post-only and post-and-invite. |
-| GET | `api/conversations.history` | read | conversations | Fetches a conversation's history of messages and events. |
-| POST | `api/conversations.history` | read | conversations | Fetches a conversation's history of messages and events. |
+| GET | `api/conversations.externalInvitePermissions.set` | write | conversations | Changes a Slack Connect channel’s permissions between post-only and post-and-invite. |
+| POST | `api/conversations.externalInvitePermissions.set` | write | conversations | Changes a Slack Connect channel’s permissions between post-only and post-and-invite. |
+| GET | `api/conversations.history` | read | conversations | Fetches a conversation’s history of messages and events. |
+| POST | `api/conversations.history` | read | conversations | Fetches a conversation’s history of messages and events. |
 | GET | `api/conversations.info` | read | conversations | Retrieve information about a conversation. |
 | POST | `api/conversations.info` | read | conversations | Retrieve information about a conversation. |
 | GET | `api/conversations.invite` | write | conversations | Invites users to a channel. |
@@ -217,8 +217,8 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/conversations.list` | read | conversations | Lists all channels in a Slack team. |
 | GET | `api/conversations.listConnectInvites` | read | conversations | Lists Slack Connect invites generated or received that are not yet approved by all parties. |
 | POST | `api/conversations.listConnectInvites` | read | conversations | Lists Slack Connect invites generated or received that are not yet approved by all parties. |
-| GET | `api/conversations.mark` | write | conversations | Sets the read cursor in a channel, changing the user's unread state. |
-| POST | `api/conversations.mark` | write | conversations | Sets the read cursor in a channel, changing the user's unread state. |
+| GET | `api/conversations.mark` | write | conversations | Sets the read cursor in a channel, changing the user’s unread state. |
+| POST | `api/conversations.mark` | write | conversations | Sets the read cursor in a channel, changing the user’s unread state. |
 | GET | `api/conversations.members` | read | conversations | Retrieve members of a conversation. |
 | POST | `api/conversations.members` | read | conversations | Retrieve members of a conversation. |
 | GET | `api/conversations.open` | write | conversations | Opens or resumes a direct message or multi-person direct message; can create a new DM. |
@@ -271,30 +271,30 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/openid.connect.userInfo` | read | users | Get the identity of a user who has authorized Sign in with Slack. |
 | GET | `api/users.conversations` | read | users | List conversations the calling user is a member of. |
 | POST | `api/users.conversations` | read | users | List conversations the calling user is a member of. |
-| GET | `api/users.deletePhoto` | write | users | Deletes the user's profile photo. |
-| POST | `api/users.deletePhoto` | write | users | Deletes the user's profile photo. |
+| GET | `api/users.deletePhoto` | write | users | Deletes the user’s profile photo. |
+| POST | `api/users.deletePhoto` | write | users | Deletes the user’s profile photo. |
 | GET | `api/users.discoverableContacts.lookup` | read | users | Look up an email address to see if someone is discoverable on Slack. |
 | POST | `api/users.discoverableContacts.lookup` | read | users | Look up an email address to see if someone is discoverable on Slack. |
 | GET | `api/users.getPresence` | read | users | Gets user presence information. |
 | POST | `api/users.getPresence` | read | users | Gets user presence information. |
-| GET | `api/users.identity` | read | users | Get a user's identity. |
-| POST | `api/users.identity` | read | users | Get a user's identity. |
+| GET | `api/users.identity` | read | users | Get a user’s identity. |
+| POST | `api/users.identity` | read | users | Get a user’s identity. |
 | GET | `api/users.info` | read | users | Gets information about a user. |
 | POST | `api/users.info` | read | users | Gets information about a user. |
 | GET | `api/users.list` | read | users | Lists all users in a Slack team. |
 | POST | `api/users.list` | read | users | Lists all users in a Slack team. |
 | GET | `api/users.lookupByEmail` | read | users | Find a user with an email address. |
 | POST | `api/users.lookupByEmail` | read | users | Find a user with an email address. |
-| GET | `api/users.profile.get` | read | users | Retrieve a user's profile information, including their custom status. |
-| POST | `api/users.profile.get` | read | users | Retrieve a user's profile information, including their custom status. |
-| GET | `api/users.profile.set` | write | users | Set a user's profile information, including custom status. |
-| POST | `api/users.profile.set` | write | users | Set a user's profile information, including custom status. |
+| GET | `api/users.profile.get` | read | users | Retrieve a user’s profile information, including their custom status. |
+| POST | `api/users.profile.get` | read | users | Retrieve a user’s profile information, including their custom status. |
+| GET | `api/users.profile.set` | write | users | Set a user’s profile information, including custom status. |
+| POST | `api/users.profile.set` | write | users | Set a user’s profile information, including custom status. |
 | GET | `api/users.setActive` | write | users | Marks the user as active (deprecated and non-functional). |
 | POST | `api/users.setActive` | write | users | Marks the user as active (deprecated and non-functional). |
 | GET | `api/users.setPhoto` | write | users | Set the user profile photo. |
 | POST | `api/users.setPhoto` | write | users | Set the user profile photo. |
-| GET | `api/users.setPresence` | write | users | Manually sets the user's presence to auto or away. |
-| POST | `api/users.setPresence` | write | users | Manually sets the user's presence to auto or away. |
+| GET | `api/users.setPresence` | write | users | Manually sets the user’s presence to auto or away. |
+| POST | `api/users.setPresence` | write | users | Manually sets the user’s presence to auto or away. |
 | GET | `api/usergroups.create` | write | usergroups | Create a User Group. |
 | POST | `api/usergroups.create` | write | usergroups | Create a User Group. |
 | GET | `api/usergroups.disable` | write | usergroups | Disable an existing User Group. |
@@ -355,8 +355,8 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/pins.remove` | write | pins | Un-pins an item from a channel. |
 | GET | `api/stars.add` | write | stars | Save an item for later. Formerly known as adding a star. |
 | POST | `api/stars.add` | write | stars | Save an item for later. Formerly known as adding a star. |
-| GET | `api/stars.list` | read | stars | Lists the user's saved items, formerly known as stars. |
-| POST | `api/stars.list` | read | stars | Lists the user's saved items, formerly known as stars. |
+| GET | `api/stars.list` | read | stars | Lists the user’s saved items, formerly known as stars. |
+| POST | `api/stars.list` | read | stars | Lists the user’s saved items, formerly known as stars. |
 | GET | `api/stars.remove` | write | stars | Removes a saved item (star) from an item. |
 | POST | `api/stars.remove` | write | stars | Removes a saved item (star) from an item. |
 | GET | `api/bookmarks.add` | write | bookmarks | Add bookmark to a channel. |
@@ -393,34 +393,34 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/reminders.info` | read | reminders | Gets information about a reminder. |
 | GET | `api/reminders.list` | read | reminders | Lists all reminders created by or for a given user. |
 | POST | `api/reminders.list` | read | reminders | Lists all reminders created by or for a given user. |
-| GET | `api/dnd.endDnd` | write | dnd | Ends the current user's Do Not Disturb session immediately. |
-| POST | `api/dnd.endDnd` | write | dnd | Ends the current user's Do Not Disturb session immediately. |
-| GET | `api/dnd.endSnooze` | write | dnd | Ends the current user's snooze mode immediately. |
-| POST | `api/dnd.endSnooze` | write | dnd | Ends the current user's snooze mode immediately. |
-| GET | `api/dnd.info` | read | dnd | Retrieves a user's current Do Not Disturb status. |
-| POST | `api/dnd.info` | read | dnd | Retrieves a user's current Do Not Disturb status. |
+| GET | `api/dnd.endDnd` | write | dnd | Ends the current user’s Do Not Disturb session immediately. |
+| POST | `api/dnd.endDnd` | write | dnd | Ends the current user’s Do Not Disturb session immediately. |
+| GET | `api/dnd.endSnooze` | write | dnd | Ends the current user’s snooze mode immediately. |
+| POST | `api/dnd.endSnooze` | write | dnd | Ends the current user’s snooze mode immediately. |
+| GET | `api/dnd.info` | read | dnd | Retrieves a user’s current Do Not Disturb status. |
+| POST | `api/dnd.info` | read | dnd | Retrieves a user’s current Do Not Disturb status. |
 | GET | `api/dnd.setSnooze` | write | dnd | Turns on Do Not Disturb mode for the current user, or changes its duration. |
 | POST | `api/dnd.setSnooze` | write | dnd | Turns on Do Not Disturb mode for the current user, or changes its duration. |
 | GET | `api/dnd.teamInfo` | read | dnd | Retrieves the Do Not Disturb status for up to 50 users on a team. |
 | POST | `api/dnd.teamInfo` | read | dnd | Retrieves the Do Not Disturb status for up to 50 users on a team. |
-| GET | `api/team.accessLogs` | read | team | Gets the workspace's access logs (admin only). |
-| POST | `api/team.accessLogs` | read | team | Gets the workspace's access logs (admin only). |
+| GET | `api/team.accessLogs` | read | team | Gets the workspace’s access logs (admin only). |
+| POST | `api/team.accessLogs` | read | team | Gets the workspace’s access logs (admin only). |
 | GET | `api/team.billableInfo` | read | team | Gets billable-user information for the workspace (admin only). |
 | POST | `api/team.billableInfo` | read | team | Gets billable-user information for the workspace (admin only). |
-| GET | `api/team.billing.info` | read | team | Reads a workspace's billing plan information. |
-| POST | `api/team.billing.info` | read | team | Reads a workspace's billing plan information. |
+| GET | `api/team.billing.info` | read | team | Reads a workspace’s billing plan information. |
+| POST | `api/team.billing.info` | read | team | Reads a workspace’s billing plan information. |
 | GET | `api/team.externalTeams.disconnect` | write | team | Disconnect an external organization. |
 | POST | `api/team.externalTeams.disconnect` | write | team | Disconnect an external organization. |
 | GET | `api/team.externalTeams.list` | read | team | Returns a list of all the external teams connected and details about the connection. |
 | POST | `api/team.externalTeams.list` | read | team | Returns a list of all the external teams connected and details about the connection. |
 | GET | `api/team.info` | read | team | Gets information about the current team. |
 | POST | `api/team.info` | read | team | Gets information about the current team. |
-| GET | `api/team.integrationLogs` | read | team | Gets the workspace's integration logs (admin only). |
-| POST | `api/team.integrationLogs` | read | team | Gets the workspace's integration logs (admin only). |
-| GET | `api/team.preferences.list` | read | team | Retrieve a list of a workspace's team preferences. |
-| POST | `api/team.preferences.list` | read | team | Retrieve a list of a workspace's team preferences. |
-| GET | `api/team.profile.get` | read | team | Retrieve a team's profile. |
-| POST | `api/team.profile.get` | read | team | Retrieve a team's profile. |
+| GET | `api/team.integrationLogs` | read | team | Gets the workspace’s integration logs (admin only). |
+| POST | `api/team.integrationLogs` | read | team | Gets the workspace’s integration logs (admin only). |
+| GET | `api/team.preferences.list` | read | team | Retrieve a list of a workspace’s team preferences. |
+| POST | `api/team.preferences.list` | read | team | Retrieve a list of a workspace’s team preferences. |
+| GET | `api/team.profile.get` | read | team | Retrieve a team’s profile. |
+| POST | `api/team.profile.get` | read | team | Retrieve a team’s profile. |
 | GET | `api/emoji.list` | read | emoji | Lists custom emoji for a team. |
 | POST | `api/emoji.list` | read | emoji | Lists custom emoji for a team. |
 | GET | `api/bots.info` | read | bots | Gets information about a bot user. |
@@ -447,8 +447,8 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/slackLists.create` | write | lists | Create a List. |
 | GET | `api/slackLists.download.get` | read | lists | Gets the status and download URL of a List export job that was already started. |
 | POST | `api/slackLists.download.get` | read | lists | Gets the status and download URL of a List export job that was already started. |
-| GET | `api/slackLists.download.start` | write | lists | Starts a job that exports a List's contents; creates an export job. |
-| POST | `api/slackLists.download.start` | write | lists | Starts a job that exports a List's contents; creates an export job. |
+| GET | `api/slackLists.download.start` | write | lists | Starts a job that exports a List’s contents; creates an export job. |
+| POST | `api/slackLists.download.start` | write | lists | Starts a job that exports a List’s contents; creates an export job. |
 | GET | `api/slackLists.items.create` | write | lists | Add a new item to an existing List. |
 | POST | `api/slackLists.items.create` | write | lists | Add a new item to an existing List. |
 | GET | `api/slackLists.items.delete` | write | lists | Deletes an item from an existing List. |
@@ -497,10 +497,10 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/workflows.featured.set` | write | workflows | Set featured workflows for a channel. |
 | GET | `api/workflows.triggers.permissions.add` | write | workflows | Allows users to run a trigger that has its permission type set to named_entities. |
 | POST | `api/workflows.triggers.permissions.add` | write | workflows | Allows users to run a trigger that has its permission type set to named_entities. |
-| GET | `api/workflows.triggers.permissions.list` | read | workflows | Returns a trigger's permission type and the entities that have been granted access. |
-| POST | `api/workflows.triggers.permissions.list` | read | workflows | Returns a trigger's permission type and the entities that have been granted access. |
-| GET | `api/workflows.triggers.permissions.remove` | write | workflows | Revoke an entity's access to a trigger that has its permission type set to named_entities. |
-| POST | `api/workflows.triggers.permissions.remove` | write | workflows | Revoke an entity's access to a trigger that has its permission type set to named_entities. |
+| GET | `api/workflows.triggers.permissions.list` | read | workflows | Returns a trigger’s permission type and the entities that have been granted access. |
+| POST | `api/workflows.triggers.permissions.list` | read | workflows | Returns a trigger’s permission type and the entities that have been granted access. |
+| GET | `api/workflows.triggers.permissions.remove` | write | workflows | Revoke an entity’s access to a trigger that has its permission type set to named_entities. |
+| POST | `api/workflows.triggers.permissions.remove` | write | workflows | Revoke an entity’s access to a trigger that has its permission type set to named_entities. |
 | GET | `api/workflows.triggers.permissions.set` | write | workflows | Set the permission type for who can run a trigger. |
 | POST | `api/workflows.triggers.permissions.set` | write | workflows | Set the permission type for who can run a trigger. |
 | GET | `api/functions.completeError` | write | functions | Signal that a function failed to complete. |
@@ -515,10 +515,10 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/functions.distributions.permissions.remove` | write | functions | Revokes user access to a custom function. |
 | GET | `api/functions.distributions.permissions.set` | write | functions | Sets the access type of a custom function and who is granted access. |
 | POST | `api/functions.distributions.permissions.set` | write | functions | Sets the access type of a custom function and who is granted access. |
-| GET | `api/functions.workflows.steps.list` | read | functions | List the steps of a specific function of a workflow's versions. |
-| POST | `api/functions.workflows.steps.list` | read | functions | List the steps of a specific function of a workflow's versions. |
-| GET | `api/functions.workflows.steps.responses.export` | write | functions | Exports a workflow's form responses; starts an export, so not a read. |
-| POST | `api/functions.workflows.steps.responses.export` | write | functions | Exports a workflow's form responses; starts an export, so not a read. |
+| GET | `api/functions.workflows.steps.list` | read | functions | List the steps of a specific function of a workflow’s versions. |
+| POST | `api/functions.workflows.steps.list` | read | functions | List the steps of a specific function of a workflow’s versions. |
+| GET | `api/functions.workflows.steps.responses.export` | write | functions | Exports a workflow’s form responses; starts an export, so not a read. |
+| POST | `api/functions.workflows.steps.responses.export` | write | functions | Exports a workflow’s form responses; starts an export, so not a read. |
 | GET | `api/apps.activities.list` | read | apps | Get logs for a specified app. |
 | POST | `api/apps.activities.list` | read | apps | Get logs for a specified app. |
 | GET | `api/apps.auth.external.delete` | write | apps | Delete external auth tokens only on the Slack side. |
@@ -543,8 +543,8 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/apps.datastore.put` | write | apps | Creates a new item, or replaces an old item with a new item. |
 | GET | `api/apps.datastore.query` | read | apps | Query a datastore for items. |
 | POST | `api/apps.datastore.query` | read | apps | Query a datastore for items. |
-| GET | `api/apps.datastore.update` | write | apps | Edits an existing item's attributes, or adds a new item if it does not already exist. |
-| POST | `api/apps.datastore.update` | write | apps | Edits an existing item's attributes, or adds a new item if it does not already exist. |
+| GET | `api/apps.datastore.update` | write | apps | Edits an existing item’s attributes, or adds a new item if it does not already exist. |
+| POST | `api/apps.datastore.update` | write | apps | Edits an existing item’s attributes, or adds a new item if it does not already exist. |
 | GET | `api/apps.event.authorizations.list` | read | apps | Lists the app installations that a given event is visible to. |
 | POST | `api/apps.event.authorizations.list` | read | apps | Lists the app installations that a given event is visible to. |
 | GET | `api/apps.icon.set` | write | apps | Sets the app icon. |
@@ -585,22 +585,22 @@ The Slack endpoints Maton has reviewed, each marked read or write, for building 
 | POST | `api/agents.conversations.setView` | write | agents | Creates or updates a view (HTML, diff, Block Kit or canvas tab) in a code channel. |
 | GET | `api/agents.sessions.rename` | write | agents | Rename an agent session. |
 | POST | `api/agents.sessions.rename` | write | agents | Rename an agent session. |
-| GET | `api/agents.sessions.setStatus` | write | agents | Set an agent session's lifecycle status, creating the session if needed. |
-| POST | `api/agents.sessions.setStatus` | write | agents | Set an agent session's lifecycle status, creating the session if needed. |
+| GET | `api/agents.sessions.setStatus` | write | agents | Set an agent session’s lifecycle status, creating the session if needed. |
+| POST | `api/agents.sessions.setStatus` | write | agents | Set an agent session’s lifecycle status, creating the session if needed. |
 | GET | `api/slackbot.skills.create` | write | slackbot skills | Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill. |
 | POST | `api/slackbot.skills.create` | write | slackbot skills | Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill. |
 | GET | `api/slackbot.skills.delete` | write | slackbot skills | Deletes a Slackbot skill and its canvas, and removes it from every library, skill set, and the org catalog. |
 | POST | `api/slackbot.skills.delete` | write | slackbot skills | Deletes a Slackbot skill and its canvas, and removes it from every library, skill set, and the org catalog. |
 | GET | `api/slackbot.skills.info` | read | slackbot skills | Returns one Slackbot skill, including its instructions. |
 | POST | `api/slackbot.skills.info` | read | slackbot skills | Returns one Slackbot skill, including its instructions. |
-| GET | `api/slackbot.skills.library.add` | write | slackbot skills | Turns a skill on in the caller's Slackbot library. |
-| POST | `api/slackbot.skills.library.add` | write | slackbot skills | Turns a skill on in the caller's Slackbot library. |
-| GET | `api/slackbot.skills.library.remove` | write | slackbot skills | Turns a skill off in the caller's Slackbot library. |
-| POST | `api/slackbot.skills.library.remove` | write | slackbot skills | Turns a skill off in the caller's Slackbot library. |
-| GET | `api/slackbot.skills.list` | read | slackbot skills | Lists Slackbot skills from the caller's point of view. Instructions are not included. |
-| POST | `api/slackbot.skills.list` | read | slackbot skills | Lists Slackbot skills from the caller's point of view. Instructions are not included. |
-| GET | `api/slackbot.skills.update` | write | slackbot skills | Changes a Slackbot skill's instructions or metadata. |
-| POST | `api/slackbot.skills.update` | write | slackbot skills | Changes a Slackbot skill's instructions or metadata. |
+| GET | `api/slackbot.skills.library.add` | write | slackbot skills | Turns a skill on in the caller’s Slackbot library. |
+| POST | `api/slackbot.skills.library.add` | write | slackbot skills | Turns a skill on in the caller’s Slackbot library. |
+| GET | `api/slackbot.skills.library.remove` | write | slackbot skills | Turns a skill off in the caller’s Slackbot library. |
+| POST | `api/slackbot.skills.library.remove` | write | slackbot skills | Turns a skill off in the caller’s Slackbot library. |
+| GET | `api/slackbot.skills.list` | read | slackbot skills | Lists Slackbot skills from the caller’s point of view. Instructions are not included. |
+| POST | `api/slackbot.skills.list` | read | slackbot skills | Lists Slackbot skills from the caller’s point of view. Instructions are not included. |
+| GET | `api/slackbot.skills.update` | write | slackbot skills | Changes a Slackbot skill’s instructions or metadata. |
+| POST | `api/slackbot.skills.update` | write | slackbot skills | Changes a Slackbot skill’s instructions or metadata. |
 | GET | `api/entity.acknowledgeCommentAction` | write | work objects | Acknowledges a comment post, edit, or delete on a Work Object. |
 | POST | `api/entity.acknowledgeCommentAction` | write | work objects | Acknowledges a comment post, edit, or delete on a Work Object. |
 | GET | `api/entity.presentComments` | write | work objects | Sends per-user flexpane comment data for a Work Object to the client. |

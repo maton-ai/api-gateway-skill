@@ -245,7 +245,7 @@ The Zoho Mail endpoints Maton has reviewed, each marked read or write, for build
 | DELETE | `api/organization/{id}/antispam/data` | write | organization | Remove entries from the organization spam listing. |
 | GET | `api/organization/{id}/storage` | read | organization | Get organization subscription and storage details. |
 | GET | `api/organization/{id}/storage/{id}` | read | organization | Get storage details of a user. |
-| PUT | `api/organization/{id}/storage/{id}` | write | organization | Update a user's storage. |
+| PUT | `api/organization/{id}/storage/{id}` | write | organization | Update a user’s storage. |
 | GET | `api/organization/{id}/subscriptionInfo` | read | organization | Get organization subscription info. |
 | GET | `api/organization/{id}/policy` | read | policies | Get all policies. |
 | POST | `api/organization/{id}/policy` | write | policies | Create an organization policy. |
@@ -351,5 +351,5 @@ The Zoho Mail endpoints Maton has reviewed, each marked read or write, for build
 | POST | `api/organization/{id}/accounts` | write | users | Add a user to the organization. |
 | PUT | `api/organization/{id}/accounts` | write | users | Change the role of a user. |
 | DELETE | `api/organization/{id}/accounts` | write | users | Delete a user account. |
-| GET | `api/organization/{id}/accounts/{id}` | read | users | Fetch a single user's details by ZUID or email address. |
+| GET | `api/organization/{id}/accounts/{id}` | read | users | Fetch a single user’s details by ZUID or email address. |
 | PUT | `api/organization/{id}/accounts/{id}` | write | users | Update a user (password reset, TFA, aliases, enable/disable, protocol status). |

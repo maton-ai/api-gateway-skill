@@ -125,7 +125,7 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | --- | --- | --- | --- | --- |
 | GET | `api/activities` | read | activities | Retrieves the history of all campaign activities and steps performed (optionally filtered by activity type and campaign). |
 | DELETE | `api/activities/{id}/recording-transcript` | write | activities | Deletes the call recording and transcript associated with an activity. |
-| GET | `api/call-statuses` | read | call-statuses | Lists the team's call statuses (dispositions), the keys a logged call takes as callStatus. |
+| GET | `api/call-statuses` | read | call-statuses | Lists the team’s call statuses (dispositions), the keys a logged call takes as callStatus. |
 | POST | `api/calls` | write | calls | Logs a call made outside lemlist, from an external dialer, with its status, note, recording and transcript. |
 | GET | `api/calls/{id}` | read | calls | Reads a call of the team back, by its id or, for a call logged through the API, by the externalId you sent. |
 | PATCH | `api/calls/{id}` | write | calls | Completes a call logged through the API with its status, note, duration, recording or transcript. |
@@ -146,12 +146,12 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/campaigns/{id}/leads` | read | campaigns | Retrieves leads from a specific campaign, optionally filtered by state. |
 | POST | `api/campaigns/{id}/leads` | write | campaigns | Creates a new lead and adds it to a specific campaign. |
 | POST | `api/campaigns/{id}/leads/import` | write | campaigns | Links a campaign to a filter of your connected CRM and imports its records as leads, now and as the filter picks up new ones. |
-| PATCH | `api/campaigns/{id}/leads/{id}` | write | campaigns | Updates an existing lead's information in a specific campaign. |
+| PATCH | `api/campaigns/{id}/leads/{id}` | write | campaigns | Updates an existing lead’s information in a specific campaign. |
 | DELETE | `api/campaigns/{id}/leads/{id}` | write | campaigns | Removes a lead from a campaign or unsubscribes it permanently. |
 | POST | `api/campaigns/{id}/leads/{id}/interested` | write | campaigns | Marks a lead as interested in a specific campaign. |
 | POST | `api/campaigns/{id}/leads/{id}/notinterested` | write | campaigns | Marks a lead as not interested in a specific campaign. |
 | PUT | `api/campaigns/{id}/leads/{id}/steps/{id}/personalization` | write | campaigns | Personalizes the message of one campaign step for a single lead. |
-| DELETE | `api/campaigns/{id}/leads/{id}/steps/{id}/personalization` | write | campaigns | Removes a lead's personalization of one campaign step. |
+| DELETE | `api/campaigns/{id}/leads/{id}/steps/{id}/personalization` | write | campaigns | Removes a lead’s personalization of one campaign step. |
 | POST | `api/campaigns/{id}/leads/{id}/steps/{id}/skip` | write | campaigns | Skips one step of a running campaign for a single lead. |
 | POST | `api/campaigns/{id}/pause` | write | campaigns | Pauses a running campaign without affecting scheduled leads. |
 | GET | `api/campaigns/{id}/schedules` | read | campaigns | Retrieves all schedules associated with a specific campaign. |
@@ -169,7 +169,7 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/campaigns/{id}/steps/{id}/skip` | write | campaigns | Skips one step of a running campaign for every lead. |
 | POST | `api/campaigns/{id}/steps/{id}/skip-for-leads` | write | campaigns | Skips one step of a running campaign for a list of leads. |
 | POST | `api/campaigns/{id}/triggers/watch-lists` | write | campaigns | Links a Signal Agent to a campaign as its signal trigger. |
-| DELETE | `api/campaigns/{id}/triggers/watch-lists/{id}` | write | campaigns | Detaches a Signal Agent from a campaign's signal triggers. |
+| DELETE | `api/campaigns/{id}/triggers/watch-lists/{id}` | write | campaigns | Detaches a Signal Agent from a campaign’s signal triggers. |
 | POST | `api/campaigns/{id}/unarchive` | write | campaigns | Restores an archived campaign. |
 | POST | `api/v2/campaigns/stats/batch` | read | campaigns | Retrieves performance statistics for multiple campaigns in a single request. |
 | GET | `api/v2/campaigns/{id}/export/leads` | read | campaigns | Exports leads from a campaign with flexible filtering and format options. |
@@ -203,7 +203,7 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | DELETE | `api/contacts/{id}` | write | contacts | Deletes a lemlist contact by id or email. |
 | GET | `api/contacts/{id}/notes` | read | contacts | Retrieves the notes attached to a specific contact, resolved by its ID or email address. |
 | POST | `api/contacts/{id}/notes` | write | contacts | Writes a note on a specific contact, as a note written in the lemlist app, pushed to your connected CRM. |
-| GET | `api/crm/filters` | read | crm | Retrieves the filters of your team's connected CRM that leads can be imported from. |
+| GET | `api/crm/filters` | read | crm | Retrieves the filters of your team’s connected CRM that leads can be imported from. |
 | GET | `api/v2/crm/logs` | read | crm | Retrieves the CRM sync history of your team, a contact or a company. |
 | POST | `api/database/companies` | read | database | Searches the companies database using filters, keywords, and pagination. |
 | GET | `api/database/companies/export` | write | database | Exports the companies matching a search as a CSV file. Kept out of read: starts a companies export that can consume credits. |
@@ -222,22 +222,22 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/deliverability/alerts` | read | deliverability | Lists all deliverability alert configurations for your team. |
 | POST | `api/deliverability/alerts` | write | deliverability | Creates a new deliverability alert that monitors a warm-up or outreach metric and notifies you through the configured channels when the threshold is breached. |
 | GET | `api/deliverability/alerts/{id}` | read | deliverability | Retrieves a single deliverability alert configuration by its ID. |
-| PATCH | `api/deliverability/alerts/{id}` | write | deliverability | Updates a deliverability alert's threshold, evaluation window, notification channels, scope filter, or enabled state. |
+| PATCH | `api/deliverability/alerts/{id}` | write | deliverability | Updates a deliverability alert’s threshold, evaluation window, notification channels, scope filter, or enabled state. |
 | DELETE | `api/deliverability/alerts/{id}` | write | deliverability | Permanently deletes a deliverability alert configuration. |
-| GET | `api/deliverability/incidents` | read | deliverability | Lists your team's deliverability incidents, newest first, active and resolved. |
-| GET | `api/domains-core/mailboxes` | read | domains-core | Lists the mailboxes bought on the team's lemlist domains. |
+| GET | `api/deliverability/incidents` | read | deliverability | Lists your team’s deliverability incidents, newest first, active and resolved. |
+| GET | `api/domains-core/mailboxes` | read | domains-core | Lists the mailboxes bought on the team’s lemlist domains. |
 | PATCH | `api/domains-core/mailboxes/{id}` | write | domains-core | Assigns a mailbox bought through lemlist to another team member. |
 | POST | `api/domains-core/purchase` | write | domains-core | Orders a domain, or a transfer of a domain you own elsewhere, and bills the team. |
 | POST | `api/domains-core/search` | read | domains-core | Checks whether a domain can be bought through lemlist, with its price and the providers that can register it. |
-| GET | `api/domains-core/team-domains` | read | domains-core | Lists the team's domains bought or being transferred through lemlist. |
-| POST | `api/domains-core/{id}/mailboxes` | write | domains-core | Orders mailboxes on one of the team's domains and bills the team. |
+| GET | `api/domains-core/team-domains` | read | domains-core | Lists the team’s domains bought or being transferred through lemlist. |
+| POST | `api/domains-core/{id}/mailboxes` | write | domains-core | Orders mailboxes on one of the team’s domains and bills the team. |
 | POST | `api/enrich` | write | enrich | Enriches data by finding emails, phone numbers, or LinkedIn information from various inputs. |
 | GET | `api/enrich/{id}` | read | enrich | Retrieves the state and results of an enrichment. |
 | POST | `api/v2/enrichments/bulk` | write | enrichments | Performs batch enrichment for up to 500 entities to find emails, phone numbers, or LinkedIn data. |
 | GET | `api/v2/enrichments/providers` | read | enrichments | Lists the enrichment providers your team can place in a waterfall, for one enrichment type. |
 | PUT | `api/v2/enrichments/providers/{id}/connection` | write | enrichments | Saves your own API key for an external enrichment provider, connecting it for your waterfalls. |
 | DELETE | `api/v2/enrichments/providers/{id}/connection` | write | enrichments | Removes the API key of an external enrichment provider; lemlist stops calling it on your account. |
-| GET | `api/v2/enrichments/waterfalls` | read | enrichments | Lists your team's enrichment waterfalls — the default waterfall of each type, plus every custom waterfall. |
+| GET | `api/v2/enrichments/waterfalls` | read | enrichments | Lists your team’s enrichment waterfalls — the default waterfall of each type, plus every custom waterfall. |
 | GET | `api/v2/enrichments/waterfalls/{id}` | read | enrichments | Returns one enrichment waterfall of your team, default or custom. |
 | PATCH | `api/v2/enrichments/waterfalls/{id}` | write | enrichments | Updates the name or provider order of an enrichment waterfall. |
 | PUT | `api/v2/enrichments/waterfalls/{id}/reset` | write | enrichments | Hands a default enrichment waterfall back to lemlist, restoring its random provider order. |
@@ -267,7 +267,7 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/leads/audio` | write | leads | Uploads an audio file for voice message steps in campaign sequences. |
 | POST | `api/leads/interested/{id}` | write | leads | Marks a lead as interested across all campaigns. |
 | POST | `api/leads/notinterested/{id}` | write | leads | Marks a lead as not interested across all campaigns. |
-| POST | `api/leads/pause/{id}` | write | leads | Pauses a lead's activity in all campaigns or a specific campaign. |
+| POST | `api/leads/pause/{id}` | write | leads | Pauses a lead’s activity in all campaigns or a specific campaign. |
 | POST | `api/leads/review/{id}` | write | leads | Manually launches (reviews) a single lead in its campaign. |
 | POST | `api/leads/start/{id}` | write | leads | Resumes a paused lead in all campaigns or a specific campaign. |
 | GET | `api/leads/{id}` | read | leads | Retrieves a specific lead by their email address. |
@@ -275,19 +275,19 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/leads/{id}/variables` | write | leads | Adds new custom variables to a lead. |
 | PATCH | `api/leads/{id}/variables` | write | leads | Updates the values of custom variables on a lead. |
 | DELETE | `api/leads/{id}/variables` | write | leads | Erases the values of custom variables on a lead. |
-| GET | `api/message-templates` | read | message-templates | Lists the team's library message templates, newest first. |
-| GET | `api/message-templates/tags` | read | message-templates | Lists the distinct tags of the team's library message templates, alphabetically. |
+| GET | `api/message-templates` | read | message-templates | Lists the team’s library message templates, newest first. |
+| GET | `api/message-templates/tags` | read | message-templates | Lists the distinct tags of the team’s library message templates, alphabetically. |
 | GET | `api/message-templates/{id}` | read | message-templates | Returns one library message template with its body. |
 | GET | `api/schedules` | read | schedules | Retrieves all schedules for your team. |
 | POST | `api/schedules` | write | schedules | Creates a new schedule with customizable timing and timezone settings. |
 | GET | `api/schedules/{id}` | read | schedules | Retrieves details of a specific schedule. |
-| PATCH | `api/schedules/{id}` | write | schedules | Updates an existing schedule's parameters. |
+| PATCH | `api/schedules/{id}` | write | schedules | Updates an existing schedule’s parameters. |
 | DELETE | `api/schedules/{id}` | write | schedules | Deletes a specific schedule. |
-| GET | `api/self-recovery/config` | read | self-recovery | Retrieves your team's self-recovery configuration — whether it is enabled, which signals are monitored, which actions are authorized, and how often the recovery digest is sent. |
-| PATCH | `api/self-recovery/config` | write | self-recovery | Updates your team's self-recovery configuration. |
-| GET | `api/self-recovery/history` | read | self-recovery | Lists your team's self-recovery incident history, most recent first. |
+| GET | `api/self-recovery/config` | read | self-recovery | Retrieves your team’s self-recovery configuration — whether it is enabled, which signals are monitored, which actions are authorized, and how often the recovery digest is sent. |
+| PATCH | `api/self-recovery/config` | write | self-recovery | Updates your team’s self-recovery configuration. |
+| GET | `api/self-recovery/history` | read | self-recovery | Lists your team’s self-recovery incident history, most recent first. |
 | GET | `api/sender-picture/mailboxes` | read | sender-picture | Lists the mailboxes a user bought through lemlist in your team, with whether their lemlist profile picture has been pushed to each one. |
-| POST | `api/sender-picture/sync` | write | sender-picture | Queues a push of a user's lemlist profile picture onto the mailboxes they bought through lemlist. |
+| POST | `api/sender-picture/sync` | write | sender-picture | Queues a push of a user’s lemlist profile picture onto the mailboxes they bought through lemlist. |
 | GET | `api/senders` | read | senders | Lists the team members who can send, with their channels and the health of each channel. |
 | POST | `api/sequences/{id}/steps` | write | sequences | Creates a step or condition within a campaign sequence. |
 | PATCH | `api/sequences/{id}/steps/{id}` | write | sequences | Updates an existing step within a sequence. |
@@ -299,22 +299,22 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/sequences/{id}/steps/{id}/ab-test/winner` | write | sequences | Selects the winning A/B test variant, applied to all remaining leads. |
 | GET | `api/sequences/{id}/steps/{id}/branches` | read | sequences | Lists the branches of a condition step, in execution order. |
 | POST | `api/sequences/{id}/steps/{id}/branches` | write | sequences | Adds a branch to a condition step and returns it. |
-| PATCH | `api/sequences/{id}/steps/{id}/branches` | write | sequences | Rewrites the execution priority of a condition step's branches. |
+| PATCH | `api/sequences/{id}/steps/{id}/branches` | write | sequences | Rewrites the execution priority of a condition step’s branches. |
 | PATCH | `api/sequences/{id}/steps/{id}/branches/{id}` | write | sequences | Renames a branch and/or changes what it tests. |
 | DELETE | `api/sequences/{id}/steps/{id}/branches/{id}` | write | sequences | Removes a branch and the sub-tree behind it. |
 | GET | `api/sequences/{id}/steps/{id}/sender` | read | sequences | Returns the forced sender of a step. |
 | PUT | `api/sequences/{id}/steps/{id}/sender` | write | sequences | Forces a team member, and one of their accounts, as the sender of a step. |
 | DELETE | `api/sequences/{id}/steps/{id}/sender` | write | sequences | Removes the forced sender of a step. |
-| GET | `api/snippets` | read | snippets | Lists the team's snippets by name. |
+| GET | `api/snippets` | read | snippets | Lists the team’s snippets by name. |
 | GET | `api/snippets/{id}` | read | snippets | Returns one snippet with its content. |
 | GET | `api/tasks` | read | tasks | Retrieves all pending tasks assigned to your team members. |
 | POST | `api/tasks` | write | tasks | Create a manual task (opportunity) associated with a contact/company or lead. |
 | PATCH | `api/tasks` | write | tasks | Modifies aspects of an existing task including assignment, scheduling, and status. |
 | POST | `api/tasks/ignore` | write | tasks | Marks one or more tasks as ignored. |
-| GET | `api/v2/tasks` | read | tasks | Searches your team's tasks with the filters of the Tasks page, and returns every status. |
+| GET | `api/v2/tasks` | read | tasks | Searches your team’s tasks with the filters of the Tasks page, and returns every status. |
 | GET | `api/v2/tasks/filters` | read | tasks | Lists every field you can use in the advancedFilters tree of Search Tasks. |
 | GET | `api/team` | read | team | Retrieves information about your team. |
-| GET | `api/team/credits` | read | team | Retrieves the remaining credits balance for your team's account. |
+| GET | `api/team/credits` | read | team | Retrieves the remaining credits balance for your team’s account. |
 | GET | `api/team/crmUsers` | read | team | Retrieves the team members whose CRM account is connected to lemlist. |
 | GET | `api/team/dynamic-sender-exclusions` | read | team | Returns the senders that the dynamic sender strategies of the team cannot select. |
 | PUT | `api/team/dynamic-sender-exclusions` | write | team | Replaces the senders that the dynamic sender strategies of the team cannot select. |
@@ -333,19 +333,19 @@ The Lemlist endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/user/email-accounts` | write | user | Connects a new SMTP/IMAP email account to your team. |
 | DELETE | `api/user/email-accounts/{id}` | write | user | Disconnects an email account from your team. |
 | POST | `api/user/email-accounts/{id}/test` | write | user | Tests the SMTP and IMAP connection of an email account. |
-| GET | `api/user/sending-settings` | read | user | Retrieves the daily email limit of your email accounts, or of every team member's with `scope=team`. |
+| GET | `api/user/sending-settings` | read | user | Retrieves the daily email limit of your email accounts, or of every team member’s with `scope=team`. |
 | PATCH | `api/user/sending-settings` | write | user | Sets the daily email limit of up to 100 team email accounts in one call. |
 | GET | `api/users/{id}` | read | users | Retrieves all information for a specific user by their ID. |
 | PATCH | `api/users/{id}/linkedin-limits` | write | users | Updates the daily LinkedIn limits (invitations, messages, profile visits, InMails, endorsements and more) and the invite ramp-up of a team member. |
 | GET | `api/users/{id}/signature` | read | users | Retrieves the HTML and plain-text email signatures of a team member. |
 | PATCH | `api/users/{id}/signature` | write | users | Updates the HTML and plain-text email signatures of a team member. |
-| GET | `api/views` | read | views | Lists the views of the Contacts, Companies or Tasks list, as the API key's user sees them. |
-| POST | `api/views` | write | views | Creates a view on the Contacts, Companies or Tasks list and pins it on the API key user's tabs. |
+| GET | `api/views` | read | views | Lists the views of the Contacts, Companies or Tasks list, as the API key’s user sees them. |
+| POST | `api/views` | write | views | Creates a view on the Contacts, Companies or Tasks list and pins it on the API key user’s tabs. |
 | GET | `api/views/fields` | read | views | Lists the fields a view of that list can filter on, with their operators and accepted values. |
-| PUT | `api/views/tabs` | write | views | Sets which views show as the API key user's tabs on a list, and in which order. |
+| PUT | `api/views/tabs` | write | views | Sets which views show as the API key user’s tabs on a list, and in which order. |
 | PATCH | `api/views/{id}` | write | views | Renames a view, changes its icon or visibility, or replaces its filters. |
 | DELETE | `api/views/{id}` | write | views | Deletes a view for everyone who sees it. |
-| POST | `api/views/{id}/duplicate` | write | views | Copies a view, default views included, into a private view pinned on the API key user's tabs. |
+| POST | `api/views/{id}/duplicate` | write | views | Copies a view, default views included, into a private view pinned on the API key user’s tabs. |
 | GET | `api/warmup/errors` | read | warmup | Lists the mailboxes kept out of warmup, with the cause and the fix for each one. |
 | POST | `api/warmup/{id}/pause` | write | warmup | Pauses warmup for a specific user mailbox. |
 | GET | `api/warmup/{id}/settings` | read | warmup | Retrieves the warmup settings for a specific user mailbox. |

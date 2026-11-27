@@ -214,7 +214,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/bill/{id}/customfields` | write | bills | Update the value of the custom field in existing bills. |
 | GET | `books/v3/bills` | read | bills | List all bills with pagination. |
 | POST | `books/v3/bills` | write | bills | Create a bill received from your vendor. |
-| PUT | `books/v3/bills` | write | bills | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/bills` | write | bills | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/bills/editpage/frompurchaseorders` | read | bills | Create a bill for the selected purchase orders. |
 | GET | `books/v3/bills/{id}` | read | bills | Get the details of a bill. |
 | PUT | `books/v3/bills/{id}` | write | bills | Update a bill. |
@@ -250,7 +250,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `books/v3/contacts/{id}/contactpersons/{id}` | read | contact-persons | Get the contact person details. |
 | GET | `books/v3/contacts` | read | contacts | List all contacts with pagination. |
 | POST | `books/v3/contacts` | write | contacts | Create a contact with given information. |
-| PUT | `books/v3/contacts` | write | contacts | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/contacts` | write | contacts | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/contacts/{id}` | read | contacts | Get details of a contact. |
 | PUT | `books/v3/contacts/{id}` | write | contacts | Update an existing contact. |
 | DELETE | `books/v3/contacts/{id}` | write | contacts | Delete an existing contact. |
@@ -268,11 +268,11 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `books/v3/contacts/{id}/refunds` | read | contacts | List the refund history of a contact. |
 | GET | `books/v3/contacts/{id}/statements/email` | read | contacts | Get the statement mail content. |
 | POST | `books/v3/contacts/{id}/statements/email` | write | contacts | Email statement to the contact. |
-| POST | `books/v3/contacts/{id}/track1099` | write | contacts | Track a contact for 1099 reporting: (Note: This API is only available when the organization's country is U.S.A). |
+| POST | `books/v3/contacts/{id}/track1099` | write | contacts | Track a contact for 1099 reporting: (Note: This API is only available when the organization’s country is U.S.A). |
 | POST | `books/v3/contacts/{id}/untrack1099` | write | contacts | Use this API to stop tracking payments to a vendor for 1099 reporting. |
 | GET | `books/v3/creditnotes` | read | credit-notes | Retrieve a paginated list of credit notes with comprehensive filtering, sorting, and search capabilities. |
 | POST | `books/v3/creditnotes` | write | credit-notes | Create a new credit note to record credits issued to customers for returned items, overpayments, or adjustments. |
-| PUT | `books/v3/creditnotes` | write | credit-notes | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/creditnotes` | write | credit-notes | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/creditnotes/refunds` | read | credit-notes | List all refunds with pagination. |
 | GET | `books/v3/creditnotes/templates` | read | credit-notes | Get all credit note pdf templates. |
 | GET | `books/v3/creditnotes/{id}` | read | credit-notes | Details of an existing creditnote. |
@@ -313,7 +313,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/customerpayment/{id}/customfields` | write | customer-payments | Update the value of the custom field in existing customerpayments. |
 | GET | `books/v3/customerpayments` | read | customer-payments | List all the payments made by your customer. |
 | POST | `books/v3/customerpayments` | write | customer-payments | Create a new payment. |
-| PUT | `books/v3/customerpayments` | write | customer-payments | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/customerpayments` | write | customer-payments | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/customerpayments/{id}` | read | customer-payments | Details of an existing payment. |
 | PUT | `books/v3/customerpayments/{id}` | write | customer-payments | Update an existing payment information. |
 | DELETE | `books/v3/customerpayments/{id}` | write | customer-payments | Delete an existing payment. |
@@ -325,7 +325,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/estimate/{id}/customfields` | write | estimates | Update the value of the custom field in existing estimates. |
 | GET | `books/v3/estimates` | read | estimates | List all estimates with pagination. |
 | POST | `books/v3/estimates` | write | estimates | Create an estimate for your customer. |
-| PUT | `books/v3/estimates` | write | estimates | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/estimates` | write | estimates | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | POST | `books/v3/estimates/email` | write | estimates | Send estimates to your customers by email. |
 | GET | `books/v3/estimates/pdf` | read | estimates | Maximum of 25 estimates can be exported in a single pdf. |
 | GET | `books/v3/estimates/print` | read | estimates | Export estimates as pdf and print them. |
@@ -353,7 +353,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `books/v3/employees/{id}` | read | expenses | Get the details of the employee. |
 | GET | `books/v3/expenses` | read | expenses | List all the Expenses with pagination. |
 | POST | `books/v3/expenses` | write | expenses | Create billable or non-billable expense. |
-| PUT | `books/v3/expenses` | write | expenses | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/expenses` | write | expenses | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/expenses/{id}` | read | expenses | Get the details of the Expense. |
 | PUT | `books/v3/expenses/{id}` | write | expenses | Update an existing Expense. |
 | DELETE | `books/v3/expenses/{id}` | write | expenses | Delete an existing expense. |
@@ -368,7 +368,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | DELETE | `books/v3/fixedassets/{id}` | write | fixed-assets | Deletes the given fixed asset. |
 | POST | `books/v3/fixedassets/{id}/comments` | write | fixed-assets | Add a comment to the fixed asset. |
 | DELETE | `books/v3/fixedassets/{id}/comments/{id}` | write | fixed-assets | Delete the comment of the fixed asset. |
-| GET | `books/v3/fixedassets/{id}/forecast` | read | fixed-assets | It displays a detailed summary of the asset's future depreciation rates. |
+| GET | `books/v3/fixedassets/{id}/forecast` | read | fixed-assets | It displays a detailed summary of the asset’s future depreciation rates. |
 | GET | `books/v3/fixedassets/{id}/history` | read | fixed-assets | It displays a detailed summary of the asset from acquisition till write off. |
 | POST | `books/v3/fixedassets/{id}/sell` | write | fixed-assets | Sell the fixed asset. |
 | POST | `books/v3/fixedassets/{id}/status/active` | write | fixed-assets | Mark the fixed asset as active to start calculating depreciation for the asset. |
@@ -382,7 +382,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/invoice/{id}/customfields` | write | invoices | Update the value of the custom field in existing invoices. |
 | GET | `books/v3/invoices` | read | invoices | List all invoices with pagination. |
 | POST | `books/v3/invoices` | write | invoices | Create an invoice for your customer. |
-| PUT | `books/v3/invoices` | write | invoices | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/invoices` | write | invoices | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | POST | `books/v3/invoices/email` | write | invoices | Send invoices to your customers by email. |
 | DELETE | `books/v3/invoices/expenses/{id}/receipt` | write | invoices | Delete the expense receipts attached to an invoice which is raised from an expense. |
 | POST | `books/v3/invoices/fromsalesorder` | write | invoices | Create an instant invoice for all the confirmed sales orders you have selected. |
@@ -426,7 +426,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/item/{id}/customfields` | write | items | Update the value of the custom field in existing items. |
 | GET | `books/v3/items` | read | items | Get the list of all active items with pagination. |
 | POST | `books/v3/items` | write | items | Create a new item. |
-| PUT | `books/v3/items` | write | items | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/items` | write | items | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/items/{id}` | read | items | Details of an existing item. |
 | PUT | `books/v3/items/{id}` | write | items | Update the details of an item. |
 | DELETE | `books/v3/items/{id}` | write | items | Delete the item created.items that are part of transaction cannot be deleted. |
@@ -459,7 +459,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/organizations/{id}` | write | organizations | Update the details of an organization. |
 | GET | `books/v3/projects` | read | projects | List all projects with pagination. |
 | POST | `books/v3/projects` | write | projects | Create a project. |
-| PUT | `books/v3/projects` | write | projects | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/projects` | write | projects | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/projects/{id}` | read | projects | Get the details of a project. |
 | PUT | `books/v3/projects/{id}` | write | projects | Update details of a project. |
 | DELETE | `books/v3/projects/{id}` | write | projects | Deleting a existing project. |
@@ -479,7 +479,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/purchaseorder/{id}/customfields` | write | purchase-orders | Update the value of the custom field in existing purchaseorders. |
 | GET | `books/v3/purchaseorders` | read | purchase-orders | List all purchase orders. |
 | POST | `books/v3/purchaseorders` | write | purchase-orders | Create a purchase order for your vendor. |
-| PUT | `books/v3/purchaseorders` | write | purchase-orders | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/purchaseorders` | write | purchase-orders | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/purchaseorders/templates` | read | purchase-orders | Get all purchase order pdf templates. |
 | GET | `books/v3/purchaseorders/{id}` | read | purchase-orders | Get the details of a purchase order. |
 | PUT | `books/v3/purchaseorders/{id}` | write | purchase-orders | Update an existing purchase order. |
@@ -504,7 +504,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/purchaseorders/{id}/templates/{id}` | write | purchase-orders | Update the pdf template associated with the purchase order. |
 | GET | `books/v3/recurringbills` | read | recurring-bills | List all recurring bills with pagination. |
 | POST | `books/v3/recurringbills` | write | recurring-bills | Create a recurring bill. |
-| PUT | `books/v3/recurringbills` | write | recurring-bills | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/recurringbills` | write | recurring-bills | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/recurringbills/{id}` | read | recurring-bills | Get the details of a recurring bill. |
 | PUT | `books/v3/recurringbills/{id}` | write | recurring-bills | Update a recurring bill. |
 | DELETE | `books/v3/recurringbills/{id}` | write | recurring-bills | Delete an existing recurring bill. |
@@ -513,7 +513,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `books/v3/recurringbills/{id}/status/stop` | write | recurring-bills | Stop an active recurring bill. |
 | GET | `books/v3/recurringexpenses` | read | recurring-expenses | List all the Expenses with pagination. |
 | POST | `books/v3/recurringexpenses` | write | recurring-expenses | Create a recurring expense. |
-| PUT | `books/v3/recurringexpenses` | write | recurring-expenses | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/recurringexpenses` | write | recurring-expenses | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/recurringexpenses/{id}` | read | recurring-expenses | Get the details of the recurring expense. |
 | PUT | `books/v3/recurringexpenses/{id}` | write | recurring-expenses | Update a recurring expense. |
 | DELETE | `books/v3/recurringexpenses/{id}` | write | recurring-expenses | Deleting an existing recurring expense. |
@@ -523,7 +523,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `books/v3/recurringexpenses/{id}/status/stop` | write | recurring-expenses | Stop an active recurring expense. |
 | GET | `books/v3/recurringinvoices` | read | recurring-invoices | List the details of all recurring invoice. |
 | POST | `books/v3/recurringinvoices` | write | recurring-invoices | Creating a new recurring invoice. |
-| PUT | `books/v3/recurringinvoices` | write | recurring-invoices | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/recurringinvoices` | write | recurring-invoices | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/recurringinvoices/{id}` | read | recurring-invoices | Get the details of a recurring invoice. |
 | PUT | `books/v3/recurringinvoices/{id}` | write | recurring-invoices | Update the recurring invoice. |
 | DELETE | `books/v3/recurringinvoices/{id}` | write | recurring-invoices | Delete an existing recurring invoice. |
@@ -556,7 +556,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | PUT | `books/v3/salesorder/{id}/customfields` | write | sales-orders | Update the value of the custom field in existing salesorders. |
 | GET | `books/v3/salesorders` | read | sales-orders | List all sales orders. |
 | POST | `books/v3/salesorders` | write | sales-orders | Create a sales order for your customer. |
-| PUT | `books/v3/salesorders` | write | sales-orders | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/salesorders` | write | sales-orders | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/salesorders/pdf` | read | sales-orders | Maximum of 25 sales orders can be exported in a single pdf. |
 | GET | `books/v3/salesorders/print` | read | sales-orders | Export sales orders as pdf and print them. |
 | GET | `books/v3/salesorders/templates` | read | sales-orders | Get all sales order pdf templates. |
@@ -652,7 +652,7 @@ The Zoho Books endpoints Maton has reviewed, each marked read or write, for buil
 | POST | `books/v3/vendorcredits/{id}/submit` | write | vendor-credits | Submit a Vendor credit for approval. |
 | GET | `books/v3/vendorpayments` | read | vendor-payments | List all the payments made to your vendor. |
 | POST | `books/v3/vendorpayments` | write | vendor-payments | Create a payment made to your vendor and you can also apply them to bills either partially or fully. |
-| PUT | `books/v3/vendorpayments` | write | vendor-payments | A custom field will have unique values if it's configured to not accept duplicate values. |
+| PUT | `books/v3/vendorpayments` | write | vendor-payments | A custom field will have unique values if it’s configured to not accept duplicate values. |
 | GET | `books/v3/vendorpayments/{id}` | read | vendor-payments | Get the details of a vendor payment. |
 | PUT | `books/v3/vendorpayments/{id}` | write | vendor-payments | Update an existing vendor payment. |
 | DELETE | `books/v3/vendorpayments/{id}` | write | vendor-payments | Delete an existing vendor payment. |

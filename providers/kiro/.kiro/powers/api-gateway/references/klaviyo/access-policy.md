@@ -434,8 +434,8 @@ The Klaviyo endpoints Maton has reviewed, each marked read or write, for buildin
 | PATCH | `api/catalog-variants/{id}` | write | catalogs | Update a catalog item variant with the given variant ID. |
 | DELETE | `api/catalog-variants/{id}` | write | catalogs | Delete a catalog item variant with the given variant ID. |
 | POST | `client/back-in-stock-subscriptions` | write | client | Subscribe a profile to receive back in stock notifications. |
-| POST | `client/event-bulk-create` | write | client | Create new events to track a profile's activity. |
-| POST | `client/events` | write | client | Create a new event to track a profile's activity. |
+| POST | `client/event-bulk-create` | write | client | Create new events to track a profile’s activity. |
+| POST | `client/events` | write | client | Create a new event to track a profile’s activity. |
 | GET | `client/geofences` | read | client | Get all geofences in an account. |
 | GET | `client/ip-allowlists/{id}` | read | client | Return the current integration-egress IP allow list. |
 | POST | `client/profiles` | write | client | Create or update properties about a profile without tracking an associated event. |
@@ -505,7 +505,7 @@ The Klaviyo endpoints Maton has reviewed, each marked read or write, for buildin
 | POST | `api/data-privacy-deletion-jobs` | write | data-privacy | Request a deletion for the profiles corresponding to one of the following identifiers: `email`, `phone_number`, or `id`. |
 | POST | `api/event-bulk-create-jobs` | write | events | Create a batch of events for one or more profiles. |
 | GET | `api/events` | read | events | Get all events in an account. |
-| POST | `api/events` | write | events | Create a new event to track a profile's activity. |
+| POST | `api/events` | write | events | Create a new event to track a profile’s activity. |
 | GET | `api/events/{id}` | read | events | Get an event with the given event ID. |
 | GET | `api/events/{id}/metric` | read | events | Get the metric for an event with the given event ID. |
 | GET | `api/events/{id}/profile` | read | events | Get the profile associated with an event with the given event ID. |
@@ -521,7 +521,7 @@ The Klaviyo endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/flow-actions/{id}/relationships/flow-messages` | read | flows | Get all relationships for flow messages associated with the given flow action ID. |
 | GET | `api/flow-messages/{id}` | read | flows | Get a flow message from a flow with the given flow message ID. |
 | GET | `api/flow-messages/{id}/flow-action` | read | flows | Get the flow action for a flow message with the given message ID. |
-| GET | `api/flow-messages/{id}/relationships/flow-action` | read | flows | Get the relationship for a flow message's flow action, given the flow ID. |
+| GET | `api/flow-messages/{id}/relationships/flow-action` | read | flows | Get the relationship for a flow message’s flow action, given the flow ID. |
 | GET | `api/flow-messages/{id}/relationships/template` | read | flows | Returns the ID of the related template. |
 | GET | `api/flow-messages/{id}/template` | read | flows | Return the related template. |
 | GET | `api/flows` | read | flows | Get all flows in an account. |
@@ -660,16 +660,16 @@ The Klaviyo endpoints Maton has reviewed, each marked read or write, for buildin
 | DELETE | `api/tags/{id}` | write | tags | Delete the tag with the given tag ID. |
 | GET | `api/tags/{id}/relationships/campaigns` | read | tags | Returns the IDs of all campaigns associated with the given tag. |
 | POST | `api/tags/{id}/relationships/campaigns` | write | tags | Associate a tag with one or more campaigns. |
-| DELETE | `api/tags/{id}/relationships/campaigns` | write | tags | Remove a tag's association with one or more campaigns. |
+| DELETE | `api/tags/{id}/relationships/campaigns` | write | tags | Remove a tag’s association with one or more campaigns. |
 | GET | `api/tags/{id}/relationships/flows` | read | tags | Returns the IDs of all flows associated with the given tag. |
 | POST | `api/tags/{id}/relationships/flows` | write | tags | Associate a tag with one or more flows. |
-| DELETE | `api/tags/{id}/relationships/flows` | write | tags | Remove a tag's association with one or more flows. |
+| DELETE | `api/tags/{id}/relationships/flows` | write | tags | Remove a tag’s association with one or more flows. |
 | GET | `api/tags/{id}/relationships/lists` | read | tags | Returns the IDs of all lists associated with the given tag. |
 | POST | `api/tags/{id}/relationships/lists` | write | tags | Associate a tag with one or more lists. |
-| DELETE | `api/tags/{id}/relationships/lists` | write | tags | Remove a tag's association with one or more lists. |
+| DELETE | `api/tags/{id}/relationships/lists` | write | tags | Remove a tag’s association with one or more lists. |
 | GET | `api/tags/{id}/relationships/segments` | read | tags | Returns the IDs of all segments associated with the given tag. |
 | POST | `api/tags/{id}/relationships/segments` | write | tags | Associate a tag with one or more segments. |
-| DELETE | `api/tags/{id}/relationships/segments` | write | tags | Remove a tag's association with one or more segments. |
+| DELETE | `api/tags/{id}/relationships/segments` | write | tags | Remove a tag’s association with one or more segments. |
 | GET | `api/tags/{id}/relationships/tag-group` | read | tags | Returns the id of the tag group related to the given tag. |
 | GET | `api/tags/{id}/tag-group` | read | tags | Returns the tag group resource for a given tag ID. |
 | POST | `api/template-clone` | write | templates | Create a clone of a template with the given template ID. |
@@ -693,7 +693,7 @@ The Klaviyo endpoints Maton has reviewed, each marked read or write, for buildin
 | GET | `api/text-messaging-configurations/{id}` | read | text-messaging | Retrieve the SMS account for the calling company. |
 | POST | `api/text-messaging-sender-registrations` | write | text-messaging | Submit a new registration for an existing sender (resubmission). |
 | GET | `api/text-messaging-sender-registrations/{id}` | read | text-messaging | Retrieve a sender registration by ID. |
-| GET | `api/text-messaging-senders` | read | text-messaging | List the calling company's text-messaging senders. |
+| GET | `api/text-messaging-senders` | read | text-messaging | List the calling company’s text-messaging senders. |
 | POST | `api/text-messaging-senders` | write | text-messaging | Create a sender and submit its initial registration. |
 | GET | `api/text-messaging-senders/{id}` | read | text-messaging | Retrieve a single text-messaging sender by ID. |
 | GET | `api/text-messaging-senders/{id}/relationships/text-messaging-sender-registration` | read | text-messaging | Return the most-recent registration for the given sender. |

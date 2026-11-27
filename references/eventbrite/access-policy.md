@@ -94,7 +94,7 @@ The Eventbrite endpoints Maton has reviewed, each marked read or write, for buil
 | --- | --- | --- | --- | --- |
 | GET | `v3/events/{id}/attendees/` | read | attendees | List Attendees by Event ID. |
 | GET | `v3/events/{id}/attendees/{id}/` | read | attendees | Retrieve an Attendee by Attendee ID. |
-| GET | `v3/organizations/{id}/attendees/` | read | attendees | List Attendees of an Organization's Events by Organization ID. |
+| GET | `v3/organizations/{id}/attendees/` | read | attendees | List Attendees of an Organization’s Events by Organization ID. |
 | GET | `v3/categories/` | read | categories | Returns a list of Category as categories, including subcategories nested. |
 | GET | `v3/categories/{id}/` | read | categories | Retrieve a category by ID. |
 | GET | `v3/discounts/{id}/` | read | discounts | Retrieve a Discount by Discount ID. |
@@ -131,7 +131,7 @@ The Eventbrite endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `v3/media/upload/` | write | media | Retrieve information on a Media image upload. Kept out of read: it returns an upload token and signed upload instructions. |
 | POST | `v3/media/upload/` | write | media | Upload a Media image file. |
 | GET | `v3/media/{id}/` | read | media | Retrieve Media by Media ID. |
-| GET | `v3/organizations/{id}/members/` | read | members | List an Organization's Members by Organization ID. |
+| GET | `v3/organizations/{id}/members/` | read | members | List an Organization’s Members by Organization ID. |
 | GET | `v3/events/{id}/orders/` | read | orders | List Orders by Event ID. |
 | GET | `v3/orders/{id}/` | read | orders | Retrieve an Order by Order ID. |
 | GET | `v3/orders/{id}/get_retention_policy_information/` | read | orders | Get the refund retention policy information for an order. |
@@ -150,7 +150,7 @@ The Eventbrite endpoints Maton has reviewed, each marked read or write, for buil
 | DELETE | `v3/events/{id}/questions/{id}/` | write | questions | Delete a custom Question by Event and Question ID. |
 | GET | `v3/reports/attendees/` | read | reports | Retrieve an Attendee Report by Event ID or Event status. |
 | GET | `v3/reports/sales/` | read | reports | Retrieve a sales Report by Event ID or Event status. |
-| GET | `v3/organizations/{id}/roles/` | read | roles | List an Organization's Roles by Organization ID. |
+| GET | `v3/organizations/{id}/roles/` | read | roles | List an Organization’s Roles by Organization ID. |
 | POST | `v3/events/{id}/seatmaps/` | write | seatmaps | Create a Seat Map for a new reserved seating event by copying an existing seat map. |
 | GET | `v3/organizations/{id}/seatmaps/` | read | seatmaps | List Seat Maps of an Organization. |
 | GET | `v3/series/{id}/` | read | series | Retrieve the parent Event Series by Event Series ID. |

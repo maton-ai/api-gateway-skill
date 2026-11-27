@@ -66,10 +66,10 @@ The Notion endpoints Maton has reviewed, each marked read or write, for building
 | POST | `v1/agents/batch` | write | agents | Asynchronously apply multiple agent management operations. |
 | POST | `v1/agents/query` | read | agents | Find the Custom Agents and personal agent that an integration can access. |
 | GET | `v1/agents/{id}` | read | agents | Retrieve metadata for one accessible Custom Agent or the personal agent. |
-| PATCH | `v1/agents/{id}` | write | agents | Change a Custom Agent's or the personal agent's name, model, status, and other settings in one request. |
+| PATCH | `v1/agents/{id}` | write | agents | Change a Custom Agent’s or the personal agent’s name, model, status, and other settings in one request. |
 | DELETE | `v1/agents/{id}` | write | agents | Soft-delete a Custom Agent with a personal access token. |
 | PATCH | `v1/agents/{id}/credit_limit` | write | agents | Set or clear the credit limit for a Custom Agent. |
-| GET | `v1/agents/{id}/insights` | read | agents | Retrieve configuration and usage insights for a Custom Agent or the authenticated user's personal agent. |
+| GET | `v1/agents/{id}/insights` | read | agents | Retrieve configuration and usage insights for a Custom Agent or the authenticated user’s personal agent. |
 | PATCH | `v1/agents/{id}/status` | write | agents | Enable or disable a Custom Agent (deprecated). |
 | GET | `v1/blocks/{id}` | read | blocks | Retrieves a Block object using the ID specified. |
 | PATCH | `v1/blocks/{id}` | write | blocks | Update a block. |
@@ -120,8 +120,8 @@ The Notion endpoints Maton has reviewed, each marked read or write, for building
 | GET | `v1/views` | read | views | List all views in a database. |
 | POST | `v1/views` | write | views | Create a new view on a database or add a widget view to a dashboard. |
 | GET | `v1/views/{id}` | read | views | Retrieve a view by its ID. |
-| PATCH | `v1/views/{id}` | write | views | Update a view's name, filter, sorts, or configuration. |
+| PATCH | `v1/views/{id}` | write | views | Update a view’s name, filter, sorts, or configuration. |
 | DELETE | `v1/views/{id}` | write | views | Delete a view from a database. |
-| POST | `v1/views/{id}/queries` | read | views | Execute a view's query and return the first page of results. |
+| POST | `v1/views/{id}/queries` | read | views | Execute a view’s query and return the first page of results. |
 | GET | `v1/views/{id}/queries/{id}` | read | views | Paginate through cached view query results. |
 | DELETE | `v1/views/{id}/queries/{id}` | write | views | Delete a cached view query. |

@@ -106,7 +106,7 @@ The Resend endpoints Maton has reviewed, each marked read or write, for building
 | PATCH | `broadcasts/{id}` | write | broadcasts | Update an existing broadcast. |
 | DELETE | `broadcasts/{id}` | write | broadcasts | Remove an existing broadcast that is in the draft status. |
 | POST | `broadcasts/{id}/cancel` | write | broadcasts | Cancel a broadcast. |
-| GET | `broadcasts/{id}/clicked-links` | read | broadcasts | Retrieve a broadcast's clicked links. |
+| GET | `broadcasts/{id}/clicked-links` | read | broadcasts | Retrieve a broadcast’s clicked links. |
 | POST | `broadcasts/{id}/duplicate` | write | broadcasts | Duplicate a broadcast. |
 | GET | `broadcasts/{id}/recipients` | read | broadcasts | Retrieve broadcast recipients. |
 | POST | `broadcasts/{id}/send` | write | broadcasts | Send or schedule a broadcast. |
