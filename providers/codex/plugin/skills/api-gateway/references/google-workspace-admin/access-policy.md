@@ -180,9 +180,9 @@ The Google Workspace Admin endpoints Maton has reviewed, each marked read or wri
 | PUT | `admin/directory/v1/customer/{id}/schemas/{id}` | write | schemas | Updates a schema. |
 | PATCH | `admin/directory/v1/customer/{id}/schemas/{id}` | write | schemas | Patches a schema. |
 | DELETE | `admin/directory/v1/customer/{id}/schemas/{id}` | write | schemas | Deletes a schema. |
-| GET | `admin/directory/v1/users/{id}/tokens` | read | tokens | Returns the set of tokens specified user has issued to 3rd party applications. |
-| GET | `admin/directory/v1/users/{id}/tokens/{id}` | read | tokens | Gets information about an access token issued by a user. |
-| DELETE | `admin/directory/v1/users/{id}/tokens/{id}` | write | tokens | Deletes all access tokens issued by a user for an application. |
+| GET | `admin/directory/v1/users/{id}/tokens` | read | tokens | Lists the third-party apps a user has authorized, with each app’s client ID and granted scopes. |
+| GET | `admin/directory/v1/users/{id}/tokens/{id}` | read | tokens | Gets one third-party app a user has authorized: its client ID and granted scopes. |
+| DELETE | `admin/directory/v1/users/{id}/tokens/{id}` | write | tokens | Revokes a user’s authorization of a third-party app. |
 | POST | `admin/directory/v1/users/{id}/twoStepVerification/turnOff` | write | twoStepVerification | Turns off 2-Step Verification for user. |
 | GET | `admin/directory/v1/users` | read | users | Retrieves a paginated list of either deleted users or all users in a domain. |
 | POST | `admin/directory/v1/users` | write | users | Creates a user. |
