@@ -396,7 +396,7 @@ maton api -X POST '/whatsapp-business/v25.0/{phone_number_id}/whatsapp_business_
   "address": "123 Business St",
   "description": "We provide excellent services",
   "email": "contact@example.com",
-  "websites": ["https://example.com"],
+  "websites": ["https://www.example.com"],
   "vertical": "RETAIL"
 }
 JSON

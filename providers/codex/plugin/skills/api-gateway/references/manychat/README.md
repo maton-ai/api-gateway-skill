@@ -480,7 +480,7 @@ JSON
 {
   "subscriber_id": 123456789,
   "data": {...},
-  "otn_topic_name": "Price Drop Alert"
+  "otn_topic_name": "Price Change Alert"
 }
 ```
 

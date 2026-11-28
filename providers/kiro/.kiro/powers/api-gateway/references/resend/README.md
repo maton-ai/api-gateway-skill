@@ -635,20 +635,21 @@ maton api '/resend/api-keys'
 > **This mints a long-lived credential.** The key value comes back once and works anywhere until deleted. Create one only when the user asks by name, with the narrowest `permission` and `domain_id` the task allows, pass the value straight to the user, and never print it into output, logs, a file, or a transcript.
 
 ```bash
-maton api -X POST '/resend/api-keys'
+maton api -X POST '/resend/api-keys' --jq '{id}'
 ```
 
 **Example:**
 
 ```bash
-maton api -X POST '/resend/api-keys' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST '/resend/api-keys' -H 'Content-Type: application/json' \
+  --jq '{id}' --input - <<'JSON'
 {
   "name": "Production Key"
 }
 JSON
 ```
 
-> **Note:** The actual API key value is only returned once on creation.
+The response also carries the secret `token`, returned only this once. `--jq` keeps it out of the output; drop the filter only when the user has asked to see the value, and show it to them once.
 
 #### Delete API Key
 

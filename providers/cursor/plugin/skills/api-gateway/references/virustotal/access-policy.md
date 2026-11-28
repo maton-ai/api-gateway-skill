@@ -4,7 +4,7 @@ An access policy limits which endpoints VirusTotal connections may call through 
 
 ## Read-only access policy
 
-The rules the Maton console saves when the user picks **Read** for VirusTotal: its 158 read-only endpoints, plus deny rules for the 2 write endpoints a read rule would otherwise match. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
+The rules the Maton console saves when the user picks **Read** for VirusTotal: its 159 read-only endpoints, plus deny rules for the 2 write endpoints a read rule would otherwise match. Endpoints Maton has found to return credentials, start jobs, or spend credits are left out; a few reads that can change state or return a secret depending on their parameters stay in, and their descriptions say how. Save them as `policy.json` and pass `--access-policy-file policy.json` to `maton connection create` or `maton connection update`; trim or extend them when the user wants narrower or wider access.
 
 ```bash
 maton connection create virustotal --access-policy-file policy.json
@@ -151,6 +151,7 @@ maton connection update {connection_id} --access-policy-file policy.json
     {"method": "GET", "path": "api/v3/urls/{id}/relationships/{id}"},
     {"method": "GET", "path": "api/v3/urls/{id}/votes"},
     {"method": "GET", "path": "api/v3/urls/{id}/{id}"},
+    {"method": "GET", "path": "api/v3/users/me"},
     {"method": "GET", "path": "api/v3/users/{id}/relationships/{id}"},
     {"method": "GET", "path": "api/v3/users/{id}/{id}"},
     {"method": "GET", "path": "api/v3/graphs"},
@@ -377,6 +378,7 @@ The VirusTotal endpoints Maton has reviewed, each marked read or write, for buil
 | GET | `api/v3/urls/{id}/votes` | read | urls | Get votes on a URL. |
 | POST | `api/v3/urls/{id}/votes` | write | urls | Add a vote on a URL. |
 | GET | `api/v3/urls/{id}/{id}` | read | urls | Get objects related to a URL. |
+| GET | `api/v3/users/me` | read | user management | Get your own user’s public profile (no API key or private fields). |
 | GET | `api/v3/users/{id}` | write | user management | Get a user object. Kept out of read: returns the account’s API key for your own user. |
 | PATCH | `api/v3/users/{id}` | write | user management | Update a user object. |
 | DELETE | `api/v3/users/{id}` | write | user management | Delete a user. |

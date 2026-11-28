@@ -319,6 +319,7 @@ Upload the file as sequential chunks. Each PUT carries a `Content-Range` header 
 import json
 import os
 import urllib.request
+from http import HTTPMethod
 
 UPLOAD_URL = "https://sn3302.up.1drv.com/up/..."  # uploadUrl from the Step 1 response
 FILE_PATH = "large-report.pdf"
@@ -367,7 +368,7 @@ with urllib.request.urlopen(UPLOAD_URL) as response:
     json.load(response)["nextExpectedRanges"]
 
 # Cancel the session - 204 No Content
-urllib.request.urlopen(urllib.request.Request(UPLOAD_URL, method="DELETE"))
+urllib.request.urlopen(urllib.request.Request(UPLOAD_URL, method=HTTPMethod.DELETE))
 ```
 
 Resume from the beginning of the first missing range. `nextExpectedRanges` does not necessarily list every gap, and its range ends are not a guide for chunk sizing — apply your own 320 KiB-multiple size from that offset.

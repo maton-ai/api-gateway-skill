@@ -826,7 +826,7 @@ maton trigger destination rotate-secret {destination_id} --trigger {trigger_id}
 }
 ```
 
-The new signing secret is returned in plaintext **only once**.
+The new signing secret is returned in plaintext **only once**. It is a credential: give it to the user for the receiver's configuration, and do not repeat it in later replies, write it to a file, or pass it to any other command.
 
 Refer to `maton trigger destination rotate-secret --help` for possible flags and values.
 
@@ -986,7 +986,7 @@ maton request get {request_id}
 }
 ```
 
-Request and response bodies are not captured by default. To enable it, open the More (⋯) menu on the [Logs](https://www.maton.ai/logs) page and turn on **Capture bodies** or set `capture_bodies` to true using [Settings](#settings).
+Request and response bodies are not captured by default. Capture is an account-wide setting: open the More (⋯) menu on the [Logs](https://www.maton.ai/logs) page and turn on **Capture bodies**, or set `capture_bodies` using [Settings](#settings).
 
 Refer to `maton request get --help` for possible flags and values.
 
@@ -1087,7 +1087,7 @@ Context is what Maton observes in your connected apps through the gateway. When 
 - **See what changed** since your last check including deletions.
 - **Track your own state** with tags and metadata such as which objects are already handled.
 
-Context stores IDs and relations, not content, and only for gateway requests. Context is also not captured by default. To enable it, open the More (⋯) menu on the [Context](https://www.maton.ai/context) page and turn on **Capture context** or set `capture_bodies` and `capture_context` to true using [Settings](#settings).
+Context stores IDs and relations, not content, and only for gateway requests. It is not captured by default, and turning it on also needs body capture: Maton requires `capture_bodies` to be on before `capture_context`. Body capture stores the full request and response bodies of every call on the account, for every connected app, so enabling context is an account-wide change. Open the More (⋯) menu on the [Context](https://www.maton.ai/context) page and switch context capture on, or set `capture_bodies` and then `capture_context` to true using [Settings](#settings). To turn it off, set `capture_context` to false before `capture_bodies`.
 
 ### Get Schema
 
@@ -1493,6 +1493,7 @@ maton api user/settings
 
 ```bash
 maton api user/settings/capture_bodies --method PUT -F value=true
+maton api user/settings/capture_bodies --method PUT -F value=false
 ```
 
 ## Security & Permissions
@@ -1538,6 +1539,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Apollo](references/apollo/README.md) - People search, enrichment, contacts
 - [Asana](references/asana/README.md) - Tasks, projects, workspaces, webhooks
 - [Attio](references/attio/README.md) - People, companies, records, tasks
+- [Autentique](references/autentique/README.md) - Documents, signers, folders, organization, signature status via GraphQL
 - [Basecamp](references/basecamp/README.md) - Projects, to-dos, messages, schedules, documents
 - [Baserow](references/baserow/README.md) - Database rows, fields, tables, batch operations
 - [beehiiv](references/beehiiv/README.md) - Publications, subscriptions, posts, custom fields
@@ -1559,6 +1561,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
 - [Confluence](references/confluence/README.md) - Pages, spaces, blogposts, comments, attachments
 - [Constant Contact](references/constant-contact/README.md) - Contacts, email campaigns, lists, tags, custom fields, segments, bulk activities, reporting
+- [Daytona](references/daytona/README.md) - Sandboxes, snapshots, volumes, sandbox files and process execution
 - [Dropbox](references/dropbox/README.md) - Files, folders, search, metadata, revisions, tags
 - [Dropbox Business](references/dropbox-business/README.md) - Team members, groups, team folders, devices, audit logs
 - [ElevenLabs](references/elevenlabs/README.md) - Text-to-speech, voice cloning, sound effects, audio processing
@@ -1624,6 +1627,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Manus](references/manus/README.md) - AI agent tasks, projects, files, webhooks
 - [ManyChat](references/manychat/README.md) - Subscribers, tags, flows, messaging
 - [Memelord](references/memelord/README.md) - AI meme generation, video memes, template editing
+- [Microsoft Clarity](references/microsoft-clarity/README.md) - Project live insights: traffic, engagement, and behavior metrics
 - [Microsoft Excel](references/microsoft-excel/README.md) - Workbooks, worksheets, ranges, tables, charts
 - [Microsoft Teams](references/microsoft-teams/README.md) - Teams, channels, messages, members, chats
 - [Microsoft To Do](references/microsoft-to-do/README.md) - Task lists, tasks, checklist items, linked resources
@@ -1638,8 +1642,10 @@ See [references/](references/) for detailed routing guides per provider:
 - [PDF.co](references/pdf-co/README.md) - PDF conversion, merge, split, edit, text extraction, barcodes
 - [Pipedrive](references/pipedrive/README.md) - Deals, persons, organizations, activities
 - [Podio](references/podio/README.md) - Organizations, workspaces, apps, items, tasks, comments
+- [Polar](references/polar/README.md) - Products, orders, subscriptions, customers, checkouts, discounts, benefits, license keys, metrics
 - [Polymarket](references/polymarket/README.md) - Polymarket US portfolio, orders, markets, events, order books, search
 - [PostHog](references/posthog/README.md) - Product analytics, feature flags, session recordings, experiments, HogQL queries
+- [Qdrant](references/qdrant/README.md) - Collections, points, vector search and query, payload indexes, snapshots
 - [QuickBooks](references/quickbooks/README.md) - Customers, invoices, reports
 - [Quo](references/quo/README.md) - Calls, messages, contacts, conversations, webhooks
 - [Reducto](references/reducto/README.md) - Document parsing, extraction, splitting, editing
