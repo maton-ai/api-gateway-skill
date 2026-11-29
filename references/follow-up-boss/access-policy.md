@@ -160,6 +160,7 @@ The Follow Up Boss endpoints Maton has reviewed, each marked read or write, for 
 | PUT | `v1/groups/{id}` | write | groups | Update a group. |
 | DELETE | `v1/groups/{id}` | write | groups | Delete a group. |
 | GET | `v1/identity` | read | identity | Get identity and authentication information. |
+| GET | `v1/me` | write | identity | Get the current user. Kept out of read: the response includes tokens for other services. |
 | POST | `v1/inboxApps/install` | write | inbox apps | Installs your Inbox App for an account. |
 | GET | `v1/inboxApps/installedApps/{id}` | read | inbox apps | Lists Inbox App installation(s) and ID(s) for your Published Inbox App on the current FUB account. |
 | DELETE | `v1/inboxApps/{id}` | write | inbox apps | Deactivates an installation of your Inbox App. |

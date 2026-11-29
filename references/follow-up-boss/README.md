@@ -49,7 +49,7 @@ maton api '/follow-up-boss/v1/identity'
 }
 ```
 
-`GET /v1/me` is **blocked by Maton** and returns `403`: Follow Up Boss includes tokens for other services (Algolia, BombBomb, calling) in that response. Use `/v1/identity` for the account and the connected user.
+`v1/me` returns the connected user together with tokens for other services Follow Up Boss uses (Algolia, BombBomb, calling). Use `/v1/identity` for the account and the connected user, and keep those tokens out of output.
 
 ### People
 
@@ -463,7 +463,7 @@ maton api '/follow-up-boss/v1/people?limit=100&next={cursor}'
 - Collection keys are sometimes lowercase (`textmessages`, `appointmenttypes`, `smartlists`, `customfields`).
 - Custom person fields use their `custom...` name (e.g. `customClosingDate`); `fields=allFields` returns them.
 - Rate limits are per context over a sliding 10-second window: Follow Up Boss documents 125 requests per 10 seconds globally for requests without a registered system key (250 with one), 10 per 10 seconds for `GET /v1/events` (20 with one), and 25 for `PUT /v1/people`. Requests through Maton carry Maton's system headers, so the limits that apply can be higher; read `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Window`, and `X-RateLimit-Context` on each response, and on `429` wait for `Retry-After`.
-- `GET /v1/me` returns `403` through Maton; use `/v1/identity`.
+- `v1/me` includes tokens for other services; use `/v1/identity` for the account and user.
 
 ### Resources
 

@@ -1592,6 +1592,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Google Docs](references/google-docs/README.md) - Document creation, batch updates
 - [Google Drive](references/google-drive/README.md) - Files, folders, permissions
 - [Google Forms](references/google-forms/README.md) - Forms, questions, responses
+- [Google Maps](references/google-maps/README.md) - Places search and details, routes, geocoding, address validation, time zones, elevation
 - [Google Meet](references/google-meet/README.md) - Spaces, conference records, participants
 - [Google Merchant](references/google-merchant/README.md) - Products, inventories, promotions, reports
 - [Google Play](references/google-play/README.md) - In-app products, subscriptions, reviews
@@ -1604,6 +1605,8 @@ See [references/](references/) for detailed routing guides per provider:
 - [Grafana](references/grafana/README.md) - Dashboards, data sources, folders, annotations, alerts, teams
 - [Granola MCP](references/granola-mcp/README.md) - MCP-based interface for meeting notes, transcripts, queries
 - [Gumroad](references/gumroad/README.md) - Products, sales, subscribers, licenses, webhooks
+- [here.now](references/here-now/README.md) - Static sites, versions, drives, folders, domains, workspaces, site analytics
+- [HeyGen](references/heygen/README.md) - Avatar videos, avatars, voices, templates, video translation, assets
 - [HubSpot](references/hubspot/README.md) - Contacts, companies, deals
 - [iCloud Mail](references/icloud-mail/README.md) - Messages, drafts, threads, folders (IMAP/SMTP, app-specific password)
 - [Instantly](references/instantly/README.md) - Campaigns, leads, accounts, email outreach
