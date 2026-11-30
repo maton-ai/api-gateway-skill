@@ -1614,6 +1614,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Linear](references/linear/README.md) - Issues, projects, teams, cycles (GraphQL)
 - [LinkedIn](references/linkedin/README.md) - Profile, posts, shares, media uploads
 - [LinkedIn Community Management](references/linkedin-community-management/README.md) - Organizations, posts, comments, reactions, follower/page/share statistics
+- [Loops](references/loops/README.md) - Contacts, mailing lists, events, transactional email, campaigns, workflows, email messages
 - [Mailchimp](references/mailchimp/README.md) - Audiences, campaigns, templates, automations
 - [MailerLite](references/mailerlite/README.md) - Subscribers, groups, campaigns, automations, forms
 - [Mailgun](references/mailgun/README.md) - Domains, routes, templates, mailing lists, suppressions
@@ -1633,6 +1634,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [OneDrive](references/one-drive/README.md) - Files, folders, drives, sharing
 - [OneNote](references/one-note/README.md) - Notebooks, sections, section groups, pages via Microsoft Graph
 - [Outlook](references/outlook/README.md) - Mail, calendar, contacts
+- [Paddle](references/paddle/README.md) - Products, prices, customers, subscriptions, transactions and invoices, refunds, discounts, reports, metrics, events
 - [PDF.co](references/pdf-co/README.md) - PDF conversion, merge, split, edit, text extraction, barcodes
 - [Pipedrive](references/pipedrive/README.md) - Deals, persons, organizations, activities
 - [Podio](references/podio/README.md) - Organizations, workspaces, apps, items, tasks, comments
@@ -1667,7 +1669,9 @@ See [references/](references/) for detailed routing guides per provider:
 - [Twenty CRM](references/twenty/README.md) - Companies, people, opportunities, notes, tasks
 - [Twilio](references/twilio/README.md) - SMS, voice calls, phone numbers, messaging
 - [Typeform](references/typeform/README.md) - Forms, responses, insights
+- [TypeSafe AI](references/typesafe-ai/README.md) - Typed questions with Jev: choices, scores, yes/no probabilities, image boxes
 - [Unbounce](references/unbounce/README.md) - Landing pages, leads, accounts, sub-accounts, domains
+- [Vapi](references/vapi/README.md) - Assistants, calls and recordings, chats, squads, tools, knowledge bases, phone numbers, campaigns, analytics, evals
 - [Vercel](references/vercel/README.md) - Projects, deployments, domains, environment variables
 - [Vercel AI Gateway](references/vercel-ai-gateway/README.md) - Model catalog, provider endpoints, credits, generation usage, OpenAI-compatible inference
 - [Vimeo](references/vimeo/README.md) - Videos, folders, albums, comments, likes
