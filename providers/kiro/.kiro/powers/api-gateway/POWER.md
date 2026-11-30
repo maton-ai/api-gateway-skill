@@ -1693,6 +1693,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Zoho Books](references/zoho-books/README.md) - Invoices, contacts, bills, expenses
 - [Zoho Calendar](references/zoho-calendar/README.md) - Calendars, events, attendees, reminders
 - [Zoho CRM](references/zoho-crm/README.md) - Leads, contacts, accounts, deals, search
+- [Zoho Desk](references/zoho-desk/README.md) - Tickets, threads and replies, comments, contacts, accounts, tasks, calls, events, products, contracts, time entries, agents, departments, search, knowledge base articles
 - [Zoho Inventory](references/zoho-inventory/README.md) - Items, sales orders, invoices, vendor orders, bills
 - [Zoho Mail](references/zoho-mail/README.md) - Messages, folders, labels, attachments
 - [Zoho People](references/zoho-people/README.md) - Employees, departments, designations, attendance, leave
