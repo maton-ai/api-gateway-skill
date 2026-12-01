@@ -607,10 +607,10 @@ Event types include `avatar_video.success` / `.fail`, `video_translate.success` 
 #### List Webhook Endpoints
 
 ```bash
-maton api '/heygen/v3/webhooks/endpoints'
+maton api '/heygen/v3/webhooks/endpoints' --jq 'del(.. | .secret?)'
 ```
 
-Each endpoint carries `endpoint_id`, `url`, `events`, `status`, `created_at`, and `secret`. The `secret` is the signing key: report the endpoints without it (for example `-q '.data[] | {endpoint_id, url, events, status}'`), and never repeat it.
+Each endpoint carries `endpoint_id`, `url`, `events`, `status`, `created_at`, and `secret`, the signing key. `--jq` keeps `secret` out of the output; report the endpoints without it.
 
 #### List Webhook Events
 
@@ -624,7 +624,7 @@ Delivered events, newest first. Filters: `event_type`, `entity_id`, `start_ts` /
 
 ```bash
 maton api '/heygen/v3/webhooks/endpoints' -X POST -H 'Content-Type: application/json' \
-  --input - <<'JSON'
+  --jq 'del(.. | .secret?)' --input - <<'JSON'
 {
   "url": "https://hooks.example.com/heygen",
   "events": ["avatar_video.success", "avatar_video.fail"]
@@ -632,7 +632,7 @@ maton api '/heygen/v3/webhooks/endpoints' -X POST -H 'Content-Type: application/
 JSON
 ```
 
-Omitting `events` subscribes to every event type. The response carries the signing `secret` once: hand it to the user for their receiver and do not repeat it later.
+Omitting `events` subscribes to every event type. The response also carries the signing `secret`, returned only this once. `--jq` keeps it out of the output; drop the filter only when the user has asked to see the value for their receiver, and show it to them once.
 
 #### Delete Webhook Endpoint
 
@@ -645,12 +645,12 @@ maton api '/heygen/v3/webhooks/endpoints/{endpoint_id}' -X DELETE
 #### Rotate Webhook Signing Secret
 
 ```bash
-maton api '/heygen/v3/webhooks/endpoints/{endpoint_id}/rotate-secret' -X POST
+maton api '/heygen/v3/webhooks/endpoints/{endpoint_id}/rotate-secret' -X POST --jq 'del(.. | .secret?)'
 ```
 
 **Note:** `{endpoint_id}` stands for a real value; fill it in before sending the request.
 
-Returns the new `secret` once; give it to the user and do not repeat it.
+Returns the new `secret` once. `--jq` keeps it out of the output; drop the filter only when the user has asked to see the value for their receiver, and show it to them once.
 
 ### Pagination
 

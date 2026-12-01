@@ -1562,6 +1562,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
 - [Confluence](references/confluence/README.md) - Pages, spaces, blogposts, comments, attachments
 - [Constant Contact](references/constant-contact/README.md) - Contacts, email campaigns, lists, tags, custom fields, segments, bulk activities, reporting
+- [DataForSEO](references/dataforseo/README.md) - SERP results, keyword data, DataForSEO Labs, backlinks, on-page audits, domain and content analytics
 - [Daytona](references/daytona/README.md) - Sandboxes, snapshots, volumes, sandbox files and process execution
 - [Dropbox](references/dropbox/README.md) - Files, folders, search, metadata, revisions, tags
 - [Dropbox Business](references/dropbox-business/README.md) - Team members, groups, team folders, devices, audit logs
@@ -1575,6 +1576,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Firebase](references/firebase/README.md) - Projects, web apps, Android apps, iOS apps, configurations
 - [Firecrawl](references/firecrawl/README.md) - Web scraping, crawling, site mapping, web search
 - [Fireflies](references/fireflies/README.md) - Meeting transcripts, summaries, AskFred AI, channels
+- [Fish Audio](references/fish-audio/README.md) - Text to speech, speech to text, voice models, voice design, voice agents
 - [Follow Up Boss](references/follow-up-boss/README.md) - People (leads), events, deals, pipelines, tasks, notes, calls, text messages, appointments
 - [Front](references/front/README.md) - Conversations, messages, contacts, tags, inboxes, teammates
 - [GetResponse](references/getresponse/README.md) - Campaigns, contacts, newsletters, autoresponders, tags, segments
@@ -1672,6 +1674,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Tally](references/tally/README.md) - Forms, submissions, workspaces, webhooks
 - [Tavily](references/tavily/README.md) - AI web search, content extraction, crawling, research tasks
 - [Telegram](references/telegram/README.md) - Messages, chats, bots, updates, polls
+- [Tessie](references/tessie/README.md) - Tesla vehicle state, battery, location, drives, charges, and vehicle commands
 - [TickTick](references/ticktick/README.md) - Tasks, projects, task lists
 - [Todoist](references/todoist/README.md) - Tasks, projects, sections, labels, comments
 - [Toggl Track](references/toggl-track/README.md) - Time entries, projects, clients, tags, workspaces
