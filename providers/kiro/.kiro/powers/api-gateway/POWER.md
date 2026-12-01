@@ -1523,6 +1523,7 @@ maton api user/settings/capture_bodies --method PUT -F value=false
 ## Supported Apps
 
 See [references/](references/) for detailed routing guides per provider:
+- [Action1](references/action1/README.md) - Organizations, endpoints, endpoint groups, missing updates and approvals, vulnerabilities, installed software, automations, reports, software repository, scripts, users, roles, audit trail
 - [ActiveCampaign](references/active-campaign/README.md) - Contacts, deals, tags, lists, automations, campaigns
 - [Acuity Scheduling](references/acuity-scheduling/README.md) - Appointments, calendars, clients, availability
 - [Airtable](references/airtable/README.md) - Records, bases, tables
