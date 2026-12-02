@@ -1548,6 +1548,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [ClickUp](references/clickup/README.md) - Tasks, lists, folders, spaces, webhooks
 - [Clio](references/clio/README.md) - Matters, contacts, activities, tasks, calendar entries, documents
 - [Clockify](references/clockify/README.md) - Time tracking, projects, clients, tasks, workspaces
+- [Cloudflare](references/cloudflare/README.md) - DNS records, zones, cache, Workers, KV, D1, R2, Pages, account and zone settings
 - [Coda](references/coda/README.md) - Docs, pages, tables, rows, formulas, controls
 - [Cognito Forms](references/cognito-forms/README.md) - Forms, entries, documents, files
 - [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
@@ -1602,6 +1603,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Gumroad](references/gumroad/README.md) - Products, sales, subscribers, licenses, webhooks
 - [here.now](references/here-now/README.md) - Static sites, versions, drives, folders, domains, workspaces, site analytics
 - [HeyGen](references/heygen/README.md) - Avatar videos, avatars, voices, templates, video translation, assets
+- [Hostex](references/hostex/README.md) - Short-term rental properties, reservations, calendars and pricing, guest messages, reviews, tasks
 - [HubSpot](references/hubspot/README.md) - Contacts, companies, deals
 - [iCloud Mail](references/icloud-mail/README.md) - Messages, drafts, threads, folders (IMAP/SMTP, app-specific password)
 - [Instantly](references/instantly/README.md) - Campaigns, leads, accounts, email outreach
