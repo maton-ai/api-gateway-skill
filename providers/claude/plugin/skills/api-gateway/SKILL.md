@@ -1723,7 +1723,7 @@ See [references/](references/) for detailed routing guides per provider:
 
 ```bash
 # Maton SDK for Python, for code (such as a hosted function) that calls connected apps
-pip install 'maton-ai==0.3.1'
+pip install maton-ai
 ```
 
 ```python
@@ -1740,7 +1740,7 @@ messages = gmail.messages.list(q="is:unread", max_results=10)
 
 ```bash
 # Maton SDK for JavaScript, for code that calls connected apps
-npm install @maton/sdk@0.3.1
+npm install @maton/sdk
 ```
 
 ```javascript

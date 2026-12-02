@@ -33,7 +33,7 @@ If one of these satisfies the task, stop — no page token is needed at all.
 1. `GET /facebook-page/v25.0/{page_id}?fields=id,access_token` — the response carries the `access_token` for that one page and no other
 2. Pass it as the `access_token` query parameter on that page-scoped call, then discard it
 
-Retrieve and consume it inside a single Python process, using the Maton SDK (`pip install 'maton-ai==0.3.1'`) rather than `maton api`. A `maton api` call takes the token in its URL, and that URL is a command-line argument any other process on the machine can read. The SDK sends the token as a request parameter from inside this process, so it never reaches a command line, shell history, or scrollback. Pass the ID of the page the user named; the script refuses to guess when the account manages several pages:
+Retrieve and consume it inside a single Python process, using the Maton SDK (`pip install maton-ai`) rather than `maton api`. A `maton api` call takes the token in its URL, and that URL is a command-line argument any other process on the machine can read. The SDK sends the token as a request parameter from inside this process, so it never reaches a command line, shell history, or scrollback. Pass the ID of the page the user named; the script refuses to guess when the account manages several pages:
 
 ```bash
 PAGE_ID='{page_id}' python3 <<'EOF'
