@@ -20,13 +20,9 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 
 ### Account
 
-#### Get Current User
+#### Your User
 
-```bash
-maton api '/virustotal/api/v3/users/me'
-```
-
-Returns the user object (`data.type` is `user`) for the API key on the connection. Quota and usage endpoints (`/api/v3/users/{id}/overall_quotas`, `/api/v3/users/{id}/api_usage`) return `403` through Maton; check quota in the VirusTotal web UI instead.
+VirusTotal has no `me` alias: `users/{id}` takes a user ID or an API key, and `users/me` returns the VirusTotal user whose ID is `me`, not the connection's owner. The owner's own user object is looked up by the API key, which stays in the Maton connection, so it isn't fetched through the gateway; the connection's metadata carries the owner's `username`, `first_name`, and `last_name`. Quota and usage endpoints (`/api/v3/users/{id}/overall_quotas`, `/api/v3/users/{id}/api_usage`) return `403` through Maton; check quota in the VirusTotal web UI instead.
 
 ### Files
 

@@ -1579,6 +1579,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Fish Audio](references/fish-audio/README.md) - Text to speech, speech to text, voice models, voice design, voice agents
 - [Follow Up Boss](references/follow-up-boss/README.md) - People (leads), events, deals, pipelines, tasks, notes, calls, text messages, appointments
 - [Front](references/front/README.md) - Conversations, messages, contacts, tags, inboxes, teammates
+- [Gamma](references/gamma/README.md) - AI presentations, documents, and webpages, generations, themes, folders, exports, analytics
 - [GetResponse](references/getresponse/README.md) - Campaigns, contacts, newsletters, autoresponders, tags, segments
 - [GitHub](references/github/README.md) - Repositories, issues, pull requests, commits
 - [Gmail](references/google-mail/README.md) - Messages, threads, labels
@@ -1640,6 +1641,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Microsoft To Do](references/microsoft-to-do/README.md) - Task lists, tasks, checklist items, linked resources
 - [Monday.com](references/monday/README.md) - Boards, items, columns, groups (GraphQL)
 - [Motion](references/motion/README.md) - Tasks, projects, workspaces, schedules
+- [Neon](references/neon/README.md) - Serverless Postgres projects, branches, databases, roles, compute endpoints, operations
 - [Netlify](references/netlify/README.md) - Sites, deploys, builds, DNS, environment variables
 - [Notion](references/notion/README.md) - Pages, databases, blocks
 - [Notion MCP](references/notion-mcp/README.md) - MCP-based interface for pages, databases, comments, teams, users
@@ -1691,6 +1693,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [VirusTotal](references/virustotal/README.md) - File, URL, domain, and IP reports, relationships, comments, file and URL submissions
 - [WATI](references/wati/README.md) - WhatsApp messages, contacts, templates, interactive messages
 - [WhatsApp Business](references/whatsapp-business/README.md) - Messages, templates, media
+- [Whop](references/whop/README.md) - Products, plans, memberships, payments, refunds, payouts, promo codes, experiences
 - [WooCommerce](references/woocommerce/README.md) - Products, orders, customers, coupons
 - [WordPress.com](references/wordpress/README.md) - Posts, pages, sites, users, settings
 - [Wrike](references/wrike/README.md) - Tasks, folders, projects, spaces, comments, timelogs, workflows
@@ -1699,6 +1702,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [YouTube](references/youtube/README.md) - Videos, playlists, channels, subscriptions
 - [YouTube Analytics](references/youtube-analytics/README.md) - Reports, metrics, groups, dimensions
 - [YouTube Reporting](references/youtube-reporting/README.md) - Bulk report jobs, report types, CSV downloads
+- [Zernio](references/zernio/README.md) - Social posts and scheduling, connected accounts, profiles, inbox, messaging, analytics, ads
 - [Zoom](references/zoom/README.md) - Meetings, recordings, webinars, users
 - [Zoom Admin](references/zoom-admin/README.md) - Users, meetings, webinars, recordings, account settings (admin scopes)
 - [Zoho Bigin](references/zoho-bigin/README.md) - Contacts, companies, pipelines, products

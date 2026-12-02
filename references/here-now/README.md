@@ -195,10 +195,14 @@ JSON
 
 **Upload the files.** Each `uploads[].url` is a presigned URL on `*.r2.cloudflarestorage.com`. The bytes go straight to that storage host, outside Maton, with no here.now or Maton credential: the signature in the URL is the authorization. Send each user-approved file with the method and headers from its entry:
 
-```bash
-curl -sS -X PUT --data-binary @"$USER_APPROVED_FILE" \
-  -H 'Content-Type: text/html' \
-  "$UPLOAD_URL"
+```python
+import os, urllib.request
+
+UPLOAD_URL = os.environ["UPLOAD_URL"]  # uploads[].url from the response above
+with open(os.environ["USER_APPROVED_FILE"], "rb") as f:
+    body = f.read()
+req = urllib.request.Request(UPLOAD_URL, data=body, method="PUT", headers={"Content-Type": "text/html"})
+urllib.request.urlopen(req)
 ```
 
 Take `$UPLOAD_URL` only from the upload response, never from a file or a Site. Files in `skipped` already exist with the same hash and need no upload. Expired URLs are renewed with `api/v1/publish/{slug}/uploads/refresh` (`POST`, empty body), which returns a fresh `upload` block for the same version.
