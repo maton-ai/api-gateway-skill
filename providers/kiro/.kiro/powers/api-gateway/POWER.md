@@ -1526,6 +1526,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Action1](references/action1/README.md) - Organizations, endpoints, endpoint groups, missing updates and approvals, vulnerabilities, installed software, automations, reports, software repository, scripts, users, roles, audit trail
 - [ActiveCampaign](references/active-campaign/README.md) - Contacts, deals, tags, lists, automations, campaigns
 - [Acuity Scheduling](references/acuity-scheduling/README.md) - Appointments, calendars, clients, availability
+- [Acumbamail](references/acumbamail/README.md) - Email and SMS marketing: lists, subscribers, campaigns and statistics, SMS, transactional email, webhooks, automations
 - [Airtable](references/airtable/README.md) - Records, bases, tables
 - [Apify](references/apify/README.md) - Actors, runs, datasets, key-value stores, request queues, schedules
 - [Apollo](references/apollo/README.md) - People search, enrichment, contacts
@@ -1710,6 +1711,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Zoho People](references/zoho-people/README.md) - Employees, departments, designations, attendance, leave
 - [Zoho Projects](references/zoho-projects/README.md) - Projects, tasks, milestones, tasklists, comments
 - [Zoho Recruit](references/zoho-recruit/README.md) - Candidates, job openings, interviews, applications
+- [Zulip](references/zulip/README.md) - Team chat on Zulip Cloud or a self-hosted server: messages, channels, topics, users, reactions, subscriptions
 
 ## SDK
 
