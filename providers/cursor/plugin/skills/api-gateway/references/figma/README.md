@@ -410,6 +410,7 @@ maton api '/figma/v1/teams/{team_id}/components?page_size=100&after={cursor}'
 - Rate limits are tiered: Tier 1 (file, nodes, images) is the tightest at roughly 15 req/min on Professional; Tier 3 (components, styles, metadata, `/v1/me`) is the loosest. A `429` carries `Retry-After`.
 - Figma mixes API versions: folders and webhooks are `v2`, everything else is `v1`. Only the `v1` endpoints are reachable through this connection.
 - Figma passthrough errors use `{"status": 404, "err": "Not found"}`, unlike Maton's `{"error": {"message": "...", "code": 401}}` — useful for telling gateway failures from Figma failures.
+- Connecting the same Figma account again revokes the earlier connection: Figma keeps one live token per user, so the older connection returns `401` "Invalid token". Reauthorize it if it is still needed.
 - Two distinct `403` bodies mean different things: `{"message":"Invalid scope"}` means the endpoint is not available through this connection and no retry will help, while `{"message":"You don't have permission to view this team."}` means the endpoint works but the account lacks access to that particular resource.
 - Variables and activity log endpoints require an Enterprise plan and return `403` on other plans.
 

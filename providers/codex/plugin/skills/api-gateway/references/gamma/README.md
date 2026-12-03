@@ -308,6 +308,7 @@ The summary returns `totalViews`, `uniqueViewers`, `uniqueEditors`, `cardCount`,
 - **Errors:** `401` means the key or token is missing, wrong, or revoked; a failed job with `error.reason` `insufficient_credits` means the workspace is out of credits; `403` means the plan or permission doesn't allow the feature; `429` `workspace_concurrency_limit_exceeded` (with `Retry-After`) means too many jobs are running; wait before retrying. Validation errors are `400` with a `message` such as `property query should not exist` (the search endpoints take `q`, not `query`).
 - **Pagination:** lists return `hasMore` and `nextCursor`; pass the cursor as `after`.
 - Deleting the API key in Gamma's settings breaks an API-key connection; reauthorize it with a new key. An OAuth connection that stops working is fixed the same way, by signing in again.
+- Connecting the same Gamma account again revokes the earlier OAuth connection: Gamma keeps one live authorization per user, so the older connection stops working within about an hour, when its token next refreshes. Reauthorize it if it is still needed.
 
 ### Resources
 
