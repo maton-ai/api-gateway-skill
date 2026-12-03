@@ -12,7 +12,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 - Upstream: `public-api.gamma.app/v1.0/me`
 - Gateway: `api.maton.ai/gamma/v1.0/me`
 
-The connection holds a Gamma API key, created at https://gamma.app/settings/api-keys (it starts with `sk-gamma-`); the gateway sends it as the `X-API-KEY` header. API keys are available on every Gamma plan, including Free. A key has full access to the user's workspace: Gamma offers no read-only keys, so for narrower access set an access policy on the connection. The connection's metadata names the user and workspace (`user_id`, `email`, `name`, `workspace_id`, `workspace_name`, `plan`), read from `v1.0/me`.
+`maton connection create gamma` connects with OAuth: the user signs in to Gamma and picks one workspace, and the gateway sends the token as a Bearer `Authorization` header. With `--method API_KEY`, the connection holds a Gamma API key instead, created at https://gamma.app/settings/api-keys (it starts with `sk-gamma-`), and the gateway sends it as the `X-API-KEY` header. Both spend the connected user's credits in that workspace, on every Gamma plan including Free, and reach the same endpoints except one: deleting a gamma (`DELETE v1.0/gammas/{gamma_id}`) needs an API-key connection; over OAuth Gamma returns `403` "You must be a workspace admin". Archive the gamma instead, or delete it with an API-key connection. An API-key connection, and an OAuth one with the default `generate` scope, has full access to the workspace. An OAuth connection with only `gamma:read` reads just the user (`v1.0/me`) and a gamma by its ID; every other endpoint returns `403` `insufficient_scope`. For other narrower access, set an access policy on the connection. The connection's metadata names the user and workspace (`user_id`, `email`, `name`, `workspace_id`, `workspace_name`, `plan`), read from `v1.0/me`.
 
 Paths start with `v1.0/`. Generation, image, edit, and export jobs run in the background: the create call returns an ID, and you poll its status endpoint until `status` is `completed` or `failed`.
 
@@ -305,10 +305,9 @@ The summary returns `totalViews`, `uniqueViewers`, `uniqueEditors`, `cardCount`,
 
 - **Plans:** Free allows up to 10 cards per gamma, `lite` and `standard` quality, and 2 agent jobs at once per workspace; paid plans raise the card limit (100 on Plus and above) and allow 10 agent jobs at once. `max` quality and analytics need Pro or higher.
 - **Credits:** classic generations cost 1-3 credits per card plus image credits (about 2-15 per standard image, more for premium models); agent jobs are priced by the work done. Every finished job reports `credits.deducted` and `credits.remaining`.
-- **Errors:** `401` means the key is missing, wrong, or deleted; a failed job with `error.reason` `insufficient_credits` means the workspace is out of credits; `403` means the plan or permission doesn't allow the feature; `429` `workspace_concurrency_limit_exceeded` (with `Retry-After`) means too many jobs are running; wait before retrying. Validation errors are `400` with a `message` such as `property query should not exist` (the search endpoints take `q`, not `query`).
+- **Errors:** `401` means the key or token is missing, wrong, or revoked; a failed job with `error.reason` `insufficient_credits` means the workspace is out of credits; `403` means the plan or permission doesn't allow the feature; `429` `workspace_concurrency_limit_exceeded` (with `Retry-After`) means too many jobs are running; wait before retrying. Validation errors are `400` with a `message` such as `property query should not exist` (the search endpoints take `q`, not `query`).
 - **Pagination:** lists return `hasMore` and `nextCursor`; pass the cursor as `after`.
-- Deleting the API key in Gamma's settings breaks the connection; reauthorize it with a new key.
-- OAuth isn't available through Maton yet; the connection uses an API key.
+- Deleting the API key in Gamma's settings breaks an API-key connection; reauthorize it with a new key. An OAuth connection that stops working is fixed the same way, by signing in again.
 
 ### Resources
 
