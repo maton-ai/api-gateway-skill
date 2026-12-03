@@ -1638,6 +1638,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Netlify](references/netlify/README.md) - Sites, deploys, builds, DNS, environment variables
 - [Notion](references/notion/README.md) - Pages, databases, blocks
 - [Notion MCP](references/notion-mcp/README.md) - MCP-based interface for pages, databases, comments, teams, users
+- [Odoo](references/odoo/README.md) - ERP records through the JSON-2 API on Odoo 19+ (Odoo Online or self-hosted): contacts, CRM, sales, invoices, inventory, projects, any model
 - [OneDrive](references/one-drive/README.md) - Files, folders, drives, sharing
 - [OneNote](references/one-note/README.md) - Notebooks, sections, section groups, pages via Microsoft Graph
 - [Outlook](references/outlook/README.md) - Mail, calendar, contacts
@@ -1688,7 +1689,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [WhatsApp Business](references/whatsapp-business/README.md) - Messages, templates, media
 - [Whop](references/whop/README.md) - Products, plans, memberships, payments, refunds, payouts, promo codes, experiences
 - [WooCommerce](references/woocommerce/README.md) - Products, orders, customers, coupons
-- [WordPress.com](references/wordpress/README.md) - Posts, pages, sites, users, settings
+- [WordPress](references/wordpress/README.md) - WordPress.com sites (OAuth) and self-hosted WordPress sites (`--method BASIC`, Application Password): posts, pages, media, users, settings
 - [Wrike](references/wrike/README.md) - Tasks, folders, projects, spaces, comments, timelogs, workflows
 - [Xero](references/xero/README.md) - Contacts, invoices, reports
 - [Yahoo Mail](references/yahoo-mail/README.md) - Messages, drafts, threads, folders (IMAP/SMTP, app-specific password)
