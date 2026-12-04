@@ -4,6 +4,8 @@
 
 > **Safety:** All write operations (POST, PUT, PATCH, DELETE) require explicit user confirmation before execution. Verify the target resource and intended effect with the user first. See the main [SKILL.md](../../SKILL.md#security--permissions) for full security policy.
 
+> **Privacy:** Every request body (prompts, text for speech, and `image_url` or other source URLs) is sent to fal.ai and processed on its servers, and fal.ai fetches any URL you pass. Send only content the user chose for that request: never private or confidential material, internal hostnames, or signed, tokenized or session URLs unless the user approves that exact content.
+
 **App name:** `fal-ai`
 **Upstream base URL:** `queue.fal.run`
 
