@@ -1656,6 +1656,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Qdrant](references/qdrant/README.md) - Collections, points, vector search and query, payload indexes, snapshots
 - [QuickBooks](references/quickbooks/README.md) - Customers, invoices, reports
 - [Quo](references/quo/README.md) - Calls, messages, contacts, conversations, webhooks
+- [Railway](references/railway/README.md) - Cloud deploys: projects, environments, services, deployments, logs, variables (GraphQL)
 - [Reducto](references/reducto/README.md) - Document parsing, extraction, splitting, editing
 - [Resend](references/resend/README.md) - Domains, audiences, contacts, webhooks
 - [Salesforce](references/salesforce/README.md) - SOQL, sObjects, CRUD
