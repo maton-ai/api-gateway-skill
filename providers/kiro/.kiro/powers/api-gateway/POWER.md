@@ -1549,12 +1549,14 @@ See [references/](references/) for detailed routing guides per provider:
 - [ClickUp](references/clickup/README.md) - Tasks, lists, folders, spaces, webhooks
 - [Clio](references/clio/README.md) - Matters, contacts, activities, tasks, calendar entries, documents
 - [Clockify](references/clockify/README.md) - Time tracking, projects, clients, tasks, workspaces
+- [Close](references/close/README.md) - Sales CRM: leads, contacts, opportunities, activities, tasks, sequences, search, reports
 - [Cloudflare](references/cloudflare/README.md) - DNS records, zones, cache, Workers, KV, D1, R2, Pages, account and zone settings
 - [Coda](references/coda/README.md) - Docs, pages, tables, rows, formulas, controls
 - [Cognito Forms](references/cognito-forms/README.md) - Forms, entries, documents, files
 - [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
 - [Confluence](references/confluence/README.md) - Pages, spaces, blogposts, comments, attachments
 - [Constant Contact](references/constant-contact/README.md) - Contacts, email campaigns, lists, tags, custom fields, segments, bulk activities, reporting
+- [Customer.io](references/customer-io/README.md) - Marketing automation: people, segments, campaigns, broadcasts, transactional messages, delivery metrics
 - [DataForSEO](references/dataforseo/README.md) - SERP results, keyword data, DataForSEO Labs, backlinks, on-page audits, domain and content analytics
 - [Daytona](references/daytona/README.md) - Sandboxes, snapshots, volumes, sandbox files and process execution
 - [Dropbox](references/dropbox/README.md) - Files, folders, search, metadata, revisions, tags
@@ -1570,6 +1572,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Firecrawl](references/firecrawl/README.md) - Web scraping, crawling, site mapping, web search
 - [Fireflies](references/fireflies/README.md) - Meeting transcripts, summaries, AskFred AI, channels
 - [Fish Audio](references/fish-audio/README.md) - Text to speech, speech to text, voice models, voice design, voice agents
+- [folk](references/folk/README.md) - CRM: people, companies, groups, notes, tasks, interactions, campaigns, webhooks
 - [Follow Up Boss](references/follow-up-boss/README.md) - People (leads), events, deals, pipelines, tasks, notes, calls, text messages, appointments
 - [Front](references/front/README.md) - Conversations, messages, contacts, tags, inboxes, teammates
 - [Gamma](references/gamma/README.md) - AI presentations, documents, and webpages, generations, themes, folders, exports, analytics
