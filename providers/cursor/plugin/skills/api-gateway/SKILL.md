@@ -1589,6 +1589,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Gamma](references/gamma/README.md) - AI presentations, documents, and webpages, generations, themes, folders, exports, analytics
 - [GetResponse](references/getresponse/README.md) - Campaigns, contacts, newsletters, autoresponders, tags, segments
 - [GitHub](references/github/README.md) - Repositories, issues, pull requests, commits
+- [GitLab](references/gitlab/README.md) - Projects, issues, merge requests, repository files, pipelines, GraphQL
 - [Gmail](references/google-mail/README.md) - Messages, threads, labels
 - [GoHighLevel PIT](references/highlevel-pit/README.md) - Contacts, opportunities, calendars, conversations, locations, custom fields
 - [Google Ads](references/google-ads/README.md) - Campaigns, ad groups, GAQL queries
@@ -1622,6 +1623,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [HubSpot](references/hubspot/README.md) - Contacts, companies, deals
 - [iCloud Mail](references/icloud-mail/README.md) - Messages, drafts, threads, folders (IMAP/SMTP, app-specific password)
 - [Instantly](references/instantly/README.md) - Campaigns, leads, accounts, email outreach
+- [Intercom](references/intercom/README.md) - Contacts, conversations and replies, tickets, help center articles, tags
 - [Jira](references/jira/README.md) - Issues, projects, JQL queries
 - [Jobber](references/jobber/README.md) - Clients, jobs, invoices, quotes (GraphQL)
 - [JotForm](references/jotform/README.md) - Forms, submissions, webhooks
@@ -1647,6 +1649,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Microsoft Excel](references/microsoft-excel/README.md) - Workbooks, worksheets, ranges, tables, charts
 - [Microsoft Teams](references/microsoft-teams/README.md) - Teams, channels, messages, members, chats
 - [Microsoft To Do](references/microsoft-to-do/README.md) - Task lists, tasks, checklist items, linked resources
+- [Miro](references/miro/README.md) - Boards, sticky notes, shapes, cards, frames and other board items
 - [Missive](references/missive/README.md) - Shared inbox: conversations, messages, drafts, posts, contacts, responses, tasks, teams
 - [Monday.com](references/monday/README.md) - Boards, items, columns, groups (GraphQL)
 - [Motion](references/motion/README.md) - Tasks, projects, workspaces, schedules
