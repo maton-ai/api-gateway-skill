@@ -1536,6 +1536,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [ActiveCampaign](references/active-campaign/README.md) - Contacts, deals, tags, lists, automations, campaigns
 - [Acuity Scheduling](references/acuity-scheduling/README.md) - Appointments, calendars, clients, availability
 - [Acumbamail](references/acumbamail/README.md) - Email and SMS marketing: lists, subscribers, campaigns and statistics, SMS, transactional email, webhooks, automations
+- [Ahrefs](references/ahrefs/README.md) - SEO data: Site Explorer, Keywords Explorer, SERP overview, Rank Tracker, Site Audit, API unit usage
 - [Airtable](references/airtable/README.md) - Records, bases, tables
 - [Apify](references/apify/README.md) - Actors, runs, datasets, key-value stores, request queues, schedules
 - [Apollo](references/apollo/README.md) - People search, enrichment, contacts
@@ -1564,6 +1565,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Cognito Forms](references/cognito-forms/README.md) - Forms, entries, documents, files
 - [CompanyCam](references/companycam/README.md) - Projects, photos, users, tags, groups, documents
 - [Confluence](references/confluence/README.md) - Pages, spaces, blogposts, comments, attachments
+- [Connecteam](references/connecteam/README.md) - Employees, schedules and shifts, time clock, time off, jobs, tasks, chat
 - [Constant Contact](references/constant-contact/README.md) - Contacts, email campaigns, lists, tags, custom fields, segments, bulk activities, reporting
 - [Customer.io](references/customer-io/README.md) - Marketing automation: people, segments, campaigns, broadcasts, transactional messages, delivery metrics
 - [DataForSEO](references/dataforseo/README.md) - SERP results, keyword data, DataForSEO Labs, backlinks, on-page audits, domain and content analytics
@@ -1645,6 +1647,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Microsoft Excel](references/microsoft-excel/README.md) - Workbooks, worksheets, ranges, tables, charts
 - [Microsoft Teams](references/microsoft-teams/README.md) - Teams, channels, messages, members, chats
 - [Microsoft To Do](references/microsoft-to-do/README.md) - Task lists, tasks, checklist items, linked resources
+- [Missive](references/missive/README.md) - Shared inbox: conversations, messages, drafts, posts, contacts, responses, tasks, teams
 - [Monday.com](references/monday/README.md) - Boards, items, columns, groups (GraphQL)
 - [Motion](references/motion/README.md) - Tasks, projects, workspaces, schedules
 - [Neon](references/neon/README.md) - Serverless Postgres projects, branches, databases, roles, compute endpoints, operations
@@ -1656,6 +1659,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [OneNote](references/one-note/README.md) - Notebooks, sections, section groups, pages via Microsoft Graph
 - [Outlook](references/outlook/README.md) - Mail, calendar, contacts
 - [Paddle](references/paddle/README.md) - Products, prices, customers, subscriptions, transactions and invoices, refunds, discounts, reports, metrics, events
+- [PandaDoc](references/pandadoc/README.md) - Documents, templates, sending for signature, contacts, folders
 - [PDF.co](references/pdf-co/README.md) - PDF conversion, merge, split, edit, text extraction, barcodes
 - [Pipedrive](references/pipedrive/README.md) - Deals, persons, organizations, activities
 - [Podio](references/podio/README.md) - Organizations, workspaces, apps, items, tasks, comments
