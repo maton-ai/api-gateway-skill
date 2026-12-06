@@ -1529,6 +1529,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Acumbamail](references/acumbamail/README.md) - Email and SMS marketing: lists, subscribers, campaigns and statistics, SMS, transactional email, webhooks, automations
 - [Ahrefs](references/ahrefs/README.md) - SEO data: Site Explorer, Keywords Explorer, SERP overview, Rank Tracker, Site Audit, API unit usage
 - [Airtable](references/airtable/README.md) - Records, bases, tables
+- [Amplitude](references/amplitude/README.md) - Events, charts, funnels, retention, users, exports, cohorts, taxonomy, event ingestion
 - [Apify](references/apify/README.md) - Actors, runs, datasets, key-value stores, request queues, schedules
 - [Apollo](references/apollo/README.md) - People search, enrichment, contacts
 - [Asana](references/asana/README.md) - Tasks, projects, workspaces, webhooks
@@ -1635,6 +1636,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Make](references/make/README.md) - Scenarios, organizations, teams, connections, data stores, hooks
 - [Manus](references/manus/README.md) - AI agent tasks, projects, files, webhooks
 - [ManyChat](references/manychat/README.md) - Subscribers, tags, flows, messaging
+- [Mem0](references/mem0/README.md) - Long-term memories for users, agents and runs: add, search, update, delete
 - [Memelord](references/memelord/README.md) - AI meme generation, video memes, template editing
 - [Microsoft Clarity](references/microsoft-clarity/README.md) - Project live insights: traffic, engagement, and behavior metrics
 - [Microsoft Excel](references/microsoft-excel/README.md) - Workbooks, worksheets, ranges, tables, charts
@@ -1646,6 +1648,7 @@ See [references/](references/) for detailed routing guides per provider:
 - [Motion](references/motion/README.md) - Tasks, projects, workspaces, schedules
 - [Neon](references/neon/README.md) - Serverless Postgres projects, branches, databases, roles, compute endpoints, operations
 - [Netlify](references/netlify/README.md) - Sites, deploys, builds, DNS, environment variables
+- [NocoDB](references/nocodb/README.md) - Workspaces, bases, tables, records, fields, views, comments
 - [Notion](references/notion/README.md) - Pages, databases, blocks
 - [Notion MCP](references/notion-mcp/README.md) - MCP-based interface for pages, databases, comments, teams, users
 - [Odoo](references/odoo/README.md) - ERP records through the JSON-2 API on Odoo 19+ (Odoo Online or self-hosted): contacts, CRM, sales, invoices, inventory, projects, any model
