@@ -14,7 +14,7 @@ Replace the upstream base URL with the app name. Everything after the base URL i
 
 For a self-hosted server, the connection's server URL replaces `app.nocodb.com`, so the gateway path is the same. The server must resolve to a public address and serve HTTPS.
 
-The connection holds a NocoDB API token, from Account settings → Tokens, and the server domain for self-hosted NocoDB. The gateway sends the token in the `xc-token` header. A token's permissions can be limited by category; a token limited to records can read and write records but gets `403` on table and base metadata. The connection's metadata holds the token's `user_id`, `email`, and `name`, and the server `host`.
+The connection holds a NocoDB API token, from the account menu → API Tokens, and the server domain for self-hosted NocoDB. The gateway sends the token in the `xc-token` header. A token's permissions can be limited by category; a token limited to records can read and write records but gets `403` on table and base metadata. The connection's metadata holds the token's `user_id`, `email`, and `name`, and the server `host`.
 
 ### Workspaces, Bases, and Tables
 
