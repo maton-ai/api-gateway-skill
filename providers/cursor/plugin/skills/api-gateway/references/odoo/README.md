@@ -30,19 +30,24 @@ JSON
 
 **Response:**
 ```json
-{"lang": "en_US", "tz": "Europe/Brussels", "uid": 2}
+{"lang": "en_US", "tz": "America/Los_Angeles", "uid": 2}
 ```
 
-`uid` is the Odoo user the key belongs to.
+`uid` is the Odoo user the key belongs to; read `res.users` with that ID for the name, login, and company.
 
 ### Discover Models and Methods
 
 ```bash
-maton api '/odoo/doc-bearer/index.json' -q '.models[] | {model, name}'
-maton api '/odoo/doc-bearer/res.partner.json' -q '.methods.search_read.signature'
+maton api '/odoo/doc-bearer/index.json' -q '[.models[] | {model, name}]'
+maton api '/odoo/doc-bearer/sale.order.json' -q '.methods.action_confirm.signature'
 ```
 
-`doc-bearer/index.json` lists the installed `modules` and every `models` entry the user can reach, with its fields' labels; it is large, so filter it with `-q`. `doc-bearer/{model}.json` returns one model's `fields` (type, relation, required) and `methods` with their signatures and parameter docs. Both are Odoo's built-in API documentation (the `api_doc` module, installed by default in Odoo 19), read with the same key; the `/doc` page shows the same in a browser.
+**Response** (first command, trimmed):
+```json
+[{"model": "account.account", "name": "Account"}, {"model": "account.analytic.account", "name": "Analytic Account"}, {"model": "res.partner.bank", "name": "Bank Accounts"}]
+```
+
+`doc-bearer/index.json` lists the installed `modules` and every `models` entry the user can reach (several hundred on a database with Sales and Invoicing), each with its fields' labels; it is large, so filter it with `-q`. `doc-bearer/{model}.json` returns one model's `doc`, `fields` (type, relation, required, groupable), and `methods` with their `signature` and parameter docs, such as `"(domain=None, fields=None, offset=0, limit=None, order=None, read_kwargs) -> list[ValuesType]"` for `search_read`. Both are Odoo's built-in API documentation (the `api_doc` module, installed by default in Odoo 19), read with the same key.
 
 ### Search and Read
 
@@ -50,19 +55,46 @@ maton api '/odoo/doc-bearer/res.partner.json' -q '.methods.search_read.signature
 
 ```bash
 maton api '/odoo/json/2/res.partner/search_read' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"domain": [["is_company", "=", true]], "fields": ["name", "email", "phone", "country_id"], "limit": 20, "order": "name asc"}
+{"domain": [["is_company", "=", true]], "fields": ["name", "email", "phone", "country_id", "parent_id"], "limit": 20, "order": "name asc"}
+JSON
+```
+
+**Parameters:**
+- `domain` - A list of `[field, operator, value]` conditions, ANDed by default; prefix `"&"`, `"|"`, or `"!"` for other logic, as in `["|", ["email", "ilike", "acme"], ["phone", "!=", false]]`. Operators include `=`, `!=`, `>`, `>=`, `<`, `<=`, `in`, `not in`, `like`, `ilike`, `=like`, `=ilike`, and `child_of`; a field path such as `parent_id.name` follows a relation
+- `fields` - Field names to return
+- `offset`, `limit` - Paging
+- `order` - Such as `"name asc"` or `"create_date desc, id desc"`
+
+**Response:**
+```json
+[
+  {"id": 21, "name": "Acme Corp", "email": "info@acme.example", "phone": "+1 555 0100", "country_id": [233, "United States"], "parent_id": false},
+  {"id": 22, "name": "Sam Park", "email": "sam@acme.example", "phone": false, "country_id": [233, "United States"], "parent_id": [21, "Acme Corp"]}
+]
+```
+
+Always pass `fields` and a `limit`: without them every field of every matching record comes back. Empty values are `false` (even for text), and a many2one is `[id, "Display Name"]`.
+
+#### Read Nested Fields
+
+```bash
+maton api '/odoo/json/2/res.partner/web_search_read' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"domain": [["id", "in", [21, 22]]], "specification": {"name": {}, "parent_id": {"fields": {"display_name": {}}}, "child_ids": {"fields": {"name": {}}}}, "limit": 20}
 JSON
 ```
 
 **Response:**
 ```json
-[
-  {"id": 14, "name": "Azure Interior", "email": "azure.interior24@example.com", "phone": "+1 555 0101", "country_id": [233, "United States"]},
-  {"id": 10, "name": "Deco Addict", "email": false, "phone": "+1 555 0102", "country_id": [233, "United States"]}
-]
+{
+  "length": 2,
+  "records": [
+    {"id": 21, "name": "Acme Corp", "parent_id": false, "child_ids": [{"id": 22, "name": "Sam Park"}]},
+    {"id": 22, "name": "Sam Park", "parent_id": {"id": 21, "display_name": "Acme Corp"}, "child_ids": []}
+  ]
+}
 ```
 
-**Parameters:** `domain` (a list of `[field, operator, value]` conditions, combined with `"&"`, `"|"` and `"!"`), `fields`, `offset`, `limit`, `order`. Operators include `=`, `!=`, `>`, `>=`, `<`, `<=`, `in`, `not in`, `like`, `ilike`, `=like`, `=ilike` and `child_of`. Always pass `fields` and a `limit`: without them every field of every matching record comes back.
+`specification` names each field to return and, for relational fields, which fields of the related records to include, so one call reads a record with its lines or contacts. `length` is the total match count. `web_read` takes `ids` and the same `specification`.
 
 #### Count, Search IDs, Read by ID
 
@@ -74,21 +106,74 @@ maton api '/odoo/json/2/res.partner/search' -X POST -H 'Content-Type: applicatio
 {"domain": [], "limit": 3, "order": "id desc"}
 JSON
 maton api '/odoo/json/2/res.partner/read' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"ids": [14], "fields": ["name", "email", "phone"]}
+{"ids": [22], "fields": ["name", "email", "function", "parent_id", "commercial_partner_id"]}
 JSON
 ```
 
-`search_count` returns a number, `search` a list of IDs, and `read` the records for the given `ids`.
+**Response** (`read`):
+```json
+[{"id": 22, "name": "Sam Park", "email": "sam@acme.example", "function": "CTO", "parent_id": [21, "Acme Corp"], "commercial_partner_id": [21, "Acme Corp"]}]
+```
+
+`search_count` returns a number (`2`), `search` a list of IDs (`[24, 23, 22]`), and `read` the records for the given `ids`.
+
+#### Find a Record by Name
+
+```bash
+maton api '/odoo/json/2/res.partner/name_search' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"name": "Acme", "limit": 5}
+JSON
+```
+
+**Response:**
+```json
+[[21, "Acme Corp"], [22, "Acme Corp, Sam Park"]]
+```
+
+Returns `[id, display_name]` pairs, the same matching as Odoo's search boxes; `domain` narrows it. Use it to turn a name the user gave into an ID for a relational field.
 
 #### List a Model's Fields
 
 ```bash
-maton api '/odoo/json/2/sale.order/fields_get' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"attributes": ["string", "type", "required", "relation", "selection"]}
+maton api '/odoo/json/2/res.partner/fields_get' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"allfields": ["name", "country_id", "type"], "attributes": ["string", "type", "required", "relation", "selection"]}
 JSON
 ```
 
-Returns each field's label, type, and for relational fields the related model. Use it to find field names before reading or writing a model.
+**Response:**
+```json
+{
+  "name": {"string": "Name", "type": "char", "required": false},
+  "type": {"string": "Address Type", "type": "selection", "required": false, "selection": [["contact", "Contact"], ["invoice", "Invoice"], ["delivery", "Delivery"], ["other", "Other"]]},
+  "country_id": {"string": "Country", "type": "many2one", "required": false, "relation": "res.country"}
+}
+```
+
+Without `allfields`, every field comes back. Use it to find field names and selection values before reading or writing a model.
+
+#### Defaults, Metadata, and Access
+
+```bash
+maton api '/odoo/json/2/res.partner/default_get' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"fields": ["type", "active", "lang", "is_company"]}
+JSON
+maton api '/odoo/json/2/res.partner/get_metadata' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [21]}
+JSON
+maton api '/odoo/json/2/res.partner/has_access' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [21], "operation": "unlink"}
+JSON
+```
+
+**Response** (`default_get`, then `get_metadata`):
+```json
+{"type": "contact", "active": true, "lang": "en_US", "is_company": false}
+```
+```json
+[{"id": 21, "create_uid": [2, "Administrator"], "create_date": "2026-12-07 04:16:50", "write_uid": [2, "Administrator"], "write_date": "2026-12-07 04:16:50", "xmlid": false, "noupdate": false, "xmlids": []}]
+```
+
+`default_get` shows what a new record would get; its parameter is `fields` (a missing argument returns `422` naming it). `has_access` returns `true` or `false` for `read`, `write`, `create`, or `unlink` on those records.
 
 #### Grouped Totals
 
@@ -100,13 +185,10 @@ JSON
 
 **Response:**
 ```json
-[
-  {"stage_id": [1, "New"], "__extra_domain": [["stage_id", "=", 1]], "expected_revenue:sum": 42000.0, "__count": 6},
-  {"stage_id": [2, "Qualified"], "__extra_domain": [["stage_id", "=", 2]], "expected_revenue:sum": 18500.0, "__count": 3}
-]
+[{"stage_id": [1, "New"], "__extra_domain": [["stage_id", "=", 1]], "expected_revenue:sum": 60500.0, "__count": 2}]
 ```
 
-One row per group, like a pivot table: `aggregates` are `field:sum`, `avg`, `min`, `max` or `count_distinct`, plus `__count` for the number of records; `__extra_domain` is the condition to add to the domain to read that group's records.
+One row per group that has records, like a pivot table: `aggregates` are `field:sum`, `avg`, `min`, `max`, or `count_distinct`, plus `__count`; `groupby` takes several fields and date granularity such as `create_date:month`. `__extra_domain` is the condition to add to the domain to read that group's records. The older `read_group` (`fields: ["expected_revenue:sum"]`, `groupby`) also returns empty groups, such as every CRM stage, with `stage_id_count` and `__domain`.
 
 ### Create, Update, Delete
 
@@ -114,49 +196,121 @@ One row per group, like a pivot table: `aggregates` are `field:sum`, `avg`, `min
 
 ```bash
 maton api '/odoo/json/2/res.partner/create' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"vals_list": [{"name": "Acme Corp", "is_company": true, "email": "info@acme.example"}]}
+{"vals_list": [{"name": "Acme Corp", "is_company": true, "email": "info@acme.example", "country_id": 233}, {"name": "Sam Park", "email": "sam@acme.example", "function": "CTO", "parent_id": 21}]}
 JSON
 ```
 
 **Response:**
 ```json
-[15]
+[21, 22]
 ```
 
-Returns the new record IDs. Relational fields take IDs (`"country_id": 233`), and many2many fields commands such as `[[6, 0, [1, 2]]]` (replace with these IDs) or `[[4, 7]]` (add ID 7).
+Returns the new IDs in order. A many2one takes an ID (`"country_id": 233`). One2many and many2many fields take command lists: `[[0, 0, {values}]]` creates a linked record (such as an order line), `[[6, 0, [1, 2]]]` replaces the links with these IDs, `[[4, 7]]` adds ID 7, and `[[3, 7]]` removes it. `name_create` (`{"name": "Quick Contact"}`) creates a record from a name alone and returns `[23, "Quick Contact"]`; `copy` (`{"ids": [21], "default": {"name": "Acme Corp (copy)"}}`) duplicates one and returns the new ID.
 
 #### Update Records
 
 ```bash
 maton api '/odoo/json/2/res.partner/write' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"ids": [15], "vals": {"phone": "+1 555 0100"}}
+{"ids": [22], "vals": {"parent_id": 21, "phone": "+1 555 0101"}}
 JSON
 ```
 
 Returns `true`. Every record in `ids` gets the same values.
 
-#### Delete Records
+#### Archive or Delete Records
 
 ```bash
+maton api '/odoo/json/2/res.partner/write' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [23], "vals": {"active": false}}
+JSON
 maton api '/odoo/json/2/res.partner/unlink' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"ids": [15]}
+{"ids": [23]}
 JSON
 ```
 
-Returns `true`. Deleting is permanent; many records can be archived instead with `write` and `{"active": false}`.
+Both return `true`. Archiving hides the record from searches but keeps it and its history; `unlink` deletes it for good, and an ID that doesn't exist returns `404` `MissingError`. Business rules can refuse a delete with `422`, such as a posted invoice ("reset the journal entry to draft before deleting it") or a confirmed sales order (cancel it first).
 
-### Business Actions and Chatter
+### Business Recipes
+
+#### Quotation to Sales Order
 
 ```bash
-maton api '/odoo/json/2/sale.order/action_confirm' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"ids": [42]}
+maton api '/odoo/json/2/sale.order/create' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"vals_list": [{"partner_id": 21, "order_line": [[0, 0, {"product_id": 1, "product_uom_qty": 10}]]}]}
 JSON
-maton api '/odoo/json/2/res.partner/message_post' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"ids": [15], "body": "Called about the renewal.", "message_type": "comment", "subtype_xmlid": "mail.mt_note"}
+maton api '/odoo/json/2/sale.order/action_confirm' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [1]}
+JSON
+maton api '/odoo/json/2/sale.order/read' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [1], "fields": ["name", "state", "amount_total", "invoice_status"]}
 JSON
 ```
 
-Any public method of a model can be called the same way. `action_confirm` confirms a quotation into a sales order; `subtype_xmlid` `mail.mt_note` logs an internal note, while `mail.mt_comment` sends the message to the record's followers.
+**Response** (`read` after confirming):
+```json
+[{"id": 1, "name": "S00001", "state": "sale", "amount_total": 1725.0, "invoice_status": "to invoice"}]
+```
+
+The order starts as a `draft` quotation; prices and taxes come from the product unless the line sets `price_unit`. `action_confirm` returns `true` and turns it into a sales order (`state` `sale`), which can reserve stock and email the customer depending on settings. `action_cancel` cancels one. Lines are in `sale.order.line` (`product_uom_qty`, `price_unit`, `price_subtotal`, `price_total`).
+
+#### Invoice
+
+```bash
+maton api '/odoo/json/2/account.move/create' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"vals_list": [{"move_type": "out_invoice", "partner_id": 21, "invoice_line_ids": [[0, 0, {"product_id": 1, "quantity": 2, "price_unit": 150}]]}]}
+JSON
+maton api '/odoo/json/2/account.move/action_post' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [1]}
+JSON
+```
+
+**Response** (reading the invoice after posting):
+```json
+[{"id": 1, "name": "INV/2026/00001", "state": "posted", "payment_state": "not_paid", "amount_untaxed": 300.0, "amount_total": 345.0, "invoice_date": "2026-12-06", "invoice_date_due": "2026-12-06"}]
+```
+
+`move_type` is `out_invoice` (customer invoice), `out_refund` (credit note), `in_invoice` (vendor bill), or `in_refund`. A draft has no number; `action_post` (which returns `false` on success) assigns one and locks the amounts. `button_draft` resets a posted invoice to draft, after which it can be changed or deleted.
+
+#### Project Task
+
+```bash
+maton api '/odoo/json/2/project.task/create' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"vals_list": [{"name": "Kickoff call", "project_id": 1, "partner_id": 21, "user_ids": [[6, 0, [2]]], "date_deadline": "2026-12-12"}]}
+JSON
+```
+
+Returns the new task's ID. Reading it back gives `"state": "01_in_progress"` and `stage_id` (`false` until the project has stages). Assignees are `user_ids` (res.users IDs).
+
+#### Calendar Event
+
+```bash
+maton api '/odoo/json/2/calendar.event/create' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"vals_list": [{"name": "Acme QBR", "start": "2026-12-15 17:00:00", "stop": "2026-12-15 18:00:00", "partner_ids": [[6, 0, [3]]]}]}
+JSON
+```
+
+`start` and `stop` are UTC datetimes; attendees are `partner_ids` (res.partner IDs, which may email invitations).
+
+### Chatter
+
+```bash
+maton api '/odoo/json/2/res.partner/message_post' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"ids": [21], "body": "Called about the renewal.", "message_type": "comment", "subtype_xmlid": "mail.mt_note"}
+JSON
+maton api '/odoo/json/2/mail.message/search_read' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"domain": [["model", "=", "res.partner"], ["res_id", "=", 21], ["message_type", "=", "comment"]], "fields": ["body", "subtype_id", "author_id", "date"], "limit": 20}
+JSON
+```
+
+**Response** (`message_post`, then the read):
+```json
+[148]
+```
+```json
+[{"id": 148, "body": "<p>Called about the renewal.</p>", "subtype_id": [2, "Note"], "author_id": [3, "Administrator"], "date": "2026-12-07 04:20:12"}]
+```
+
+Works on any model with a chatter (contacts, leads, orders, invoices, tasks). `subtype_xmlid` `mail.mt_note` logs an internal note; `mail.mt_comment` sends the message to the record's followers by email.
 
 ### Common Models
 

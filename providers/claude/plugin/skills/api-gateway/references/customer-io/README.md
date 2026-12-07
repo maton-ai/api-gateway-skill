@@ -18,6 +18,8 @@ Only the **App API** is supported. The Track API (`track.customer.io`, identifyi
 
 ### Workspaces
 
+#### List Workspaces
+
 ```bash
 maton api '/customer-io/v1/workspaces'
 ```
@@ -26,97 +28,311 @@ maton api '/customer-io/v1/workspaces'
 ```json
 {
   "workspaces": [
-    {"id": 123456, "name": "Acme Production", "messages_sent": 15230, "billable_messages_sent": 15230, "people": 8421}
+    {"id": 123456, "name": "Acme Production", "messages_sent": 15230, "billable_messages_sent": 15230, "people": 8421, "object_types": 2, "objects": 340}
   ]
 }
 ```
 
+A key created for one workspace reaches only that workspace; every other call runs against it.
+
 ### People
 
-#### Find People
+#### Find People by Email
 
 ```bash
 maton api '/customer-io/v1/customers?email=alex@example.com'
+```
+
+**Response:**
+```json
+{
+  "results": [
+    {"id": "user-123", "email": "alex@example.com", "cio_id": "a3000001"}
+  ]
+}
+```
+
+An email can match more than one person when the workspace doesn't use email as an identifier. `cio_id` is Customer.io's own ID for the person.
+
+#### Search People
+
+```bash
 maton api '/customer-io/v1/customers' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"filter": {"and": [{"segment": {"id": 7}}, {"attribute": {"field": "plan", "operator": "eq", "value": "pro"}}]}}
+{"filter": {"and": [{"segment": {"id": 7}}, {"attribute": {"field": "plan", "operator": "eq", "value": "pro"}}]}, "limit": 50}
 JSON
 ```
 
-`GET v1/customers?email=` returns the people with that email (`results`, each with `id`, `email`, and `cio_id`). The `POST` is a search and a read: it takes a `filter` of `and`, `or`, and `not` groups over `segment` and `attribute` conditions (`operator` `eq` or `exists`) and returns `identifiers` and `ids`, up to `limit` (default 50, up to 1,000) per page, with `next` to pass back as `start`. `POST v1/customers/attributes` with `{"ids": [...]}` returns the attributes and devices of up to 100 people at once.
+**Response:**
+```json
+{
+  "identifiers": [{"id": "user-123", "email": "alex@example.com", "cio_id": "a3000001"}],
+  "ids": ["user-123"],
+  "next": ""
+}
+```
+
+A read despite the `POST`. `filter` combines `and`, `or`, and `not` groups of `segment` conditions (`{"id": ...}`) and `attribute` conditions (`field`, `operator` `eq` or `exists`, `value`). `limit` is up to 1,000; pass a non-empty `next` back as `start` for the next page.
 
 #### Get a Person
 
 ```bash
 maton api '/customer-io/v1/customers/{customer_id}/attributes'
-maton api '/customer-io/v1/customers/{customer_id}/segments'
-maton api '/customer-io/v1/customers/{customer_id}/messages?limit=20'
-maton api '/customer-io/v1/customers/{customer_id}/activities?limit=20'
+maton api '/customer-io/v1/customers/{customer_id}/attributes?id_type=email'
 ```
 
-`{customer_id}` is the person's `id` by default; add `id_type=email`, `id_type=phone`, or `id_type=cio_id` to look them up by email, phone, or `cio_id` instead (email and phone only when the workspace uses them as identifiers). `.../relationships`, `.../subscription_preferences`, and `.../optouts` return the person's object relationships, subscription preferences, and opt-outs.
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
+
+**Response:**
+```json
+{
+  "customer": {
+    "id": "user-123",
+    "identifiers": {"id": "user-123", "email": "alex@example.com", "cio_id": "a3000001"},
+    "attributes": {"email": "alex@example.com", "plan": "pro", "created_at": "1796344664"},
+    "timestamps": {"plan": 1796344664},
+    "unsubscribed": false,
+    "devices": []
+  }
+}
+```
+
+`{customer_id}` is the person's `id` by default; `id_type=email`, `id_type=phone`, or `id_type=cio_id` looks them up by another identifier (email and phone only when the workspace uses them as identifiers). An unknown person returns `404`. `POST v1/customers/attributes` with `{"ids": [...]}` returns up to 100 people at once.
+
+#### A Person's Segments, Messages, and Activity
+
+```bash
+maton api '/customer-io/v1/customers/{customer_id}/segments'
+maton api '/customer-io/v1/customers/{customer_id}/messages?limit=20'
+maton api '/customer-io/v1/customers/{customer_id}/activities?limit=20&type=email_opened'
+```
+
+**Note:** `{customer_id}` stands for a real value; fill it in before sending the request.
+
+`segments` lists the segments the person belongs to; `messages` the deliveries sent to them, newest first; `activities` their events, attribute changes, and message activity, filterable by `type` (such as `event`, `attribute_change`, `email_sent`, `email_opened`, `email_clicked`) and `name` for event names. `.../relationships`, `.../subscription_preferences`, and `.../optouts` return the person's object relationships, preferences, and opt-outs.
 
 ### Segments
 
+#### List Segments
+
 ```bash
 maton api '/customer-io/v1/segments'
+maton api '/customer-io/v1/segments/{segment_id}'
+```
+
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
+
+**Response:**
+```json
+{
+  "segments": [
+    {"id": 7, "name": "Pro customers", "description": "People on the pro plan.", "state": "finished", "type": "dynamic", "tags": [], "created_at": 1796344664, "updated_at": 1796344664}
+  ]
+}
+```
+
+`type` is `dynamic` (computed from `conditions`, which the list includes) or `manual`. `state` is `finished` once Customer.io has computed the members.
+
+#### Count and List Members
+
+```bash
 maton api '/customer-io/v1/segments/{segment_id}/customer_count'
 maton api '/customer-io/v1/segments/{segment_id}/membership?limit=100'
 ```
 
-`membership` returns `identifiers` and `ids` with `next` for the following page. `POST v1/segments` creates a manual segment (`{"segment": {"name": "...", "description": "..."}}`); people are added to manual segments through the Track API, which this connection can't reach.
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
 
-### Campaigns, Broadcasts, and Transactional Messages
+**Response** (`customer_count`):
+```json
+{"segment_id": 7, "count": 412}
+```
 
-#### Campaigns (Automations)
+`membership` returns `ids`, `identifiers`, and `next`, which goes back as `start` for the next page.
+
+#### Create or Delete a Segment
+
+```bash
+maton api '/customer-io/v1/segments' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
+{"segment": {"name": "Beta testers", "description": "Hand-picked beta group"}}
+JSON
+maton api '/customer-io/v1/segments/{segment_id}/used_by'
+maton api '/customer-io/v1/segments/{segment_id}' -X DELETE
+```
+
+**Note:** `{segment_id}` stands for a real value; fill it in before sending the request.
+
+**Response** (create):
+```json
+{"segment": {"id": 15, "name": "Beta testers", "description": "Hand-picked beta group", "state": "finished", "type": "manual", "created_at": 1796556886}}
+```
+
+The API creates manual segments only; people are added to them through the Track API, which this connection can't reach. `used_by` lists the campaigns and broadcasts that depend on a segment, so check it before a delete, which returns `204`.
+
+### Campaigns (Automations)
 
 ```bash
 maton api '/customer-io/v1/campaigns'
-maton api '/customer-io/v1/campaigns/{campaign_id}/metrics'
+maton api '/customer-io/v1/campaigns/{campaign_id}'
 maton api '/customer-io/v1/campaigns/{campaign_id}/actions'
+maton api '/customer-io/v1/campaigns/{campaign_id}/metrics?period=days&steps=30'
 ```
 
-`metrics` returns sends, deliveries, opens, clicks, conversions, bounces, and unsubscribes over time (see the Customer.io documentation for its time-range parameters); `.../journey_metrics`, `.../metrics/links`, and per-action `.../actions/{action_id}/metrics` break them down further.
+**Note:** `{campaign_id}` stands for a real value; fill it in before sending the request.
 
-#### One-Time Sends and API-Triggered Broadcasts
+**Response** (list):
+```json
+{
+  "campaigns": [
+    {"id": 3, "name": "Onboarding", "type": "segment", "active": true, "state": "running", "trigger_segment_ids": [7], "actions": [{"id": 11, "type": "email"}], "created": 1796344664, "updated": 1796344664}
+  ]
+}
+```
+
+`actions` are the campaign's messages and delays; `.../actions/{action_id}` returns one action's content and `.../actions/{action_id}/metrics` its numbers. `metrics` returns series of sent, delivered, opened, clicked, converted, bounced, and unsubscribed counts per `period` (`hours`, `days`, `weeks`, `months`) over `steps` periods. `.../journey_metrics` and `.../metrics/links` break them down further.
+
+### Broadcasts
+
+#### One-Time Sends (Newsletters)
 
 ```bash
 maton api '/customer-io/v1/newsletters?limit=20'
-maton api '/customer-io/v1/newsletters/{newsletter_id}/metrics'
+maton api '/customer-io/v1/newsletters/{newsletter_id}'
+maton api '/customer-io/v1/newsletters/{newsletter_id}/metrics?period=days&steps=7'
+```
+
+**Note:** `{newsletter_id}` stands for a real value; fill it in before sending the request.
+
+**Response** (list):
+```json
+{
+  "newsletters": [
+    {"id": 21, "name": "December update", "type": "email", "sent_at": 1796500000, "recipient_segment_ids": [7], "content_ids": [31], "created": 1796344664, "updated": 1796500000}
+  ],
+  "next": ""
+}
+```
+
+`POST v1/newsletters/{newsletter_id}/send` and `.../schedule` send a draft to its whole audience, so confirm the audience and content with the user first.
+
+#### API-Triggered Broadcasts
+
+```bash
 maton api '/customer-io/v1/broadcasts'
 maton api '/customer-io/v1/campaigns/{broadcast_id}/triggers' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
 {"emails": ["alex@example.com"], "data": {"headline": "Our December update"}}
 JSON
+maton api '/customer-io/v1/campaigns/{broadcast_id}/triggers/{trigger_id}'
 ```
 
-The trigger sends the broadcast to the people in `emails` or `ids`, to a `per_user_data` list, to a `recipients` filter, or, with none of them, to the broadcast's own audience; `data` fills its Liquid variables. It returns an `id` to check with `GET v1/campaigns/{broadcast_id}/triggers/{trigger_id}` (and `.../errors`). Customer.io accepts one trigger request every 10 seconds across the workspace.
+**Note:** `{broadcast_id}` and `{trigger_id}` stand for real values; fill each of them in before sending the request.
 
-#### Transactional Messages
+**Response** (trigger):
+```json
+{"id": 2019}
+```
+
+The trigger sends the broadcast to the people in `emails` or `ids`, to a `per_user_data` list, to a `recipients` filter, or, with none of them, to the broadcast's own audience; `data` fills its Liquid variables. Check the returned `id` with `.../triggers/{trigger_id}` and `.../triggers/{trigger_id}/errors`. Customer.io accepts one trigger request every 10 seconds per workspace.
+
+### Transactional Messages
+
+#### List Templates
 
 ```bash
 maton api '/customer-io/v1/transactional'
+maton api '/customer-io/v1/transactional/{transactional_id}/contents'
+maton api '/customer-io/v1/transactional/{transactional_id}/metrics?period=days&steps=30'
+```
+
+**Note:** `{transactional_id}` stands for a real value; fill it in before sending the request.
+
+**Response** (list):
+```json
+{
+  "messages": [
+    {"id": 3, "name": "Order receipt", "description": "", "trigger_name": "order_receipt", "send_to_unsubscribed": true, "link_tracking": true, "open_tracking": true, "created_at": 1796344664, "updated_at": 1796344664}
+  ]
+}
+```
+
+`contents` returns each language version with its `subject`, `from`, `body`, and `type`.
+
+#### Send a Transactional Message
+
+```bash
 maton api '/customer-io/v1/send/email' -X POST -H 'Content-Type: application/json' --input - <<'JSON'
-{"transactional_message_id": "3", "to": "alex@example.com", "identifiers": {"email": "alex@example.com"}, "message_data": {"order_id": "A-1001"}}
+{"transactional_message_id": "order_receipt", "to": "alex@example.com", "identifiers": {"email": "alex@example.com"}, "message_data": {"order_id": "A-1001"}}
 JSON
 ```
 
-`transactional_message_id` is the template's ID or trigger name from `v1/transactional`; `identifiers` takes one of `id`, `email`, or `cio_id`; `message_data` fills its Liquid variables. The send returns a `delivery_id`. `v1/send/sms`, `v1/send/push`, `v1/send/in_app`, `v1/send/inbox_message`, `v1/send/web_push`, and `v1/send/whatsapp` work the same way for their channels.
+**Response:**
+```json
+{"delivery_id": "RAECAAFwnUSneIa0ZXkmq8EdkAM==", "queued_at": 1796556700}
+```
 
-### Messages and Activity
+`transactional_message_id` is the template's `id` or `trigger_name`; `identifiers` takes one of `id`, `email`, or `cio_id`; `message_data` fills its Liquid variables. The message goes out at once. `v1/send/sms`, `v1/send/push`, `v1/send/in_app`, `v1/send/inbox_message`, `v1/send/web_push`, and `v1/send/whatsapp` work the same way for their channels.
+
+### Deliveries and Activity
 
 ```bash
-maton api '/customer-io/v1/messages?type=email&limit=50'
+maton api '/customer-io/v1/messages?type=email&metric=bounced&limit=50'
 maton api '/customer-io/v1/messages/{message_id}'
 maton api '/customer-io/v1/activities?type=email_sent&limit=50'
 ```
 
-Messages are deliveries, filterable by `type` (`email`, `sms`, `push`, `in_app`, `slack`, `webhook`), `metric` (`sent`, `delivered`, `opened`, `clicked`, `bounced`, `failed`, and others), `campaign_id`, `newsletter_id`, and `action_id`, with `start_ts` and `end_ts` (Unix seconds).
+**Note:** `{message_id}` stands for a real value; fill it in before sending the request.
 
-### Also Available
+**Response** (`messages`):
+```json
+{
+  "messages": [
+    {"id": "RAECAAFwnUSneIa0ZXkmq8EdkAM==", "type": "email", "customer_id": "user-123", "recipient": "alex@example.com", "subject": "Your receipt", "campaign_id": null, "newsletter_id": null, "metrics": {"sent": 1796556700, "delivered": 1796556702}, "created": 1796556700}
+  ],
+  "next": ""
+}
+```
 
-- **Design Studio:** emails, SMS, WhatsApp templates, components, and folders under `v1/design_studio/`; `POST v1/design_studio/emails/{email_id}/preview` renders an email and is a read, while `.../publish` and `.../test_send` are writes.
-- **Objects and collections:** `GET v1/object_types`, `POST v1/objects` (a search), `v1/objects/{type_id}/{object_id}/attributes`; collections under `v1/collections`.
-- **Exports and imports:** `GET v1/exports`; `POST v1/exports/customers` and `v1/exports/deliveries` start an export.
-- **Subscription center, sender identities, snippets, opt-outs, ESP suppression, audit logs, reporting webhooks** (`v1/reporting_webhooks`, which forward delivery events to a URL), and `v1/info/ip_addresses`.
+Filter deliveries by `type` (`email`, `sms`, `push`, `in_app`, `slack`, `webhook`), `metric` (`sent`, `delivered`, `opened`, `clicked`, `bounced`, `failed`, and others), `campaign_id`, `newsletter_id`, or `action_id`, with `start_ts` and `end_ts` in Unix seconds. `v1/messages/{message_id}/archived_message` returns a sent message's full content.
+
+### Design Studio and Snippets
+
+```bash
+maton api '/customer-io/v1/design_studio/emails'
+maton api '/customer-io/v1/snippets'
+maton api '/customer-io/v1/snippets' -X PUT -H 'Content-Type: application/json' --input - <<'JSON'
+{"name": "footer", "value": "Thanks, the Acme team"}
+JSON
+maton api '/customer-io/v1/snippets/{snippet_name}' -X DELETE
+```
+
+**Note:** `{snippet_name}` stands for a real value; fill it in before sending the request.
+
+**Response** (snippet):
+```json
+{"snippet": {"name": "footer", "value": "Thanks, the Acme team", "updated_at": 1796556911}}
+```
+
+Design Studio emails come back with `id`, `name`, `is_template`, and `parent_folder_id`; `POST v1/design_studio/emails/{email_id}/preview` renders one and is a read, while `.../publish` and `.../test_send` are writes. A snippet is reusable content that messages include with `{{snippets.footer}}`, so changing one changes every message that uses it; `PUT` creates or replaces it and `DELETE` returns `204`.
+
+### Audit Logs
+
+```bash
+maton api '/customer-io/v1/audit_logs?limit=20'
+```
+
+**Response:**
+```json
+{
+  "data": [
+    {"id": 62, "timestamp": 1796556913, "object_type": "Snippet", "object_id": "footer", "action": "Deleted", "meta": {"api": {"uri": "/v1/snippets/footer", "method": "DELETE"}}, "changed_from": {"name": "footer", "value": "[REDACTED:9607fd41]"}, "changed_to": null}
+  ],
+  "pagination": {"limit": 20}
+}
+```
+
+Records who changed what in the workspace, including API calls; values are redacted.
+
+### More Endpoints
+
+The connection reaches the rest of the App API with the same path pattern; the read endpoints are listed at https://docs.maton.ai/customer-io#permissions. They include objects and object types (`POST v1/objects` is a search), collections, exports (`POST v1/exports/customers` and `v1/exports/deliveries` start one), sender identities, subscription topics, ESP suppressions, reporting webhooks, and `v1/info/ip_addresses`.
 
 ### Notes
 

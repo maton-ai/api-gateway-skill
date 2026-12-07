@@ -31,16 +31,16 @@ JSON
 {
   "data": {
     "me": {
-      "id": "6f1e2d3c-0000-4000-8000-000000000001",
+      "id": "c7b93a76-d66a-4be7-907c-8b7069cf240a",
       "name": "Alex Lee",
       "email": "you@example.com",
-      "workspaces": [{"id": "9a8b7c6d-0000-4000-8000-000000000002", "name": "Acme"}]
+      "workspaces": [{"id": "6ba86025-14a7-4885-89c1-6b544d93b2e0", "name": "Acme"}]
     }
   }
 }
 ```
 
-`workspaces` lists the workspaces shared with the connection; their IDs are what `projects` needs.
+`workspaces` lists the workspaces shared with the connection; their IDs are what `projects` and `projectCreate` need.
 
 ### Projects
 
@@ -54,7 +54,7 @@ JSON
 
 **Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
 
-**Response (trimmed):**
+**Response:**
 ```json
 {
   "data": {
@@ -62,10 +62,10 @@ JSON
       "edges": [
         {
           "node": {
-            "id": "2b3c4d5e-0000-4000-8000-000000000003",
+            "id": "716e6872-5b91-4b3d-9bd2-6321a75851bc",
             "name": "acme-api",
-            "environments": {"edges": [{"node": {"id": "3c4d5e6f-0000-4000-8000-000000000004", "name": "production"}}]},
-            "services": {"edges": [{"node": {"id": "4d5e6f70-0000-4000-8000-000000000005", "name": "web"}}]}
+            "environments": {"edges": [{"node": {"id": "98cb418e-2618-4d7a-bd0d-cbfb7f229a5c", "name": "production"}}]},
+            "services": {"edges": [{"node": {"id": "302351f3-6889-4120-a6e8-4b5794a49cf6", "name": "web"}}]}
           }
         }
       ]
@@ -80,11 +80,130 @@ JSON
 
 ```bash
 maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
-{"query": "query ($id: String!) { project(id: $id) { id name description createdAt environments { edges { node { id name } } } services { edges { node { id name } } } } }", "variables": {"id": "{project_id}"}}
+{"query": "query ($id: String!) { project(id: $id) { id name description createdAt environments { edges { node { id name } } } services { edges { node { id name } } } volumes { edges { node { id name } } } } }", "variables": {"id": "{project_id}"}}
 JSON
 ```
 
-`environment(id: "…")` and `service(id: "…")` read one environment or service the same way; `serviceInstance(serviceId: "…", environmentId: "…")` returns a service's settings in one environment (start command, replicas, region, domains, latest deployment).
+**Note:** `{project_id}` stands for a real value; fill it in before sending the request.
+
+Returns the same fields as the list for one project, plus its `volumes`.
+
+#### Create or Delete a Project
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "mutation ($input: ProjectCreateInput!) { projectCreate(input: $input) { id name environments { edges { node { id name } } } } }", "variables": {"input": {"name": "acme-api", "workspaceId": "{workspace_id}"}}}
+JSON
+```
+
+**Note:** `{workspace_id}` stands for a real value; fill it in before sending the request.
+
+**Response:**
+```json
+{"data": {"projectCreate": {"id": "716e6872-5b91-4b3d-9bd2-6321a75851bc", "name": "acme-api", "environments": {"edges": [{"node": {"id": "98cb418e-2618-4d7a-bd0d-cbfb7f229a5c", "name": "production"}}]}}}}
+```
+
+A new project starts with a `production` environment. `projectUpdate(id:, input: {name, description})` renames one, and `projectDelete(id:)` returns `true` and deletes the project with every service, volume, and database in it.
+
+### Environments
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "query ($id: String!) { environment(id: $id) { id name serviceInstances { edges { node { serviceName latestDeployment { status } } } } } }", "variables": {"id": "{environment_id}"}}
+JSON
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "mutation ($input: EnvironmentCreateInput!) { environmentCreate(input: $input) { id name } }", "variables": {"input": {"projectId": "{project_id}", "name": "staging", "skipInitialDeploys": true}}}
+JSON
+```
+
+**Note:** `{environment_id}` and `{project_id}` stand for real values; fill each of them in before sending the request.
+
+**Response** (`environment`):
+```json
+{"data": {"environment": {"id": "98cb418e-2618-4d7a-bd0d-cbfb7f229a5c", "name": "production", "serviceInstances": {"edges": [{"node": {"serviceName": "web", "latestDeployment": {"status": "SUCCESS"}}}]}}}}
+```
+
+A new environment gets every service in the project; `sourceEnvironmentId` copies another environment's variables and settings, and `skipInitialDeploys: true` creates the services without deploying them. `environmentDelete(id:)` returns `true` and removes the environment's services and volumes.
+
+### Services
+
+#### Create a Service
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "mutation ($input: ServiceCreateInput!) { serviceCreate(input: $input) { id name createdAt } }", "variables": {"input": {"projectId": "{project_id}", "environmentId": "{environment_id}", "name": "web", "source": {"image": "nginx:alpine"}, "variables": {"LOG_LEVEL": "info"}}}}
+JSON
+```
+
+**Note:** `{project_id}` and `{environment_id}` stand for real values; fill each of them in before sending the request.
+
+**Response:**
+```json
+{"data": {"serviceCreate": {"id": "302351f3-6889-4120-a6e8-4b5794a49cf6", "name": "web", "createdAt": "2026-12-06T22:36:58.476Z"}}}
+```
+
+`source` is `{"image": "…"}` for a Docker image or `{"repo": "owner/name"}` for a GitHub repository (with `branch`). The service deploys right away and starts adding usage charges.
+
+#### Service Settings in an Environment
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "query ($serviceId: String!, $environmentId: String!) { serviceInstance(serviceId: $serviceId, environmentId: $environmentId) { id serviceName startCommand numReplicas region restartPolicyType healthcheckPath source { image repo } latestDeployment { id status createdAt } domains { serviceDomains { id domain } customDomains { id domain } } } }", "variables": {"serviceId": "{service_id}", "environmentId": "{environment_id}"}}
+JSON
+```
+
+**Note:** `{service_id}` and `{environment_id}` stand for real values; fill each of them in before sending the request.
+
+**Response:**
+```json
+{
+  "data": {
+    "serviceInstance": {
+      "id": "bc176acb-0ed5-42f4-a160-f9350f538c77",
+      "serviceName": "web",
+      "startCommand": null,
+      "numReplicas": null,
+      "region": null,
+      "restartPolicyType": "ON_FAILURE",
+      "healthcheckPath": null,
+      "source": {"image": "nginx:alpine", "repo": null},
+      "latestDeployment": {"id": "74ea3c1f-3ef7-49ba-9681-096561c34872", "status": "SUCCESS", "createdAt": "2026-12-06T22:37:00.173Z"},
+      "domains": {"serviceDomains": [], "customDomains": []}
+    }
+  }
+}
+```
+
+`null` settings use Railway's defaults. `service(id:)` returns the service itself (name, icon, and its `serviceInstances` across environments).
+
+#### Update Service Settings
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "mutation ($serviceId: String!, $environmentId: String!, $input: ServiceInstanceUpdateInput!) { serviceInstanceUpdate(serviceId: $serviceId, environmentId: $environmentId, input: $input) }", "variables": {"serviceId": "{service_id}", "environmentId": "{environment_id}", "input": {"healthcheckPath": "/", "startCommand": "npm start", "numReplicas": 2}}}
+JSON
+```
+
+**Note:** `{service_id}` and `{environment_id}` stand for real values; fill each of them in before sending the request.
+
+Returns `true`. The change applies on the next deploy. `input` also takes `region`, `restartPolicyType`, `cronSchedule`, `buildCommand`, `rootDirectory`, and `source`. `serviceUpdate(id:, input: {name})` renames a service; `serviceDelete(id:)` returns `true` and deletes it from every environment.
+
+#### Domains
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "mutation ($input: ServiceDomainCreateInput!) { serviceDomainCreate(input: $input) { id domain targetPort } }", "variables": {"input": {"environmentId": "{environment_id}", "serviceId": "{service_id}", "targetPort": 80}}}
+JSON
+```
+
+**Note:** `{environment_id}` and `{service_id}` stand for real values; fill each of them in before sending the request.
+
+**Response:**
+```json
+{"data": {"serviceDomainCreate": {"id": "38574150-95bf-4676-8fa0-aefe66680c86", "domain": "web-production-525ba1aa.up.railway.app", "targetPort": 80}}}
+```
+
+Makes the service public at a `*.up.railway.app` address. `customDomainCreate(input: {domain, environmentId, projectId, serviceId})` adds the user's own domain and returns the DNS records to set; `serviceDomainDelete(id:)` and `customDomainDelete(id:)` remove them.
 
 ### Deployments
 
@@ -92,11 +211,27 @@ JSON
 
 ```bash
 maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
-{"query": "query ($input: DeploymentListInput!) { deployments(input: $input, first: 5) { edges { node { id status createdAt staticUrl } } } }", "variables": {"input": {"projectId": "{project_id}", "environmentId": "{environment_id}", "serviceId": "{service_id}"}}}
+{"query": "query ($input: DeploymentListInput!) { deployments(input: $input, first: 5) { edges { node { id status createdAt staticUrl canRedeploy canRollback } } pageInfo { hasNextPage endCursor } } }", "variables": {"input": {"projectId": "{project_id}", "environmentId": "{environment_id}", "serviceId": "{service_id}"}}}
 JSON
 ```
 
-`status` is one of `QUEUED`, `INITIALIZING`, `BUILDING`, `DEPLOYING`, `SUCCESS`, `FAILED`, `CRASHED`, `SLEEPING`, `REMOVED`, and a few others. A deployment's `meta` (commit, image, build details) can carry build-time variable values.
+**Note:** `{project_id}`, `{environment_id}`, and `{service_id}` stand for real values; fill each of them in before sending the request.
+
+**Response:**
+```json
+{
+  "data": {
+    "deployments": {
+      "edges": [
+        {"node": {"id": "74ea3c1f-3ef7-49ba-9681-096561c34872", "status": "SUCCESS", "createdAt": "2026-12-06T22:37:00.173Z", "staticUrl": null, "canRedeploy": true, "canRollback": true}}
+      ],
+      "pageInfo": {"hasNextPage": false, "endCursor": "R1BDOlM6NzRlYTNjMWYtM2VmNy00OWJhLTk2ODEtMDk2NTYxYzM0ODcy"}
+    }
+  }
+}
+```
+
+Newest first. `status` is one of `QUEUED`, `INITIALIZING`, `BUILDING`, `DEPLOYING`, `SUCCESS`, `FAILED`, `CRASHED`, `SLEEPING`, `REMOVED`, and a few others. A deployment's `meta` holds the image, build and deploy settings, and VM limits, and can carry build-time variable values; request it only when needed. `deployment(id:)` returns one deployment, with `service { name }` and `environment { name }`.
 
 #### Read Logs
 
@@ -106,33 +241,53 @@ maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --in
 JSON
 ```
 
-`buildLogs` takes the same arguments for the build step; `filter` takes a Railway log filter, and `startDate` / `endDate` bound the window.
+**Note:** `{deployment_id}` stands for a real value; fill it in before sending the request.
 
-#### Redeploy a Service
+**Response:**
+```json
+{"data": {"deploymentLogs": [{"timestamp": "2026-12-06T22:37:04.674530499Z", "severity": "error", "message": "2026/12/06 22:37:04 [notice] 1#1: start worker processes"}]}}
+```
 
-> **Requires explicit user approval.** This restarts the service in that environment.
+`severity` is what the process wrote to: anything on stderr is `error`, even notices. `buildLogs` takes the same arguments for the build step and is empty for an image deploy; `filter` takes a Railway log filter, and `startDate` / `endDate` bound the window.
+
+#### Redeploy, Restart, Roll Back, or Stop
 
 ```bash
 maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
 {"query": "mutation ($environmentId: String!, $serviceId: String!) { serviceInstanceRedeploy(environmentId: $environmentId, serviceId: $serviceId) }", "variables": {"environmentId": "{environment_id}", "serviceId": "{service_id}"}}
 JSON
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+{"query": "mutation ($id: String!) { deploymentRestart(id: $id) }", "variables": {"id": "{deployment_id}"}}
+JSON
 ```
 
-Returns `true`. `deploymentRestart(id:)`, `deploymentRollback(id:)` (to an earlier deployment), and `deploymentStop(id:)` act on one deployment.
+**Note:** `{environment_id}`, `{service_id}`, and `{deployment_id}` stand for real values; fill each of them in before sending the request.
+
+Both return `true`. `serviceInstanceRedeploy` builds and deploys the service's latest settings as a new deployment; `deploymentRestart` restarts the running containers without rebuilding. `deploymentRollback(id:)` redeploys an earlier deployment, and `deploymentStop(id:)` stops a running one; stopping a deployment that is still `DEPLOYING` returns "Deployment is not stoppable".
 
 ### Variables
 
 #### Read Variables
 
-> **Returns secrets.** Read only the variable the user asked about, and don't repeat values in full.
+> **Returns secrets.** Railway returns every variable's plain-text value in one response, so always filter the output: list names only, then read just the variable the user asked about, and don't repeat values in full.
+
+List the variable names only, without values:
 
 ```bash
-maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --jq '.data.variables | keys' --input - <<'JSON'
 {"query": "query ($projectId: String!, $environmentId: String!, $serviceId: String) { variables(projectId: $projectId, environmentId: $environmentId, serviceId: $serviceId) }", "variables": {"projectId": "{project_id}", "environmentId": "{environment_id}", "serviceId": "{service_id}"}}
 JSON
 ```
 
-Returns a JSON object of names to plain-text values. Without `serviceId` it returns the environment's shared variables.
+Read one variable's value:
+
+```bash
+maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --jq '.data.variables["{variable_name}"]' --input - <<'JSON'
+{"query": "query ($projectId: String!, $environmentId: String!, $serviceId: String) { variables(projectId: $projectId, environmentId: $environmentId, serviceId: $serviceId) }", "variables": {"projectId": "{project_id}", "environmentId": "{environment_id}", "serviceId": "{service_id}"}}
+JSON
+```
+
+`variables` returns a JSON object of names to plain-text values, and Railway has no query for a single variable; `--jq` keeps everything but the requested name out of the output. Without `serviceId` it returns the environment's shared variables. Railway adds its own `RAILWAY_*` variables (such as `RAILWAY_PROJECT_ID`, `RAILWAY_SERVICE_NAME`, and `RAILWAY_PRIVATE_DOMAIN`) to every service.
 
 #### Set a Variable
 
@@ -146,19 +301,9 @@ JSON
 
 Returns `true`. Without `skipDeploys: true`, the change redeploys the service. `variableCollectionUpsert` sets several at once; `variableDelete(input: {projectId, environmentId, serviceId, name})` removes one.
 
-### Services
+### More Endpoints
 
-#### Create a Service
-
-> **Requires explicit user approval.** A running service adds usage charges.
-
-```bash
-maton api -X POST '/railway/graphql/v2' -H 'Content-Type: application/json' --input - <<'JSON'
-{"query": "mutation ($input: ServiceCreateInput!) { serviceCreate(input: $input) { id name } }", "variables": {"input": {"projectId": "{project_id}", "environmentId": "{environment_id}", "name": "worker", "source": {"image": "nginx:latest"}}}}
-JSON
-```
-
-`source` is `{"image": "…"}` for a Docker image or `{"repo": "owner/name"}` for a GitHub repository. `serviceDelete(id:)` deletes a service; `projectCreate`, `projectUpdate`, `environmentCreate`, `serviceDomainCreate`, and `customDomainCreate` follow the same `input` pattern (check their fields in the schema).
+The connection reaches the rest of Railway's GraphQL schema the same way; the schema is at https://railway.com/graphiql. It includes volumes (`volumeCreate`, `volumeDelete`), TCP proxies, templates, project members, usage and estimated cost, HTTP logs, and webhooks.
 
 ### Notes
 
